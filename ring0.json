@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-11-28T13:56:44Z",
+ "updated": "2026-11-28T14:02:56Z",
  "repository": "stephan271/smallworlds",
  "branch": "main",
  "head": {
@@ -10,13 +10,22 @@
   "date": "2026-11-28T04:16:57Z"
  },
  "now": {
-  "state": "up-to-date",
+  "state": "updating",
   "commit": "42c559c3cecb47fb6a657a547cd887dde702b6c2",
   "pull": null,
-  "step": null,
+  "step": "merge",
   "step_since": null,
   "started": null,
-  "queued": [],
+  "queued": [
+   {
+    "number": 194,
+    "title": "Update Helm chart kube-prometheus-stack to v93.11.0",
+    "cards": [
+     "kube-prometheus-stack"
+    ],
+    "since": "2026-11-28T14:01:41Z"
+   }
+  ],
   "stuck": null,
   "action": "merge queue failed: HTTPError: HTTP Error 502: Bad Gateway",
   "waiting": "no queued update is ready"
@@ -980,6 +989,21 @@
    "labels": [],
    "cards": [
     "repository"
+   ]
+  },
+  {
+   "number": 194,
+   "title": "Update Helm chart kube-prometheus-stack to v93.11.0",
+   "author": "renovate[bot]",
+   "created": "2026-11-28T14:01:41Z",
+   "draft": false,
+   "queued": true,
+   "rejected": false,
+   "labels": [
+    "ring0-queue"
+   ],
+   "cards": [
+    "kube-prometheus-stack"
    ]
   }
  ]
