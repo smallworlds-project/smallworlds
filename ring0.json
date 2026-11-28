@@ -1,13 +1,13 @@
 {
  "schema": 1,
- "updated": "2026-11-28T14:07:07Z",
+ "updated": "2026-11-28T14:09:11Z",
  "repository": "stephan271/smallworlds",
  "branch": "main",
  "head": {
   "commit": "643910fbed4234f42fbe508103c78141712ca1b1",
-  "state": null,
-  "description": null,
-  "date": null
+  "state": "pending",
+  "description": "Ring 0 is syncing and verifying this commit",
+  "date": "2026-11-28T14:08:24Z"
  },
  "now": {
   "state": "updating",
@@ -19,9 +19,9 @@
     "kube-prometheus-stack"
    ]
   },
-  "step": "waiting",
-  "step_since": null,
-  "started": null,
+  "step": "sync",
+  "step_since": "2026-11-28T14:08:24Z",
+  "started": "2026-11-28T14:08:24Z",
   "queued": [],
   "stuck": null,
   "action": "merged #194",
@@ -114,7 +114,7 @@
    "source": "base",
    "chart": null,
    "version": null,
-   "revision": "42c559c3cecb47fb6a657a547cd887dde702b6c2",
+   "revision": "643910fbed4234f42fbe508103c78141712ca1b1",
    "images": [
     "ghcr.io/cloudnative-pg/plugin-barman-cloud:v0.14.0"
    ],
@@ -171,7 +171,7 @@
    "source": "base",
    "chart": null,
    "version": null,
-   "revision": "42c559c3cecb47fb6a657a547cd887dde702b6c2",
+   "revision": "643910fbed4234f42fbe508103c78141712ca1b1",
    "images": [
     "rclone/rclone:1.76@sha256:7cbeec24a44f206067597c0368be4de90ae19a64d5113c7d1938bd737a81e466"
    ],
@@ -265,14 +265,15 @@
   {
    "name": "kube-prometheus-stack",
    "group": "platform",
-   "health": "Healthy",
-   "sync": "Synced",
+   "health": "Progressing",
+   "sync": "OutOfSync",
    "source": "chart",
    "chart": "kube-prometheus-stack",
-   "version": "93.10.1",
+   "version": "93.11.0",
    "revision": null,
    "images": [
     "docker.io/grafana/grafana:13.3.2-distroless",
+    "ghcr.io/jkroepke/kube-webhook-certgen:1.11.1",
     "quay.io/kiwigrid/k8s-sidecar:2.14.3",
     "quay.io/prometheus-operator/prometheus-config-reloader:v0.95.2",
     "quay.io/prometheus-operator/prometheus-operator:v0.95.2",
@@ -282,9 +283,9 @@
     "registry.k8s.io/kube-state-metrics/kube-state-metrics:v2.20.0"
    ],
    "operation": {
-    "phase": "Succeeded",
-    "finished": "2026-11-28T04:04:21Z",
-    "message": null
+    "phase": "Running",
+    "finished": null,
+    "message": "waiting for completion of hook batch/Job/kube-prometheus-stack-admission-create"
    },
    "wave": 0
   },
@@ -330,7 +331,7 @@
   {
    "name": "smallworlds-root",
    "group": "machinery",
-   "health": "Healthy",
+   "health": "Progressing",
    "sync": "Synced",
    "source": "overlay",
    "chart": null,
@@ -339,7 +340,7 @@
    "images": [],
    "operation": {
     "phase": "Succeeded",
-    "finished": "2026-11-28T04:02:37Z",
+    "finished": "2026-11-28T14:09:01Z",
     "message": null
    },
    "wave": 0
@@ -391,7 +392,7 @@
    "source": "base",
    "chart": null,
    "version": null,
-   "revision": "42c559c3cecb47fb6a657a547cd887dde702b6c2",
+   "revision": "643910fbed4234f42fbe508103c78141712ca1b1",
    "images": [
     "python:3.15-slim@sha256:65a65fc7b30b06cb6df4930fd4650697cb23f4c2698ab81fc87e4b031bc36928"
    ],
@@ -614,7 +615,11 @@
    "cards": [
     "kube-prometheus-stack"
    ],
-   "verdict": null
+   "verdict": {
+    "state": "pending",
+    "description": "Ring 0 is syncing and verifying this commit",
+    "date": "2026-11-28T14:08:24Z"
+   }
   },
   {
    "commit": "42c559c3cecb47fb6a657a547cd887dde702b6c2",
