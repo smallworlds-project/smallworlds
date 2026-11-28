@@ -1,34 +1,31 @@
 {
  "schema": 1,
- "updated": "2026-11-28T14:02:56Z",
+ "updated": "2026-11-28T14:05:02Z",
  "repository": "stephan271/smallworlds",
  "branch": "main",
  "head": {
-  "commit": "42c559c3cecb47fb6a657a547cd887dde702b6c2",
-  "state": "success",
-  "description": "Ring 0: converged, load settled after 2 min, smoke 17 hosts, e2e 56 passed, 9 skipped; data 4/4 apps intact, storage: Garage v2.5.0, rclone\u2026",
-  "date": "2026-11-28T04:16:57Z"
+  "commit": "643910fbed4234f42fbe508103c78141712ca1b1",
+  "state": null,
+  "description": null,
+  "date": null
  },
  "now": {
   "state": "updating",
-  "commit": "42c559c3cecb47fb6a657a547cd887dde702b6c2",
-  "pull": null,
-  "step": "merge",
+  "commit": "643910fbed4234f42fbe508103c78141712ca1b1",
+  "pull": {
+   "number": 194,
+   "title": "Update Helm chart kube-prometheus-stack to v93.11.0 (#194)",
+   "cards": [
+    "kube-prometheus-stack"
+   ]
+  },
+  "step": "waiting",
   "step_since": null,
   "started": null,
-  "queued": [
-   {
-    "number": 194,
-    "title": "Update Helm chart kube-prometheus-stack to v93.11.0",
-    "cards": [
-     "kube-prometheus-stack"
-    ],
-    "since": "2026-11-28T14:01:41Z"
-   }
-  ],
+  "queued": [],
   "stuck": null,
-  "action": "merge queue failed: HTTPError: HTTP Error 502: Bad Gateway",
-  "waiting": "no queued update is ready"
+  "action": "merged #194",
+  "waiting": null
  },
  "applications": [
   {
@@ -609,6 +606,17 @@
  ],
  "commits": [
   {
+   "commit": "643910fbed4234f42fbe508103c78141712ca1b1",
+   "title": "Update Helm chart kube-prometheus-stack to v93.11.0 (#194)",
+   "author": "renovate[bot]",
+   "date": "2026-11-28T14:03:20Z",
+   "pull": 194,
+   "cards": [
+    "kube-prometheus-stack"
+   ],
+   "verdict": null
+  },
+  {
    "commit": "42c559c3cecb47fb6a657a547cd887dde702b6c2",
    "title": "Update Helm chart traefik to v43 (#193)",
    "author": "smallworlds-steward[bot]",
@@ -945,23 +953,6 @@
     "description": "Ring 0: converged, load settled after 3 min, smoke 17 hosts, e2e 56 passed, 9 skipped; data 4/4 apps intact, storage: Garage v2.5.0, rclone\u2026",
     "date": "2026-11-23T16:50:56Z"
    }
-  },
-  {
-   "commit": "11562b29553f7b7e59d5ebf9261bc182b840013e",
-   "title": "Close three gaps found turning the Member Network on for Ring 1",
-   "author": "stephan271",
-   "date": "2026-11-23T16:12:39Z",
-   "pull": 175,
-   "cards": [
-    "join",
-    "member-network",
-    "repository"
-   ],
-   "verdict": {
-    "state": "success",
-    "description": "Ring 0: converged, load settled after 3 min, smoke 17 hosts, e2e 56 passed, 9 skipped; data 4/4 apps intact, storage: Garage v2.5.0, rclone\u2026",
-    "date": "2026-11-23T16:30:01Z"
-   }
   }
  ],
  "pulls": [
@@ -989,21 +980,6 @@
    "labels": [],
    "cards": [
     "repository"
-   ]
-  },
-  {
-   "number": 194,
-   "title": "Update Helm chart kube-prometheus-stack to v93.11.0",
-   "author": "renovate[bot]",
-   "created": "2026-11-28T14:01:41Z",
-   "draft": false,
-   "queued": true,
-   "rejected": false,
-   "labels": [
-    "ring0-queue"
-   ],
-   "cards": [
-    "kube-prometheus-stack"
    ]
   }
  ]
