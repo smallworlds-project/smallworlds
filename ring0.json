@@ -1,19 +1,25 @@
 {
  "schema": 1,
- "updated": "2026-11-29T20:27:16Z",
+ "updated": "2026-11-29T20:31:22Z",
  "repository": "stephan271/smallworlds",
  "branch": "main",
  "head": {
-  "commit": "e18ebc29900b3c8b5836182c46ff11af84d6f619",
-  "state": "success",
-  "description": "Ring 0: converged, load settled after 2 min, smoke 17 hosts, e2e 56 passed, 9 skipped; data 4/4 apps intact, storage: Garage v2.5.0, rclone\u2026",
-  "date": "2026-11-29T17:11:28Z"
+  "commit": "10da2c489da508018512d3ec8750cf8c2151df97",
+  "state": null,
+  "description": null,
+  "date": null
  },
  "now": {
   "state": "updating",
-  "commit": "e18ebc29900b3c8b5836182c46ff11af84d6f619",
-  "pull": null,
-  "step": "merge",
+  "commit": "10da2c489da508018512d3ec8750cf8c2151df97",
+  "pull": {
+   "number": 201,
+   "title": "Update Helm chart kube-prometheus-stack to v94.1.0 (steward) (#201)",
+   "cards": [
+    "kube-prometheus-stack"
+   ]
+  },
+  "step": "waiting",
   "step_since": null,
   "started": null,
   "queued": [
@@ -24,19 +30,11 @@
      "kube-prometheus-stack"
     ],
     "since": "2026-11-29T13:08:58Z"
-   },
-   {
-    "number": 201,
-    "title": "Update Helm chart kube-prometheus-stack to v94.1.0 (steward)",
-    "cards": [
-     "kube-prometheus-stack"
-    ],
-    "since": "2026-11-29T20:26:23Z"
    }
   ],
   "stuck": null,
-  "action": "merged #199",
-  "waiting": "no queued update is ready"
+  "action": "merged #201",
+  "waiting": null
  },
  "applications": [
   {
@@ -617,6 +615,17 @@
  ],
  "commits": [
   {
+   "commit": "10da2c489da508018512d3ec8750cf8c2151df97",
+   "title": "Update Helm chart kube-prometheus-stack to v94.1.0 (steward) (#201)",
+   "author": "smallworlds-steward[bot]",
+   "date": "2026-11-29T20:29:47Z",
+   "pull": 201,
+   "cards": [
+    "kube-prometheus-stack"
+   ],
+   "verdict": null
+  },
+  {
    "commit": "e18ebc29900b3c8b5836182c46ff11af84d6f619",
    "title": "Update Docker image docker.io/headscale/headscale to v0.29.8 (#199)",
    "author": "renovate[bot]",
@@ -966,21 +975,6 @@
     "repository"
    ],
    "verdict": null
-  },
-  {
-   "commit": "45b48e5b91419b29bf3484427fb1b503530bc4ba",
-   "title": "Operator docs for the Update Desk; the talk shows the Member Network",
-   "author": "stephan271",
-   "date": "2026-11-23T16:52:25Z",
-   "pull": 177,
-   "cards": [
-    "repository"
-   ],
-   "verdict": {
-    "state": "success",
-    "description": "Ring 0: converged, load settled after 2 min, smoke 17 hosts, e2e 56 passed, 9 skipped; data 4/4 apps intact, storage: Garage v2.5.0, rclone\u2026",
-    "date": "2026-11-23T17:09:53Z"
-   }
   }
  ],
  "pulls": [
@@ -1020,38 +1014,6 @@
    "rejected": false,
    "labels": [
     "ring0-queue"
-   ],
-   "cards": [
-    "kube-prometheus-stack"
-   ]
-  },
-  {
-   "number": 200,
-   "title": "Update Helm chart kube-prometheus-stack to v94",
-   "author": "renovate[bot]",
-   "created": "2026-11-29T20:24:17Z",
-   "draft": false,
-   "queued": false,
-   "rejected": false,
-   "labels": [
-    "ring0-major",
-    "steward-prepare-e578106d86"
-   ],
-   "cards": [
-    "kube-prometheus-stack"
-   ]
-  },
-  {
-   "number": 201,
-   "title": "Update Helm chart kube-prometheus-stack to v94.1.0 (steward)",
-   "author": "smallworlds-steward[bot]",
-   "created": "2026-11-29T20:26:23Z",
-   "draft": false,
-   "queued": true,
-   "rejected": false,
-   "labels": [
-    "ring0-queue",
-    "steward"
    ],
    "cards": [
     "kube-prometheus-stack"
