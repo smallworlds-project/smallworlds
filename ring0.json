@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-11-29T20:16:59Z",
+ "updated": "2026-11-29T20:25:11Z",
  "repository": "stephan271/smallworlds",
  "branch": "main",
  "head": {
@@ -1012,6 +1012,22 @@
    "rejected": false,
    "labels": [
     "ring0-queue"
+   ],
+   "cards": [
+    "kube-prometheus-stack"
+   ]
+  },
+  {
+   "number": 200,
+   "title": "Update Helm chart kube-prometheus-stack to v94",
+   "author": "renovate[bot]",
+   "created": "2026-11-29T20:24:17Z",
+   "draft": false,
+   "queued": false,
+   "rejected": false,
+   "labels": [
+    "ring0-major",
+    "steward-prepare-e578106d86"
    ],
    "cards": [
     "kube-prometheus-stack"
