@@ -1,31 +1,25 @@
 {
  "schema": 1,
- "updated": "2026-11-29T01:12:31Z",
+ "updated": "2026-11-29T01:18:41Z",
  "repository": "stephan271/smallworlds",
  "branch": "main",
  "head": {
   "commit": "d97f0dfbc0f1685a0cf6e82ef73874d6c15fe054",
-  "state": "pending",
-  "description": "Ring 0 is syncing and verifying this commit",
-  "date": "2026-11-29T01:01:41Z"
+  "state": "success",
+  "description": "Ring 0: backup 1 databases, converged, load settled after 2 min, smoke 17 hosts, e2e 56 passed, 9 skipped; data 4/4 apps intact, storage: G\u2026",
+  "date": "2026-11-29T01:16:38Z"
  },
  "now": {
-  "state": "updating",
+  "state": "up-to-date",
   "commit": "d97f0dfbc0f1685a0cf6e82ef73874d6c15fe054",
-  "pull": {
-   "number": 196,
-   "title": "Update Helm chart nextcloud to v9.4.6 (#196)",
-   "cards": [
-    "nextcloud"
-   ]
-  },
-  "step": "quiet",
-  "step_since": "2026-11-29T01:11:38Z",
-  "started": "2026-11-29T01:01:41Z",
+  "pull": null,
+  "step": null,
+  "step_since": null,
+  "started": null,
   "queued": [],
   "stuck": null,
   "action": "merged #196",
-  "waiting": null
+  "waiting": "no queued update is ready"
  },
  "applications": [
   {
@@ -615,9 +609,9 @@
     "nextcloud"
    ],
    "verdict": {
-    "state": "pending",
-    "description": "Ring 0 is syncing and verifying this commit",
-    "date": "2026-11-29T01:01:41Z"
+    "state": "success",
+    "description": "Ring 0: backup 1 databases, converged, load settled after 2 min, smoke 17 hosts, e2e 56 passed, 9 skipped; data 4/4 apps intact, storage: G\u2026",
+    "date": "2026-11-29T01:16:38Z"
    }
   },
   {
