@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-11-28T23:41:41Z",
+ "updated": "2026-11-29T00:31:02Z",
  "repository": "stephan271/smallworlds",
  "branch": "main",
  "head": {
@@ -10,13 +10,30 @@
   "date": "2026-11-28T14:24:19Z"
  },
  "now": {
-  "state": "up-to-date",
+  "state": "updating",
   "commit": "643910fbed4234f42fbe508103c78141712ca1b1",
   "pull": null,
-  "step": null,
+  "step": "merge",
   "step_since": null,
   "started": null,
-  "queued": [],
+  "queued": [
+   {
+    "number": 195,
+    "title": "Update Docker image ghcr.io/bulwarkmail/webmail to v1.22.1",
+    "cards": [
+     "bulwark"
+    ],
+    "since": "2026-11-29T00:29:49Z"
+   },
+   {
+    "number": 196,
+    "title": "Update Helm chart nextcloud to v9.4.6",
+    "cards": [
+     "nextcloud"
+    ],
+    "since": "2026-11-29T00:29:58Z"
+   }
+  ],
   "stuck": null,
   "action": "merged #194",
   "waiting": "no queued update is ready"
@@ -978,6 +995,36 @@
    "labels": [],
    "cards": [
     "repository"
+   ]
+  },
+  {
+   "number": 195,
+   "title": "Update Docker image ghcr.io/bulwarkmail/webmail to v1.22.1",
+   "author": "renovate[bot]",
+   "created": "2026-11-29T00:29:49Z",
+   "draft": false,
+   "queued": true,
+   "rejected": false,
+   "labels": [
+    "ring0-queue"
+   ],
+   "cards": [
+    "bulwark"
+   ]
+  },
+  {
+   "number": 196,
+   "title": "Update Helm chart nextcloud to v9.4.6",
+   "author": "renovate[bot]",
+   "created": "2026-11-29T00:29:58Z",
+   "draft": false,
+   "queued": true,
+   "rejected": false,
+   "labels": [
+    "ring0-queue"
+   ],
+   "cards": [
+    "nextcloud"
    ]
   }
  ]
