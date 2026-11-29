@@ -1,28 +1,21 @@
 {
  "schema": 1,
- "updated": "2026-11-29T17:07:08Z",
+ "updated": "2026-11-29T17:13:17Z",
  "repository": "stephan271/smallworlds",
  "branch": "main",
  "head": {
   "commit": "e18ebc29900b3c8b5836182c46ff11af84d6f619",
-  "state": "pending",
-  "description": "Ring 0 is syncing and verifying this commit",
-  "date": "2026-11-29T16:56:47Z"
+  "state": "success",
+  "description": "Ring 0: converged, load settled after 2 min, smoke 17 hosts, e2e 56 passed, 9 skipped; data 4/4 apps intact, storage: Garage v2.5.0, rclone\u2026",
+  "date": "2026-11-29T17:11:28Z"
  },
  "now": {
   "state": "updating",
   "commit": "e18ebc29900b3c8b5836182c46ff11af84d6f619",
-  "pull": {
-   "number": 199,
-   "title": "Update Docker image docker.io/headscale/headscale to v0.29.8 (#199)",
-   "cards": [
-    "headscale",
-    "member-network"
-   ]
-  },
-  "step": "quiet",
-  "step_since": "2026-11-29T17:06:28Z",
-  "started": "2026-11-29T16:56:47Z",
+  "pull": null,
+  "step": "merge",
+  "step_since": null,
+  "started": null,
   "queued": [
    {
     "number": 198,
@@ -35,7 +28,7 @@
   ],
   "stuck": null,
   "action": "merged #199",
-  "waiting": null
+  "waiting": "no queued update is ready"
  },
  "applications": [
   {
@@ -626,9 +619,9 @@
     "member-network"
    ],
    "verdict": {
-    "state": "pending",
-    "description": "Ring 0 is syncing and verifying this commit",
-    "date": "2026-11-29T16:56:47Z"
+    "state": "success",
+    "description": "Ring 0: converged, load settled after 2 min, smoke 17 hosts, e2e 56 passed, 9 skipped; data 4/4 apps intact, storage: Garage v2.5.0, rclone\u2026",
+    "date": "2026-11-29T17:11:28Z"
    }
   },
   {
