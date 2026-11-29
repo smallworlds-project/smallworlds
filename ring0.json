@@ -1,13 +1,13 @@
 {
  "schema": 1,
- "updated": "2026-11-29T01:00:06Z",
+ "updated": "2026-11-29T01:02:10Z",
  "repository": "stephan271/smallworlds",
  "branch": "main",
  "head": {
   "commit": "d97f0dfbc0f1685a0cf6e82ef73874d6c15fe054",
-  "state": null,
-  "description": null,
-  "date": null
+  "state": "pending",
+  "description": "Ring 0 is syncing and verifying this commit",
+  "date": "2026-11-29T01:01:41Z"
  },
  "now": {
   "state": "updating",
@@ -19,9 +19,9 @@
     "nextcloud"
    ]
   },
-  "step": "waiting",
-  "step_since": null,
-  "started": null,
+  "step": "sync",
+  "step_since": "2026-11-29T01:01:57Z",
+  "started": "2026-11-29T01:01:41Z",
   "queued": [],
   "stuck": null,
   "action": "merged #196",
@@ -338,8 +338,8 @@
    "revision": "93bb6240dd36989e106ba149c253afc43581d720",
    "images": [],
    "operation": {
-    "phase": "Succeeded",
-    "finished": "2026-11-29T00:36:42Z",
+    "phase": "Running",
+    "finished": null,
     "message": null
    },
    "wave": 0
@@ -614,7 +614,11 @@
    "cards": [
     "nextcloud"
    ],
-   "verdict": null
+   "verdict": {
+    "state": "pending",
+    "description": "Ring 0 is syncing and verifying this commit",
+    "date": "2026-11-29T01:01:41Z"
+   }
   },
   {
    "commit": "37a3136b5be592e2fdf0e4cddfa4f19866f4b0a4",
