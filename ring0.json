@@ -1,27 +1,21 @@
 {
  "schema": 1,
- "updated": "2026-11-29T20:45:50Z",
+ "updated": "2026-11-29T20:49:56Z",
  "repository": "stephan271/smallworlds",
  "branch": "main",
  "head": {
   "commit": "10da2c489da508018512d3ec8750cf8c2151df97",
-  "state": "pending",
-  "description": "Ring 0 is syncing and verifying this commit",
-  "date": "2026-11-29T20:34:52Z"
+  "state": "success",
+  "description": "Ring 0: converged, load settled after 2 min, smoke 17 hosts, e2e 56 passed, 9 skipped; data 4/4 apps intact, storage: Garage v2.5.0, rclone\u2026",
+  "date": "2026-11-29T20:49:31Z"
  },
  "now": {
   "state": "updating",
   "commit": "10da2c489da508018512d3ec8750cf8c2151df97",
-  "pull": {
-   "number": 201,
-   "title": "Update Helm chart kube-prometheus-stack to v94.1.0 (steward) (#201)",
-   "cards": [
-    "kube-prometheus-stack"
-   ]
-  },
-  "step": "quiet",
-  "step_since": "2026-11-29T20:44:31Z",
-  "started": "2026-11-29T20:34:52Z",
+  "pull": null,
+  "step": "merge",
+  "step_since": null,
+  "started": null,
   "queued": [
    {
     "number": 198,
@@ -34,7 +28,7 @@
   ],
   "stuck": null,
   "action": "merged #201",
-  "waiting": null
+  "waiting": "no queued update is ready"
  },
  "applications": [
   {
@@ -624,9 +618,9 @@
     "kube-prometheus-stack"
    ],
    "verdict": {
-    "state": "pending",
-    "description": "Ring 0 is syncing and verifying this commit",
-    "date": "2026-11-29T20:34:52Z"
+    "state": "success",
+    "description": "Ring 0: converged, load settled after 2 min, smoke 17 hosts, e2e 56 passed, 9 skipped; data 4/4 apps intact, storage: Garage v2.5.0, rclone\u2026",
+    "date": "2026-11-29T20:49:31Z"
    }
   },
   {
