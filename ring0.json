@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-11-29T16:13:48Z",
+ "updated": "2026-11-29T16:50:38Z",
  "repository": "stephan271/smallworlds",
  "branch": "main",
  "head": {
@@ -24,6 +24,15 @@
      "kube-prometheus-stack"
     ],
     "since": "2026-11-29T13:08:58Z"
+   },
+   {
+    "number": 199,
+    "title": "Update Docker image docker.io/headscale/headscale to v0.29.8",
+    "cards": [
+     "headscale",
+     "member-network"
+    ],
+    "since": "2026-11-29T16:49:53Z"
    }
   ],
   "stuck": null,
@@ -1010,6 +1019,22 @@
    ],
    "cards": [
     "kube-prometheus-stack"
+   ]
+  },
+  {
+   "number": 199,
+   "title": "Update Docker image docker.io/headscale/headscale to v0.29.8",
+   "author": "renovate[bot]",
+   "created": "2026-11-29T16:49:53Z",
+   "draft": false,
+   "queued": true,
+   "rejected": false,
+   "labels": [
+    "ring0-queue"
+   ],
+   "cards": [
+    "headscale",
+    "member-network"
    ]
   }
  ]
