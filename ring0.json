@@ -1,30 +1,28 @@
 {
  "schema": 1,
- "updated": "2026-11-29T00:31:02Z",
+ "updated": "2026-11-29T00:33:07Z",
  "repository": "stephan271/smallworlds",
  "branch": "main",
  "head": {
-  "commit": "643910fbed4234f42fbe508103c78141712ca1b1",
-  "state": "success",
-  "description": "Ring 0: converged, load settled after 3 min, smoke 17 hosts, e2e 56 passed, 9 skipped; data 4/4 apps intact, storage: Garage v2.5.0, rclone\u2026",
-  "date": "2026-11-28T14:24:19Z"
+  "commit": "37a3136b5be592e2fdf0e4cddfa4f19866f4b0a4",
+  "state": null,
+  "description": null,
+  "date": null
  },
  "now": {
   "state": "updating",
-  "commit": "643910fbed4234f42fbe508103c78141712ca1b1",
-  "pull": null,
-  "step": "merge",
+  "commit": "37a3136b5be592e2fdf0e4cddfa4f19866f4b0a4",
+  "pull": {
+   "number": 195,
+   "title": "Update Docker image ghcr.io/bulwarkmail/webmail to v1.22.1 (#195)",
+   "cards": [
+    "bulwark"
+   ]
+  },
+  "step": "waiting",
   "step_since": null,
   "started": null,
   "queued": [
-   {
-    "number": 195,
-    "title": "Update Docker image ghcr.io/bulwarkmail/webmail to v1.22.1",
-    "cards": [
-     "bulwark"
-    ],
-    "since": "2026-11-29T00:29:49Z"
-   },
    {
     "number": 196,
     "title": "Update Helm chart nextcloud to v9.4.6",
@@ -35,8 +33,8 @@
    }
   ],
   "stuck": null,
-  "action": "merged #194",
-  "waiting": "no queued update is ready"
+  "action": "merged #195",
+  "waiting": null
  },
  "applications": [
   {
@@ -617,6 +615,17 @@
  ],
  "commits": [
   {
+   "commit": "37a3136b5be592e2fdf0e4cddfa4f19866f4b0a4",
+   "title": "Update Docker image ghcr.io/bulwarkmail/webmail to v1.22.1 (#195)",
+   "author": "renovate[bot]",
+   "date": "2026-11-29T00:31:04Z",
+   "pull": 195,
+   "cards": [
+    "bulwark"
+   ],
+   "verdict": null
+  },
+  {
    "commit": "643910fbed4234f42fbe508103c78141712ca1b1",
    "title": "Update Helm chart kube-prometheus-stack to v93.11.0 (#194)",
    "author": "renovate[bot]",
@@ -953,21 +962,6 @@
     "repository"
    ],
    "verdict": null
-  },
-  {
-   "commit": "47cd7585a4c75d9dd50a7f0ac6b32479338f22a3",
-   "title": "Update Helm chart jitsi-meet to v3.14.0 (#176)",
-   "author": "renovate[bot]",
-   "date": "2026-11-23T16:30:08Z",
-   "pull": 176,
-   "cards": [
-    "jitsi"
-   ],
-   "verdict": {
-    "state": "success",
-    "description": "Ring 0: converged, load settled after 3 min, smoke 17 hosts, e2e 56 passed, 9 skipped; data 4/4 apps intact, storage: Garage v2.5.0, rclone\u2026",
-    "date": "2026-11-23T16:50:56Z"
-   }
   }
  ],
  "pulls": [
@@ -995,21 +989,6 @@
    "labels": [],
    "cards": [
     "repository"
-   ]
-  },
-  {
-   "number": 195,
-   "title": "Update Docker image ghcr.io/bulwarkmail/webmail to v1.22.1",
-   "author": "renovate[bot]",
-   "created": "2026-11-29T00:29:49Z",
-   "draft": false,
-   "queued": true,
-   "rejected": false,
-   "labels": [
-    "ring0-queue"
-   ],
-   "cards": [
-    "bulwark"
    ]
   },
   {
