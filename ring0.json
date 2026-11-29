@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-11-29T05:24:48Z",
+ "updated": "2026-11-29T05:43:15Z",
  "repository": "stephan271/smallworlds",
  "branch": "main",
  "head": {
@@ -10,13 +10,22 @@
   "date": "2026-11-29T01:16:38Z"
  },
  "now": {
-  "state": "up-to-date",
+  "state": "updating",
   "commit": "d97f0dfbc0f1685a0cf6e82ef73874d6c15fe054",
   "pull": null,
-  "step": null,
+  "step": "merge",
   "step_since": null,
   "started": null,
-  "queued": [],
+  "queued": [
+   {
+    "number": 197,
+    "title": "Update Docker image stalwartlabs/stalwart to v1.2.1",
+    "cards": [
+     "stalwart"
+    ],
+    "since": "2026-11-29T05:42:07Z"
+   }
+  ],
   "stuck": null,
   "action": "merged #196",
   "waiting": "no queued update is ready"
@@ -982,6 +991,21 @@
    "labels": [],
    "cards": [
     "repository"
+   ]
+  },
+  {
+   "number": 197,
+   "title": "Update Docker image stalwartlabs/stalwart to v1.2.1",
+   "author": "renovate[bot]",
+   "created": "2026-11-29T05:42:07Z",
+   "draft": false,
+   "queued": true,
+   "rejected": false,
+   "labels": [
+    "ring0-queue"
+   ],
+   "cards": [
+    "stalwart"
    ]
   }
  ]
