@@ -1,19 +1,26 @@
 {
  "schema": 1,
- "updated": "2026-11-29T16:50:38Z",
+ "updated": "2026-11-29T16:52:42Z",
  "repository": "stephan271/smallworlds",
  "branch": "main",
  "head": {
-  "commit": "a8ddd59060825284fd2fa2dff22eef032de9a0ff",
-  "state": "success",
-  "description": "Ring 0: backup 1 databases, converged, load settled after 2 min, smoke 17 hosts, e2e 56 passed, 9 skipped; data 4/4 apps intact, storage: G\u2026",
-  "date": "2026-11-29T06:03:39Z"
+  "commit": "e18ebc29900b3c8b5836182c46ff11af84d6f619",
+  "state": null,
+  "description": null,
+  "date": null
  },
  "now": {
   "state": "updating",
-  "commit": "a8ddd59060825284fd2fa2dff22eef032de9a0ff",
-  "pull": null,
-  "step": "merge",
+  "commit": "e18ebc29900b3c8b5836182c46ff11af84d6f619",
+  "pull": {
+   "number": 199,
+   "title": "Update Docker image docker.io/headscale/headscale to v0.29.8 (#199)",
+   "cards": [
+    "headscale",
+    "member-network"
+   ]
+  },
+  "step": "waiting",
   "step_since": null,
   "started": null,
   "queued": [
@@ -24,20 +31,11 @@
      "kube-prometheus-stack"
     ],
     "since": "2026-11-29T13:08:58Z"
-   },
-   {
-    "number": 199,
-    "title": "Update Docker image docker.io/headscale/headscale to v0.29.8",
-    "cards": [
-     "headscale",
-     "member-network"
-    ],
-    "since": "2026-11-29T16:49:53Z"
    }
   ],
   "stuck": null,
-  "action": "merged #197",
-  "waiting": "no queued update is ready"
+  "action": "merged #199",
+  "waiting": null
  },
  "applications": [
   {
@@ -618,6 +616,18 @@
  ],
  "commits": [
   {
+   "commit": "e18ebc29900b3c8b5836182c46ff11af84d6f619",
+   "title": "Update Docker image docker.io/headscale/headscale to v0.29.8 (#199)",
+   "author": "renovate[bot]",
+   "date": "2026-11-29T16:51:43Z",
+   "pull": 199,
+   "cards": [
+    "headscale",
+    "member-network"
+   ],
+   "verdict": null
+  },
+  {
    "commit": "a8ddd59060825284fd2fa2dff22eef032de9a0ff",
    "title": "Update Docker image stalwartlabs/stalwart to v1.2.1 (#197)",
    "author": "renovate[bot]",
@@ -966,17 +976,6 @@
     "description": "Ring 0: converged, load settled after 2 min, smoke 17 hosts, e2e 56 passed, 9 skipped; data 4/4 apps intact, storage: Garage v2.5.0, rclone\u2026",
     "date": "2026-11-23T17:09:53Z"
    }
-  },
-  {
-   "commit": "49fc6b449e0b570eb82a8f8a7d2c65b538a1de04",
-   "title": "Point the README at the updated talk (d3ba9b4)",
-   "author": "stephan271",
-   "date": "2026-11-23T16:45:04Z",
-   "pull": null,
-   "cards": [
-    "repository"
-   ],
-   "verdict": null
   }
  ],
  "pulls": [
@@ -1019,22 +1018,6 @@
    ],
    "cards": [
     "kube-prometheus-stack"
-   ]
-  },
-  {
-   "number": 199,
-   "title": "Update Docker image docker.io/headscale/headscale to v0.29.8",
-   "author": "renovate[bot]",
-   "created": "2026-11-29T16:49:53Z",
-   "draft": false,
-   "queued": true,
-   "rejected": false,
-   "labels": [
-    "ring0-queue"
-   ],
-   "cards": [
-    "headscale",
-    "member-network"
    ]
   }
  ]
