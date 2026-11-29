@@ -1,34 +1,31 @@
 {
  "schema": 1,
- "updated": "2026-11-29T05:43:15Z",
+ "updated": "2026-11-29T05:45:20Z",
  "repository": "stephan271/smallworlds",
  "branch": "main",
  "head": {
-  "commit": "d97f0dfbc0f1685a0cf6e82ef73874d6c15fe054",
-  "state": "success",
-  "description": "Ring 0: backup 1 databases, converged, load settled after 2 min, smoke 17 hosts, e2e 56 passed, 9 skipped; data 4/4 apps intact, storage: G\u2026",
-  "date": "2026-11-29T01:16:38Z"
+  "commit": "a8ddd59060825284fd2fa2dff22eef032de9a0ff",
+  "state": null,
+  "description": null,
+  "date": null
  },
  "now": {
   "state": "updating",
-  "commit": "d97f0dfbc0f1685a0cf6e82ef73874d6c15fe054",
-  "pull": null,
-  "step": "merge",
+  "commit": "a8ddd59060825284fd2fa2dff22eef032de9a0ff",
+  "pull": {
+   "number": 197,
+   "title": "Update Docker image stalwartlabs/stalwart to v1.2.1 (#197)",
+   "cards": [
+    "stalwart"
+   ]
+  },
+  "step": "waiting",
   "step_since": null,
   "started": null,
-  "queued": [
-   {
-    "number": 197,
-    "title": "Update Docker image stalwartlabs/stalwart to v1.2.1",
-    "cards": [
-     "stalwart"
-    ],
-    "since": "2026-11-29T05:42:07Z"
-   }
-  ],
+  "queued": [],
   "stuck": null,
-  "action": "merged #196",
-  "waiting": "no queued update is ready"
+  "action": "merged #197",
+  "waiting": null
  },
  "applications": [
   {
@@ -609,6 +606,17 @@
  ],
  "commits": [
   {
+   "commit": "a8ddd59060825284fd2fa2dff22eef032de9a0ff",
+   "title": "Update Docker image stalwartlabs/stalwart to v1.2.1 (#197)",
+   "author": "renovate[bot]",
+   "date": "2026-11-29T05:44:28Z",
+   "pull": 197,
+   "cards": [
+    "stalwart"
+   ],
+   "verdict": null
+  },
+  {
    "commit": "d97f0dfbc0f1685a0cf6e82ef73874d6c15fe054",
    "title": "Update Helm chart nextcloud to v9.4.6 (#196)",
    "author": "renovate[bot]",
@@ -953,17 +961,6 @@
     "repository"
    ],
    "verdict": null
-  },
-  {
-   "commit": "d3ba9b426c5bc8325007c78c276b3a7552f89a9e",
-   "title": "Talk: show the Member Network beside the operators' private network",
-   "author": "stephan271",
-   "date": "2026-11-23T16:45:04Z",
-   "pull": null,
-   "cards": [
-    "repository"
-   ],
-   "verdict": null
   }
  ],
  "pulls": [
@@ -991,21 +988,6 @@
    "labels": [],
    "cards": [
     "repository"
-   ]
-  },
-  {
-   "number": 197,
-   "title": "Update Docker image stalwartlabs/stalwart to v1.2.1",
-   "author": "renovate[bot]",
-   "created": "2026-11-29T05:42:07Z",
-   "draft": false,
-   "queued": true,
-   "rejected": false,
-   "labels": [
-    "ring0-queue"
-   ],
-   "cards": [
-    "stalwart"
    ]
   }
  ]
