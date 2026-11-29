@@ -219,7 +219,7 @@ spec:
           # Upgrading? Move SPAM_RULES_URL in stalwart-init-job.yaml to the
           # spam-filter release made for the new version in the same change:
           # rules this version cannot parse stop every settings reload.
-          image: stalwartlabs/stalwart:v1.2.0@sha256:92f69d506e419e3d81e63383101e9e583bd8bb6893288d18ff641810196c890b
+          image: stalwartlabs/stalwart:v1.2.1@sha256:eeab9fa082389e4a134bef9501d929679487118155e6bb786f8a2d8acb87c20c
           ports:
             - containerPort: 25
               name: smtp
