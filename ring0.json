@@ -1,34 +1,31 @@
 {
  "schema": 1,
- "updated": "2026-11-30T21:19:26Z",
+ "updated": "2026-11-30T21:23:34Z",
  "repository": "stephan271/smallworlds",
  "branch": "main",
  "head": {
-  "commit": "10da2c489da508018512d3ec8750cf8c2151df97",
-  "state": "success",
-  "description": "Ring 0: converged, load settled after 2 min, smoke 17 hosts, e2e 56 passed, 9 skipped; data 4/4 apps intact, storage: Garage v2.5.0, rclone\u2026",
-  "date": "2026-11-29T20:49:31Z"
+  "commit": "162655c29e36b97bf17ad434c97716d2d0cbffa9",
+  "state": null,
+  "description": null,
+  "date": null
  },
  "now": {
   "state": "updating",
-  "commit": "10da2c489da508018512d3ec8750cf8c2151df97",
-  "pull": null,
-  "step": "merge",
+  "commit": "162655c29e36b97bf17ad434c97716d2d0cbffa9",
+  "pull": {
+   "number": 203,
+   "title": "Update Helm chart kube-prometheus-stack to v94.2.0 (#203)",
+   "cards": [
+    "kube-prometheus-stack"
+   ]
+  },
+  "step": "waiting",
   "step_since": null,
   "started": null,
-  "queued": [
-   {
-    "number": 203,
-    "title": "Update Helm chart kube-prometheus-stack to v94.2.0",
-    "cards": [
-     "kube-prometheus-stack"
-    ],
-    "since": "2026-11-30T21:17:24Z"
-   }
-  ],
+  "queued": [],
   "stuck": null,
-  "action": "merged #201",
-  "waiting": "no queued update is ready"
+  "action": "merged #203",
+  "waiting": null
  },
  "applications": [
   {
@@ -607,6 +604,17 @@
  ],
  "commits": [
   {
+   "commit": "162655c29e36b97bf17ad434c97716d2d0cbffa9",
+   "title": "Update Helm chart kube-prometheus-stack to v94.2.0 (#203)",
+   "author": "renovate[bot]",
+   "date": "2026-11-30T21:23:04Z",
+   "pull": 203,
+   "cards": [
+    "kube-prometheus-stack"
+   ],
+   "verdict": null
+  },
+  {
    "commit": "10da2c489da508018512d3ec8750cf8c2151df97",
    "title": "Update Helm chart kube-prometheus-stack to v94.1.0 (steward) (#201)",
    "author": "smallworlds-steward[bot]",
@@ -960,17 +968,6 @@
     "description": "Ring 0: converged, load settled after 2 min, smoke 17 hosts, e2e 56 passed, 9 skipped; data 4/4 apps intact, storage: Garage v2.5.0, rclone\u2026",
     "date": "2026-11-23T18:24:35Z"
    }
-  },
-  {
-   "commit": "cf925909c6e5201f9d068a2562fef351639deb9a",
-   "title": "Tell Operators how to join their own Member Network",
-   "author": "stephan271",
-   "date": "2026-11-23T18:04:54Z",
-   "pull": null,
-   "cards": [
-    "repository"
-   ],
-   "verdict": null
   }
  ],
  "pulls": [
@@ -1011,21 +1008,6 @@
    "labels": [],
    "cards": [
     "canary-follower"
-   ]
-  },
-  {
-   "number": 203,
-   "title": "Update Helm chart kube-prometheus-stack to v94.2.0",
-   "author": "renovate[bot]",
-   "created": "2026-11-30T21:17:24Z",
-   "draft": false,
-   "queued": true,
-   "rejected": false,
-   "labels": [
-    "ring0-queue"
-   ],
-   "cards": [
-    "kube-prometheus-stack"
    ]
   }
  ]
