@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-11-29T23:53:41Z",
+ "updated": "2026-11-30T00:38:36Z",
  "repository": "stephan271/smallworlds",
  "branch": "main",
  "head": {
@@ -1015,6 +1015,19 @@
    ],
    "cards": [
     "kube-prometheus-stack"
+   ]
+  },
+  {
+   "number": 202,
+   "title": "Lock file maintenance",
+   "author": "renovate[bot]",
+   "created": "2026-11-30T00:37:01Z",
+   "draft": false,
+   "queued": false,
+   "rejected": false,
+   "labels": [],
+   "cards": [
+    "canary-follower"
    ]
   }
  ]
