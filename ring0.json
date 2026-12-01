@@ -1,35 +1,25 @@
 {
  "schema": 1,
- "updated": "2026-12-01T03:50:51Z",
+ "updated": "2026-12-01T03:54:56Z",
  "repository": "stephan271/smallworlds",
  "branch": "main",
  "head": {
   "commit": "5bed19f0758632575a95df7f5a89eb928a21212b",
-  "state": "pending",
-  "description": "Ring 0 is syncing and verifying this commit",
-  "date": "2026-12-01T03:40:16Z"
+  "state": "success",
+  "description": "Ring 0: backup 1 databases, converged, load settled after 2 min, smoke 17 hosts, e2e 56 passed, 9 skipped; data 4/4 apps intact, storage: G\u2026",
+  "date": "2026-12-01T03:54:55Z"
  },
  "now": {
-  "state": "updating",
+  "state": "up-to-date",
   "commit": "5bed19f0758632575a95df7f5a89eb928a21212b",
-  "pull": {
-   "number": 204,
-   "title": "Update Docker image python to 08a4c22 (#204)",
-   "cards": [
-    "canary-follower",
-    "immich",
-    "join",
-    "operator-board",
-    "pod-gateway"
-   ]
-  },
-  "step": "quiet",
-  "step_since": "2026-12-01T03:49:54Z",
-  "started": "2026-12-01T03:40:16Z",
+  "pull": null,
+  "step": null,
+  "step_since": null,
+  "started": null,
   "queued": [],
   "stuck": null,
   "action": null,
-  "waiting": null
+  "waiting": "no queued update is ready"
  },
  "applications": [
   {
@@ -623,9 +613,9 @@
     "pod-gateway"
    ],
    "verdict": {
-    "state": "pending",
-    "description": "Ring 0 is syncing and verifying this commit",
-    "date": "2026-12-01T03:40:16Z"
+    "state": "success",
+    "description": "Ring 0: backup 1 databases, converged, load settled after 2 min, smoke 17 hosts, e2e 56 passed, 9 skipped; data 4/4 apps intact, storage: G\u2026",
+    "date": "2026-12-01T03:54:55Z"
    }
   },
   {
