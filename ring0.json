@@ -1,21 +1,21 @@
 {
  "schema": 1,
- "updated": "2026-12-01T16:51:32Z",
+ "updated": "2026-12-01T16:57:42Z",
  "repository": "stephan271/smallworlds",
  "branch": "main",
  "head": {
   "commit": "cc10f97ff40349441a1314d314f0c7d70c83e923",
-  "state": "pending",
-  "description": "Ring 0 is syncing and verifying this commit",
-  "date": "2026-12-01T16:40:55Z"
+  "state": "success",
+  "description": "Ring 0: converged, load settled after 2 min, smoke 17 hosts, e2e 56 passed, 9 skipped; data 4/4 apps intact, storage: Garage v2.5.0, rclone\u2026",
+  "date": "2026-12-01T16:55:39Z"
  },
  "now": {
-  "state": "updating",
+  "state": "up-to-date",
   "commit": "cc10f97ff40349441a1314d314f0c7d70c83e923",
   "pull": null,
-  "step": "quiet",
-  "step_since": "2026-12-01T16:50:39Z",
-  "started": "2026-12-01T16:40:55Z",
+  "step": null,
+  "step_since": null,
+  "started": null,
   "queued": [],
   "stuck": null,
   "action": null,
@@ -611,9 +611,9 @@
     "smallworlds-root"
    ],
    "verdict": {
-    "state": "pending",
-    "description": "Ring 0 is syncing and verifying this commit",
-    "date": "2026-12-01T16:40:55Z"
+    "state": "success",
+    "description": "Ring 0: converged, load settled after 2 min, smoke 17 hosts, e2e 56 passed, 9 skipped; data 4/4 apps intact, storage: Garage v2.5.0, rclone\u2026",
+    "date": "2026-12-01T16:55:39Z"
    }
   },
   {
