@@ -1,21 +1,21 @@
 {
  "schema": 1,
- "updated": "2026-12-01T16:36:58Z",
+ "updated": "2026-12-01T16:41:06Z",
  "repository": "stephan271/smallworlds",
  "branch": "main",
  "head": {
   "commit": "cc10f97ff40349441a1314d314f0c7d70c83e923",
-  "state": null,
-  "description": null,
-  "date": null
+  "state": "pending",
+  "description": "Ring 0 is syncing and verifying this commit",
+  "date": "2026-12-01T16:40:55Z"
  },
  "now": {
   "state": "updating",
   "commit": "cc10f97ff40349441a1314d314f0c7d70c83e923",
   "pull": null,
-  "step": "waiting",
-  "step_since": null,
-  "started": null,
+  "step": "sync",
+  "step_since": "2026-12-01T16:40:57Z",
+  "started": "2026-12-01T16:40:55Z",
   "queued": [],
   "stuck": null,
   "action": null,
@@ -610,7 +610,11 @@
     "repository",
     "smallworlds-root"
    ],
-   "verdict": null
+   "verdict": {
+    "state": "pending",
+    "description": "Ring 0 is syncing and verifying this commit",
+    "date": "2026-12-01T16:40:55Z"
+   }
   },
   {
    "commit": "5bed19f0758632575a95df7f5a89eb928a21212b",
