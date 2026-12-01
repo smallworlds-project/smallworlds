@@ -1,34 +1,31 @@
 {
  "schema": 1,
- "updated": "2026-12-01T23:48:43Z",
+ "updated": "2026-12-01T23:52:49Z",
  "repository": "stephan271/smallworlds",
  "branch": "main",
  "head": {
-  "commit": "cc10f97ff40349441a1314d314f0c7d70c83e923",
-  "state": "success",
-  "description": "Ring 0: converged, load settled after 2 min, smoke 17 hosts, e2e 56 passed, 9 skipped; data 4/4 apps intact, storage: Garage v2.5.0, rclone\u2026",
-  "date": "2026-12-01T16:55:39Z"
+  "commit": "a5cee12363304afa92d221fff4cf2bc91cd15280",
+  "state": null,
+  "description": null,
+  "date": null
  },
  "now": {
   "state": "updating",
-  "commit": "cc10f97ff40349441a1314d314f0c7d70c83e923",
-  "pull": null,
-  "step": "merge",
+  "commit": "a5cee12363304afa92d221fff4cf2bc91cd15280",
+  "pull": {
+   "number": 205,
+   "title": "Update Docker image mcr.microsoft.com/playwright to v1.65.2 (#205)",
+   "cards": [
+    "canary-follower"
+   ]
+  },
+  "step": "waiting",
   "step_since": null,
   "started": null,
-  "queued": [
-   {
-    "number": 205,
-    "title": "Update Docker image mcr.microsoft.com/playwright to v1.65.2",
-    "cards": [
-     "canary-follower"
-    ],
-    "since": "2026-12-01T23:47:06Z"
-   }
-  ],
+  "queued": [],
   "stuck": null,
-  "action": null,
-  "waiting": "no queued update is ready"
+  "action": "merged #205",
+  "waiting": null
  },
  "applications": [
   {
@@ -609,6 +606,17 @@
  ],
  "commits": [
   {
+   "commit": "a5cee12363304afa92d221fff4cf2bc91cd15280",
+   "title": "Update Docker image mcr.microsoft.com/playwright to v1.65.2 (#205)",
+   "author": "renovate[bot]",
+   "date": "2026-12-01T23:52:07Z",
+   "pull": 205,
+   "cards": [
+    "canary-follower"
+   ],
+   "verdict": null
+  },
+  {
    "commit": "cc10f97ff40349441a1314d314f0c7d70c83e923",
    "title": "Turn doc/ into one technical handbook",
    "author": "stephan271",
@@ -970,19 +978,6 @@
     "description": "Ring 0: converged, load settled after 2 min, smoke 17 hosts, e2e 56 passed, 9 skipped; data 4/4 apps intact, storage: Garage v2.5.0, rclone\u2026",
     "date": "2026-11-24T08:58:58Z"
    }
-  },
-  {
-   "commit": "aa54fe33efc5f3d9048fa38534d9d5c01e00c4e5",
-   "title": "Let members' uploads take longer than a minute, and stop sharing one rate limit",
-   "author": "stephan271",
-   "date": "2026-11-24T08:38:15Z",
-   "pull": null,
-   "cards": [
-    "repository",
-    "smallworlds-root",
-    "traefik"
-   ],
-   "verdict": null
   }
  ],
  "pulls": [
@@ -1021,21 +1016,6 @@
    "queued": false,
    "rejected": false,
    "labels": [],
-   "cards": [
-    "canary-follower"
-   ]
-  },
-  {
-   "number": 205,
-   "title": "Update Docker image mcr.microsoft.com/playwright to v1.65.2",
-   "author": "renovate[bot]",
-   "created": "2026-12-01T23:47:06Z",
-   "draft": false,
-   "queued": true,
-   "rejected": false,
-   "labels": [
-    "ring0-queue"
-   ],
    "cards": [
     "canary-follower"
    ]
