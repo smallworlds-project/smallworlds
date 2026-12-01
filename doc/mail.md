@@ -1,3 +1,5 @@
+[Handbook](README.md) › Mail (reference)
+
 # Mail
 
 How the cluster sends and receives mail, how to run it without the self-hosted
@@ -39,9 +41,8 @@ links to a file; its `--email` selects the old `execute-actions-email` path for
 clusters that do have a relay.
 Nor is there a password-reset dependency: neither sets a password
 credential, and the realm has `resetPasswordAllowed: false`, so no "Forgot
-password?" link exists and Keycloak never sends a reset mail. (The bound browser
-flow does still offer a password form as an alternative to the passkey — it
-simply has nothing to match against. See `doc/tenant-keycloak.md` §5.)
+password?" link exists and Keycloak never sends a reset mail. (No password form
+is reachable from the bound browser flow at all; see `doc/tenant-keycloak.md` §5.)
 Invitation mode also sets `emailVerified` directly rather than mailing a
 verification.
 

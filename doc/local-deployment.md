@@ -1,15 +1,23 @@
-# Local (LAN) Deployment
+[Handbook](README.md) › 3. Local machines and rented servers
 
-SmallWorlds can run on an existing Linux machine in your LAN — a laptop,
-mini-PC or home server — instead of a Hetzner Cloud VM. The installer
+# 3. Local machines and rented servers
+
+SmallWorlds can run on an existing Linux machine instead of a Hetzner Cloud VM:
+a laptop, mini-PC or home server in your LAN, the same machine made reachable
+from the internet, or a server rented from any provider. The installer
 (`smallworlds-init.sh`) asks for the deployment target as its first question;
 choosing `local` swaps the Terraform/cloud-init provisioning for
-`infrastructure/local/bootstrap-local-node.sh`, which performs the exact same
-k3s + ArgoCD bootstrap directly on the target machine over SSH.
+`infrastructure/local/bootstrap-local-node.sh`, which performs the same K3s and
+Argo CD bootstrap directly on the machine over SSH
+([chapter 2](installation.md), §5, describes that shared contract).
 
-Everything above the provisioning layer is identical: the same ArgoCD root
-app, the same sync waves, the same community overlay repo. A change that works
-on Hetzner works locally and vice versa.
+Everything above the provisioning layer is identical: the same root
+Application, the same sync waves, the same overlay. A change that works on
+Hetzner works locally and vice versa.
+
+Decisions: ADR 0003 (all deployment modes are first-class), 0032 (LAN-only does
+not promise remote administration), 0055 (a rented server is the `local` target
+with its own firewall), 0056 (DNS can be kept by hand).
 
 ## Requirements
 
@@ -373,23 +381,9 @@ not apply to local deployments.
 
 ### Rolling out an overlay change
 
-Unlike the Hetzner target, the root Application `smallworlds-root` on a local or
-rented machine names **one exact overlay commit**, not a branch
-(`ROOT_APP_GIT_REVISION` in `bootstrap-local-node.sh`): a push to the overlay
-must never change a running deployment on its own. So pushing — or merging a
-Renovate tag-bump PR — deploys nothing until the root is moved to that commit:
-
-```bash
-cd <overlay> && git pull && commit="$(git rev-parse HEAD)"
-kubectl -n argocd patch application smallworlds-root --type merge \
-  -p "{\"spec\":{\"source\":{\"targetRevision\":\"$commit\"}}}"
-kubectl -n argocd get application smallworlds-root \
-  -o jsonpath='{.status.sync.revision} {.status.sync.status} {.status.health.status}{"\n"}'
-```
-
-The commit must already be on the overlay's remote. Moving back is the same
-command with the previous commit. The root is applied once by the bootstrap and
-is not managed by Argo CD itself, so the patch persists and nothing reverts it.
+The root Application on a `local` machine names one exact overlay commit, so a
+push to the overlay (or a merged Renovate PR) deploys nothing until the root pin
+is moved. [Chapter 13](operations.md), §2, has the commands.
 
 ## Smoke tests
 

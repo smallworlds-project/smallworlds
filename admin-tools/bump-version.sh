@@ -23,7 +23,7 @@ set -euo pipefail
 # A release is a tag on a commit *beside* main, not on main itself. On main the
 # base's Applications say `targetRevision: HEAD`, so their tenant manifests come
 # from whatever main holds at the moment Argo CD looks — which made "pinned to a
-# tag" mean only "pinned app list" (see doc/argocd-apps.md). The tagged commit is
+# tag" mean only "pinned app list" (see doc/gitops.md §3). The tagged commit is
 # the release commit plus one change: every Application sourced from this
 # repository names the tag instead. An overlay pinned to the tag therefore runs
 # exactly the tag, and a push to main reaches no cluster until someone bumps an

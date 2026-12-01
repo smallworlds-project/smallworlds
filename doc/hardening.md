@@ -1,14 +1,22 @@
-# Hardening
+[Handbook](README.md) › 6. Exposure and hardening
+
+# 6. Exposure and hardening
 
 What protects a cluster that is deliberately on the public internet, and what
-is deliberately not attempted. Related: `docs/adr/0038` (operator interfaces are
-private), `doc/tenant-keycloak.md` §5–§6 (authentication and the admin path).
+is deliberately not attempted. The mechanics underneath (entrypoints, gateways,
+certificates, DNS) are in [chapter 5](networking.md); authentication and the
+administrators' path are in [chapter 7](tenant-keycloak.md), §5–§6.
 
-> **Implementation status.** Everything in §1–§4 is in the manifests. None of it
-> has been exercised against a running cluster; the rate limits and the network
-> policies in particular are the kind of change that looks right and fails in
-> production, so validate on staging (`admin-tools/test-pr-locally.sh`) before
-> relying on them. §5 is what is not done.
+Decisions: ADR 0012 (Private Gateway), 0038 (operator interfaces are private),
+0066 (Member Network and the entrypoint split).
+
+> **How far this is proven.** §1 runs on Ring 0 and Ring 1 and is checked on
+> Ring 0 on every commit: e2e spec 11 tries every entrypoint, spec 12 the Guest
+> Paths. §2 and §4 are in the manifests and running everywhere, but nothing
+> exercises them on purpose: a rate limit or a NetworkPolicy that is wrong shows
+> up as a member's failed upload or a database that cannot be reached, so
+> suspect them first when one of those appears after a change here. §6 is what
+> is not done.
 
 ## 1. The exposure decision
 
@@ -129,7 +137,7 @@ Two consequences to keep in mind:
 |---|---|---|
 | **Public** | Nextcloud, Immich or Gallery, Collabora or Euro-Office, Forgejo, Excalidraw, Bulwark, Stalwart (25, 465, 993, JMAP), dashboard, Jitsi, pod-gateway, Headscale, `identity/realms/smallworlds`, `join` | Nextcloud's and Gallery's Guest Paths, the Office editor (`office.<domain>`), Jitsi, Stalwart port 25, both Headscales, `identity/realms/smallworlds`, `join` |
 | **`members` entrypoint** (members' devices, and pods) | the same applications as in public; nobody outside the cluster reaches it | Nextcloud, Gallery, Forgejo, Excalidraw, Bulwark, Stalwart (JMAP; 465 and 993 through the Member Gateway), dashboard, pod-gateway |
-| **Restricted** (`operators` entrypoint, plus the node's LAN) | ArgoCD, Grafana, `identity/admin`, `identity/realms/master`, `join/desk` (the Invitation Desk) | the same |
+| **Restricted** (`operators` entrypoint, plus the node's LAN) | ArgoCD, Grafana, `identity/admin`, `identity/realms/master`, `join/desk` (the Invitation Desk), `ops` (the Operator Board) | the same |
 
 Plain Immich cannot be put on the Member Network: its Guest Paths have not
 been recorded, so the installer refuses it in member mode. Nextcloud's were

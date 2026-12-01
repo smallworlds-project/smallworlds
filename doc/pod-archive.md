@@ -1,11 +1,17 @@
-# Personal data pods — the append-only archive
+[Handbook](README.md) › 10. Personal data pods
+
+# 10. Personal data pods
 
 Each member can own a copy of their own source data on hardware in their own
 home. An app exports into a per-user pod it can write but never read; the
-member's device pulls from that pod and never deletes. See
-`plans-and-walkthroughs/design-personal-data-pods.md` for why, and
-`docs/adr/0047-pod-archive-is-an-append-only-object-protocol.md` for the choice
-of substrate.
+member's device pulls from that pod and never deletes. The pod gateway
+(`tenants/pod-gateway`, `pod.<domain>`) is an optional Platform Service; Immich
+is its only source today. Where the archive sits in the backup chain is
+[chapter 9](storage-and-backup.md).
+
+Decisions: ADR 0047 (an append-only object protocol), 0052 (the central Immich
+backup covers every member). Design and rationale:
+`plans-and-walkthroughs/design-personal-data-pods.md`.
 
 ```
 Immich ──read-only──> immich-pod-export ──append──> pod-gateway ──> Garage

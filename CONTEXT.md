@@ -155,7 +155,7 @@ The Operator's choice of when the Update Desk tells them about an update: immedi
 _Avoid_: Update channel, auto-update
 
 **Update Desk**:
-The Operator-only page on the Private Network (`updates.<domain>`) that shows, per Update Unit, what this community runs, what Ring 1 runs and what Ring 0 has verified, and that updates or undoes one unit by committing Application Pins to the GitOps Overlay (`docs/adr/0065`).
+The local page on the Operator's own computer (`./smallworlds-update`) that shows, per Update Unit, what this community runs and what Ring 0 has verified since, and takes the whole GitOps Overlay there step by step along Ring 0's own path: every step ends on a commit Ring 0 verified (`docs/adr/0067`, which narrowed `docs/adr/0065`'s in-cluster, per-unit design).
 _Avoid_: Update dashboard, admin console, Member Dashboard (that one is Homepage, for members)
 
 **Update Unit**:
@@ -163,7 +163,7 @@ What moves as one when a community updates: the Platform (every Platform Service
 _Avoid_: App, tenant, component
 
 **Application Pin**:
-The line in a GitOps Overlay's `smallworlds-pins.yaml` that fixes one Update Unit to one commit of the base repository that Ring 0 has verified. Not the same as Bootstrap Pins (node install versions) or Renovate's digest pins (image checksums).
+The line in a GitOps Overlay's `smallworlds-pins.yaml` that fixes one Update Unit to one commit of the base repository that Ring 0 has verified. Designed in `docs/adr/0065`, not built: the local Update Desk moves every unit together (`docs/adr/0067`). Not the same as Bootstrap Pins (node install versions) or Renovate's digest pins (image checksums).
 _Avoid_: Version, ref, release
 
 **Verified Pair**:

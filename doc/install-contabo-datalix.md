@@ -494,7 +494,7 @@ Your community's cloud is now ready to use.
 Updates reach your community only when you take them. Ring 0, the project's own
 test cluster, tries every change first. The **Update Desk** is a page on your
 computer that takes your community along the commits Ring 0 verified, one step
-at a time (`doc/auto-updates.md` explains how it works).
+at a time (`doc/updates-and-releases.md` explains how it works).
 
 1. Be on the cluster's network (step 10): the Desk uses `kubectl`.
 2. Sign in to GitHub once, for reading Ring 0's results: `gh auth login`.
@@ -573,6 +573,6 @@ be picked up.
 - Why a rented server uses this path, and how the firewall works: `docs/adr/0055`
 - Why no DNS provider account is needed: `docs/adr/0056`
 - Why the operator pages are private and the applications are not: `doc/hardening.md`
-- How updates are tried on Ring 0 first, and how the Update Desk takes them: `doc/auto-updates.md`, `docs/adr/0067`
+- How updates are tried on Ring 0 first, and how the Update Desk takes them: `doc/updates-and-releases.md`, `docs/adr/0067`
 - How members sign in, and why without passwords: `doc/tenant-keycloak.md`
 - Every other installation option: `README.md` and `doc/local-deployment.md`

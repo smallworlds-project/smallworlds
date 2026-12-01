@@ -1,18 +1,11 @@
-# GitOps Apps Directory
+# Argo CD Applications
 
-This directory is monitored by the **ArgoCD Root Application**. 
+One Argo CD `Application` per component, plus a few raw resources (alert rules,
+`AlertmanagerConfig`s, priority classes). The base root
+(`../kustomization.yaml`) includes the ones every cluster gets; an overlay adds
+the optional ones it selected. The `argocd.argoproj.io/sync-wave` annotation
+decides the order.
 
-Any Kubernetes YAML file placed in this directory will be automatically synchronized and deployed to the SmallWorlds cluster. 
-
-We use this to define our entire suite of applications using the `Application` Custom Resource Definition provided by ArgoCD.
-
-## Current Services
-- `traefik.yaml`: The Ingress Controller (handles routing external traffic into the cluster).
-- `cert-manager.yaml`: Automatically provisions Let's Encrypt TLS certificates for secure HTTPS.
-- `keycloak.yaml`: The central Identity Provider for SSO and Passkey authentication across the CitizenNet network.
-
-## Next Steps (Phase 1.3)
-We need to add the storage operators and database operators here:
-1. CloudNativePG (PostgreSQL Operator)
-2. Garage (S3 Object Storage)
-3. Redis (Cache)
+Sync waves, the two shapes of Application (upstream chart or tenant directory)
+and why `targetRevision` says `HEAD` here: [doc/gitops.md](../../../doc/gitops.md).
+No cluster applies this file.

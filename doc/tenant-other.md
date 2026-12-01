@@ -67,7 +67,7 @@ one that arrives already configured.
 ## Velero (`tenants/velero/*.yaml`)
 Velero is the cluster's disaster recovery solution.
 - **S3 Backup Target**: Velero is configured using the AWS S3 plugin, but it's pointed at the internal Garage cluster (`http://garage.garage-system.svc.cluster.local:3900`) and the `velero-backups` bucket.
-- **Initialization**: It includes the `velero-garage-init-job` base via Kustomize to automatically provision these S3 credentials during deployment (`cb82b4e`). The job was later moved from a `PreSync` to a `Sync` hook (`7755200`) — PreSync hooks run before *any* of the sync's plain resources exist, including the `setup-rbac` ServiceAccount the job runs as (see `doc/bases.md`).
+- **Initialization**: It includes the `velero-garage-init-job` base via Kustomize to automatically provision these S3 credentials during deployment (`cb82b4e`). The job was later moved from a `PreSync` to a `Sync` hook (`7755200`) — PreSync hooks run before *any* of the sync's plain resources exist, including the `setup-rbac` ServiceAccount the job runs as (see `doc/gitops.md`).
 - **Schedule**: It automatically backs up the entire cluster state daily at 2:00 AM.
 - **CRD handling for fresh clusters** (`173b2e2`, `901d1f6`): the Helm generator was configured to render/upgrade Velero's CRDs (`includeCRDs`) and skip the dry-run against missing resources, so a brand-new cluster can sync Velero without the CRDs pre-existing. The chart was later bumped to v12 (`f4f6127`).
 

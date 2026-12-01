@@ -1,13 +1,15 @@
-# Storage & Backup Management
+[Handbook](README.md) › 9. Storage and backup
+
+# 9. Storage and backup
 
 The single reference for the cluster's storage layout, backup chain, restore
-procedures and scaling paths. Derived from the manifests in this repo (baseline:
-commit `e1755fd`, 2026-07-18). This document absorbed and replaces the former
-`admin-tools/restore-procedures.md` and `admin-tools/scaling-guide.md`. Related:
-`doc/bases.md` (the init-job bases that provision buckets/keys), and
-`plans-and-walkthroughs/design-personal-data-pods.md` (design exploration: pushing
-the file-shaped, per-user slice into user-owned Solid pods as an append-only
-sovereignty layer on top of the backup chain described here — not implemented).
+procedures and scaling paths. The init jobs that provision buckets and keys are
+described in [chapter 4](gitops.md), §5; the members' own archive is
+[chapter 10](pod-archive.md).
+
+Decisions: ADR 0048 (backups on a physically separate volume), 0050 (database
+backups through the Barman Cloud plugin), 0052 (the central Immich backup covers
+every member), 0053 (in-house or external object storage), 0054 (Gallery).
 
 > **Two storage modes.** Everything below describes the default, in-house mode:
 > two Garage instances on two volumes. A community may instead choose an
@@ -131,7 +133,7 @@ both, since which volume a static PV uses is decided by its `local.path`:
 | **Jitsi, Excalidraw, Collabora, Euro-Office, Dashboard** | Stateless (config via ConfigMaps/Secrets; users' Euro-Office source documents remain in Nextcloud) | — | — |
 | **Monitoring** | Prometheus 20 Gi, Alertmanager 2 Gi, Loki 20 Gi (all local-path StatefulSet claims) | — | Grafana ephemeral |
 | **Garage itself** | 120 Gi static PV, layout capacity assigned **100 G** by `garage-init-job`, `replicationFactor: 1` | — | — |
-| **k3s control plane** | Embedded datastore under `/mnt/smallworlds-data/k3s` | — | — |
+| **k3s control plane** | etcd at `/var/lib/smallworlds-etcd` on the machine's own disk (see "Why etcd is not on the data volume") | — | — |
 
 ### PV/PVC quota inventory
 
@@ -143,15 +145,18 @@ both, since which volume a static PV uses is decided by its `local.path`:
 | `immich-library-pvc` | immich | 60 Gi | static-local | No (static PV, shared disk) |
 | Forgejo data | forgejo | 50 Gi | local-path (explicit) | No |
 | Nextcloud (`/var/www/html`) | nextcloud | 8 Gi (chart default) | local-path | No |
-| CNPG clusters (5 × 2 instances) | nextcloud, immich, forgejo, stalwart, keycloak | 20 Gi each → 200 Gi total | local-path | No |
+| CNPG clusters (up to 5 × 2 instances) | nextcloud, immich, forgejo, stalwart, keycloak | 20 Gi each → up to 200 Gi | local-path | No |
 | Prometheus / Alertmanager / Loki | monitoring | 20 Gi / 2 Gi / 20 Gi | local-path | No |
 | Bulwark | bulwark | 512 Mi | local-path | No |
 
-**Nominal total ≈ 520 Gi requested against a 200 GB physical volume.** This
-overcommit is workable only because nothing enforces the requests; the real
-constraint is free space on `/mnt/smallworlds-data`, and a single runaway consumer
-(Prometheus, Loki, a large CNPG WAL burst) can starve every other tenant including
-Garage. There is no per-tenant disk quota mechanism.
+**With every application, nominally about 520 Gi is requested against a 200 GB
+operational volume.** This overcommit is workable only because nothing enforces
+the requests; the real constraint is free space on `/mnt/smallworlds-data`, and a
+single runaway consumer (Prometheus, Loki, a large CNPG WAL burst) can starve
+every other tenant including Garage. There is no per-tenant disk quota
+mechanism; `apps/node-disk-alerts.yaml` warns before the disk is full. The backup
+volume is separate (§1), so a full operational volume no longer takes the
+Recovery Points with it.
 
 ## 3. Strategy
 
@@ -162,15 +167,15 @@ Decisions that govern how the sections below should evolve:
   replicator carries *everything* offsite with one credential set and one sync
   window. Every future backup gap is closed the same way: "get the data into a
   bucket", after which offsite protection is inherited for free.
-- **Garage is a staging tier, not a backup tier.** It runs `replicationFactor: 1` on
-  the *same volume* as the primary data — hop 1 adds zero physical redundancy, and a
-  disk failure destroys primary data and hop 1 together. Consequences: (a) the
-  offsite leg is the *only* real backup and must be point-in-time capable
-  (versioning or `rclone --backup-dir`), because a plain mirror would propagate
-  corruption/mass-deletion to everything within 24 h; (b) bulk data routed through
-  the hub exists twice on the shared volume — grow the Hetzner volume rather than
-  splitting off a second replication path; volume growth is the one operation that
-  scales online (§6).
+- **Hop 1 is a second disk, not a second machine.** Since ADR 0048 the Recovery
+  Points sit on `garage-backup`, on their own volume, so a failed or full data
+  disk no longer takes them along. Both volumes still hang off one machine, and
+  both Garage instances run `replicationFactor: 1`. Consequences: (a) against
+  node loss, compromise or provider failure the offsite leg is the only real
+  backup, and it must be point-in-time capable (versioning or `rclone
+  --backup-dir`), because a plain mirror would propagate corruption or a mass
+  deletion within 24 h; (b) grow a volume rather than adding a second
+  replication path; volume growth is the one operation that scales online (§6).
 - **Separate PVs per app, kept.** Physically it is all one volume anyway; the
   declared layer stays per-app because charts/operators require it (CNPG cannot
   share volumes), lifecycle/restore is per-dataset, and a future multi-node or
@@ -257,7 +262,9 @@ What still remains, ranked:
    full setup (`tenants/backup-replicator/README.md`: B2 versioned bucket,
    Garage `replicator-key` grants, `replicator-config-secret`), but until an
    operator performs it, nothing leaves the node. Until then the nightly Job
-   fails and `KubeJobFailed` emails about it — by design.
+   fails and `KubeJobFailed` says so on the Operator's phone, by design. With
+   an external S3 provider this item does not apply: the Recovery Points are
+   at the provider from the start (§1a).
 2. **The in-cluster Immich + Nextcloud restore is drilled; offsite loss is not.**
    On 2026-09-01 the disposable Hetzner drill created three users in both apps,
    destroyed both databases and all operational file stores, restored exclusively
@@ -272,21 +279,17 @@ What still remains, ranked:
    `Cluster`/`ScheduledBackup` switched over, and — the part that mattered — a
    recovery cluster bootstrapped *through the plugin* from archives the in-tree
    implementation had written, recovering the same rows as before the migration.
-   Expect a handful of `pg_stat_archiver` failures in the cutover window itself
-   (four here, on one WAL segment) before the next segment archives cleanly; that
-   is the gap between removing one archiver and the other taking over, not a
-   fault. What remains is to carry the change into a release: the CNPG chart stays
-   pinned until the version that removes the in-tree code is one the cluster is
-   ready to take.
-4. **Garage `replicationFactor: 1`.** In-cluster S3 holds a single copy; disk
-   corruption on the data volume takes out both the primary data *and* hop 1 of
-   every backup chain simultaneously. The offsite copy is the only real
-   redundancy, which makes item 1 the highest-stakes open task.
-5. ~~Plane presigned-URL flows need a public S3 endpoint.~~ Obsolete: Plane was
-   removed (`docs/adr/0061`).
-6. **Verify against a live cluster** (§9): confirm each CNPG cluster reports a
-   first recoverability point after the serverName change, that the pv-backup
-   jobs succeed, and that the alerts stay green.
+   Expect a handful of `pg_stat_archiver` failures in a cutover window (four
+   there, on one WAL segment) before the next segment archives cleanly; that is
+   the gap between one archiver stopping and the other taking over, not a fault.
+4. **`replicationFactor: 1` on one machine.** Each Garage instance holds a single
+   copy, and both volumes are attached to the same node. Losing the node, the
+   account or the provider loses both hops; the offsite copy is the only
+   redundancy against that, which makes item 1 the highest-stakes open task in
+   Garage mode.
+5. **Provider-side protection in external mode.** Versioning and lifecycle rules
+   at an external provider are set by hand (§1a); nothing checks that they are
+   there.
 
 ## 6. Scalability of each storage layer
 
@@ -379,7 +382,7 @@ CNPG restores by bootstrapping a *new* cluster from the object store of the old 
      namespace: <namespace>
    spec:
      instances: 2
-     imageName: ghcr.io/cloudnative-pg/postgresql:16
+     imageName: <the original Cluster's imageName>
      storage:
        size: 20Gi
      bootstrap:
@@ -464,8 +467,7 @@ base, `doc/tenant-immich.md`).
        - op: remove
          path: /spec/plugins
    ```
-   Push it and move the root to it (`doc/local-deployment.md`, "Rolling out an
-   overlay change"). Wait until `kubectl -n <namespace> get cluster <name> -o
+   Push it and move the root to it ([chapter 13](operations.md), §2). Wait until `kubectl -n <namespace> get cluster <name> -o
    jsonpath='{.spec.bootstrap}'` shows `recovery`. Argo CD may report the sync
    as failed because of the Cluster's health; that does not matter here. The
    older version may crash-loop against the migrated database until step 3, and
@@ -670,8 +672,8 @@ all-user path.
 ### 7.5 Disaster recovery (complete cluster rebuild)
 
 1. Re-run `smallworlds-init.sh` (restore TLS certs first via
-   `admin-tools/restore-certs-from-laptop.sh` to avoid Let's Encrypt rate limits —
-   see the README rebuild flow).
+   `admin-tools/restore-certs-from-laptop.sh` to avoid Let's Encrypt rate limits;
+   [chapter 13](operations.md), §3).
 2. ArgoCD syncs the base infrastructure; wait for Garage to be online.
 3. Restore S3 buckets from offsite (§7.3).
 4. Restore databases from the recovered `postgres-backups*` buckets (§7.1).
@@ -746,7 +748,8 @@ been (§7.1 and §7.4 on a lab cluster), but the full rebuild-from-nothing has n
 
 ## 8. The offsite leg — target architecture
 
-Nothing exists offsite today (§5 item 1). Requirements from §3: S3-compatible (so
+In Garage mode nothing leaves the machine until the Operator sets this up (§5
+item 1). Requirements from §3: S3-compatible (so
 the existing rclone replicator works unchanged), point-in-time capable, cheap at
 the ~100–500 GB scale, and ideally on infrastructure independent of Hetzner.
 
@@ -772,14 +775,14 @@ Alternatives considered:
 
 ## 9. Code vs. live cluster — what this document can and cannot tell you
 
-Everything above is derived statically from the manifests and is accurate as a
-description of *intent*. A **new** cluster adds nothing (it would merely re-create the
-same state, including the CNPG collision). What only a **long-lived** cluster
-(production/dev) can answer, via read-only checks:
+Everything above is derived from the manifests and describes *intent*. Whether a
+running cluster actually backs up is answered only by the cluster. The Operator
+Board's Backups tile ([chapter 11](alerting.md), §8) shows the essentials; these
+read-only checks go further:
 
 ```bash
 export KUBECONFIG=~/.smallworlds/kubeconfigs/<env>.yaml
-kubectl get backups -A                                  # every cluster backing up post-serverName fix?
+kubectl get backups -A                                  # every database cluster backing up?
 kubectl get cluster -A -o wide                          # WAL archiving / first-point-of-recoverability status
 kubectl get secret -n backup-replicator replicator-config-secret   # is offsite replication configured? (§5 item 1)
 kubectl get jobs -n backup-replicator                   # did last night's replication succeed?

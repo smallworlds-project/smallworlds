@@ -1,13 +1,17 @@
-# join — Member Invitations
+[Handbook](README.md) › 8. Member invitations: join
+
+# 8. Member invitations: join
 
 `join` is how people become members. The Operator issues a **Member Invitation**
 on the **Invitation Desk**. The member opens it on the **join page**, chooses a
 username, and is sent into Keycloak to register a passkey and take down recovery
-codes. Decision: `docs/adr/0058`. Design and rationale:
-`plans-and-walkthroughs/design-member-invitations.md`.
+codes. It is a Platform Service, deployed on every cluster by `apps/join.yaml`
+in sync wave 1, at `join.<domain>`. The Keycloak side (realm, passkeys, the
+extension that carries join's token) is [chapter 7](tenant-keycloak.md).
 
-It is a Platform Service, deployed on every cluster by `apps/join.yaml` in sync
-wave 1, at `join.<domain>`.
+Decisions: ADR 0058 (invitations through a join page), 0059 (join's own token
+and login theme). Design and rationale:
+`plans-and-walkthroughs/design-member-invitations.md`.
 
 ## The two halves
 
@@ -197,14 +201,10 @@ curl -s -o /dev/null -w '%{http_code}\n' https://join.<domain>/        # 200
 
 ## Rolling out a change to an existing cluster
 
-An overlay that follows `HEAD` of this repository through a fixed overlay
-commit does not see a change here on its own:
-- Argo CD caches the rendered manifests under the overlay's revision, so it
-  needs a hard refresh (`argocd.argoproj.io/refresh=hard` on the Application).
-- What it then finds counts as drift. Self-heal re-applies only the drifted
-  objects, so **Sync hooks such as `join-keycloak-setup` and Keycloak's
-  `realm-config` do not run**. A change to a hook needs a full sync of that
-  Application.
+join's setup job (`join-keycloak-setup`) and Keycloak's `realm-config` are Sync
+hooks. A change to either runs only on a **full sync** of its Application, after
+a hard refresh if the overlay follows the base's `HEAD` through a fixed overlay
+commit; self-heal alone never runs them ([chapter 4](gitops.md), §6).
 
 ## When something is wrong
 
