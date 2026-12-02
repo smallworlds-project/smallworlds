@@ -1,34 +1,31 @@
 {
  "schema": 1,
- "updated": "2026-12-02T05:23:11Z",
+ "updated": "2026-12-02T05:29:19Z",
  "repository": "stephan271/smallworlds",
  "branch": "main",
  "head": {
-  "commit": "ab95690bc65e099b728bb547f91e9308de22564e",
-  "state": "success",
-  "description": "Ring 0: backup 5 databases, converged, load settled after 2 min, smoke 17 hosts, e2e 55 passed, 1 flaky, 9 skipped; data 4/4 apps intact, s\u2026",
-  "date": "2026-12-02T05:23:01Z"
+  "commit": "0f818c22e9b175057297dc58aaa4819c17eb65b4",
+  "state": null,
+  "description": null,
+  "date": null
  },
  "now": {
   "state": "updating",
-  "commit": "ab95690bc65e099b728bb547f91e9308de22564e",
-  "pull": null,
-  "step": "merge",
+  "commit": "0f818c22e9b175057297dc58aaa4819c17eb65b4",
+  "pull": {
+   "number": 208,
+   "title": "Update Docker image ghcr.io/gethomepage/homepage to v2.9.0 (#208)",
+   "cards": [
+    "dashboard"
+   ]
+  },
+  "step": "waiting",
   "step_since": null,
   "started": null,
-  "queued": [
-   {
-    "number": 208,
-    "title": "Update Docker image ghcr.io/gethomepage/homepage to v2.9.0",
-    "cards": [
-     "dashboard"
-    ],
-    "since": "2026-12-02T04:56:33Z"
-   }
-  ],
+  "queued": [],
   "stuck": null,
-  "action": "merged #207",
-  "waiting": "no queued update is ready"
+  "action": "merged #208",
+  "waiting": null
  },
  "applications": [
   {
@@ -394,7 +391,7 @@
    "source": "base",
    "chart": null,
    "version": null,
-   "revision": "ab95690bc65e099b728bb547f91e9308de22564e",
+   "revision": "0f818c22e9b175057297dc58aaa4819c17eb65b4",
    "images": [
     "python:3.15-slim@sha256:08a4c22c92b79ec821a7ad49768480039ee5b7accac3955228e75366e30abc8e"
    ],
@@ -608,6 +605,17 @@
   }
  ],
  "commits": [
+  {
+   "commit": "0f818c22e9b175057297dc58aaa4819c17eb65b4",
+   "title": "Update Docker image ghcr.io/gethomepage/homepage to v2.9.0 (#208)",
+   "author": "renovate[bot]",
+   "date": "2026-12-02T05:28:11Z",
+   "pull": 208,
+   "cards": [
+    "dashboard"
+   ],
+   "verdict": null
+  },
   {
    "commit": "ab95690bc65e099b728bb547f91e9308de22564e",
    "title": "Update Docker image docker.io/alpine/k8s to v1.37.3 (#207)",
@@ -982,22 +990,6 @@
     "smallworlds-root"
    ],
    "verdict": null
-  },
-  {
-   "commit": "478c6385ef4903653b073320c3e7781d86b7eb0d",
-   "title": "Let members' devices reach the Member Gateway directly on UDP 41642",
-   "author": "stephan271",
-   "date": "2026-11-24T12:38:03Z",
-   "pull": 181,
-   "cards": [
-    "member-network",
-    "repository"
-   ],
-   "verdict": {
-    "state": "success",
-    "description": "Ring 0: converged, load settled after 2 min, smoke 17 hosts, e2e 56 passed, 9 skipped; data 4/4 apps intact, storage: Garage v2.5.0, rclone\u2026",
-    "date": "2026-11-24T12:55:12Z"
-   }
   }
  ],
  "pulls": [
@@ -1038,21 +1030,6 @@
    "labels": [],
    "cards": [
     "canary-follower"
-   ]
-  },
-  {
-   "number": 208,
-   "title": "Update Docker image ghcr.io/gethomepage/homepage to v2.9.0",
-   "author": "renovate[bot]",
-   "created": "2026-12-02T04:56:33Z",
-   "draft": false,
-   "queued": true,
-   "rejected": false,
-   "labels": [
-    "ring0-queue"
-   ],
-   "cards": [
-    "dashboard"
    ]
   }
  ]
