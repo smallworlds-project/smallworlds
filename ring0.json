@@ -1,13 +1,13 @@
 {
  "schema": 1,
- "updated": "2026-12-02T05:35:27Z",
+ "updated": "2026-12-02T05:41:34Z",
  "repository": "stephan271/smallworlds",
  "branch": "main",
  "head": {
   "commit": "0f818c22e9b175057297dc58aaa4819c17eb65b4",
-  "state": "pending",
-  "description": "Ring 0 is syncing and verifying this commit",
-  "date": "2026-12-02T05:33:16Z"
+  "state": "error",
+  "description": "Follower error: RemoteDisconnected: Remote end closed connection without response",
+  "date": "2026-12-02T05:36:39Z"
  },
  "now": {
   "state": "updating",
@@ -19,9 +19,9 @@
     "dashboard"
    ]
   },
-  "step": "converge",
-  "step_since": "2026-12-02T05:34:16Z",
-  "started": "2026-12-02T05:33:16Z",
+  "step": "retry",
+  "step_since": null,
+  "started": null,
   "queued": [],
   "stuck": null,
   "action": "merged #208",
@@ -250,16 +250,15 @@
    "version": null,
    "revision": "93bb6240dd36989e106ba149c253afc43581d720",
    "images": [
-    "docker.io/alpine/k8s:1.37.3@sha256:13dc944ef9f90986517337e9145e0f25457a825ff2b5c285e06252542326e5aa",
     "ghcr.io/cloudnative-pg/cloudnative-pg:1.30.2",
     "ghcr.io/cloudnative-pg/plugin-barman-cloud-sidecar:v0.14.0",
     "ghcr.io/tensorchord/cloudnative-pgvecto.rs:16.4-v0.3.0",
     "quay.io/keycloak/keycloak@sha256:7e66a96e4739239070aeaf72e4c5decf0f7f682cfc725b9f7ea2b336eaba38b3"
    ],
    "operation": {
-    "phase": "Running",
-    "finished": null,
-    "message": "waiting for completion of hook batch/Job/keycloak-garage-init"
+    "phase": "Succeeded",
+    "finished": "2026-12-02T05:38:38Z",
+    "message": null
    },
    "wave": 0
   },
@@ -274,7 +273,6 @@
    "revision": null,
    "images": [
     "docker.io/grafana/grafana:13.3.2-distroless",
-    "ghcr.io/jkroepke/kube-webhook-certgen:1.11.1",
     "quay.io/kiwigrid/k8s-sidecar:2.14.3",
     "quay.io/prometheus-operator/prometheus-config-reloader:v0.95.2",
     "quay.io/prometheus-operator/prometheus-operator:v0.95.2",
@@ -284,9 +282,9 @@
     "registry.k8s.io/kube-state-metrics/kube-state-metrics:v2.20.0"
    ],
    "operation": {
-    "phase": "Running",
-    "finished": null,
-    "message": "waiting for completion of hook batch/Job/kube-prometheus-stack-admission-create"
+    "phase": "Succeeded",
+    "finished": "2026-12-02T05:35:54Z",
+    "message": null
    },
    "wave": 0
   },
@@ -442,9 +440,9 @@
     "rclone/rclone:1.76@sha256:7cbeec24a44f206067597c0368be4de90ae19a64d5113c7d1938bd737a81e466"
    ],
    "operation": {
-    "phase": "Running",
-    "finished": null,
-    "message": "waiting for completion of hook batch/Job/garage-init"
+    "phase": "Failed",
+    "finished": "2026-12-02T05:36:38Z",
+    "message": "one or more synchronization tasks are not valid: failed to discover server resources for group version apps/v1: Get \"https://10.43.0.1:443/apis/apps/v1?timeout=32s\": dial tcp 10.43.0.1:443: connect: connection refused; failed to discover server resources for group version barmancloud.cnpg.io/v1: Ge\u2026"
    },
    "wave": 1
   },
@@ -459,18 +457,20 @@
    "revision": "93bb6240dd36989e106ba149c253afc43581d720",
    "images": [
     "docker.io/alpine/k8s:1.37.3@sha256:13dc944ef9f90986517337e9145e0f25457a825ff2b5c285e06252542326e5aa",
+    "docker.io/postgres:19-alpine@sha256:8b0ff4cdf221f0c53d7fcda681d3b461be725c492cd881c5ec9c0ad25023f188",
     "docker.io/redis:8.10-alpine@sha256:7958cfbb9d152f87dadfbc89f1b0b15938f0b81ff8982feb327476f4911935c3",
     "ghcr.io/cloudnative-pg/cloudnative-pg:1.30.2",
     "ghcr.io/cloudnative-pg/plugin-barman-cloud-sidecar:v0.14.0",
     "ghcr.io/open-noodle/gallery-ml:v5.11.1@sha256:d84ba8a99138682d2bd9c0506bd7469acf9121919c02e690916ac33dd17e6c36",
     "ghcr.io/open-noodle/gallery-server:v5.11.1@sha256:55084c1f2206dcc7bd1330e021cbcfe11f6a413919895d24133dac256dd5e589",
     "ghcr.io/tensorchord/cloudnative-vectorchord:18.6-1.1.1@sha256:c7672bc011351a587cc292a94aac7eeebb593ed2e120077bd9c9944c9467db93",
+    "python:3.15-alpine@sha256:0f9552bb28711333da16915ec146f5e6bb44a7fdac9ced15dc17c2e0206346dd",
     "rclone/rclone:1.76@sha256:7cbeec24a44f206067597c0368be4de90ae19a64d5113c7d1938bd737a81e466"
    ],
    "operation": {
-    "phase": "Running",
-    "finished": null,
-    "message": "waiting for completion of hook batch/Job/garage-init and 1 more hooks"
+    "phase": "Failed",
+    "finished": "2026-12-02T05:37:29Z",
+    "message": "one or more synchronization tasks are not valid: failed to discover server resources for group version apps/v1: Get \"https://10.43.0.1:443/apis/apps/v1?timeout=32s\": dial tcp 10.43.0.1:443: connect: connection refused; failed to discover server resources for group version barmancloud.cnpg.io/v1: Ge\u2026"
    },
    "wave": 1
   },
@@ -507,13 +507,12 @@
    "version": null,
    "revision": "93bb6240dd36989e106ba149c253afc43581d720",
    "images": [
-    "docker.io/alpine/k8s:1.37.3@sha256:13dc944ef9f90986517337e9145e0f25457a825ff2b5c285e06252542326e5aa",
     "python:3.15-slim@sha256:08a4c22c92b79ec821a7ad49768480039ee5b7accac3955228e75366e30abc8e"
    ],
    "operation": {
-    "phase": "Running",
-    "finished": null,
-    "message": "waiting for completion of hook batch/Job/join-keycloak-setup"
+    "phase": "Failed",
+    "finished": "2026-12-02T05:36:38Z",
+    "message": "one or more synchronization tasks are not valid: failed to discover server resources for group version apps/v1: Get \"https://10.43.0.1:443/apis/apps/v1?timeout=32s\": dial tcp 10.43.0.1:443: connect: connection refused; failed to discover server resources for group version batch/v1: Get \"https://10.\u2026"
    },
    "wave": 1
   },
@@ -532,9 +531,9 @@
     "docker.io/tailscale/tailscale:v1.104.7@sha256:72c1e19e0aedca96b8533bbb0b4368564410ff20b17e53b804eb6c1f04a31be4"
    ],
    "operation": {
-    "phase": "Running",
-    "finished": null,
-    "message": "waiting for completion of hook batch/Job/keycloak-client-init"
+    "phase": "Failed",
+    "finished": "2026-12-02T05:36:38Z",
+    "message": "one or more synchronization tasks are not valid: failed to discover server resources for group version apps/v1: Get \"https://10.43.0.1:443/apis/apps/v1?timeout=32s\": dial tcp 10.43.0.1:443: connect: connection refused; failed to discover server resources for group version batch/v1: Get \"https://10.\u2026"
    },
    "wave": 1
   },
@@ -557,9 +556,9 @@
     "rclone/rclone:1.76@sha256:7cbeec24a44f206067597c0368be4de90ae19a64d5113c7d1938bd737a81e466"
    ],
    "operation": {
-    "phase": "Running",
-    "finished": null,
-    "message": "waiting for completion of hook batch/Job/garage-init"
+    "phase": "Failed",
+    "finished": "2026-12-02T05:37:29Z",
+    "message": "one or more synchronization tasks are not valid: failed to discover server resources for group version apps/v1: Get \"https://10.43.0.1:443/apis/apps/v1?timeout=32s\": dial tcp 10.43.0.1:443: connect: connection refused; failed to discover server resources for group version barmancloud.cnpg.io/v1: Ge\u2026"
    },
    "wave": 1
   },
@@ -602,9 +601,9 @@
     "stalwartlabs/stalwart:v1.2.1@sha256:eeab9fa082389e4a134bef9501d929679487118155e6bb786f8a2d8acb87c20c"
    ],
    "operation": {
-    "phase": "Running",
-    "finished": null,
-    "message": "waiting for completion of hook batch/Job/garage-init"
+    "phase": "Succeeded",
+    "finished": "2026-12-02T05:36:14Z",
+    "message": null
    },
    "wave": 1
   }
@@ -620,9 +619,9 @@
     "dashboard"
    ],
    "verdict": {
-    "state": "pending",
-    "description": "Ring 0 is syncing and verifying this commit",
-    "date": "2026-12-02T05:33:16Z"
+    "state": "error",
+    "description": "Follower error: RemoteDisconnected: Remote end closed connection without response",
+    "date": "2026-12-02T05:36:39Z"
    }
   },
   {
