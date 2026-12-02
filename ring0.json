@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-02T12:30:37Z",
+ "updated": "2026-12-02T13:11:21Z",
  "repository": "stephan271/smallworlds",
  "branch": "main",
  "head": {
@@ -1032,7 +1032,7 @@
   },
   {
    "number": 209,
-   "title": "Offline Bundle: everything an install downloads, for every application (ADR 0069)",
+   "title": "Offline route: Offline Bundle and data export (ADR 0069)",
    "author": "stephan271",
    "created": "2026-12-02T09:02:30Z",
    "draft": false,
