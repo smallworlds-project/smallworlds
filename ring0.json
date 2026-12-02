@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-02T04:34:09Z",
+ "updated": "2026-12-02T04:56:34Z",
  "repository": "stephan271/smallworlds",
  "branch": "main",
  "head": {
@@ -10,13 +10,34 @@
   "date": "2026-12-02T02:29:55Z"
  },
  "now": {
-  "state": "up-to-date",
+  "state": "updating",
   "commit": "346ad959d2918f205e5fd7367f9be866f3adf6d6",
   "pull": null,
-  "step": null,
+  "step": "merge",
   "step_since": null,
   "started": null,
-  "queued": [],
+  "queued": [
+   {
+    "number": 207,
+    "title": "Update Docker image docker.io/alpine/k8s to v1.37.3",
+    "cards": [
+     "bulwark",
+     "canary-follower",
+     "euro-office",
+     "forgejo",
+     "headscale",
+     "immich",
+     "jitsi",
+     "join",
+     "keycloak",
+     "member-network",
+     "nextcloud",
+     "smallworlds-root",
+     "stalwart"
+    ],
+    "since": "2026-12-02T04:56:25Z"
+   }
+  ],
   "stuck": null,
   "action": "merged #206",
   "waiting": "no queued update is ready"
@@ -1014,6 +1035,33 @@
    "labels": [],
    "cards": [
     "canary-follower"
+   ]
+  },
+  {
+   "number": 207,
+   "title": "Update Docker image docker.io/alpine/k8s to v1.37.3",
+   "author": "renovate[bot]",
+   "created": "2026-12-02T04:56:25Z",
+   "draft": false,
+   "queued": true,
+   "rejected": false,
+   "labels": [
+    "ring0-queue"
+   ],
+   "cards": [
+    "bulwark",
+    "canary-follower",
+    "euro-office",
+    "forgejo",
+    "headscale",
+    "immich",
+    "jitsi",
+    "join",
+    "keycloak",
+    "member-network",
+    "nextcloud",
+    "smallworlds-root",
+    "stalwart"
    ]
   }
  ]
