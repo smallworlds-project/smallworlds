@@ -97,8 +97,11 @@ import directory (next section).
 
 - **Certificates come from a Cluster CA.** cert-manager issues them from a CA
   issuer published under the name `letsencrypt-prod`, as the self-signed issuer
-  already is, so no Ingress changes. The root key stays off the cluster, as
-  `docs/adr/superseded/0034` intended. The root is installed once on each
+  already is, so no Ingress changes. The root key stays on the node, readable by
+  root only, so the issuing CA renews without the Operator; unlike
+  `docs/adr/superseded/0034`, which kept it off the cluster. To bound what a
+  leaked key can do, the root is name-constrained to the community's domain:
+  it cannot vouch for any other website. The root is installed once on each
   member's device and in the trust store of every application that calls
   another over HTTPS. Single sign-on depends on that: OIDC discovery fails on
   an untrusted certificate. Certificates are long-lived, so nothing waits on a

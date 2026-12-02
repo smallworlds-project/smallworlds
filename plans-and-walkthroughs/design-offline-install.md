@@ -1,0 +1,233 @@
+# Design: the offline install (offline route, tool 3 of 3)
+
+Status: **decided, not built**, 2026-12-02 (decisions in §7). Decision context: `docs/adr/0069`.
+Inputs: the Offline Bundle (tool 1, `admin-tools/make-offline-bundle.py`) and,
+optionally, a data export (tool 2, `design-offline-data-export.md`). Output: a
+community on a Cluster Node without internet access that its members use as
+before, at the same domain, and that keeps working.
+
+## 1. Principles
+
+- **One install path.** The offline install drives the existing pieces
+  (`bootstrap-local-node.sh`, `prepare-community-repo.sh`, the overlay
+  generators) with a bundle as their source, as the Setup Wizard drives them
+  with answers. It does not become a third copy of the bootstrap contract
+  that the cloud-init template and the local bootstrap already share.
+- **Argo CD deploys everything**, from the Offline Repository, as on every
+  other cluster (ADR 0069). The tool only prepares what Argo CD reads and
+  restores data where Argo CD cannot.
+- **Resumable stages with markers** (`>>> step:<id>`, `sw_result`,
+  `sw_guidance`, `admin-tools/lib/ask.sh`), like the other installers, so the
+  Setup Wizard can drive it later.
+
+## 2. Where it runs
+
+On the Cluster Node itself, as root, with the bundle and the export on a disk
+attached to it: `sudo ./smallworlds-offline-install --bundle <dir> [--export <dir>]`.
+The online route installs over SSH from the Operator's computer. Offline that
+buys nothing: the files are on the node anyway, and 12 GB of images and the
+community's data need not cross the network twice. `bootstrap-local-node.sh`
+already supports the target `localhost`.
+
+## 3. Stages
+
+### 3.1 Preflight
+
+Refuses before changing anything when:
+
+- `SHA256SUMS` of the bundle or the export does not verify;
+- the export's base commit differs from the bundle's (`offline-base`), or a
+  PostgreSQL major differs (databases are restored logically, but only into
+  the major they came from);
+- operating-system tools are missing (`git`, `python3`, `tar`, `zstd`,
+  `nftables`, `k3s-selinux` where SELinux enforces). The bundle does not carry
+  OS packages;
+- there is no second disk for `BACKUP_DIR`. In-house Garage is the only object
+  storage offline, and the bootstrap already refuses a co-located backup disk;
+- there is too little free space for images (~10 GB once imported, about
+  twice that unpacked) plus the export.
+
+It also fixes or reports:
+
+- **No default route**: K3s refuses to start without one, even with nothing
+  to route to. The tool adds a placeholder route to the LAN interface.
+- **Time**: it reports whether the node synchronises with a time source on the
+  LAN. All in-cluster parties share the node's clock, so tokens between
+  applications are unaffected. Members' devices should be within minutes of
+  it.
+
+### 3.2 The Cluster CA
+
+A root CA (ten years) and an issuing CA (two years), made with `openssl` on
+first run. **The root key stays on the node**, readable by root only
+(`/var/lib/smallworlds-offline/ca/`), so renewing the issuing CA needs nothing
+from the Operator (decision §7). The issuing CA goes into cert-manager as the
+Secret behind a CA `ClusterIssuer` named `letsencrypt-prod`. The self-signed
+mode already uses that name, so no Ingress changes. Certificates are valid for
+a year and renew themselves: renewal needs no network.
+
+**The root is name-constrained to the community's domain** (X.509
+`nameConstraints`, permitted DNS subtree `<domain>`). Members install it on
+their own devices, so a leaked key could otherwise forge a certificate for any
+website they visit. With the constraint, the worst a compromised node can do
+is impersonate the community's own names, which it serves anyway. Current
+browsers and operating systems honour name constraints on installed roots.
+The drill checks the ones members use.
+
+### 3.3 The Offline Repository
+
+Written on the node as a bare repository (`/var/lib/smallworlds-offline/repo.git`):
+
+1. **The base**: `git clone` from `git/smallworlds.bundle`, at `offline-base`,
+   into `base/`.
+2. **The overlay**: `prepare-community-repo.sh` runs non-interactively with
+   in-house Garage, the domain and the applications from the export's manifest
+   (or answers, without an export), and the bundle's commit as version. It
+   needs the network only for `gh repo create`, `git ls-remote` and
+   `git push`, which an offline mode skips.
+3. **A new generator, `generate_offline_patches.py`**, the same kind as the
+   storage and Member Network generators (marker blocks, `--check`):
+   - rewrites every reference to GitHub into a path in the same repository
+     (`https://github.com/stephan271/smallworlds.git/<p>?ref=<c>` becomes
+     `base/<p>`, and the same for `raw.githubusercontent.com` files);
+   - patches every Application to read the Offline Repository: base paths get
+     the `base/` prefix, and Applications that name a chart repository read the
+     chart from `charts/<chart>-<version>/<chart>` with their Helm values kept;
+   - places the charts, remote files and embedded schemas as tool 1's render
+     check does. That code moves from `make-offline-bundle.py` into
+     `admin-tools/lib/offline.py`, so both tools use it;
+   - adds the Cluster CA trust (§3.6), the Headscale relay patch (§3.7) and,
+     with an export, the restore gates (§3.5).
+4. A commit, pushed into the bare repository; the root Application names it by
+   SHA, as today.
+
+### 3.4 Bootstrap
+
+`bootstrap-local-node.sh` gains a bundle source: `SMALLWORLDS_BUNDLE=<dir>`
+takes the K3s binary, air-gap archive, installer and Argo CD manifest from the
+bundle instead of downloading them. It verifies them against the same pins,
+and the installer runs with `INSTALL_K3S_SKIP_DOWNLOAD=true`. The bootstrap
+contract is unchanged otherwise. A fourth issuer mode, `cluster-ca`, joins
+DNS-01, HTTP-01 and self-signed, and there is no DDNS. Two steps are new,
+between K3s and Argo CD:
+
+- **Images**: each archive from `images.tsv` is imported with
+  `ctr images import --platform linux/amd64`, named by its digest and pinned
+  (ADR 0069), so Argo CD's first sync finds every image. Roughly five minutes.
+- **The git server**: a manifest in K3s's own manifests directory starts one
+  pod that serves the bare repository from a host path, before Argo CD exists.
+  The root Application points at its in-cluster address. Whether that pod runs
+  `git daemon` (`git://`) or serves the repository over plain HTTP is decided
+  by a test (whether Argo CD accepts `git://`). Either way the image is one the
+  bundle already carries.
+
+### 3.5 Restoring the export: gates instead of ordering scripts
+
+Data must be in place before an application first starts: Nextcloud installs
+itself into an empty database, Gallery asks for a new admin, and a tenant's
+OIDC client job reads its secret from Keycloak.
+
+**Each data-bearing workload gets a gate**: a volume from a ConfigMap
+`restore-complete` that does not exist yet. Kubernetes keeps such a pod in
+`ContainerCreating` until the ConfigMap appears. Argo CD applies everything
+else meanwhile, including the CNPG clusters and Garage buckets the restore
+needs, and waits for the gated application's health. The tool restores and
+then creates the ConfigMap, and the pod starts on restored data. The gate
+needs no code and no RBAC, and survives a restart of the tool.
+
+Keycloak (wave 0) is gated too, so its restore comes first by itself: tenants'
+client jobs wait for a ready Keycloak, and the wave-1 applications wait for
+Keycloak's health. Per application:
+
+| Step | How |
+|---|---|
+| Secrets | `keycloak-admin-creds` and each tenant's `keycloak-secret`, decrypted with the export's passphrase, applied as soon as their namespace exists. A tenant's client job then only reconciles redirect URIs against the restored Keycloak |
+| Database | once its CNPG cluster is healthy: `pg_restore` into the primary through `kubectl exec`, globals first |
+| Buckets | an `rclone` pod (image from the bundle) mounting the export by host path, writing to the tenant's bucket with the key from its `garage-secret` |
+| Volumes | a helper pod mounting the claim and the export, unpacking the tar. Nextcloud's html volume is then set to 33:33, with no "other" rights on `data` (`doc/storage-and-backup.md` §7.3) |
+| Fix-ups | Nextcloud: `config.php` gets the new database password and host (the CNPG Secret is new), then maintenance off and `occ maintenance:data-fingerprint`. Gallery: none known. Headscale: none (key and devices are on the volume) |
+| Release | `kubectl create configmap restore-complete` in the namespace |
+
+Without an export the gates are left out, and the community starts empty.
+
+### 3.6 Trusting the Cluster CA inside the cluster
+
+Nine applications call Keycloak by its public name from inside the cluster
+(Bulwark, Forgejo, Gallery, Jitsi's OIDC adapter, `join`, the Member Network
+reconciler, Nextcloud, Stalwart, Grafana). OIDC discovery fails on an
+untrusted certificate. `generate_offline_patches.py` renders the overlay and
+patches **every container of every workload**:
+
+- the CA certificate from a ConfigMap, mounted over
+  `/etc/ssl/certs/ca-certificates.crt` (the system bundle on Debian and
+  Alpine; offline no other CA is reachable anyway);
+- `SSL_CERT_FILE` (Go, OpenSSL, Python), `NODE_EXTRA_CA_CERTS` (Node),
+  `REQUESTS_CA_BUNDLE` and `CURL_CA_BUNDLE` pointing at it.
+
+Known exceptions, each to be proven by the drill: Nextcloud's HTTP client uses
+its own bundle (`occ security:certificates:import`), and Stalwart is Rust and
+may compile its roots in.
+
+### 3.7 What else changes offline
+
+- **Member Network: off.** It keeps member applications off the public
+  internet; an offline cluster has no public internet. On the LAN, members
+  reach the applications directly. The exported member Headscale is then
+  restored only if the Member Network is switched on later.
+- **The operator Headscale** stays (it is part of the base). Its relay map URL
+  (`controlplane.tailscale.com`) is replaced by its embedded relay. Operators
+  on the LAN use the LAN-only routers (`docs/adr/0066`).
+- **No offsite leg, no push alerts**: `backup-replicator` has no destination,
+  and ntfy/healthchecks.io are unreachable. The Recovery Points on
+  `garage-backup` work as before; the Operator Board shows alerts.
+
+### 3.8 Verify and hand over
+
+Every Application healthy. From inside a pod, OIDC discovery against Keycloak
+over the Cluster CA succeeds. With an export, each restored application
+answers for a restored user. The handover (`sw_result`) gives:
+
+- the hosts line, or the record for the router's DNS;
+- the root certificate (`smallworlds-root-ca.crt`), with how to trust it on
+  Linux, macOS, Windows, iOS and Android;
+- where the root key lives (on the node, root-only) and that the root is
+  limited to the community's domain;
+- the Keycloak admin.
+
+## 4. Members' devices
+
+A device must trust the root certificate before anything works: browsers
+refuse passkeys on a page with a certificate error. Desktop systems and iOS
+apply an installed, trusted root to every app. **Android apps ignore
+user-installed CAs unless the app opts in**: browsers work, but the Nextcloud
+and Gallery apps must each be checked. This is the largest risk for members
+who mostly use their phones.
+
+## 5. Later: updating an offline community
+
+A new bundle, made online, brought over. `--update` imports the new images,
+writes the Offline Repository at the new commit, and lets Argo CD sync. The
+pre-update backups (`bases/pre-update-backup`) work offline, because their
+object store is the in-house `garage-backup`. Not part of the first version.
+
+## 6. Proven, assumed, unknown
+
+| Status | What |
+|---|---|
+| **Proven** (2026-12-02) | K3s and pods run from sparse amd64 archives imported with `ctr`; every Application renders from the bundle without network; Gallery's models load without network |
+| **Assumed** | Argo CD reads the Offline Repository from an in-cluster pod; a missing-ConfigMap volume holds a pod until it appears; the CNPG clusters come up offline (their images are in the bundle) |
+| **Unknown, drill decides** | `git://` in Argo CD; the trust patch for each of the nine applications; Nextcloud's own bundle; Stalwart; Android apps; a logical restore of Gallery's VectorChord indexes and Keycloak |
+
+**The drill** is a disposable VM without a route out: bundle and export of a
+seeded community, the offline install, then sign-in, files and photos checked
+as a seeded member, e2e-style. It runs before the tool is called done.
+
+## 7. Decisions (Operator, 2026-12-02)
+
+1. **The Member Network is off offline.** Members on the LAN reach the
+   applications directly; the exported member Headscale stays in the export.
+2. **The tool runs on the node**, with bundle and export on a disk attached
+   to it.
+3. **The root key stays on the node**, root-only, so the issuing CA renews
+   without the Operator. The root is name-constrained to the community's
+   domain (§3.2), which keeps a leaked key from forging any other website.

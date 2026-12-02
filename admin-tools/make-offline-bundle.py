@@ -643,7 +643,10 @@ def skopeo(args: list[str]) -> subprocess.CompletedProcess:
     """skopeo with the caller's stored logins, and once more without them when
     a registry refuses one (a stale login makes public images 'unauthorized')."""
     result = run(["skopeo", *args], check=False, timeout=3600)
-    if result.returncode != 0 and re.search(r"unauthorized|invalid username|denied", result.stderr, re.I):
+    # Docker Hub says "unauthorized", ghcr.io "403 Forbidden" when fetching the
+    # bearer token for a stale login.
+    if result.returncode != 0 and re.search(r"unauthorized|invalid username|denied|forbidden|\b40[13]\b",
+                                            result.stderr, re.I):
         flag = "--src-no-creds" if args[0] == "copy" else "--no-creds"
         result = run(["skopeo", args[0], flag, *args[1:]], check=False, timeout=3600)
     if result.returncode != 0:
