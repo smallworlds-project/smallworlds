@@ -1,13 +1,13 @@
 {
  "schema": 1,
- "updated": "2026-12-02T13:19:35Z",
+ "updated": "2026-12-02T13:21:38Z",
  "repository": "stephan271/smallworlds",
  "branch": "main",
  "head": {
   "commit": "02661599c8098681ad14c1fd338b2d14134c3ab7",
-  "state": null,
-  "description": null,
-  "date": null
+  "state": "pending",
+  "description": "Ring 0 is syncing and verifying this commit",
+  "date": "2026-12-02T13:20:42Z"
  },
  "now": {
   "state": "updating",
@@ -19,9 +19,9 @@
     "kube-prometheus-stack"
    ]
   },
-  "step": "waiting",
-  "step_since": null,
-  "started": null,
+  "step": "sync",
+  "step_since": "2026-12-02T13:20:42Z",
+  "started": "2026-12-02T13:20:41Z",
   "queued": [],
   "stuck": null,
   "action": "merged #210",
@@ -266,13 +266,14 @@
    "name": "kube-prometheus-stack",
    "group": "platform",
    "health": "Healthy",
-   "sync": "Synced",
+   "sync": "OutOfSync",
    "source": "chart",
    "chart": "kube-prometheus-stack",
-   "version": "94.2.1",
+   "version": "94.2.2",
    "revision": null,
    "images": [
     "docker.io/grafana/grafana:13.3.2-distroless",
+    "ghcr.io/jkroepke/kube-webhook-certgen:1.11.1",
     "quay.io/kiwigrid/k8s-sidecar:2.14.3",
     "quay.io/prometheus-operator/prometheus-config-reloader:v0.95.2",
     "quay.io/prometheus-operator/prometheus-operator:v0.95.2",
@@ -282,9 +283,9 @@
     "registry.k8s.io/kube-state-metrics/kube-state-metrics:v2.20.0"
    ],
    "operation": {
-    "phase": "Succeeded",
-    "finished": "2026-12-02T06:39:29Z",
-    "message": null
+    "phase": "Running",
+    "finished": null,
+    "message": "waiting for completion of hook batch/Job/kube-prometheus-stack-admission-create"
    },
    "wave": 0
   },
@@ -339,7 +340,7 @@
    "images": [],
    "operation": {
     "phase": "Succeeded",
-    "finished": "2026-12-02T06:37:39Z",
+    "finished": "2026-12-02T13:21:28Z",
     "message": null
    },
    "wave": 0
@@ -614,7 +615,11 @@
    "cards": [
     "kube-prometheus-stack"
    ],
-   "verdict": null
+   "verdict": {
+    "state": "pending",
+    "description": "Ring 0 is syncing and verifying this commit",
+    "date": "2026-12-02T13:20:42Z"
+   }
   },
   {
    "commit": "0f818c22e9b175057297dc58aaa4819c17eb65b4",
