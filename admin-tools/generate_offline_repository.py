@@ -121,6 +121,47 @@ def rewrite_references(text: str, directory: str) -> str:
     return GITHUB_FILE.sub(lambda m: local(m.group(1)), text)
 
 
+# Settings in the base that reach the internet at run time, and what they become
+# offline. Each must match exactly: a base that changed shape stops the build
+# instead of quietly going online again.
+#
+# Headscale fetches Tailscale's relay map at start and shuts down when it cannot
+# (found by the VM drill, 2026-12-02); offline it runs its own relay, which it
+# adds to the map itself, reached through its server_url like everything else.
+TAILSCALE_DERP = re.compile(
+    r"^(?P<i> *)derp:\n(?P=i)  server:\n(?P=i)    enabled: false\n(?P=i)  urls:\n"
+    r"(?P=i)    - https://controlplane\.tailscale\.com/derpmap/default\n"
+    r"(?P=i)  auto_update_enabled: true\n(?P=i)  update_frequency: 24h\n", re.M)
+
+
+def embedded_derp(match: re.Match) -> str:
+    i = match.group("i")
+    return "".join(f"{i}{line}\n" for line in [
+        "derp:", "  server:", "    enabled: true", "    region_id: 999", "    region_code: smallworlds",
+        "    region_name: SmallWorlds", "    stun_listen_addr: 0.0.0.0:3478",
+        "    private_key_path: /var/lib/headscale/derp_server_private.key",
+        "    automatically_add_embedded_derp_region: true", "  urls: []", "  paths: []",
+        "  auto_update_enabled: false"])
+
+
+OFFLINE_EDITS = [
+    ("infrastructure/kubernetes/tenants/headscale/configmap.yaml", TAILSCALE_DERP, embedded_derp),
+    ("infrastructure/kubernetes/tenants/member-network/headscale.yaml", TAILSCALE_DERP, embedded_derp),
+]
+
+
+def apply_offline_edits(base: Path) -> list[str]:
+    edited = []
+    for relative, pattern, replacement in OFFLINE_EDITS:
+        path = base / relative
+        text, count = pattern.subn(replacement, path.read_text())
+        if count != 1:
+            raise OfflineError(f"{relative}: expected one setting to change for offline use, found {count}")
+        path.write_text(text)
+        edited.append(relative)
+    return edited
+
+
 def remaining_remote_references(work: Path) -> list[str]:
     """Any kustomization (outside charts) that still names something by URL."""
     found = []
@@ -237,6 +278,8 @@ def build(bundle: Path, work: Path, domain: str, apps: list[str], photos: str, g
                 continue
             path.write_text(rewrite_references(path.read_text(), str(relative.parent)))
 
+        edited = apply_offline_edits(work / "base")
+        say(f"set for offline use: {', '.join(Path(p).parent.name for p in edited)}")
         bundle_tools = bundle_module()
         bundle_tools.place_offline_inputs(work / "base", bundle)
         schemas = bundle_tools.bundled_schemas(bundle)
@@ -258,7 +301,12 @@ def build(bundle: Path, work: Path, domain: str, apps: list[str], photos: str, g
             raise OfflineError("references to the network remain:\n" + "\n".join(remaining))
 
         env_git = {**env, "HOME": str(home)}
-        run(["git", "-C", str(work), "add", "-A"], env=env_git)
+        # --force: the base's .gitignore lists charts/ (kustomize's download cache
+        # online), which here would leave every chart placed under base/ out of
+        # the commit Argo CD reads — the working tree rendered, Argo CD could
+        # not (VM drill, 2026-12-02). Everything in this tree was put there on
+        # purpose.
+        run(["git", "-C", str(work), "add", "--all", "--force", "."], env=env_git)
         run(["git", "-C", str(work), "commit", "-q", "-m", f"Offline Repository at base {commit[:12]}"], env=env_git)
         head = run(["git", "-C", str(work), "rev-parse", "HEAD"]).stdout.decode().strip()
         shutil.rmtree(clone, ignore_errors=True)
@@ -279,12 +327,15 @@ def publish(work: Path, bare: Path) -> None:
 
 
 def check(work: Path, git_url: str) -> list[str]:
-    """Render the root and every Application from the repository with no network
-    (unshare -rn), as Argo CD would. For tests; the node has no Helm."""
+    """Render the root and every Application with no network (unshare -rn), from
+    a fresh clone of the commit — what Argo CD reads, not the working tree, which
+    can hold files the commit left out. For tests; the node has no Helm."""
     home = Path(tempfile.mkdtemp(prefix="sw-offline-check-"))
     env = {"PATH": os.environ["PATH"], "HOME": str(home)}
     failures = []
     try:
+        run(["git", "clone", "-q", str(work), str(home / "clone")])
+        work = home / "clone"
         root = run(["unshare", "-rn", "kubectl", "kustomize", str(work)], env=env, check=False)
         if root.returncode:
             return [f"root: {root.stderr.decode(errors='replace').strip()[-400:]}"]

@@ -1,0 +1,183 @@
+#!/usr/bin/env python3
+"""Tests for offline_install.py and the bootstrap's bundle mode.
+
+    python3 admin-tools/test-offline-install.py
+
+Needs openssl (the Cluster CA) and bash. The bootstrap's import, the pull
+policy and the git server were run against K3s v1.36.5 with no network on
+2026-12-02; the whole install is proven by the VM drill
+(plans-and-walkthroughs/design-offline-install.md §6).
+"""
+import importlib.util
+import re
+import subprocess
+import sys
+import tempfile
+import unittest
+from pathlib import Path
+
+HERE = Path(__file__).resolve().parent
+ROOT = HERE.parent
+spec = importlib.util.spec_from_file_location("offline_install", HERE / "offline_install.py")
+install = importlib.util.module_from_spec(spec)
+sys.modules["offline_install"] = install
+spec.loader.exec_module(install)
+BOOTSTRAP = ROOT / "infrastructure/local/bootstrap-local-node.sh"
+
+
+def openssl(*args: str, check: bool = True) -> subprocess.CompletedProcess:
+    return subprocess.run(["openssl", *args], capture_output=True, text=True, check=check)
+
+
+class ClusterCA(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.tmp = tempfile.TemporaryDirectory()
+        cls.ca = Path(cls.tmp.name) / "ca"
+        install.make_cluster_ca(cls.ca, "example.org")
+
+    @classmethod
+    def tearDownClass(cls):
+        cls.tmp.cleanup()
+
+    def leaf(self, name: str, san: str) -> str:
+        """A server certificate the issuing CA signs, as cert-manager would."""
+        out = Path(self.tmp.name) / name
+        issuing = self.ca / "issuing"
+        openssl("req", "-x509", "-newkey", "ec", "-pkeyopt", "ec_paramgen_curve:P-256", "-nodes",
+                "-keyout", f"{out}.key", "-out", f"{out}.crt", "-days", "30", "-subj", "/O=test",
+                "-CA", str(issuing / "tls.crt"), "-CAkey", str(issuing / "tls.key"),
+                "-addext", f"subjectAltName={san}", "-addext", "basicConstraints=CA:FALSE")
+        result = openssl("verify", "-CAfile", str(self.ca / "root.crt"), "-untrusted", str(issuing / "tls.crt"),
+                         f"{out}.crt", check=False)
+        return "ok" if result.returncode == 0 else result.stdout + result.stderr
+
+    def test_the_community_names_verify(self):
+        self.assertEqual(self.leaf("files", "DNS:files.example.org"), "ok")
+        self.assertEqual(self.leaf("apex", "DNS:example.org"), "ok")
+
+    def test_any_other_name_is_refused_by_the_root(self):
+        self.assertIn("permitted subtree violation", self.leaf("bank", "DNS:www.bank.example"))
+        self.assertIn("violation", self.leaf("lookalike", "DNS:example.org.evil.test"))
+        self.assertIn("violation", self.leaf("mixed", "DNS:files.example.org,DNS:www.bank.example"))
+
+    def test_and_so_is_every_ip_address(self):
+        self.assertIn("excluded subtree violation", self.leaf("ip", "DNS:files.example.org,IP:192.168.1.10"))
+
+    def test_the_issuing_ca_lives_two_years_and_signs_nothing_below_itself(self):
+        text = openssl("x509", "-in", str(self.ca / "issuing/tls.crt"), "-noout", "-text").stdout
+        self.assertIn("CA:TRUE, pathlen:0", text)
+        days = openssl("x509", "-in", str(self.ca / "issuing/tls.crt"), "-noout", "-checkend",
+                       str(729 * 86400), check=False).returncode
+        self.assertEqual(days, 0)
+        self.assertEqual((self.ca / "issuing/ca.crt").read_text(), (self.ca / "root.crt").read_text())
+
+    def test_keys_are_root_only_and_a_second_run_keeps_them(self):
+        self.assertEqual((self.ca / "root.key").stat().st_mode & 0o777, 0o600)
+        self.assertEqual(self.ca.stat().st_mode & 0o777, 0o700)
+        before = (self.ca / "root.crt").read_text()
+        install.make_cluster_ca(self.ca, "example.org")
+        self.assertEqual((self.ca / "root.crt").read_text(), before)
+        with self.assertRaises(install.InstallError):
+            install.make_cluster_ca(self.ca, "other.org")
+
+
+class ClusterSecrets(unittest.TestCase):
+    def test_the_same_secrets_as_online(self):
+        """Every Secret, namespace and key the offline manifest writes is one
+        smallworlds-init.sh writes, so the cluster cannot tell the routes apart."""
+        online = (ROOT / "smallworlds-init.sh").read_text()
+        manifest = install.secrets_manifest({key: "x" for key in install.SECRET_VALUES}, "example.org", "a@b")
+        for doc in manifest.split("---\n")[1:]:
+            kind = re.search(r"^kind: (\w+)", doc, re.M).group(1)
+            name = re.search(r"^  name: (\S+)", doc, re.M).group(1)
+            self.assertRegex(online, rf"kind: {kind}\nmetadata:\n  name: {re.escape(name)}\n")
+            for key in re.findall(r"^  ([\w-]+): \"", doc, re.M):
+                self.assertIn(f"  {key}: ", online, f"{name}.{key} is not written online")
+
+    def test_values_are_made_once(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "secrets.env"
+            first = install.cluster_secret_values(path)
+            self.assertEqual(install.cluster_secret_values(path), first)
+            self.assertEqual(path.stat().st_mode & 0o777, 0o600)
+            self.assertRegex(first["GARAGE_RPC_SECRET"], r"^[0-9a-f]{64}$")
+            self.assertRegex(first["KC_PASS"], r"^[A-Za-z0-9]{32}$")
+
+
+class Bootstrap(unittest.TestCase):
+    def args(self):
+        return type("Args", (), {"domain": "example.org", "data_dir": "/d", "backup_dir": "/b",
+                                 "bundle": Path("/bundle"), "node_ip": None})()
+
+    def test_every_setting_is_one_the_bootstrap_reads(self):
+        script = BOOTSTRAP.read_text()
+        config = install.bootstrap_config(self.args(), "a" * 40, Path("/s.yaml"), "run")
+        for key in re.findall(r"^(\w+)=", config, re.M):
+            self.assertRegex(script, rf'{key}="\$\{{{key}', f"the bootstrap does not read {key}")
+
+    def test_image_names_match_the_bundle(self):
+        """The bootstrap names an imported image as make-offline-bundle.py's
+        image_name does, and adds the digest as a second name."""
+        function = re.search(r"^image_names\(\) \{$.*?^\}$", BOOTSTRAP.read_text(), re.M | re.S).group(0)
+        cases = {
+            "docker.io/alpine/k8s:1.37.3@sha256:13dc": "docker.io/alpine/k8s:1.37.3 docker.io/alpine/k8s",
+            "quay.io/keycloak/keycloak@sha256:7e66": "quay.io/keycloak/keycloak@sha256:7e66 quay.io/keycloak/keycloak",
+            "code.forgejo.org/forgejo/forgejo:15.0.12-rootless":
+                "code.forgejo.org/forgejo/forgejo:15.0.12-rootless code.forgejo.org/forgejo/forgejo",
+            "registry.local:5000/team/app:1": "registry.local:5000/team/app:1 registry.local:5000/team/app",
+            "registry.local:5000/team/app@sha256:ab": "registry.local:5000/team/app@sha256:ab registry.local:5000/team/app",
+        }
+        for reference, expected in cases.items():
+            out = subprocess.run(["bash", "-c", f"{function}\nimage_names '{reference}'"],
+                                 capture_output=True, text=True, check=True).stdout.strip()
+            self.assertEqual(out, expected, reference)
+
+    def test_no_default_route_still_finds_the_address(self):
+        """Without a default route `ip route get` fails; under pipefail that once
+        ended the bootstrap silently, before its fallback (VM drill, 2026-12-02)."""
+        block = re.search(r"^if \[ -z \"\$NODE_IP\" \]; then\n.*?^\[ -z \"\$NODE_IP\" \] && NODE_IP=.*?$",
+                          BOOTSTRAP.read_text(), re.M | re.S).group(0)
+        with tempfile.TemporaryDirectory() as tmp:
+            stubs = Path(tmp)
+            (stubs / "ip").write_text("#!/bin/sh\necho 'RTNETLINK answers: Network is unreachable' >&2\nexit 2\n")
+            (stubs / "hostname").write_text("#!/bin/sh\necho '192.168.1.20 fd00::20'\n")
+            for stub in ("ip", "hostname"):
+                (stubs / stub).chmod(0o755)
+            out = subprocess.run(["bash", "-c", f"set -euo pipefail\nNODE_IP=\n{block}\necho \"$NODE_IP\""],
+                                 capture_output=True, text=True, env={"PATH": f"{stubs}:/usr/bin:/bin"})
+            self.assertEqual((out.returncode, out.stdout.strip()), (0, "192.168.1.20"), out.stderr)
+
+    def test_bundle_mode_never_leaves_images_to_k3s(self):
+        script = BOOTSTRAP.read_text()
+        self.assertNotIn("agent/images", re.sub(r"^\s*#.*$", "", script, flags=re.M),
+                         "K3s's own import drops layers: images go through ctr")
+        self.assertIn("ctr -n k8s.io", script)
+        self.assertIn('$4 != "complete"', script)
+        self.assertIn("io.cri-containerd.pinned=pinned", script)
+
+    def test_no_container_may_ask_a_registry(self):
+        script = BOOTSTRAP.read_text()
+        self.assertIn("kind: MutatingAdmissionPolicy", script)
+        self.assertIn('imagePullPolicy: "IfNotPresent"', script)
+        for name in ("containers", "initContainers"):
+            self.assertIn(f"for list in containers initContainers", script)
+
+
+class Handover(unittest.TestCase):
+    def test_hosts_line(self):
+        names = install.hostnames("example.org", ["nextcloud", "immich", "euro-office", "jitsi"])
+        self.assertEqual(names[:3], ["identity.example.org", "dashboard.example.org", "join.example.org"])
+        for sub in ("files", "photos", "office", "meet"):
+            self.assertIn(f"{sub}.example.org", names)
+
+    def test_unready_applications(self):
+        listing = {"items": [
+            {"metadata": {"name": "a"}, "status": {"health": {"status": "Healthy"}, "sync": {"status": "Synced"}}},
+            {"metadata": {"name": "b"}, "status": {"health": {"status": "Progressing"}, "sync": {"status": "Synced"}}},
+            {"metadata": {"name": "c"}, "status": {}}]}
+        self.assertEqual(install.unready_applications(listing), ["b (Progressing, Synced)", "c (Unknown, Unknown)"])
+
+
+if __name__ == "__main__":
+    unittest.main()

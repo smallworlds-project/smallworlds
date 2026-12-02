@@ -1,0 +1,21 @@
+#!/usr/bin/env bash
+# Installs a SmallWorlds community on this machine without internet, from an
+# Offline Bundle (admin-tools/make-offline-bundle.py). Run it on the Cluster
+# Node itself, as root, with the bundle on a disk attached to it:
+#
+#   git clone -b offline-base /media/bundle/git/smallworlds.bundle smallworlds
+#   sudo smallworlds/smallworlds-offline-install --bundle /media/bundle \
+#       --domain example.org --apps nextcloud,immich,jitsi,euro-office \
+#       --backup-dir /mnt/disk2/smallworlds-backup
+#
+# See doc/local-deployment.md ("Without internet") and docs/adr/0069.
+set -euo pipefail
+
+repository_root="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+
+if ! python3 -c 'import sys; sys.exit(0 if sys.version_info >= (3, 11) else 1)' 2>/dev/null; then
+    echo "python3 3.11 or newer is required." >&2
+    exit 1
+fi
+
+exec python3 "$repository_root/admin-tools/offline_install.py" "$@"

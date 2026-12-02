@@ -42,6 +42,7 @@ models) and Python's PyYAML. Tests: admin-tools/test-offline-bundle.py.
 from __future__ import annotations
 
 import argparse
+import base64
 import hashlib
 import json
 import os
@@ -246,11 +247,39 @@ def source_reference(normalized: str) -> str:
     return f"docker://{repository}@{digest}" if digest else f"docker://{repository}:{tag}"
 
 
+def named_image(value: object) -> str | None:
+    """`value` when it is a full image reference (registry path and a tag or digest)."""
+    if not isinstance(value, str):
+        return None
+    value = value.strip()
+    return value if is_image_ref(value) and "/" in value and (":" in value or "@" in value) else None
+
+
+def secret_image(value: object) -> str | None:
+    """An image reference stored as a Secret's base64 value."""
+    if not isinstance(value, str):
+        return None
+    try:
+        return named_image(base64.b64decode("".join(value.split()), validate=True).decode())
+    except (ValueError, UnicodeDecodeError):
+        return None
+
+
 def images_in(node: object, found: set[str]) -> None:
     """Every image a manifest names: `image:` (string or repository/tag), CNPG's
-    `imageName`, `*IMAGE*` environment variables (operators' defaults) and
-    `--…image…=`/`--…reloader…=` arguments (the Prometheus operator's)."""
+    `imageName`, `*IMAGE*` environment variables (operators' defaults),
+    `*IMAGE*` keys of a ConfigMap or Secret (the barman-cloud plugin keeps the
+    sidecar it injects into every database pod in a Secret, base64 like any
+    Secret value — found by the offline drill) and `--…image…=`/`--…reloader…=`
+    arguments (the Prometheus operator's)."""
     if isinstance(node, dict):
+        if node.get("kind") in ("ConfigMap", "Secret"):
+            for field in ("data", "stringData"):
+                for name, value in (node.get(field) or {}).items():
+                    if "IMAGE" in str(name).upper():
+                        image = named_image(value) or (secret_image(value) if field == "data" else None)
+                        if image:
+                            found.add(image)
         for key, value in node.items():
             if key in ("image", "imageName") and is_image_ref(value):
                 found.add(value)

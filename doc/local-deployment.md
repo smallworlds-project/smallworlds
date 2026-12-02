@@ -399,8 +399,8 @@ DOMAIN=<your-domain> npx playwright test   # shallow (OIDC redirect) checks
 
 A community can be installed and kept running on a network with no internet
 access (`docs/adr/0069`). Three tools do it: the **Offline Bundle** and the data
-export are made while online, the offline install runs without. The first two
-exist so far.
+export are made while online, the offline install runs without. Restoring an
+export in the offline install is not built yet.
 
 `admin-tools/make-offline-bundle.py` stores every file an install downloads,
 for every Application of one base commit (linux/amd64; photos are Gallery, the
@@ -428,12 +428,16 @@ No git hosting, chart repository or registry is needed offline:
   GitOps Overlay with its remote references rewritten to paths, beside the base
   tree), served to Argo CD by one pod K3s starts itself.
 - **Images**: each archive keeps the image's index or manifest list byte for
-  byte with only the amd64 image inside, so pinned digests stay valid. Import
-  them with `ctr images import --platform linux/amd64`, tag the digest
-  reference and pin them (the bundle's `README.md` has the commands). **Do not
-  use K3s's `agent/images` directory**: it logged success for Collabora's image
-  while dropping its 499 MB layer, imports everything again on every start, and
-  unpins an image whose archive is gone.
+  byte with only the amd64 image inside, so pinned digests stay valid. The
+  offline install imports them with `ctr images import --platform linux/amd64`,
+  tags the digest reference, pins them, and requires `ctr images check` to call
+  every one complete. **Do not use K3s's `agent/images` directory**: it logged
+  success for Collabora's image while dropping its 499 MB layer, and did the
+  same to a Traefik layer in K3s's own airgap archive. It also imports
+  everything again on every start, and unpins an image whose archive is gone.
+  A `MutatingAdmissionPolicy` makes every container `IfNotPresent`, because a
+  pull policy of `Always` (Argo CD's own, or the default for a `latest` tag)
+  asks the registry at every start.
 - **Models**: Gallery's ML image fetched them itself while the bundle was made
   (Hugging Face, and RapidOCR's addresses for text recognition); with them in
   its `/cache`, it starts with no network.
@@ -462,3 +466,25 @@ running, because the Operator may be reaching the cluster through them. If
 the tool dies in the quiet period, `--resume-apps` starts everything again
 from the state it saved in the export directory. It warns when the export is
 not on an encrypted disk, and prints the base commit to make the bundle from.
+
+`smallworlds-offline-install` installs the community on the node itself, as
+root, with the bundle on a disk attached to it (design:
+`plans-and-walkthroughs/design-offline-install.md`):
+
+```bash
+git clone -b offline-base /media/bundle/git/smallworlds.bundle smallworlds
+sudo smallworlds/smallworlds-offline-install --bundle /media/bundle --domain example.org \
+    --apps nextcloud,immich,jitsi,euro-office --backup-dir /mnt/disk2/smallworlds-backup
+```
+
+It checks the bundle's `SHA256SUMS` and makes the **Cluster CA**: a root valid
+for ten years that may only vouch for names under the domain (X.509 name
+constraints, no IP addresses), and an issuing CA valid for two years. The root
+key stays on the node, in `/var/lib/smallworlds-offline/ca`, readable by root
+only. It writes the Offline Repository and generates the Cluster Secrets once,
+in `secrets.env` beside it. Then it runs `bootstrap-local-node.sh` in bundle
+mode, waits until every Application is Synced and Healthy, and prints the hosts
+line, where the credentials are and the root certificate members install
+(`smallworlds-ca.crt`). Every step can be run again: finished steps are kept
+or skipped. A machine without a default route gets a placeholder one, because
+K3s will not start without it. The Member Network is off offline.

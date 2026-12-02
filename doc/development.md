@@ -123,7 +123,7 @@ in a GitHub Actions workflow and acts on Ring 0 only (ADR 0063, 0064).
 
 | Area | Test |
 |---|---|
-| Installer | `test-noninteractive-install.sh`, `test-hetzner-placement.sh`, `test-bootstrap-pins.sh`, `test-local-bootstrap-preflight.sh`, `test-gitops-bootstrap-ordering.sh`, `test-offline-bundle.py`, `test-export-community-data.py`, `test-offline-repository.py` |
+| Installer | `test-noninteractive-install.sh`, `test-hetzner-placement.sh`, `test-bootstrap-pins.sh`, `test-local-bootstrap-preflight.sh`, `test-gitops-bootstrap-ordering.sh`, `test-offline-bundle.py`, `test-export-community-data.py`, `test-offline-repository.py`, `test-offline-install.py` |
 | Setup Wizard | `test-setup-wizard.sh` (the browser half needs `npm ci` in `e2e-tests/`) |
 | Overlay generators | `test-generate-domain-patches.py`, `test-object-storage.py`, `test-member-network-patches.py` |
 | Platform services | `test-join.sh`, `test-operator-board.sh`, `test-pod-gateway.py`, `tenants/canary-follower/tests/`, `tenants/member-network/tests/` |

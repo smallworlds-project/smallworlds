@@ -55,6 +55,24 @@ class Rewriting(unittest.TestCase):
             self.assertEqual(len(repo.remaining_remote_references(work)), 1)
 
 
+class OfflineEdits(unittest.TestCase):
+    def test_both_headscales_run_their_own_relay(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            base = Path(tmp)
+            for relative, _, _ in repo.OFFLINE_EDITS:
+                (base / relative).parent.mkdir(parents=True, exist_ok=True)
+                (base / relative).write_text((HERE.parent / relative).read_text())
+            repo.apply_offline_edits(base)
+            for relative, _, _ in repo.OFFLINE_EDITS:
+                text = (base / relative).read_text()
+                self.assertNotIn("controlplane.tailscale.com", text)
+                self.assertIn("    derp:\n      server:\n        enabled: true\n", text)
+                self.assertIn("      urls: []\n", text)
+            # a base that changed shape stops the build
+            with self.assertRaises(repo.OfflineError):
+                repo.apply_offline_edits(base)
+
+
 class Applications(unittest.TestCase):
     APPS = [
         {"name": "nextcloud", "covered": True,
@@ -139,8 +157,16 @@ class EndToEnd(unittest.TestCase):
             (bundle / "remote/manifest.yaml").write_text("apiVersion: v1\nkind: ConfigMap\nmetadata: {name: x}\n")
             (bundle / "remote/remote.tsv").write_text(
                 f"url\tfile\tused_by\n{url}\tmanifest.yaml\tinfrastructure/kubernetes/tenants/cnpg-barman-plugin\n")
+            # one chart a base kustomization uses, as the real bundle carries Velero's
             (bundle / "charts").mkdir()
-            (bundle / "charts/charts.tsv").write_text("repo\tchart\tversion\tfile\tused_by\n")
+            source = tmp / "chart-source/velero"
+            source.mkdir(parents=True)
+            (source / "Chart.yaml").write_text("apiVersion: v2\nname: velero\nversion: 1.0.0\n")
+            subprocess.run(["tar", "-czf", str(bundle / "charts/velero-1.0.0.tgz"), "-C", str(source.parent), "velero"],
+                           check=True)
+            (bundle / "charts/charts.tsv").write_text(
+                "repo\tchart\tversion\tfile\tused_by\n"
+                "https://example.invalid\tvelero\t1.0.0\tvelero-1.0.0.tgz\tinfrastructure/kubernetes/tenants/velero\n")
             (bundle / "applications.json").write_text(json.dumps(Applications.APPS))
             work = tmp / "repo"
             head = repo.build(bundle, work, "example.org", ["nextcloud", "jitsi"], "gallery", GIT)
@@ -152,6 +178,15 @@ class EndToEnd(unittest.TestCase):
                           (work / "nextcloud/kustomization.yaml").read_text())
             self.assertNotIn("github.com/stephan271", root)
             self.assertEqual(repo.remaining_remote_references(work), [])
+            # Argo CD reads the commit, not this tree: a chart placed under base/
+            # must be in it although the base's .gitignore lists charts/.
+            committed = subprocess.run(["git", "-C", str(work), "ls-tree", "-r", "--name-only", "HEAD"],
+                                       capture_output=True, text=True, check=True).stdout.splitlines()
+            self.assertIn("base/infrastructure/kubernetes/tenants/velero/charts/velero-1.0.0/velero/Chart.yaml",
+                          committed)
+            ignored = subprocess.run(["git", "-C", str(work), "status", "--porcelain", "--ignored"],
+                                     capture_output=True, text=True, check=True).stdout
+            self.assertEqual(ignored, "", "files in the tree that the commit leaves out")
             self.assertIn("- manifest.yaml",
                           (work / "base/infrastructure/kubernetes/tenants/cnpg-barman-plugin/kustomization.yaml").read_text())
 

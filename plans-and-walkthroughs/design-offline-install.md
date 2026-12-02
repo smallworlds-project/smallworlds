@@ -110,6 +110,15 @@ there (`lib/ask.sh`). The Applications' sources come from the bundle's
 their overlay directory and 17 the git server, and the root plus all 20
 deployed Applications rendered with no network.
 
+The VM drill corrected it twice. **The commit left the tenants' charts out**:
+the base's `.gitignore` lists `charts/` (kustomize's download cache online),
+so `git add` skipped every chart placed under `base/`. The working tree
+rendered, but Argo CD reads the commit, and Keycloak and Velero tried to
+pull. The generator now commits with `--force`, and `--check` renders a fresh
+clone of the commit. **Headscale stops without Tailscale's relay map**, which
+it fetches at start. The generator's offline edits (`OFFLINE_EDITS`, each one
+must match exactly) switch both Headscales to their embedded relay.
+
 ### 3.4 Bootstrap
 
 `bootstrap-local-node.sh` gains a bundle source: `SMALLWORLDS_BUNDLE=<dir>`
@@ -131,6 +140,44 @@ between K3s and Argo CD:
   Application at a SHA and one at `HEAD` both synced and went Healthy. Plain
   HTTP would not do: Argo CD resolves revisions with go-git, which speaks only
   smart HTTP.
+
+**Built** (2026-12-02): `SMALLWORLDS_BUNDLE`, `OFFLINE_REPOSITORY` and
+`CLUSTER_CA_DIR` in `bootstrap-local-node.sh`, and `smallworlds-offline-install`
+(`admin-tools/offline_install.py`), which runs preflight, Cluster CA, repository,
+Cluster Secrets, bootstrap, verify and handover. Building it, and the VM drill, changed six
+things:
+
+- **K3s's own images go through `ctr` too.** From K3s's airgap archive in
+  `agent/images`, K3s logged "Imported" for Traefik while one of its five
+  layers was missing, the same failure as Collabora's. `ctr` reads the
+  `.tar.zst` directly. After the import, `ctr images check` must report every
+  image complete. A run that is repeated skips only complete images, so it
+  repairs a damaged one.
+- **No container may ask a registry.** Argo CD's manifest sets
+  `imagePullPolicy: Always` eight times, and Kubernetes defaults a `latest`
+  tag to `Always`, even with a digest after it. Kubelet then asks the
+  registry at every start and fails although the image is there. A
+  `MutatingAdmissionPolicy` (GA in Kubernetes 1.36) sets `IfNotPresent` on
+  every container and init container of every Pod. Argo CD compares
+  workloads, not Pods, so it sees no drift.
+- **The pinned files arrive through the same check.** In bundle mode the
+  installer and the Argo CD manifest are read from `file://` URLs by the same
+  `fetch_verified`. K3s and its airgap archive are checked against the
+  release's `sha256sum-amd64.txt`, as the K3s installer does online.
+- **No default route.** `ip route get` fails, and under `pipefail` that ended
+  the bootstrap silently before its fallback. The drill found it.
+- **Every community name must resolve in the cluster.** The CoreDNS override
+  lists the application names. Online, `deploy`, `ops`, `vpn` and `network`
+  come from public DNS. Offline nothing answered, and the Private Gateway
+  could not reach Headscale. A bundle install lists them too, at the node.
+- **An image named only in a Secret.** The barman-cloud plugin injects a
+  sidecar into every CNPG pod, and names its image only in a Secret, in
+  base64. The bundle left it out, and Keycloak's database could not start.
+  `make-offline-bundle.py` now reads `*IMAGE*` keys of ConfigMaps and Secrets.
+
+The tool and the bootstrap script come from the checkout the tool runs from;
+the base and overlay come from the bundle. The preflight requires both to pin
+the same K3s and Argo CD.
 
 ### 3.5 Restoring the export: gates instead of ordering scripts
 
@@ -221,13 +268,20 @@ writes the Offline Repository at the new commit, and lets Argo CD sync. The
 pre-update backups (`bases/pre-update-backup`) work offline, because their
 object store is the in-house `garage-backup`. Not part of the first version.
 
+The drill shows what `--update` must handle. A sync operation that is still
+retrying keeps the revision it started with, and Argo CD ignores newer commits
+until it gives up. An operation stuck on a broken commit therefore keeps
+reapplying it after the fix is published. `--update` must end such operations,
+by setting `status.operationState.phase` to `Terminating`, and hard-refresh
+the Applications, because a comparison error stays cached for the old commit.
+
 ## 6. Proven, assumed, unknown
 
 | Status | What |
 |---|---|
-| **Proven** (2026-12-02) | K3s and pods run from sparse amd64 archives imported with `ctr`; Argo CD reads `git://` from an in-cluster `git daemon` (SHA and `HEAD`); every Application renders from the bundle without network; Gallery's models load without network |
-| **Assumed** | Argo CD reads the Offline Repository from an in-cluster pod; a missing-ConfigMap volume holds a pod until it appears; the CNPG clusters come up offline (their images are in the bundle) |
-| **Unknown, drill decides** | the trust patch for each of the nine applications; Nextcloud's own bundle; Stalwart; Android apps; a logical restore of Gallery's VectorChord indexes and Keycloak |
+| **Proven** (2026-12-02) | K3s and pods run from sparse amd64 archives imported with `ctr`; Argo CD reads `git://` from an in-cluster `git daemon` (SHA and `HEAD`); every Application renders from the bundle without network; Gallery's models load without network; **the whole install on a VM with no route out** (Ring 1's selection: 21 Applications Synced and Healthy, CNPG, Garage, Keycloak and Headscale included; from a LAN device that trusts only the Cluster CA, every application answers with a verified certificate and Keycloak's OIDC discovery works) |
+| **Assumed** | a missing-ConfigMap volume holds a pod until it appears |
+| **Unknown, drill decides** | the trust patch for each of the nine applications (needed: from Nextcloud's pod, Keycloak's certificate does not verify, so sign-in fails); Nextcloud's own bundle; Stalwart; Android apps; a logical restore of Gallery's VectorChord indexes and Keycloak |
 
 **The drill** is a disposable VM without a route out: bundle and export of a
 seeded community, the offline install, then sign-in, files and photos checked

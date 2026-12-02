@@ -79,6 +79,17 @@ class ImagesIn(unittest.TestCase):
                                "args": ["--prometheus-config-reloader=quay.io/p/reloader:v1", "--log=info"]}]}
         self.assertEqual(self.found(doc), {"ghcr.io/op/op:1", "ghcr.io/pg/pg:17", "quay.io/p/reloader:v1"})
 
+    def test_images_kept_in_a_secret_or_config_map(self):
+        """The barman-cloud plugin names the sidecar it injects into every database
+        pod only in a Secret, base64 like any Secret value (offline drill)."""
+        secret = {"kind": "Secret", "data": {"SIDECAR_IMAGE": "Z2hjci5pby9jbG91ZG5hdGl2ZS1wZy9wbHVnaW4tYmFybWFuLWNsb3VkLXNpZGVjYXI6dj\n"
+                                                              "AuMTQuMA==\n",
+                                             "password": "c2VjcmV0"}}
+        self.assertEqual(self.found(secret), {"ghcr.io/cloudnative-pg/plugin-barman-cloud-sidecar:v0.14.0"})
+        self.assertEqual(self.found({"kind": "ConfigMap", "data": {"DEFAULT_IMAGE": "quay.io/a/b:2", "IMAGE_TAG": "3"}}),
+                         {"quay.io/a/b:2"})
+        self.assertEqual(self.found({"kind": "Secret", "data": {"IMAGE_PULL_SECRET": "bm90IGFuIGltYWdl"}}), set())
+
     def test_templates_and_prose_are_not_images(self):
         doc = {"image": "{{ .Values.image }}", "data": {"image": "not an image"}, "metadata": {"name": "image"}}
         self.assertEqual(self.found(doc), set())

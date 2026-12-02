@@ -82,16 +82,19 @@ the node. It holds the GitOps Overlay, written by the same generators the
 online route uses (`prepare-community-repo.sh`), with every remote reference
 rewritten to a path in the same repository, and the base tree with the charts
 beside it. A single pod, which K3s starts from its own manifests directory
-before Argo CD exists, serves it to Argo CD. Whether that pod runs `git daemon`
-or serves the bare repository over plain HTTP is settled by a test while the
-offline install is built.
+before Argo CD exists, serves it to Argo CD. It runs `git daemon` (`git://`)
+in Argo CD's own image. Plain HTTP would not do: Argo CD resolves revisions
+with go-git, which reads only the smart protocols.
 
 **Images.** Each image is an OCI archive holding the image's index or manifest
 list byte for byte, with only its linux/amd64 instance present. The digest a
 manifest pins therefore stays valid. The offline install imports each archive
 with `ctr images import --platform linux/amd64`, adds the digest reference and
 pins the image so the kubelet never collects it. It does not use K3s's own
-import directory (next section).
+import directory (next section), not even for K3s's own images. An admission
+policy makes every container's pull policy `IfNotPresent`, because `Always`
+asks the registry at every start, and offline that fails even though the
+image is present.
 
 ### Certificates, names and time
 
@@ -132,7 +135,8 @@ was offline.
   everything in the directory again on every start, and it removes the pin of
   an image whose archive is gone. `ctr import` kept the layer; with the digest
   reference and the pin added, all images ran before and after a restart, and
-  every pin held.
+  every pin held. Later the same happened to one of Traefik's layers from
+  K3s's own airgap archive.
 - **Import runs at about 40 MB/s**, roughly five minutes for the whole bundle.
 - **K3s refuses to start without a default route**, even with nothing to
   route to. A node on a network without a gateway needs a placeholder route.
