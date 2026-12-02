@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-02T16:40:46Z",
+ "updated": "2026-12-02T17:33:33Z",
  "repository": "stephan271/smallworlds",
  "branch": "main",
  "head": {
@@ -10,13 +10,31 @@
   "date": "2026-12-02T13:36:12Z"
  },
  "now": {
-  "state": "up-to-date",
+  "state": "updating",
   "commit": "02661599c8098681ad14c1fd338b2d14134c3ab7",
   "pull": null,
-  "step": null,
+  "step": "merge",
   "step_since": null,
   "started": null,
-  "queued": [],
+  "queued": [
+   {
+    "number": 211,
+    "title": "Update Docker image ghcr.io/gethomepage/homepage to v2.9.1",
+    "cards": [
+     "dashboard"
+    ],
+    "since": "2026-12-02T17:33:15Z"
+   },
+   {
+    "number": 212,
+    "title": "Update Helm chart garage to v1.1.0",
+    "cards": [
+     "garage",
+     "garage-backup"
+    ],
+    "since": "2026-12-02T17:33:26Z"
+   }
+  ],
   "stuck": null,
   "action": "merged #210",
   "waiting": "no queued update is ready"
@@ -1045,6 +1063,37 @@
    "labels": [],
    "cards": [
     "repository"
+   ]
+  },
+  {
+   "number": 211,
+   "title": "Update Docker image ghcr.io/gethomepage/homepage to v2.9.1",
+   "author": "renovate[bot]",
+   "created": "2026-12-02T17:33:15Z",
+   "draft": false,
+   "queued": true,
+   "rejected": false,
+   "labels": [
+    "ring0-queue"
+   ],
+   "cards": [
+    "dashboard"
+   ]
+  },
+  {
+   "number": 212,
+   "title": "Update Helm chart garage to v1.1.0",
+   "author": "renovate[bot]",
+   "created": "2026-12-02T17:33:26Z",
+   "draft": false,
+   "queued": true,
+   "rejected": false,
+   "labels": [
+    "ring0-queue"
+   ],
+   "cards": [
+    "garage",
+    "garage-backup"
    ]
   }
  ]
