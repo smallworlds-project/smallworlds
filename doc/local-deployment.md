@@ -399,8 +399,8 @@ DOMAIN=<your-domain> npx playwright test   # shallow (OIDC redirect) checks
 
 A community can be installed and kept running on a network with no internet
 access (`docs/adr/0069`). Three tools do it: the **Offline Bundle** and the data
-export are made while online, the offline install runs without. Only the first
-exists so far.
+export are made while online, the offline install runs without. The first two
+exist so far.
 
 `admin-tools/make-offline-bundle.py` stores every file an install downloads,
 for every Application of one base commit (linux/amd64; photos are Gallery, the
@@ -441,3 +441,24 @@ No git hosting, chart repository or registry is needed offline:
 Pitfalls found on the way: K3s refuses to start without a default route, even
 with nothing to route to; and a stale registry login in `~/.docker/config.json`
 turns public pulls into "denied", so the tool pulls without stored logins.
+
+`admin-tools/export-community-data.py` takes the community's data from the
+running cluster (design: `plans-and-walkthroughs/design-offline-data-export.md`):
+
+```bash
+./admin-tools/export-community-data.py --kubeconfig <file> --out <disk>/export --plan   # sizes, free space
+./admin-tools/export-community-data.py --kubeconfig <file> --out <disk>/export
+```
+
+It finds the data by asking the cluster: every CNPG database (`pg_dump`, roles
+without passwords), every application bucket named by a `garage-secret`
+(Recovery Points left out; the in-house Garage through a port-forward), every
+application volume (a read-only helper pod streams a tar), and the few Secrets
+restored data needs, encrypted with `age`. The buckets are copied first while
+members work. Then a **quiet period** pauses automatic sync, suspends CronJobs
+and stops the writers, while the buckets are synced again and the databases,
+volumes and secrets are taken. The Private Gateway and both Headscales keep
+running, because the Operator may be reaching the cluster through them. If
+the tool dies in the quiet period, `--resume-apps` starts everything again
+from the state it saved in the export directory. It warns when the export is
+not on an encrypted disk, and prints the base commit to make the bundle from.

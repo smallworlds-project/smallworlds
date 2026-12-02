@@ -1,6 +1,6 @@
 # Design: the data export (offline route, tool 2 of 3)
 
-Status: **decided, not built**, 2026-12-02 (decisions in §8). Decision context: `docs/adr/0069`.
+Status: **built** as `admin-tools/export-community-data.py`, 2026-12-02 (decisions in §8; §10 for what building it changed). Decision context: `docs/adr/0069`.
 Tool 1 (the Offline Bundle) carries the software; this tool carries the
 community: everything its members would miss on the offline cluster. Tool 3,
 the offline install, ingests both. This document fixes what the export holds
@@ -158,3 +158,22 @@ These follow from the data and constrain the offline install:
   should).
 - A full round trip on a disposable cluster: export, offline install, sign in
   as a member, see files and photos.
+
+## 10. What building it changed
+
+- **The networks the Operator uses keep running.** The Private Gateway lives in
+  `headscale`, so stopping that namespace's writers would cut the tool's own
+  `kubectl` off in the middle of the quiet period. Both Headscales and every
+  gateway stay up, and their volumes are copied live (the manifest marks them
+  `taken_live`).
+- **Roles are dumped without passwords** (`pg_dumpall --globals-only
+  --no-role-passwords`), so no hash leaves the cluster unencrypted.
+- **A killed run is recoverable**: the quiet period's state is on disk before
+  anything stops, a new export refuses to start while it is there, and
+  `--resume-apps` undoes it and removes leftover helper pods. Proven with
+  `kill -9` on a K3s v1.36.5 test cluster with CNPG 1.30: the dump restored all
+  5000 rows, the volume kept owner 33, a bucket behind an in-cluster endpoint
+  mirrored through a port-forward (including a deletion on re-run), and the
+  secrets decrypted to exactly the three expected.
+- **Not yet run against Ring 1.** Its sizes, and the length of its quiet
+  period, are the next thing `--plan` tells.

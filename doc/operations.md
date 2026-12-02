@@ -180,7 +180,7 @@ The scripts in `admin-tools/` an Operator runs, by task. Their tests are listed 
 | Releases (project only) | `bump-version.sh`, `release-notes.py` |
 | Rebuilds and certificates | `prepare-fresh-rebuild.sh`, `backup-certs-to-laptop.sh`, `restore-certs-from-laptop.sh`, `destroy-cluster.sh` |
 | Restores | `restore-drill.sh` (destructive drill on a disposable Hetzner cluster), `restore-immich-originals.py` (from the pod archive) |
-| Without internet | `make-offline-bundle.py` (everything an install downloads, for a rebuild on a network without internet; [chapter 3](local-deployment.md), "Without internet") |
+| Without internet | `make-offline-bundle.py` (everything an install downloads), `export-community-data.py` (the community's data, from the running cluster); [chapter 3](local-deployment.md), "Without internet" |
 | Pod archive | `pod-enroll-device.sh`, and `pod-device/` for the member's home device |
 | Overlay generators (run by the setup) | `generate_domain_patches.py`, `generate_storage_patches.py`, `generate_member_network_patches.py`, `reconcile_office_selection.py` |
 | Staging | `test-pr-locally.sh`, `build-golden-image.sh` (a pre-baked Hetzner snapshot that speeds up staging) |
