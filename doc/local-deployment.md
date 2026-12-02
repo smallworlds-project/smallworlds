@@ -397,30 +397,47 @@ DOMAIN=<your-domain> npx playwright test   # shallow (OIDC redirect) checks
 
 ## Without internet
 
-`admin-tools/make-offline-bundle.py` collects, on a machine with internet,
-everything an installation of one overlay downloads: both repositories as
-`git bundle`s, the K3s binary and air-gap image archive and the Argo CD
-manifest named in `bootstrap-pins.env` (checked against their pins), every Helm
-chart, and every container image in one OCI layout, digests unchanged. It finds
-them by rendering the overlay the way Argo CD does, so an image a chart brings
-without naming it in our values is found too; `--kubeconfig` adds what a running
-cluster uses besides. The bundle carries its own `README.md`, a registry image
-to serve the images from, and `push-images.sh`, which fills that registry and
-prints the K3s `registries.yaml` that sends every pull there.
+A community can be installed and kept running on a network with no internet
+access (`docs/adr/0069`). Three tools do it: the **Offline Bundle** and the data
+export are made while online, the offline install runs without. Only the first
+exists so far.
+
+`admin-tools/make-offline-bundle.py` stores every file an install downloads,
+for every Application of one base commit (linux/amd64; photos are Gallery, the
+office suite is Euro-Office): the base as a `git bundle`, K3s and the Argo CD
+manifest checked against the Bootstrap Pins, every Helm chart and every file a
+kustomization names by URL, each with where it is used, one archive per image,
+Nextcloud's app-store apps and Gallery's models.
 
 ```bash
-./admin-tools/make-offline-bundle.py --overlay <overlay checkout> --out <usb disk>/smallworlds-offline
-./admin-tools/make-offline-bundle.py --overlay <overlay checkout> --list-only   # what it would take
+./admin-tools/make-offline-bundle.py --out <usb disk>/smallworlds-offline --ref <verified commit or tag>
+./admin-tools/make-offline-bundle.py --list-only            # what it would take
 ```
 
-Running it again into the same directory fetches only what is missing, so it
-also follows an update. It copies no secrets and no data: keep the installer's
-`.smallworlds-cache.env`, `~/.smallworlds/` and the backup disk separately.
+About 12 GB. Running it again into the same directory fetches only what is
+missing. Before it finishes, it renders every Application from the bundle
+alone in a network namespace without network, and fails if one still needs the
+internet. It copies no Cluster Secrets and no Recovery Points.
 
-A bundle is a stock, not yet an installation route. Three things still need
-internet: `bootstrap-local-node.sh` downloads K3s and Argo CD itself, the
-Applications name the GitHub repositories, and certificates come from Let's
-Encrypt through Hetzner DNS — a self-signed issuer is no answer, because it
-breaks single sign-on (see "TLS" above). A private certificate authority trusted
-by every application and device is the missing piece.
+No git hosting, chart repository or registry is needed offline:
 
+- **Charts** sit beside each kustomization (`charts/<name>-<version>/<name>`),
+  where kustomize finds them without pulling, so Argo CD renders exactly as it
+  does online.
+- **Git**: the offline install writes one Offline Repository on the node (the
+  GitOps Overlay with its remote references rewritten to paths, beside the base
+  tree), served to Argo CD by one pod K3s starts itself.
+- **Images**: each archive keeps the image's index or manifest list byte for
+  byte with only the amd64 image inside, so pinned digests stay valid. Import
+  them with `ctr images import --platform linux/amd64`, tag the digest
+  reference and pin them (the bundle's `README.md` has the commands). **Do not
+  use K3s's `agent/images` directory**: it logged success for Collabora's image
+  while dropping its 499 MB layer, imports everything again on every start, and
+  unpins an image whose archive is gone.
+- **Models**: Gallery's ML image fetched them itself while the bundle was made
+  (Hugging Face, and RapidOCR's addresses for text recognition); with them in
+  its `/cache`, it starts with no network.
+
+Pitfalls found on the way: K3s refuses to start without a default route, even
+with nothing to route to; and a stale registry login in `~/.docker/config.json`
+turns public pulls into "denied", so the tool pulls without stored logins.

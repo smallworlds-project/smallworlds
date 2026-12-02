@@ -1,13 +1,13 @@
 #!/usr/bin/env python3
-"""Tests for make-offline-bundle.py: the parts that decide what is bundled.
+"""Tests for make-offline-bundle.py: the parts that decide what is bundled and how.
 
     python3 admin-tools/test-offline-bundle.py
 
 Rendering, downloads and image copies need the network and are exercised by
-running the script itself (`--list-only` renders without filling a bundle).
+running the script itself (`--list-only` renders without writing a bundle).
+Tests that read YAML are skipped where PyYAML is not installed.
 """
 import importlib.util
-import subprocess
 import tempfile
 import unittest
 from pathlib import Path
@@ -18,30 +18,39 @@ bundle = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(bundle)
 
 DIGEST = "sha256:" + "ab" * 32
+needs_yaml = unittest.skipIf(bundle.yaml is None, "PyYAML is not installed")
 
 
-class NormalizeImage(unittest.TestCase):
+class References(unittest.TestCase):
     def test_docker_hub_defaults_are_written_out(self):
         self.assertEqual(bundle.normalize_image("alpine:3.24"), "docker.io/library/alpine:3.24")
         self.assertEqual(bundle.normalize_image("rclone/rclone:1.76"), "docker.io/rclone/rclone:1.76")
         self.assertEqual(bundle.normalize_image("busybox"), "docker.io/library/busybox:latest")
-        self.assertEqual(bundle.normalize_image("index.docker.io/library/redis:8"),
-                         "docker.io/library/redis:8")
+        self.assertEqual(bundle.normalize_image("index.docker.io/library/redis:8"), "docker.io/library/redis:8")
 
-    def test_other_registries_are_kept(self):
+    def test_other_registries_and_digests_are_kept(self):
         self.assertEqual(bundle.normalize_image("ghcr.io/dexidp/dex:v2.45.1"), "ghcr.io/dexidp/dex:v2.45.1")
-        self.assertEqual(bundle.normalize_image("localhost:5000/x:1"), "localhost:5000/x:1")
-
-    def test_tag_and_digest_survive(self):
-        self.assertEqual(bundle.normalize_image(f"alpine:3.24@{DIGEST}"),
-                         f"docker.io/library/alpine:3.24@{DIGEST}")
+        self.assertEqual(bundle.normalize_image(f"alpine:3.24@{DIGEST}"), f"docker.io/library/alpine:3.24@{DIGEST}")
         self.assertEqual(bundle.normalize_image(f"quay.io/keycloak/keycloak@{DIGEST}"),
                          f"quay.io/keycloak/keycloak@{DIGEST}")
+
+    def test_split_and_names(self):
+        self.assertEqual(bundle.split_reference(f"docker.io/library/alpine:3.24@{DIGEST}"),
+                         ("docker.io/library/alpine", "3.24", DIGEST))
+        self.assertEqual(bundle.split_reference("localhost:5000/x/y:2"), ("localhost:5000/x/y", "2", ""))
+        # an imported image is named by its tag, or by its digest when it has none
+        self.assertEqual(bundle.image_name(f"docker.io/library/alpine:3.24@{DIGEST}"), "docker.io/library/alpine:3.24")
+        self.assertEqual(bundle.image_name(f"quay.io/keycloak/keycloak@{DIGEST}"), f"quay.io/keycloak/keycloak@{DIGEST}")
 
     def test_skopeo_reads_by_digest_because_it_refuses_both(self):
         self.assertEqual(bundle.source_reference(f"docker.io/library/alpine:3.24@{DIGEST}"),
                          f"docker://docker.io/library/alpine@{DIGEST}")
         self.assertEqual(bundle.source_reference("ghcr.io/a/b:1"), "docker://ghcr.io/a/b:1")
+
+    def test_archive_names_are_distinct_and_safe(self):
+        self.assertEqual(bundle.archive_name("docker.io/library/alpine:3.24"), "docker.io_library_alpine_3.24.tar")
+        self.assertEqual(bundle.archive_name(f"quay.io/keycloak/keycloak@{DIGEST}"),
+                         "quay.io_keycloak_keycloak_abababababababab.tar")
 
 
 class ImagesIn(unittest.TestCase):
@@ -74,25 +83,45 @@ class ImagesIn(unittest.TestCase):
         doc = {"image": "{{ .Values.image }}", "data": {"image": "not an image"}, "metadata": {"name": "image"}}
         self.assertEqual(self.found(doc), set())
 
-    def test_application_image_overrides(self):
-        source = {"kustomize": {"images": ["old/x=ghcr.io/new/x:2", f"redis@{DIGEST}"]}}
-        self.assertEqual(bundle.argo_image_overrides(source), {"ghcr.io/new/x:2", f"redis@{DIGEST}"})
+
+class SparseArchives(unittest.TestCase):
+    INDEX = {"mediaType": "application/vnd.docker.distribution.manifest.list.v2+json", "manifests": [
+        {"digest": "sha256:arm", "platform": {"os": "linux", "architecture": "arm", "variant": "v7"}},
+        {"digest": "sha256:v8", "platform": {"os": "linux", "architecture": "amd64", "variant": "v8"}},
+        {"digest": "sha256:amd", "platform": {"os": "linux", "architecture": "amd64"}},
+        {"digest": "sha256:att", "platform": {"os": "unknown", "architecture": "unknown"}}]}
+
+    def test_the_plain_amd64_instance_is_chosen(self):
+        self.assertEqual(bundle.amd64_instance(self.INDEX)["digest"], "sha256:amd")
+        self.assertIsNone(bundle.amd64_instance({"manifests": [self.INDEX["manifests"][0]]}))
+
+    def test_the_layout_names_the_upstream_index_itself(self):
+        index = bundle.sparse_index_json(self.INDEX["mediaType"], DIGEST, 1051, "docker.io/collabora/code:24")
+        (entry,) = index["manifests"]
+        self.assertEqual((entry["mediaType"], entry["digest"], entry["size"]),
+                         (self.INDEX["mediaType"], DIGEST, 1051))
+        self.assertEqual(entry["annotations"]["io.containerd.image.name"], "docker.io/collabora/code:24")
 
 
 class HelmCalls(unittest.TestCase):
-    def test_kustomize_http_pull(self):
-        args = ["pull", "--untar", "--untardir", "/tmp/charts/x", "--repo", "https://charts.example/",
-                "nextcloud", "--version", "9.4.5"]
-        self.assertEqual(bundle.chart_from_helm_args(args), ("https://charts.example/", "nextcloud", "9.4.5"))
+    def test_kustomize_http_pull_and_where_it_was_for(self):
+        args = ["pull", "--untar", "--untardir", "/work/tree/infrastructure/kubernetes/tenants/nextcloud/charts/"
+                "nextcloud-9.4.6", "--repo", "https://nextcloud.github.io/helm/", "nextcloud", "--version", "9.4.6"]
+        pull = bundle.parse_helm_pull(args)
+        self.assertEqual((pull["repo"], pull["chart"], pull["version"]),
+                         ("https://nextcloud.github.io/helm/", "nextcloud", "9.4.6"))
+        self.assertEqual(bundle.chart_home_user(pull["untardir"], Path("/work/tree")),
+                         "infrastructure/kubernetes/tenants/nextcloud")
+        self.assertEqual(bundle.chart_home_user("/elsewhere/charts/x", Path("/work/tree")), "")
 
     def test_kustomize_oci_pull(self):
-        args = ["pull", "--untar", "--untardir", "/tmp/c", "oci://ghcr.io/immich-app/immich-charts/immich",
-                "--version", "0.13.4"]
-        self.assertEqual(bundle.chart_from_helm_args(args), ("oci://ghcr.io/immich-app/immich-charts", "immich", "0.13.4"))
+        pull = bundle.parse_helm_pull(["pull", "--untar", "--untardir", "/x/charts/immich-0.13.4",
+                                       "oci://ghcr.io/immich-app/immich-charts/immich", "--version", "0.13.4"])
+        self.assertEqual((pull["repo"], pull["chart"]), ("oci://ghcr.io/immich-app/immich-charts", "immich"))
 
     def test_other_calls_are_not_pulls(self):
-        self.assertIsNone(bundle.chart_from_helm_args(["version", "-c", "--short"]))
-        self.assertIsNone(bundle.chart_from_helm_args(["template", "x", "chart"]))
+        self.assertIsNone(bundle.parse_helm_pull(["version", "-c", "--short"]))
+        self.assertIsNone(bundle.parse_helm_pull(["template", "x", "chart"]))
 
     def test_pull_reference_by_repository_kind(self):
         self.assertEqual(bundle.chart_pull_ref("https://charts.jetstack.io", "cert-manager"),
@@ -101,62 +130,134 @@ class HelmCalls(unittest.TestCase):
         self.assertEqual(bundle.chart_pull_ref("ghcr.io/a", "b"), ["oci://ghcr.io/a/b"])
 
 
-class Overlay(unittest.TestCase):
-    def test_repo_urls_compare_across_spellings(self):
-        for url in ("git@github.com:stephan271/smallworlds.git", "https://github.com/stephan271/smallworlds",
-                    "https://github.com/Stephan271/smallworlds.git/", "ssh://git@github.com/stephan271/smallworlds.git"):
-            self.assertEqual(bundle.normalize_repo_url(url), "github.com/stephan271/smallworlds", url)
+@needs_yaml
+class TheBase(unittest.TestCase):
+    """Against this checkout's own tree."""
+    TREE = HERE.parent
 
-    def app(self, repo, revision):
-        return {"kind": "Application", "metadata": {"name": "a"},
-                "spec": {"source": {"repoURL": repo, "targetRevision": revision, "path": "p"}}}
+    def test_the_bundle_choices(self):
+        applications, _ = bundle.applications_in(self.TREE)
+        names = {app["metadata"]["name"] for app in applications}
+        self.assertNotIn("collabora", names)
+        self.assertNotIn("canary-follower", names)
+        self.assertIn("euro-office", names)
+        (photos,) = [app for app in applications if app["metadata"]["name"] == "immich"]
+        self.assertEqual(bundle.sources_of(photos)[0]["path"], "infrastructure/kubernetes/tenants/gallery")
+        self.assertNotIn("richdocuments", bundle.nextcloud_apps_installed(self.TREE))
+        self.assertIn("user_oidc", bundle.nextcloud_apps_installed(self.TREE))
 
-    def test_base_ref_from_pinned_applications(self):
-        apps = [self.app(bundle.BASE_REPO_URL, "abc123"), self.app("https://github.com/x/overlay.git", "HEAD"),
-                {"kind": "Application", "metadata": {"name": "h"},
-                 "spec": {"source": {"repoURL": "https://charts.jetstack.io", "chart": "c", "targetRevision": "v1"}}}]
-        self.assertEqual(bundle.base_ref_of(apps, Path("/nonexistent")), "abc123")
-
-    def test_base_ref_from_root_kustomization(self):
-        with tempfile.TemporaryDirectory() as tree:
-            Path(tree, "kustomization.yaml").write_text(
-                "resources:\n  - https://github.com/stephan271/smallworlds.git/infrastructure/kubernetes?ref=v2.0.0\n")
-            self.assertEqual(bundle.base_ref_of([self.app(bundle.BASE_REPO_URL, "HEAD")], Path(tree)), "v2.0.0")
+    def test_remote_files_are_found_and_are_files(self):
+        found = bundle.remote_resources(self.TREE)
+        self.assertTrue(any(user.endswith("tenants/cnpg-barman-plugin") for user, _ in found), found)
+        for _, url in found:
+            self.assertFalse(bundle.is_git_url(url), url)
+        self.assertTrue(bundle.is_git_url("https://github.com/x/y.git/path?ref=v1"))
 
     def test_pins_file(self):
-        pins = bundle.parse_pins((HERE.parent / "infrastructure/bootstrap-pins.env").read_text())
+        pins = bundle.parse_pins((self.TREE / "infrastructure/bootstrap-pins.env").read_text())
         for key in ("K3S_VERSION", "K3S_INSTALLER_URL", "K3S_INSTALLER_SHA256",
                     "ARGOCD_VERSION", "ARGOCD_MANIFEST_URL", "ARGOCD_MANIFEST_SHA256"):
             self.assertIn(key, pins)
         self.assertEqual(bundle.k3s_files("amd64"), ("k3s", "k3s-airgap-images-amd64.tar.zst", "sha256sum-amd64.txt"))
-        self.assertEqual(bundle.k3s_files("arm64")[0], "k3s-arm64")
 
 
-class PushScript(unittest.TestCase):
-    """push-images.sh maps every reference to <registry>/<upstream registry>/<path>."""
+class NextcloudApps(unittest.TestCase):
+    def test_newest_stable_release(self):
+        app = {"releases": [{"version": "8.9.0"}, {"version": "8.13.0"}, {"version": "8.14.0-beta.1"},
+                            {"version": "8.15.0", "isNightly": True}, {"version": "8.12.2"}]}
+        self.assertEqual(bundle.newest_release(app)["version"], "8.13.0")
+        self.assertIsNone(bundle.newest_release({}))
 
-    def test_destinations(self):
-        with tempfile.TemporaryDirectory() as out:
-            out = Path(out)
-            (out / "images").mkdir()
-            (out / "images/images.txt").write_text(
-                f"docker.io/library/alpine:3.24@{DIGEST}\nghcr.io/a/b:1\n")
-            bin_dir = out / "bin"
-            bin_dir.mkdir()
-            (bin_dir / "skopeo").write_text('#!/bin/sh\nfor a; do last2=$prev; prev=$a; done\n'
-                                            'echo "COPY $last2 -> $prev" >&2\n')
-            (bin_dir / "skopeo").chmod(0o755)
-            script = out / "push-images.sh"
-            script.write_text(bundle.PUSH_IMAGES)
-            script.chmod(0o755)
-            result = subprocess.run([str(script), "10.0.0.5:5000"], capture_output=True, text=True,
-                                    env={"PATH": f"{bin_dir}:/usr/bin:/bin"})
-            self.assertEqual(result.returncode, 0, result.stderr)
-            self.assertIn(f"-> docker://10.0.0.5:5000/docker.io/library/alpine@{DIGEST}", result.stderr)
-            self.assertIn("-> docker://10.0.0.5:5000/ghcr.io/a/b:1", result.stderr)
-            self.assertIn(f"COPY oci:{out}/images/oci:docker.io/library/alpine:3.24@{DIGEST}", result.stderr)
-            self.assertIn('  "ghcr.io":\n    endpoint:\n      - "http://10.0.0.5:5000"\n'
-                          '    rewrite:\n      "^(.*)$": "ghcr.io/$1"', result.stdout)
+    def test_version_from_the_image(self):
+        self.assertEqual(bundle.nextcloud_version(["docker.io/library/nextcloud:35.0.3-apache",
+                                                   "docker.io/library/redis:8"]), "35.0.3")
+        self.assertIsNone(bundle.nextcloud_version(["ghcr.io/a/b:1"]))
+
+
+class OfflineInputs(unittest.TestCase):
+    def test_charts_and_remote_files_are_placed_where_kustomize_looks(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            tmp = Path(tmp)
+            tree, out = tmp / "tree", tmp / "out"
+            app = tree / "infrastructure/kubernetes/tenants/x"
+            app.mkdir(parents=True)
+            url = "https://github.com/o/r/releases/download/v1/manifest.yaml"
+            (app / "kustomization.yaml").write_text(f"resources:\n  - {url}\n")
+            chart_src = tmp / "chart-src/demo"
+            chart_src.mkdir(parents=True)
+            (chart_src / "Chart.yaml").write_text("name: demo\nversion: 1.2.3\n")
+            (out / "charts/repo").mkdir(parents=True)
+            bundle.run(["tar", "-czf", str(out / "charts/repo/demo-1.2.3.tgz"), "-C", str(tmp / "chart-src"), "demo"])
+            bundle.write_tsv(out / "charts/charts.tsv", ["repo", "chart", "version", "file", "used_by"],
+                             [["https://r", "demo", "1.2.3", "repo/demo-1.2.3.tgz",
+                               "application:a,infrastructure/kubernetes/tenants/x"]])
+            (out / "remote").mkdir()
+            (out / "remote/manifest.yaml").write_text("kind: ConfigMap\n")
+            bundle.write_tsv(out / "remote/remote.tsv", ["url", "file", "used_by"],
+                             [[url, "manifest.yaml", "infrastructure/kubernetes/tenants/x"]])
+            bundle.place_offline_inputs(tree, out)
+            self.assertTrue((app / "charts/demo-1.2.3/demo/Chart.yaml").exists())
+            self.assertEqual((app / "kustomization.yaml").read_text(), "resources:\n  - manifest.yaml\n")
+            self.assertTrue((app / "manifest.yaml").exists())
+
+
+class RemoteSchemas(unittest.TestCase):
+    """Helm validates values against values.schema.json and fetches what it
+    references by URL; the bundle embeds those documents under their $id."""
+    BASE = "https://raw.example/lib/common-5/values.schema.json"
+
+    def test_references_resolve_against_where_a_schema_came_from(self):
+        schema = {"properties": {"a": {"$ref": "schemas/pod.json#/x"}, "b": {"$ref": "#/$defs/local"},
+                                 "c": {"$ref": "https://other.example/s.json"}}}
+        self.assertEqual(bundle.remote_schema_refs(schema, self.BASE),
+                         {"https://raw.example/lib/common-5/schemas/pod.json", "https://other.example/s.json"})
+        self.assertEqual(bundle.remote_schema_refs(schema), {"https://other.example/s.json"})
+
+    def test_the_closure_is_embedded_and_references_stay(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            tmp = Path(tmp)
+            common = tmp / "common.json"
+            common.write_text('{"properties": {"pod": {"$ref": "schemas/pod.json"}}}')
+            pod = tmp / "pod.json"
+            pod.write_text('{"type": "object"}')
+            pod_url = "https://raw.example/lib/common-5/schemas/pod.json"
+            chart = tmp / "chart/demo"
+            chart.mkdir(parents=True)
+            (chart / "values.schema.json").write_text(
+                '{"$schema": "https://json-schema.org/draft/2020-12/schema",'
+                f' "properties": {{"common": {{"$ref": "{self.BASE}"}}}}}}')
+            (chart / "charts/sub").mkdir(parents=True)
+            (chart / "charts/sub/values.schema.json").write_text('{"type": "object"}')
+            changed = bundle.embed_remote_schemas(tmp / "chart", {self.BASE: common, pod_url: pod})
+            self.assertEqual(changed, 1)
+            schema = bundle.json.loads((chart / "values.schema.json").read_text())
+            self.assertEqual(schema["properties"]["common"]["$ref"], self.BASE)
+            self.assertEqual({doc["$id"] for doc in schema["$defs"].values()}, {self.BASE, pod_url})
+
+    def test_a_missing_schema_is_an_error_and_draft_07_uses_definitions(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            chart = Path(tmp)
+            (chart / "values.schema.json").write_text(
+                '{"$schema": "http://json-schema.org/draft-07/schema#", "$ref": "https://x.example/a.json"}')
+            with self.assertRaises(bundle.BundleError):
+                bundle.embed_remote_schemas(chart, {})
+            (Path(tmp) / "a.json").write_text("{}")
+            bundle.embed_remote_schemas(chart, {"https://x.example/a.json": Path(tmp) / "a.json"})
+            self.assertIn("definitions", bundle.json.loads((chart / "values.schema.json").read_text()))
+
+
+class Tables(unittest.TestCase):
+    def test_tsv_round_trip(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "a/t.tsv"
+            bundle.write_tsv(path, ["x", "y"], [["2", "b"], ["1", "a"]])
+            self.assertEqual(bundle.read_tsv(path), [{"x": "1", "y": "a"}, {"x": "2", "y": "b"}])
+            self.assertEqual(bundle.read_tsv(Path(tmp) / "missing.tsv"), [])
+
+    def test_repo_urls_compare_across_spellings(self):
+        for url in ("git@github.com:stephan271/smallworlds.git", "https://github.com/stephan271/smallworlds",
+                    "https://github.com/Stephan271/smallworlds.git/", "ssh://git@github.com/stephan271/smallworlds.git"):
+            self.assertEqual(bundle.normalize_repo_url(url), "github.com/stephan271/smallworlds", url)
 
 
 if __name__ == "__main__":
