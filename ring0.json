@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-02T06:40:35Z",
+ "updated": "2026-12-02T06:46:41Z",
  "repository": "stephan271/smallworlds",
  "branch": "main",
  "head": {
@@ -19,8 +19,8 @@
     "dashboard"
    ]
   },
-  "step": "converge",
-  "step_since": "2026-12-02T06:38:02Z",
+  "step": "checks",
+  "step_since": "2026-12-02T06:45:46Z",
   "started": "2026-12-02T06:37:04Z",
   "queued": [],
   "stuck": null,
@@ -330,7 +330,7 @@
   {
    "name": "smallworlds-root",
    "group": "machinery",
-   "health": "Degraded",
+   "health": "Healthy",
    "sync": "Synced",
    "source": "overlay",
    "chart": null,
@@ -515,7 +515,7 @@
   {
    "name": "member-network",
    "group": "platform",
-   "health": "Degraded",
+   "health": "Healthy",
    "sync": "Synced",
    "source": "overlay",
    "chart": null,
