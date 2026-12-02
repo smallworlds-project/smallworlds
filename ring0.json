@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-02T08:58:59Z",
+ "updated": "2026-12-02T09:03:06Z",
  "repository": "stephan271/smallworlds",
  "branch": "main",
  "head": {
@@ -1028,6 +1028,19 @@
    "labels": [],
    "cards": [
     "canary-follower"
+   ]
+  },
+  {
+   "number": 209,
+   "title": "Add an offline bundle of everything an install downloads",
+   "author": "stephan271",
+   "created": "2026-12-02T09:02:30Z",
+   "draft": false,
+   "queued": false,
+   "rejected": false,
+   "labels": [],
+   "cards": [
+    "repository"
    ]
   }
  ]
