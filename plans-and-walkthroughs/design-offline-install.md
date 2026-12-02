@@ -101,6 +101,15 @@ Written on the node as a bare repository (`/var/lib/smallworlds-offline/repo.git
 4. A commit, pushed into the bare repository; the root Application names it by
    SHA, as today.
 
+**Built** (2026-12-02): `admin-tools/generate_offline_repository.py`, stdlib
+only. `prepare-community-repo.sh` is driven through its stored answers, because
+non-interactive it takes each question's default, and its defaults come from
+there (`lib/ask.sh`). The Applications' sources come from the bundle's
+`applications.json`, written online by tool 1. From the full bundle with Ring
+1's selection (Nextcloud, Gallery, Jitsi, Euro-Office), 9 Applications read
+their overlay directory and 17 the git server, and the root plus all 20
+deployed Applications rendered with no network.
+
 ### 3.4 Bootstrap
 
 `bootstrap-local-node.sh` gains a bundle source: `SMALLWORLDS_BUNDLE=<dir>`
@@ -116,10 +125,12 @@ between K3s and Argo CD:
   (ADR 0069), so Argo CD's first sync finds every image. Roughly five minutes.
 - **The git server**: a manifest in K3s's own manifests directory starts one
   pod that serves the bare repository from a host path, before Argo CD exists.
-  The root Application points at its in-cluster address. Whether that pod runs
-  `git daemon` (`git://`) or serves the repository over plain HTTP is decided
-  by a test (whether Argo CD accepts `git://`). Either way the image is one the
-  bundle already carries.
+  The root Application points at its in-cluster address. **It runs `git daemon`
+  in Argo CD's own image** (which carries git; the bundle needs nothing new),
+  serving `git://`. Proven 2026-12-02 with Argo CD v3.5.4 from the bundle: an
+  Application at a SHA and one at `HEAD` both synced and went Healthy. Plain
+  HTTP would not do: Argo CD resolves revisions with go-git, which speaks only
+  smart HTTP.
 
 ### 3.5 Restoring the export: gates instead of ordering scripts
 
@@ -214,9 +225,9 @@ object store is the in-house `garage-backup`. Not part of the first version.
 
 | Status | What |
 |---|---|
-| **Proven** (2026-12-02) | K3s and pods run from sparse amd64 archives imported with `ctr`; every Application renders from the bundle without network; Gallery's models load without network |
+| **Proven** (2026-12-02) | K3s and pods run from sparse amd64 archives imported with `ctr`; Argo CD reads `git://` from an in-cluster `git daemon` (SHA and `HEAD`); every Application renders from the bundle without network; Gallery's models load without network |
 | **Assumed** | Argo CD reads the Offline Repository from an in-cluster pod; a missing-ConfigMap volume holds a pod until it appears; the CNPG clusters come up offline (their images are in the bundle) |
-| **Unknown, drill decides** | `git://` in Argo CD; the trust patch for each of the nine applications; Nextcloud's own bundle; Stalwart; Android apps; a logical restore of Gallery's VectorChord indexes and Keycloak |
+| **Unknown, drill decides** | the trust patch for each of the nine applications; Nextcloud's own bundle; Stalwart; Android apps; a logical restore of Gallery's VectorChord indexes and Keycloak |
 
 **The drill** is a disposable VM without a route out: bundle and export of a
 seeded community, the offline install, then sign-in, files and photos checked

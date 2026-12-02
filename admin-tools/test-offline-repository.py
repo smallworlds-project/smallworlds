@@ -1,0 +1,160 @@
+#!/usr/bin/env python3
+"""Tests for generate_offline_repository.py.
+
+    python3 admin-tools/test-offline-repository.py
+
+The end-to-end test builds a repository from a small bundle made of this
+checkout (its own commit as `offline-base`, no charts): prepare-community-repo.sh
+runs for real, offline-style. Rendering everything without network needs
+kubectl, helm and unprivileged network namespaces (`--check`), which CI runners
+do not allow; it was run against the full bundle on 2026-12-02 (root and 20
+Applications, none failed).
+"""
+import importlib.util
+import json
+import subprocess
+import sys
+import tempfile
+import unittest
+from pathlib import Path
+
+HERE = Path(__file__).resolve().parent
+spec = importlib.util.spec_from_file_location("offline_repo", HERE / "generate_offline_repository.py")
+repo = importlib.util.module_from_spec(spec)
+sys.modules["offline_repo"] = repo
+spec.loader.exec_module(repo)
+
+GIT = repo.GIT_URL
+
+
+class Rewriting(unittest.TestCase):
+    def test_github_references_become_paths_under_base(self):
+        text = ("resources:\n"
+                "  - https://github.com/stephan271/smallworlds.git/infrastructure/kubernetes?ref=0f818c2\n"
+                "  - https://raw.githubusercontent.com/stephan271/smallworlds/0f818c2/infrastructure/kubernetes/apps/immich.yaml\n")
+        self.assertEqual(repo.rewrite_references(text, ""),
+                         "resources:\n  - base/infrastructure/kubernetes\n"
+                         "  - base/infrastructure/kubernetes/apps/immich.yaml\n")
+        tenant = "  - https://github.com/stephan271/smallworlds.git/infrastructure/kubernetes/tenants/gallery?ref=v2.0.0\n"
+        self.assertEqual(repo.rewrite_references(tenant, "immich"),
+                         "  - ../base/infrastructure/kubernetes/tenants/gallery\n")
+        component = ("  - https://github.com/stephan271/smallworlds.git/infrastructure/kubernetes/components/"
+                     "member-network/gallery?ref=478c638\n")
+        self.assertEqual(repo.rewrite_references(component, "immich"),
+                         "  - ../base/infrastructure/kubernetes/components/member-network/gallery\n")
+
+    def test_other_urls_are_left_for_the_remaining_check(self):
+        text = "  - https://github.com/cloudnative-pg/plugin-barman-cloud/releases/download/v0.14.0/manifest.yaml\n"
+        self.assertEqual(repo.rewrite_references(text, ""), text)
+        with tempfile.TemporaryDirectory() as tmp:
+            work = Path(tmp)
+            (work / "x").mkdir()
+            (work / "x/kustomization.yaml").write_text("resources:\n" + text)
+            (work / "base/t/charts/c").mkdir(parents=True)
+            (work / "base/t/charts/c/kustomization.yaml").write_text("resources:\n - https://ignored\n")
+            self.assertEqual(len(repo.remaining_remote_references(work)), 1)
+
+
+class Applications(unittest.TestCase):
+    APPS = [
+        {"name": "nextcloud", "covered": True,
+         "sources": [{"repoURL": "https://github.com/stephan271/smallworlds.git", "targetRevision": "HEAD",
+                      "path": "infrastructure/kubernetes/tenants/nextcloud"}]},
+        {"name": "velero", "covered": True,
+         "sources": [{"repoURL": "https://github.com/stephan271/smallworlds.git", "targetRevision": "HEAD",
+                      "path": "infrastructure/kubernetes/tenants/velero"}]},
+        {"name": "traefik", "covered": True,
+         "sources": [{"repoURL": "https://helm.traefik.io/traefik", "targetRevision": "43.0.0", "chart": "traefik",
+                      "helm": {"values": "x: 1\n"}}]},
+        {"name": "collabora", "covered": False,
+         "sources": [{"repoURL": "https://github.com/stephan271/smallworlds.git", "path": "p"}]},
+    ]
+
+    def test_routed_applications_are_read_from_the_root(self):
+        root = ("patches:\n  - target:\n      group: argoproj.io\n      kind: Application\n      name: nextcloud\n"
+                f"    patch: |-\n      - op: replace\n        path: /spec/source/repoURL\n        value: {GIT}\n"
+                "  - target:\n      group: argoproj.io\n      kind: Application\n      name: join\n"
+                "    patch: |-\n      - op: replace\n        path: /spec/source/targetRevision\n        value: HEAD\n")
+        self.assertEqual(repo.routed_applications(root, GIT), {"nextcloud"})
+
+    def test_every_other_covered_application_is_pointed_at_the_git_server(self):
+        patches = {p["name"]: p["ops"] for p in repo.application_patches(self.APPS, {"nextcloud"}, GIT)}
+        self.assertEqual(set(patches), {"velero", "traefik"})
+        self.assertIn({"op": "replace", "path": "/spec/source/path",
+                       "value": "base/infrastructure/kubernetes/tenants/velero"}, patches["velero"])
+        self.assertIn({"op": "remove", "path": "/spec/source/chart"}, patches["traefik"])
+        self.assertIn({"op": "add", "path": "/spec/source/path", "value": "charts/traefik-43.0.0/traefik"},
+                      patches["traefik"])
+        for ops in patches.values():
+            self.assertIn({"op": "replace", "path": "/spec/source/repoURL", "value": GIT}, ops)
+
+    def test_the_block_is_added_once_and_replaced_after(self):
+        block = repo.patch_block(repo.application_patches(self.APPS, set(), GIT))
+        text = "resources:\n  - base/x\n\npatches:\n  - target:\n      name: a\n"
+        once = repo.with_patch_block(text, block)
+        self.assertEqual(once.count(repo.MARK_BEGIN), 1)
+        self.assertTrue(once.startswith("resources:\n  - base/x\n\npatches:\n" + repo.MARK_BEGIN))
+        self.assertEqual(repo.with_patch_block(once, block), once)
+        self.assertIn("patches:\n" + repo.MARK_BEGIN, repo.with_patch_block("resources: []\n", block))
+
+
+class Answers(unittest.TestCase):
+    def test_office_and_photos_follow_the_selection(self):
+        answers = repo.choices(["nextcloud", "immich", "euro-office"], "gallery")
+        self.assertEqual(answers["office"], "euro-office")
+        self.assertEqual((answers["stored"]["STORED_APP_euro_office"], answers["stored"]["STORED_APP_collabora"],
+                          answers["stored"]["STORED_APP_pod_gateway"]), ("y", "n", "n"))
+        with self.assertRaises(repo.OfflineError):
+            repo.choices(["collabora", "euro-office"], "gallery")
+        with self.assertRaises(repo.OfflineError):
+            repo.choices(["not-an-app"], "gallery")
+
+    def test_every_question_has_a_stored_answer(self):
+        stored = repo.stored_answers(Path("/w"), "example.org", "abc", GIT, {"STORED_APP_jitsi": "y"})
+        script = (HERE / "prepare-community-repo.sh").read_text()
+        for key in stored:
+            if not key.startswith("STORED_APP_"):  # those names are built from the app name
+                self.assertIn(key, script, f"{key} is not read by prepare-community-repo.sh")
+        self.assertEqual((stored["STORED_PUSH_CHOICE"], stored["STORED_CREATE_REPO"], stored["STORED_OBJECT_STORAGE"],
+                          stored["STORED_MEMBER_NETWORK"]), ("n", "n", "garage", "off"))
+
+
+class EndToEnd(unittest.TestCase):
+    """A repository from a bundle made of this checkout's own commit."""
+
+    def test_build(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            tmp = Path(tmp)
+            bundle = tmp / "bundle"
+            (bundle / "git").mkdir(parents=True)
+            # this checkout's commit, as the branch a bundle names offline-base
+            clone = tmp / "clone"
+            subprocess.run(["git", "clone", "-q", str(HERE.parent), str(clone)], check=True)
+            subprocess.run(["git", "-C", str(clone), "checkout", "-q", "-B", "offline-base"], check=True)
+            subprocess.run(["git", "-C", str(clone), "bundle", "create", str(bundle / "git/smallworlds.bundle"),
+                            "offline-base"], check=True, capture_output=True)
+            # the one file a kustomization names by URL, as the real bundle carries it
+            url = "https://github.com/cloudnative-pg/plugin-barman-cloud/releases/download/v0.14.0/manifest.yaml"
+            (bundle / "remote").mkdir()
+            (bundle / "remote/manifest.yaml").write_text("apiVersion: v1\nkind: ConfigMap\nmetadata: {name: x}\n")
+            (bundle / "remote/remote.tsv").write_text(
+                f"url\tfile\tused_by\n{url}\tmanifest.yaml\tinfrastructure/kubernetes/tenants/cnpg-barman-plugin\n")
+            (bundle / "charts").mkdir()
+            (bundle / "charts/charts.tsv").write_text("repo\tchart\tversion\tfile\tused_by\n")
+            (bundle / "applications.json").write_text(json.dumps(Applications.APPS))
+            work = tmp / "repo"
+            head = repo.build(bundle, work, "example.org", ["nextcloud", "jitsi"], "gallery", GIT)
+            self.assertRegex(head, r"^[0-9a-f]{40}$")
+            root = (work / "kustomization.yaml").read_text()
+            self.assertIn("  - base/infrastructure/kubernetes\n", root)
+            self.assertIn(repo.MARK_BEGIN, root)
+            self.assertIn("../base/infrastructure/kubernetes/tenants/nextcloud",
+                          (work / "nextcloud/kustomization.yaml").read_text())
+            self.assertNotIn("github.com/stephan271", root)
+            self.assertEqual(repo.remaining_remote_references(work), [])
+            self.assertIn("- manifest.yaml",
+                          (work / "base/infrastructure/kubernetes/tenants/cnpg-barman-plugin/kustomization.yaml").read_text())
+
+
+if __name__ == "__main__":
+    unittest.main()

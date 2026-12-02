@@ -12,6 +12,7 @@ Service and Community Application that commit supports, linux/amd64 only:
                            bootstrap-pins.env (all checked against the Bootstrap Pins)
   charts/                  every Helm chart, charts.tsv says where each one is used
   remote/                  files kustomizations name by URL, remote.tsv says where
+  applications.json        every Application's sources, in JSON (the node has no PyYAML)
   schemas/                 JSON schemas charts' values.schema.json reach by URL
                            (Helm fetches them to validate values); embedded into
                            the charts under their own $id when they are placed
@@ -286,6 +287,19 @@ def images_in(node: object, found: set[str]) -> None:
 def sources_of(app: dict) -> list[dict]:
     spec = app.get("spec") or {}
     return spec.get("sources") or ([spec["source"]] if spec.get("source") else [])
+
+
+def application_sources(tree: Path) -> list[dict]:
+    """Every Application in apps/ as written (no bundle choices applied): name,
+    file, sources, and whether this bundle covers it."""
+    found = []
+    for path in sorted((tree / "infrastructure/kubernetes/apps").glob("*.yaml")):
+        for doc in load_docs(path.read_text()):
+            if doc.get("kind") == "Application":
+                name = doc["metadata"]["name"]
+                found.append({"name": name, "file": f"infrastructure/kubernetes/apps/{path.name}",
+                              "covered": name not in EXCLUDED_APPLICATIONS, "sources": sources_of(doc)})
+    return found
 
 
 def applications_in(tree: Path) -> tuple[list[dict], list[dict]]:
@@ -880,6 +894,7 @@ Gallery; the office suite is Euro-Office.
 | `bootstrap/` | `bootstrap-pins.env`, `k3s`, `k3s-airgap-images-{ARCH}.tar.zst`, `k3s-install.sh`, `argocd-install.yaml` |
 | `charts/` | Every Helm chart; `charts.tsv` names the kustomization or Application that uses it |
 | `remote/` | Files kustomizations name by URL; `remote.tsv` gives the URL and the kustomization |
+| `applications.json` | Every Application of the base as written, in JSON, for the offline install |
 | `schemas/` | JSON schemas that charts' `values.schema.json` reach by URL (`schemas.tsv`). Helm fetches them to validate values, so a chart is placed with them embedded under their own `$id`; a file path cannot work, as Helm resolves relative references against `file:///` |
 | `images/` | One archive per image; `images.tsv` gives reference, archive, digest and users |
 | `extras/nextcloud-apps/` | App-store apps for Nextcloud {facts['nextcloud'] or '?'}, with signatures (`apps.tsv`) |
@@ -1017,6 +1032,10 @@ def build(args, base: Path, work: Path) -> int:
         say(f"rendered {name}: {len(found)} images")
     for pull in renderer.pulled:  # charts kustomize pulled, recorded with where they are used
         charts.get(pull["repo"], pull["chart"], pull["version"], chart_home_user(pull["untardir"], tree))
+
+    # The Applications as the base declares them, in JSON: the offline install
+    # rewrites their sources on a node that has neither PyYAML nor Helm.
+    (out / "applications.json").write_text(json.dumps(application_sources(tree), indent=1) + "\n")
 
     # 3. Files kustomizations name by URL.
     remote_rows = []
