@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-02T04:56:34Z",
+ "updated": "2026-12-02T04:58:38Z",
  "repository": "stephan271/smallworlds",
  "branch": "main",
  "head": {
@@ -36,6 +36,14 @@
      "stalwart"
     ],
     "since": "2026-12-02T04:56:25Z"
+   },
+   {
+    "number": 208,
+    "title": "Update Docker image ghcr.io/gethomepage/homepage to v2.9.0",
+    "cards": [
+     "dashboard"
+    ],
+    "since": "2026-12-02T04:56:33Z"
    }
   ],
   "stuck": null,
@@ -1062,6 +1070,21 @@
     "nextcloud",
     "smallworlds-root",
     "stalwart"
+   ]
+  },
+  {
+   "number": 208,
+   "title": "Update Docker image ghcr.io/gethomepage/homepage to v2.9.0",
+   "author": "renovate[bot]",
+   "created": "2026-12-02T04:56:33Z",
+   "draft": false,
+   "queued": true,
+   "rejected": false,
+   "labels": [
+    "ring0-queue"
+   ],
+   "cards": [
+    "dashboard"
    ]
   }
  ]
