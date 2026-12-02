@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-02T01:16:25Z",
+ "updated": "2026-12-02T02:09:21Z",
  "repository": "stephan271/smallworlds",
  "branch": "main",
  "head": {
@@ -10,13 +10,22 @@
   "date": "2026-12-02T00:13:55Z"
  },
  "now": {
-  "state": "up-to-date",
+  "state": "updating",
   "commit": "a5cee12363304afa92d221fff4cf2bc91cd15280",
   "pull": null,
-  "step": null,
+  "step": "merge",
   "step_since": null,
   "started": null,
-  "queued": [],
+  "queued": [
+   {
+    "number": 206,
+    "title": "Update Helm chart kube-prometheus-stack to v94.2.1",
+    "cards": [
+     "kube-prometheus-stack"
+    ],
+    "since": "2026-12-02T02:08:23Z"
+   }
+  ],
   "stuck": null,
   "action": "merged #205",
   "waiting": "no queued update is ready"
@@ -1016,6 +1025,21 @@
    "labels": [],
    "cards": [
     "canary-follower"
+   ]
+  },
+  {
+   "number": 206,
+   "title": "Update Helm chart kube-prometheus-stack to v94.2.1",
+   "author": "renovate[bot]",
+   "created": "2026-12-02T02:08:23Z",
+   "draft": false,
+   "queued": true,
+   "rejected": false,
+   "labels": [
+    "ring0-queue"
+   ],
+   "cards": [
+    "kube-prometheus-stack"
    ]
   }
  ]
