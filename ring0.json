@@ -1,42 +1,40 @@
 {
  "schema": 1,
- "updated": "2026-12-02T04:58:38Z",
+ "updated": "2026-12-02T05:02:43Z",
  "repository": "stephan271/smallworlds",
  "branch": "main",
  "head": {
-  "commit": "346ad959d2918f205e5fd7367f9be866f3adf6d6",
-  "state": "success",
-  "description": "Ring 0: converged, load settled after 2 min, smoke 17 hosts, e2e 56 passed, 9 skipped; data 4/4 apps intact, storage: Garage v2.5.0, rclone\u2026",
-  "date": "2026-12-02T02:29:55Z"
+  "commit": "ab95690bc65e099b728bb547f91e9308de22564e",
+  "state": null,
+  "description": null,
+  "date": null
  },
  "now": {
   "state": "updating",
-  "commit": "346ad959d2918f205e5fd7367f9be866f3adf6d6",
-  "pull": null,
-  "step": "merge",
+  "commit": "ab95690bc65e099b728bb547f91e9308de22564e",
+  "pull": {
+   "number": 207,
+   "title": "Update Docker image docker.io/alpine/k8s to v1.37.3 (#207)",
+   "cards": [
+    "bulwark",
+    "canary-follower",
+    "euro-office",
+    "forgejo",
+    "headscale",
+    "immich",
+    "jitsi",
+    "join",
+    "keycloak",
+    "member-network",
+    "nextcloud",
+    "smallworlds-root",
+    "stalwart"
+   ]
+  },
+  "step": "waiting",
   "step_since": null,
   "started": null,
   "queued": [
-   {
-    "number": 207,
-    "title": "Update Docker image docker.io/alpine/k8s to v1.37.3",
-    "cards": [
-     "bulwark",
-     "canary-follower",
-     "euro-office",
-     "forgejo",
-     "headscale",
-     "immich",
-     "jitsi",
-     "join",
-     "keycloak",
-     "member-network",
-     "nextcloud",
-     "smallworlds-root",
-     "stalwart"
-    ],
-    "since": "2026-12-02T04:56:25Z"
-   },
    {
     "number": 208,
     "title": "Update Docker image ghcr.io/gethomepage/homepage to v2.9.0",
@@ -47,8 +45,8 @@
    }
   ],
   "stuck": null,
-  "action": "merged #206",
-  "waiting": "no queued update is ready"
+  "action": "merged #207",
+  "waiting": null
  },
  "applications": [
   {
@@ -629,6 +627,29 @@
  ],
  "commits": [
   {
+   "commit": "ab95690bc65e099b728bb547f91e9308de22564e",
+   "title": "Update Docker image docker.io/alpine/k8s to v1.37.3 (#207)",
+   "author": "renovate[bot]",
+   "date": "2026-12-02T05:01:57Z",
+   "pull": 207,
+   "cards": [
+    "bulwark",
+    "canary-follower",
+    "euro-office",
+    "forgejo",
+    "headscale",
+    "immich",
+    "jitsi",
+    "join",
+    "keycloak",
+    "member-network",
+    "nextcloud",
+    "smallworlds-root",
+    "stalwart"
+   ],
+   "verdict": null
+  },
+  {
    "commit": "346ad959d2918f205e5fd7367f9be866f3adf6d6",
    "title": "Update Helm chart kube-prometheus-stack to v94.2.1 (#206)",
    "author": "renovate[bot]",
@@ -991,18 +1012,6 @@
     "description": "Ring 0: converged, load settled after 2 min, smoke 17 hosts, e2e 56 passed, 9 skipped; data 4/4 apps intact, storage: Garage v2.5.0, rclone\u2026",
     "date": "2026-11-24T12:55:12Z"
    }
-  },
-  {
-   "commit": "1962046aa7bbf8bc79330b1b8326631cfe582282",
-   "title": "Let members' devices reach the Member Gateway directly on UDP 41642",
-   "author": "stephan271",
-   "date": "2026-11-24T08:59:47Z",
-   "pull": null,
-   "cards": [
-    "member-network",
-    "repository"
-   ],
-   "verdict": null
   }
  ],
  "pulls": [
@@ -1043,33 +1052,6 @@
    "labels": [],
    "cards": [
     "canary-follower"
-   ]
-  },
-  {
-   "number": 207,
-   "title": "Update Docker image docker.io/alpine/k8s to v1.37.3",
-   "author": "renovate[bot]",
-   "created": "2026-12-02T04:56:25Z",
-   "draft": false,
-   "queued": true,
-   "rejected": false,
-   "labels": [
-    "ring0-queue"
-   ],
-   "cards": [
-    "bulwark",
-    "canary-follower",
-    "euro-office",
-    "forgejo",
-    "headscale",
-    "immich",
-    "jitsi",
-    "join",
-    "keycloak",
-    "member-network",
-    "nextcloud",
-    "smallworlds-root",
-    "stalwart"
    ]
   },
   {
