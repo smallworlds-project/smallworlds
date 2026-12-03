@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-03T00:39:30Z",
+ "updated": "2026-12-03T01:18:00Z",
  "repository": "stephan271/smallworlds",
  "branch": "main",
  "head": {
@@ -33,6 +33,22 @@
      "garage-backup"
     ],
     "since": "2026-12-02T17:33:26Z"
+   },
+   {
+    "number": 213,
+    "title": "Update Docker image ghcr.io/bulwarkmail/webmail to v1.22.2",
+    "cards": [
+     "bulwark"
+    ],
+    "since": "2026-12-03T01:17:30Z"
+   },
+   {
+    "number": 214,
+    "title": "Update Docker image stalwartlabs/stalwart-migrate to v1.0.9",
+    "cards": [
+     "stalwart"
+    ],
+    "since": "2026-12-03T01:17:42Z"
    }
   ],
   "stuck": null,
@@ -1094,6 +1110,36 @@
    "cards": [
     "garage",
     "garage-backup"
+   ]
+  },
+  {
+   "number": 213,
+   "title": "Update Docker image ghcr.io/bulwarkmail/webmail to v1.22.2",
+   "author": "renovate[bot]",
+   "created": "2026-12-03T01:17:30Z",
+   "draft": false,
+   "queued": true,
+   "rejected": false,
+   "labels": [
+    "ring0-queue"
+   ],
+   "cards": [
+    "bulwark"
+   ]
+  },
+  {
+   "number": 214,
+   "title": "Update Docker image stalwartlabs/stalwart-migrate to v1.0.9",
+   "author": "renovate[bot]",
+   "created": "2026-12-03T01:17:42Z",
+   "draft": false,
+   "queued": true,
+   "rejected": false,
+   "labels": [
+    "ring0-queue"
+   ],
+   "cards": [
+    "stalwart"
    ]
   }
  ]
