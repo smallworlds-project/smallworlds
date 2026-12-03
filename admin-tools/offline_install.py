@@ -14,6 +14,10 @@ passwords) or checked and skipped (the bundle's checksums, images).
               root-only) and issuing CA (2 years) under /var/lib/smallworlds-offline/ca
   repository  the Offline Repository (generate_offline_repository.py), published
               as the bare repository the in-cluster git server serves
+  extras      what applications would download while running, from the bundle's
+              extras/ to /var/lib/smallworlds-offline/extras: Nextcloud's apps,
+              unpacked, and Gallery's models (the Offline Repository points
+              Nextcloud's init container and Gallery's model cache there)
   secrets     the Cluster Secrets smallworlds-init.sh writes online, generated
               once and kept in /var/lib/smallworlds-offline/secrets.env
   bootstrap   infrastructure/local/bootstrap-local-node.sh from this checkout, in
@@ -260,6 +264,53 @@ def repository(args) -> str:
     return head
 
 
+def place_extras(bundle: Path, extras: Path) -> None:
+    """The bundle's extras/ as Pods read them: each Nextcloud app unpacked into
+    nextcloud-apps/<app>/, the models as ml-cache/. Replaced as a whole when the
+    bundle changed, skipped when it did not. Both directories always exist,
+    because the Pods mount them as hostPath type Directory."""
+    digest = hashlib.sha256((bundle / "SHA256SUMS").read_bytes()).hexdigest()
+    marker = extras / ".from-bundle"
+    if marker.exists() and marker.read_text().strip() == digest:
+        say("extras in place from this bundle; skipped")
+        return
+    staging = extras.with_name(extras.name + ".new")
+    if staging.exists():
+        shutil.rmtree(staging)
+    (staging / "nextcloud-apps").mkdir(parents=True)
+    source = bundle / "extras"
+    apps = source / "nextcloud-apps" / "apps.tsv"
+    names = []
+    if apps.exists():
+        lines = apps.read_text().splitlines()
+        header = lines[0].split("\t")
+        for line in lines[1:]:
+            row = dict(zip(header, line.split("\t")))
+            run(["tar", "-xzf", str(source / "nextcloud-apps" / row["file"]), "--no-same-owner",
+                 "-C", str(staging / "nextcloud-apps")])
+            if not (staging / "nextcloud-apps" / row["app"] / "appinfo" / "info.xml").exists():
+                raise InstallError(f"{row['file']} does not unpack into {row['app']}/")
+            names.append(f"{row['app']} {row['version']}")
+    if (source / "ml-cache").is_dir():
+        run(["cp", "-a", str(source / "ml-cache"), str(staging / "ml-cache")])
+    else:
+        (staging / "ml-cache").mkdir()
+        print("!!! the bundle has no Gallery models (made with --skip-models): photo search and faces will not work",
+              file=sys.stderr)
+    # Readable by every Pod; writable by root only (Gallery's ML service runs as
+    # root and writes optimized models next to the ones it loads).
+    run(["chmod", "-R", "a+rX,go-w", str(staging)])
+    if shutil.which("selinuxenabled") and run(["selinuxenabled"], check=False).returncode == 0:
+        run(["chcon", "-R", "-t", "container_file_t", str(staging)])
+    (staging / ".from-bundle").write_text(digest + "\n")
+    old = extras.with_name(extras.name + ".old")
+    if extras.exists():
+        extras.rename(old)
+    staging.rename(extras)
+    shutil.rmtree(old, ignore_errors=True)
+    say(f"extras in place: Nextcloud apps {', '.join(names) or 'none'}; Gallery's models")
+
+
 def bootstrap_config(args, head: str, secrets_file: Path, run_id: str) -> str:
     values = {"DOMAIN": args.domain, "ENV_EXT": "", "ROOT_APP_GIT_URL": GIT_URL, "ROOT_APP_GIT_REVISION": head,
               "DATA_DIR": args.data_dir, "BACKUP_DIR": args.backup_dir, "OBJECT_STORAGE": "garage",
@@ -378,6 +429,7 @@ def main(argv: list[str] | None = None) -> int:
     shutil.copyfile(STATE / "ca" / "root.crt", STATE / "smallworlds-ca.crt")
     os.chmod(STATE / "smallworlds-ca.crt", 0o644)
     head = repository(args)
+    place_extras(args.bundle, STATE / "extras")
     bootstrap(args, head)
     waiting = verify(args.verify_timeout)
     handover(args, node_address(args.node_ip))

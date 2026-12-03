@@ -217,6 +217,52 @@ class ClusterTrust(unittest.TestCase):
         self.assertIn("test -s /etc/smallworlds/trust/cluster-ca.crt; then", job)
 
 
+class Extras(unittest.TestCase):
+    def bundle(self, tmp: Path, app_dir: str = "user_oidc") -> Path:
+        bundle = tmp / "bundle"
+        source = tmp / "app" / app_dir / "appinfo"
+        source.mkdir(parents=True)
+        (source / "info.xml").write_text("<info/>")
+        apps = bundle / "extras/nextcloud-apps"
+        apps.mkdir(parents=True)
+        subprocess.run(["tar", "-czf", str(apps / "user_oidc-8.13.0.tar.gz"), "-C", str(tmp / "app"), app_dir],
+                       check=True)
+        (apps / "apps.tsv").write_text("app\tversion\tnextcloud\tfile\tsignature\n"
+                                       "user_oidc\t8.13.0\t35.0.3\tuser_oidc-8.13.0.tar.gz\tx.sig\n")
+        (bundle / "extras/ml-cache/clip/ViT-B-32__openai").mkdir(parents=True)
+        (bundle / "extras/ml-cache/clip/ViT-B-32__openai/model.onnx").write_text("weights")
+        (bundle / "extras/ml-cache").chmod(0o777)  # as the bundle's model container left it
+        (bundle / "SHA256SUMS").write_text("one\n")
+        return bundle
+
+    def test_unpacked_once_and_replaced_by_a_new_bundle(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            tmp = Path(tmp)
+            bundle, extras = self.bundle(tmp), tmp / "state/extras"
+            extras.parent.mkdir()
+            install.place_extras(bundle, extras)
+            self.assertTrue((extras / "nextcloud-apps/user_oidc/appinfo/info.xml").exists())
+            self.assertEqual((extras / "ml-cache/clip/ViT-B-32__openai/model.onnx").read_text(), "weights")
+            for path in (extras / "nextcloud-apps", extras / "ml-cache", extras / "ml-cache/clip/ViT-B-32__openai/model.onnx"):
+                self.assertTrue(path.stat().st_mode & 0o004, f"{path} must be readable by the Pods")
+                self.assertFalse(path.stat().st_mode & 0o022, f"{path} must be writable by root only")
+            (extras / "nextcloud-apps/user_oidc/kept").write_text("")
+            install.place_extras(bundle, extras)  # same bundle: skipped
+            self.assertTrue((extras / "nextcloud-apps/user_oidc/kept").exists())
+            (bundle / "SHA256SUMS").write_text("two\n")
+            install.place_extras(bundle, extras)  # new bundle: replaced whole
+            self.assertFalse((extras / "nextcloud-apps/user_oidc/kept").exists())
+            self.assertEqual(sorted(p.name for p in extras.parent.iterdir()), ["extras"])
+
+    def test_an_app_must_unpack_under_its_own_name(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            tmp = Path(tmp)
+            bundle = self.bundle(tmp, app_dir="something_else")
+            (tmp / "state").mkdir()
+            with self.assertRaises(install.InstallError):
+                install.place_extras(bundle, tmp / "state/extras")
+
+
 class Handover(unittest.TestCase):
     def test_hosts_line(self):
         names = install.hostnames("example.org", ["nextcloud", "immich", "euro-office", "jitsi"])

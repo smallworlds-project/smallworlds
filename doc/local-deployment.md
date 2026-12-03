@@ -441,6 +441,13 @@ No git hosting, chart repository or registry is needed offline:
 - **Models**: Gallery's ML image fetched them itself while the bundle was made
   (Hugging Face, and RapidOCR's addresses for text recognition); with them in
   its `/cache`, it starts with no network.
+- **What applications download while running** (`extras/`): the offline
+  install unpacks Nextcloud's apps and copies Gallery's models to
+  `/var/lib/smallworlds-offline/extras` before K3s starts. The Offline
+  Repository gives Nextcloud an init container that copies each missing app
+  into `custom_apps` (its OIDC job's `app:install` then says "already
+  installed" and `app:enable` takes over), and turns Gallery's model cache,
+  an `emptyDir` online, into the directory with the models.
 
 Pitfalls found on the way: K3s refuses to start without a default route, even
 with nothing to route to; and a stale registry login in `~/.docker/config.json`

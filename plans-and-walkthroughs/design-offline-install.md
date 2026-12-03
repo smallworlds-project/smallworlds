@@ -247,8 +247,8 @@ Bulwark are not in Ring 1's selection and remain unproven.
 
 The drill also showed that Nextcloud cannot install `user_oidc` and the office
 connector offline (`occ app:install` asks the app store), and that nothing
-yet puts the bundle's `extras/` (those apps, Gallery's models) into the
-cluster. Sign-in to Nextcloud needs both.
+yet put the bundle's `extras/` (those apps, Gallery's models) into the
+cluster. Sign-in to Nextcloud needs both; §3.9 does it.
 
 ### 3.7 What else changes offline
 
@@ -275,6 +275,44 @@ answers for a restored user. The handover (`sw_result`) gives:
 - where the root key lives (on the node, root-only) and that the root is
   limited to the community's domain;
 - the Keycloak admin.
+
+### 3.9 What applications download while running
+
+**Built** (2026-12-03). Two applications fetch software at run time: Nextcloud
+its app-store apps (`user_oidc`, the office connector) and Gallery its
+machine-learning models. The bundle carries both in `extras/`.
+
+- **The installer** unpacks each app listed in `extras/nextcloud-apps/apps.tsv`
+  into `/var/lib/smallworlds-offline/extras/nextcloud-apps/<app>/` and copies
+  `extras/ml-cache` beside it, before the bootstrap, because the Pods mount
+  both as host directories that must exist. Replaced whole when the bundle
+  changed, skipped when it did not; readable by all, writable by root only.
+- **The generator** adds a block to the base's `tenants/nextcloud` and
+  `tenants/immich` kustomizations (the latter so Gallery and Immich both get
+  it): Nextcloud gains an init container, in the bundle's Nextcloud image, that
+  copies each app missing from `custom_apps` and gives it to `www-data`, so a
+  restored `custom_apps` keeps its own; Gallery's model cache, an `emptyDir`
+  online, becomes the models' directory. The ML service writes optimized
+  models next to the ones it loads, so it stays writable.
+- **The base**: Nextcloud's OIDC job enables `user_oidc` after installing it.
+  With the app already present, `app:install` says "already installed" (exit
+  1, which the job ignores) and does not enable it; online the second
+  `app:enable` says "already enabled" and exits 0.
+
+The VM drill, from a Nextcloud with neither app, no imported root and no
+provider: the init container added both apps, the job (this branch's) imported
+the root, enabled both apps and set the provider, and Nextcloud's login
+answered with a redirect to Keycloak's authorize endpoint, which it can only
+build after fetching discovery over the Cluster CA. Gallery's ML service
+answered a CLIP and a face request from the bundled models. Nextcloud's
+integrity check passes for both apps.
+
+An app updated by a new bundle is not copied over the one in `custom_apps`;
+`--update` must replace it and run `occ upgrade` (§5).
+
+Found on the way: the OIDC job runs without `set -e`, so a failing
+`user_oidc:provider` leaves it Succeeded with no provider configured. The
+bundle's job, which lacks the `app:enable`, did exactly that.
 
 ## 4. Members' devices
 
@@ -303,9 +341,9 @@ the Applications, because a comparison error stays cached for the old commit.
 
 | Status | What |
 |---|---|
-| **Proven** (2026-12-02) | K3s and pods run from sparse amd64 archives imported with `ctr`; Argo CD reads `git://` from an in-cluster `git daemon` (SHA and `HEAD`); every Application renders from the bundle without network; Gallery's models load without network; every Pod trusts the Cluster CA through one admission policy (Nextcloud through its own import); **the whole install on a VM with no route out** (Ring 1's selection: 21 Applications Synced and Healthy, CNPG, Garage, Keycloak and Headscale included; from a LAN device that trusts only the Cluster CA, every application answers with a verified certificate and Keycloak's OIDC discovery works) |
+| **Proven** (2026-12-02) | K3s and pods run from sparse amd64 archives imported with `ctr`; Argo CD reads `git://` from an in-cluster `git daemon` (SHA and `HEAD`); every Application renders from the bundle without network; Gallery's models load without network; every Pod trusts the Cluster CA through one admission policy (Nextcloud through its own import); Nextcloud's apps and Gallery's models come from the bundle (Nextcloud's sign-in redirects to Keycloak, Gallery's ML answers); **the whole install on a VM with no route out** (Ring 1's selection: 21 Applications Synced and Healthy, CNPG, Garage, Keycloak and Headscale included; from a LAN device that trusts only the Cluster CA, every application answers with a verified certificate and Keycloak's OIDC discovery works) |
 | **Assumed** | a missing-ConfigMap volume holds a pod until it appears |
-| **Unknown, drill decides** | Stalwart (Rust) and Bulwark trusting the root; Android apps; a logical restore of Gallery's VectorChord indexes and Keycloak; delivering `extras/` (Nextcloud apps, Gallery's models) |
+| **Unknown, drill decides** | Stalwart (Rust) and Bulwark trusting the root; Android apps; a logical restore of Gallery's VectorChord indexes and Keycloak |
 
 **The drill** is a disposable VM without a route out: bundle and export of a
 seeded community, the offline install, then sign-in, files and photos checked

@@ -73,6 +73,52 @@ class OfflineEdits(unittest.TestCase):
                 repo.apply_offline_edits(base)
 
 
+class Extras(unittest.TestCase):
+    IMAGES = ("reference\tarchive\tdigest\tused_by\n"
+              "docker.io/library/nextcloud:35.0.3-apache\tnc.tar\tsha256:aa\tnextcloud\n"
+              "docker.io/library/redis:8\tredis.tar\tsha256:bb\tnextcloud\n")
+
+    def bundle_and_base(self, tmp: Path, images: str) -> tuple[Path, Path]:
+        bundle, base = tmp / "bundle", tmp / "base"
+        (bundle / "images").mkdir(parents=True)
+        (bundle / "images/images.tsv").write_text(images)
+        for tenant in ("nextcloud", "immich"):
+            relative = f"infrastructure/kubernetes/tenants/{tenant}/kustomization.yaml"
+            (base / relative).parent.mkdir(parents=True)
+            (base / relative).write_text((HERE.parent / relative).read_text())
+        return bundle, base
+
+    def test_nextcloud_apps_and_gallery_models_come_from_the_node(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            bundle, base = self.bundle_and_base(Path(tmp), self.IMAGES)
+            for _ in range(2):  # a second build replaces the block
+                repo.apply_extras_patches(base, bundle)
+            tenants = base / "infrastructure/kubernetes/tenants"
+            nextcloud = (tenants / "nextcloud/kustomization.yaml").read_text()
+            self.assertEqual(nextcloud.count(repo.MARK_BEGIN), 1)
+            self.assertIn("image: docker.io/library/nextcloud:35.0.3-apache\n", nextcloud)
+            self.assertIn(f"path: {repo.EXTRAS_DIR}/nextcloud-apps\n", nextcloud)
+            self.assertIn('[ -d "/var/www/html/custom_apps/$name" ] && continue', nextcloud)
+            immich = (tenants / "immich/kustomization.yaml").read_text()
+            self.assertEqual(immich.count(repo.MARK_BEGIN), 1)
+            self.assertIn("emptyDir: null\n", immich)
+            self.assertIn(f"path: {repo.EXTRAS_DIR}/ml-cache\n", immich)
+
+    def test_the_nextcloud_image_must_be_unambiguous(self):
+        for images in (self.IMAGES.replace("library/nextcloud", "library/other"),
+                       self.IMAGES + "docker.io/library/nextcloud:36.0.0-apache\tn2.tar\tsha256:cc\tnextcloud\n"):
+            with tempfile.TemporaryDirectory() as tmp:
+                bundle, base = self.bundle_and_base(Path(tmp), images)
+                with self.assertRaises(repo.OfflineError):
+                    repo.apply_extras_patches(base, bundle)
+
+    def test_the_installer_fills_the_directory_the_patches_name(self):
+        source = (HERE / "offline_install.py").read_text()
+        self.assertIn('place_extras(args.bundle, STATE / "extras")', source)
+        self.assertIn('STATE = Path("/var/lib/smallworlds-offline")', source)
+        self.assertEqual(repo.EXTRAS_DIR, "/var/lib/smallworlds-offline/extras")
+
+
 class Applications(unittest.TestCase):
     APPS = [
         {"name": "nextcloud", "covered": True,
@@ -168,6 +214,8 @@ class EndToEnd(unittest.TestCase):
                 "repo\tchart\tversion\tfile\tused_by\n"
                 "https://example.invalid\tvelero\t1.0.0\tvelero-1.0.0.tgz\tinfrastructure/kubernetes/tenants/velero\n")
             (bundle / "applications.json").write_text(json.dumps(Applications.APPS))
+            (bundle / "images").mkdir()
+            (bundle / "images/images.tsv").write_text(Extras.IMAGES)
             work = tmp / "repo"
             head = repo.build(bundle, work, "example.org", ["nextcloud", "jitsi"], "gallery", GIT)
             self.assertRegex(head, r"^[0-9a-f]{40}$")
@@ -187,6 +235,8 @@ class EndToEnd(unittest.TestCase):
             ignored = subprocess.run(["git", "-C", str(work), "status", "--porcelain", "--ignored"],
                                      capture_output=True, text=True, check=True).stdout
             self.assertEqual(ignored, "", "files in the tree that the commit leaves out")
+            self.assertIn(repo.MARK_BEGIN,
+                          (work / "base/infrastructure/kubernetes/tenants/nextcloud/kustomization.yaml").read_text())
             self.assertIn("- manifest.yaml",
                           (work / "base/infrastructure/kubernetes/tenants/cnpg-barman-plugin/kustomization.yaml").read_text())
 

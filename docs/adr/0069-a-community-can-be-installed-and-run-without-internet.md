@@ -52,7 +52,10 @@ up again without one. Today an install needs the internet at every step:
   online install verifies, and the offline install checks them again.
 - One archive per container image (below).
 - Nextcloud's app-store apps for the bundled Nextcloud version, and the
-  machine-learning models.
+  machine-learning models. Offline they are put on the node and reach the
+  Pods from there: Nextcloud's apps through an init container that copies
+  each missing one into its apps directory, the models as Gallery's model
+  cache.
 
 It holds **all** applications rather than those one GitOps Overlay selects, so
 which applications a community runs, and under which domain, is decided at
