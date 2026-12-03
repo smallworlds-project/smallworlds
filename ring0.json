@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-03T05:03:17Z",
+ "updated": "2026-12-03T05:23:33Z",
  "repository": "stephan271/smallworlds",
  "branch": "main",
  "head": {
@@ -342,7 +342,7 @@
   {
    "name": "smallworlds-root",
    "group": "machinery",
-   "health": "Healthy",
+   "health": "Degraded",
    "sync": "Synced",
    "source": "overlay",
    "chart": null,
@@ -527,7 +527,7 @@
   {
    "name": "member-network",
    "group": "platform",
-   "health": "Healthy",
+   "health": "Degraded",
    "sync": "Synced",
    "source": "overlay",
    "chart": null,
@@ -548,7 +548,7 @@
   {
    "name": "nextcloud",
    "group": "apps",
-   "health": "Healthy",
+   "health": "Degraded",
    "sync": "Synced",
    "source": "overlay",
    "chart": null,
