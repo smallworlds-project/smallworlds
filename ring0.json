@@ -1,27 +1,21 @@
 {
  "schema": 1,
- "updated": "2026-12-03T11:49:09Z",
+ "updated": "2026-12-03T11:55:16Z",
  "repository": "stephan271/smallworlds",
  "branch": "main",
  "head": {
   "commit": "fc2e62f0a425e1b1c7cf4b44ac926a934ab1d8a0",
-  "state": "pending",
-  "description": "Ring 0 is syncing and verifying this commit",
-  "date": "2026-12-03T11:38:52Z"
+  "state": "success",
+  "description": "Ring 0: backup 1 databases, converged, load settled after 2 min, smoke 17 hosts, e2e 56 passed, 9 skipped; data 4/4 apps intact, storage: G\u2026",
+  "date": "2026-12-03T11:53:54Z"
  },
  "now": {
   "state": "updating",
   "commit": "fc2e62f0a425e1b1c7cf4b44ac926a934ab1d8a0",
-  "pull": {
-   "number": 215,
-   "title": "Update Docker image stalwartlabs/stalwart to v1.2.2 (#215)",
-   "cards": [
-    "stalwart"
-   ]
-  },
-  "step": "quiet",
-  "step_since": "2026-12-03T11:48:54Z",
-  "started": "2026-12-03T11:38:51Z",
+  "pull": null,
+  "step": "merge",
+  "step_since": null,
+  "started": null,
   "queued": [
    {
     "number": 211,
@@ -43,7 +37,7 @@
   ],
   "stuck": null,
   "action": "merged #215",
-  "waiting": null
+  "waiting": "no queued update is ready"
  },
  "applications": [
   {
@@ -633,9 +627,9 @@
     "stalwart"
    ],
    "verdict": {
-    "state": "pending",
-    "description": "Ring 0 is syncing and verifying this commit",
-    "date": "2026-12-03T11:38:52Z"
+    "state": "success",
+    "description": "Ring 0: backup 1 databases, converged, load settled after 2 min, smoke 17 hosts, e2e 56 passed, 9 skipped; data 4/4 apps intact, storage: G\u2026",
+    "date": "2026-12-03T11:53:54Z"
    }
   },
   {
