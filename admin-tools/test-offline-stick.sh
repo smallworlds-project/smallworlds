@@ -68,6 +68,32 @@ check "--domain without --apps is refused" \
 check "the root filesystem is not a stick" \
     "! SW_STICK_ANY_DIR= '$tools/make-offline-stick.sh' / --bundle '$bundle' >/dev/null 2>&1"
 
+# A stick that gave back a wrong byte: same size and time, so rsync skips it;
+# only reading it back finds it.
+( cd "$bundle" && sha256sum images/b.tar > SHA256SUMS )
+"$tools/make-offline-stick.sh" "$stick" --bundle "$bundle" >/dev/null 2>&1
+printf 'otheR\n' > "$work/flipped" && touch -r "$stick/smallworlds-offline/images/b.tar" "$work/flipped"
+cp -p "$work/flipped" "$stick/smallworlds-offline/images/b.tar"
+out="$("$tools/make-offline-stick.sh" "$stick" --bundle "$bundle" 2>&1)"
+check "a file that reads back different is written again" \
+    "grep -q 'writing it again: images/b.tar' <<<\"\$out\" && cmp -s '$bundle/images/b.tar' '$stick/smallworlds-offline/images/b.tar'"
+check "and then the stick passes" "grep -q 'every file reads back as written' <<<\"\$out\""
+mkdir -p "$work/shim"
+cat > "$work/shim/cat" <<'EOF2'
+#!/bin/sh
+case "$1" in *images/b.tar) printf garbled ;; *) exec /usr/bin/cat "$@" ;; esac
+EOF2
+cat > "$work/shim/dd" <<'EOF2'
+#!/bin/sh
+case "$*" in *images/b.tar*) printf garbled ;; *) exec /usr/bin/dd "$@" ;; esac
+EOF2
+chmod +x "$work/shim/cat" "$work/shim/dd"
+check "a stick that keeps giving back different content is refused" \
+    "! PATH='$work/shim':\$PATH '$tools/make-offline-stick.sh' '$stick' --bundle '$bundle' >/dev/null 2>&1"
+check "--no-verify does not read it back" \
+    "PATH='$work/shim':\$PATH '$tools/make-offline-stick.sh' '$stick' --bundle '$bundle' --no-verify >/dev/null 2>&1"
+echo sums > "$bundle/SHA256SUMS"
+
 fresh="$work/fresh" && mkdir -p "$fresh"
 SW_BUNDLE_DIR="$work/made" "$tools/make-offline-stick.sh" "$fresh" --ref v9.9.9 >/dev/null 2>&1
 check "without --bundle it makes one for --ref first" \

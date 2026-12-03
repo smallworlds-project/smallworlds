@@ -17,6 +17,10 @@
 #
 # The stick needs a filesystem for files over 2 GB: exFAT (any machine reads it),
 # ext4, btrfs or xfs. FAT32 works while every file stays under 4 GiB (checked).
+# Before it says "ready" it reads every file back from the stick, past the
+# page cache, and rewrites once what comes back different: cheap sticks and
+# card readers have returned a wrong byte that the write never noticed.
+# --no-verify skips that (it reads the whole stick again, slow on USB 2).
 # Running it again updates the stick: only changed files are copied.
 # Tests: admin-tools/test-offline-stick.sh.
 set -euo pipefail
@@ -25,14 +29,15 @@ here="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 say() { printf '>>> %s\n' "$*"; }
 die() { printf '!!! %s\n' "$*" >&2; exit 1; }
 
-stick="" bundle="" ref="HEAD" domain="" apps=""
+stick="" bundle="" ref="HEAD" domain="" apps="" verify=1
 while [ $# -gt 0 ]; do
     case "$1" in
         --bundle) bundle="$2"; shift 2 ;;
         --ref) ref="$2"; shift 2 ;;
         --domain) domain="$2"; shift 2 ;;
         --apps) apps="$2"; shift 2 ;;
-        -h|--help) sed -n '2,22p' "$0"; exit 0 ;;
+        --no-verify) verify=""; shift ;;
+        -h|--help) sed -n '2,27p' "$0"; exit 0 ;;
         -*) die "unknown option $1" ;;
         *) [ -z "$stick" ] || die "one stick at a time"; stick="$1"; shift ;;
     esac
@@ -99,5 +104,34 @@ fi
 
 say "writing everything out to the stick (sync)"
 sync -f "$stick/smallworlds-offline/SHA256SUMS"
+
+# What the stick gives back, not what the page cache remembers: O_DIRECT where
+# the filesystem has it (vfat, exFAT, ext4 do; tmpfs in the tests does not).
+readback() {
+    if [ -n "$direct" ]; then dd if="$1" iflag=direct bs=4M status=none; else cat "$1"; fi
+}
+mismatches() {  # files on the stick whose content differs from SHA256SUMS
+    while read -r sum file; do
+        [ "$(readback "$stick/smallworlds-offline/$file" | sha256sum | cut -d' ' -f1)" = "$sum" ] || echo "$file"
+    done < "$bundle/SHA256SUMS"
+}
+if [ -n "$verify" ]; then
+    direct=""
+    dd if="$stick/smallworlds-offline/SHA256SUMS" iflag=direct bs=4M status=none >/dev/null 2>&1 && direct=1
+    say "reading every file back from the stick (--no-verify skips this)"
+    bad="$(mismatches)"
+    if [ -n "$bad" ]; then
+        printf '%s\n' "$bad" | while read -r file; do
+            say "came back different, writing it again: $file"
+            cp "$bundle/$file" "$stick/smallworlds-offline/$file"
+        done
+        sync -f "$stick/smallworlds-offline/SHA256SUMS"
+        bad="$(mismatches)"
+        [ -z "$bad" ] || die "the stick still gives back different content for:
+$bad
+    It does not keep what is written to it, or its reader garbles reads: use another stick"
+    fi
+    say "every file reads back as written"
+fi
 say "the stick is ready. On the Linux machine: sudo bash <stick>/install-smallworlds"
 say "(the installer checks every file against SHA256SUMS before it uses one)"

@@ -379,6 +379,16 @@ FAT/exFAT refuse `:`) and must be LUKS-encrypted unless the Operator says
 `--allow-unencrypted`. The software stick takes exFAT: no file has such a
 name, and the largest (Euro-Office) is 2.5 GB.
 
+A real stick (a 16 GB "Flash Reader", FAT32, about 15 MB/s read) failed the
+installer's checksum check: one byte in Grafana's 490 MB archive came back
+wrong, on the laptop and again on the machine that wrote it. Three direct
+reads of that block were right, so the cell was weak, not the copy.
+Rewriting the file cured it. `make-offline-stick.sh` therefore reads
+everything back with `O_DIRECT` before it calls the stick ready, rewrites
+mismatches once, and refuses a stick that still returns different content.
+The installer's own `SHA256SUMS` check stays: a stick can weaken after it was
+written.
+
 Size without user data: the bundle is 11 GB (images 9.2 GB, extras 0.8 GB,
 bootstrap 0.26 GB, the rest small), so a 16 GB stick, or 32 GB to keep the
 next bundle beside it. The machine needs Python 3.11, git, curl, openssl and

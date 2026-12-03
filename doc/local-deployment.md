@@ -554,7 +554,11 @@ community from a stick by one command:
 On the machine: `sudo bash <stick>/install-smallworlds`, then
 `sudo bash <data stick>/restore-smallworlds`. The software stick holds the
 bundle (about 11 GB: a 16 GB stick, 32 GB to leave room for the next one) on
-exFAT, ext4, btrfs or xfs. Its launcher clones the installer from the bundle's
+exFAT, ext4, btrfs or xfs. Before it says "ready", the script reads every file
+back from the stick, past the page cache, rewrites once what comes back
+different, and refuses a stick that still does: a 16 GB card reader once
+returned one wrong byte in a 490 MB image, on two machines, while the copy had
+reported nothing. Its launcher clones the installer from the bundle's
 own git bundle into `/var/lib/smallworlds-offline/tool`, so stick and tool
 always match. Without `--backup-dir` it passes `--backup-on-same-disk`, which
 lets the bootstrap put the Recovery Points on the data's disk
