@@ -1,19 +1,25 @@
 {
  "schema": 1,
- "updated": "2026-12-03T19:34:05Z",
+ "updated": "2026-12-03T19:36:09Z",
  "repository": "stephan271/smallworlds",
  "branch": "main",
  "head": {
-  "commit": "fc2e62f0a425e1b1c7cf4b44ac926a934ab1d8a0",
-  "state": "success",
-  "description": "Ring 0: backup 1 databases, converged, load settled after 2 min, smoke 17 hosts, e2e 56 passed, 9 skipped; data 4/4 apps intact, storage: G\u2026",
-  "date": "2026-12-03T11:53:54Z"
+  "commit": "32fe127de4d3bdff0a65b4b3167a55fba3356a47",
+  "state": null,
+  "description": null,
+  "date": null
  },
  "now": {
   "state": "updating",
-  "commit": "fc2e62f0a425e1b1c7cf4b44ac926a934ab1d8a0",
-  "pull": null,
-  "step": "merge",
+  "commit": "32fe127de4d3bdff0a65b4b3167a55fba3356a47",
+  "pull": {
+   "number": 216,
+   "title": "Update Helm chart kube-prometheus-stack to v94.3.0 (#216)",
+   "cards": [
+    "kube-prometheus-stack"
+   ]
+  },
+  "step": "waiting",
   "step_since": null,
   "started": null,
   "queued": [
@@ -33,19 +39,11 @@
      "garage-backup"
     ],
     "since": "2026-12-02T17:33:26Z"
-   },
-   {
-    "number": 216,
-    "title": "Update Helm chart kube-prometheus-stack to v94.3.0",
-    "cards": [
-     "kube-prometheus-stack"
-    ],
-    "since": "2026-12-03T19:33:30Z"
    }
   ],
   "stuck": null,
-  "action": "merged #215",
-  "waiting": "no queued update is ready"
+  "action": "merged #216",
+  "waiting": null
  },
  "applications": [
   {
@@ -626,6 +624,17 @@
  ],
  "commits": [
   {
+   "commit": "32fe127de4d3bdff0a65b4b3167a55fba3356a47",
+   "title": "Update Helm chart kube-prometheus-stack to v94.3.0 (#216)",
+   "author": "renovate[bot]",
+   "date": "2026-12-03T19:36:00Z",
+   "pull": 216,
+   "cards": [
+    "kube-prometheus-stack"
+   ],
+   "verdict": null
+  },
+  {
    "commit": "fc2e62f0a425e1b1c7cf4b44ac926a934ab1d8a0",
    "title": "Update Docker image stalwartlabs/stalwart to v1.2.2 (#215)",
    "author": "renovate[bot]",
@@ -1003,21 +1012,6 @@
     "description": "Ring 0: converged, load settled after 2 min, smoke 17 hosts, e2e 56 passed, 9 skipped; data 4/4 apps intact, storage: Garage v2.5.0, rclone\u2026",
     "date": "2026-11-27T03:11:34Z"
    }
-  },
-  {
-   "commit": "749ba7b3394b4f6efe53c2017973ef6cadc999ce",
-   "title": "Update Docker image velero/velero-plugin-for-aws to v1.15.0 (#185)",
-   "author": "renovate[bot]",
-   "date": "2026-11-26T08:35:37Z",
-   "pull": 185,
-   "cards": [
-    "velero"
-   ],
-   "verdict": {
-    "state": "success",
-    "description": "Ring 0: converged, load settled after 3 min, smoke 17 hosts, e2e 56 passed, 9 skipped; data 4/4 apps intact, storage: Garage v2.5.0, rclone\u2026",
-    "date": "2026-11-26T08:58:08Z"
-   }
   }
  ],
  "pulls": [
@@ -1103,21 +1097,6 @@
    "cards": [
     "garage",
     "garage-backup"
-   ]
-  },
-  {
-   "number": 216,
-   "title": "Update Helm chart kube-prometheus-stack to v94.3.0",
-   "author": "renovate[bot]",
-   "created": "2026-12-03T19:33:30Z",
-   "draft": false,
-   "queued": true,
-   "rejected": false,
-   "labels": [
-    "ring0-queue"
-   ],
-   "cards": [
-    "kube-prometheus-stack"
    ]
   }
  ]
