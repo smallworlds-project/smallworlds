@@ -1,19 +1,25 @@
 {
  "schema": 1,
- "updated": "2026-12-03T11:32:46Z",
+ "updated": "2026-12-03T11:34:50Z",
  "repository": "stephan271/smallworlds",
  "branch": "main",
  "head": {
-  "commit": "60320a6f5de336d0a666bdfb42ed8dc7ccac7d6d",
-  "state": "success",
-  "description": "Ring 0: backup 1 databases, converged, load settled after 2 min, smoke 17 hosts, e2e 56 passed, 9 skipped; data 4/4 apps intact, storage: G\u2026",
-  "date": "2026-12-03T02:05:01Z"
+  "commit": "fc2e62f0a425e1b1c7cf4b44ac926a934ab1d8a0",
+  "state": null,
+  "description": null,
+  "date": null
  },
  "now": {
   "state": "updating",
-  "commit": "60320a6f5de336d0a666bdfb42ed8dc7ccac7d6d",
-  "pull": null,
-  "step": "merge",
+  "commit": "fc2e62f0a425e1b1c7cf4b44ac926a934ab1d8a0",
+  "pull": {
+   "number": 215,
+   "title": "Update Docker image stalwartlabs/stalwart to v1.2.2 (#215)",
+   "cards": [
+    "stalwart"
+   ]
+  },
+  "step": "waiting",
   "step_since": null,
   "started": null,
   "queued": [
@@ -33,19 +39,11 @@
      "garage-backup"
     ],
     "since": "2026-12-02T17:33:26Z"
-   },
-   {
-    "number": 215,
-    "title": "Update Docker image stalwartlabs/stalwart to v1.2.2",
-    "cards": [
-     "stalwart"
-    ],
-    "since": "2026-12-03T11:32:23Z"
    }
   ],
   "stuck": null,
-  "action": "merge queue failed: RemoteDisconnected: Remote end closed connection without response",
-  "waiting": "no queued update is ready"
+  "action": "merged #215",
+  "waiting": null
  },
  "applications": [
   {
@@ -626,6 +624,17 @@
  ],
  "commits": [
   {
+   "commit": "fc2e62f0a425e1b1c7cf4b44ac926a934ab1d8a0",
+   "title": "Update Docker image stalwartlabs/stalwart to v1.2.2 (#215)",
+   "author": "renovate[bot]",
+   "date": "2026-12-03T11:33:47Z",
+   "pull": 215,
+   "cards": [
+    "stalwart"
+   ],
+   "verdict": null
+  },
+  {
    "commit": "60320a6f5de336d0a666bdfb42ed8dc7ccac7d6d",
    "title": "Update Docker image stalwartlabs/stalwart-migrate to v1.0.9 (#214)",
    "author": "renovate[bot]",
@@ -1003,21 +1012,6 @@
     "description": "Ring 0: converged, load settled after 3 min, smoke 17 hosts, e2e 56 passed, 9 skipped; data 4/4 apps intact, storage: Garage v2.5.0, rclone\u2026",
     "date": "2026-11-26T08:58:08Z"
    }
-  },
-  {
-   "commit": "340170be7cd12feeaf704f9c6ae7eddc522e2091",
-   "title": "Update Docker image ghcr.io/bulwarkmail/webmail to v1.22.0 (#184)",
-   "author": "renovate[bot]",
-   "date": "2026-11-26T00:15:05Z",
-   "pull": 184,
-   "cards": [
-    "bulwark"
-   ],
-   "verdict": {
-    "state": "success",
-    "description": "Ring 0: converged, load settled after 2 min, smoke 17 hosts, e2e 56 passed, 9 skipped; data 4/4 apps intact, storage: Garage v2.5.0, rclone\u2026",
-    "date": "2026-11-26T00:34:57Z"
-   }
   }
  ],
  "pulls": [
@@ -1103,21 +1097,6 @@
    "cards": [
     "garage",
     "garage-backup"
-   ]
-  },
-  {
-   "number": 215,
-   "title": "Update Docker image stalwartlabs/stalwart to v1.2.2",
-   "author": "renovate[bot]",
-   "created": "2026-12-03T11:32:23Z",
-   "draft": false,
-   "queued": true,
-   "rejected": false,
-   "labels": [
-    "ring0-queue"
-   ],
-   "cards": [
-    "stalwart"
    ]
   }
  ]
