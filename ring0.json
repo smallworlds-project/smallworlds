@@ -1,19 +1,25 @@
 {
  "schema": 1,
- "updated": "2026-12-03T01:18:00Z",
+ "updated": "2026-12-03T01:22:07Z",
  "repository": "stephan271/smallworlds",
  "branch": "main",
  "head": {
-  "commit": "02661599c8098681ad14c1fd338b2d14134c3ab7",
-  "state": "success",
-  "description": "Ring 0: converged, load settled after 2 min, smoke 17 hosts, e2e 56 passed, 9 skipped; data 4/4 apps intact, storage: Garage v2.5.0, rclone\u2026",
-  "date": "2026-12-02T13:36:12Z"
+  "commit": "531e26dcf74d879930a6ddb71c57ee5ae86f023c",
+  "state": null,
+  "description": null,
+  "date": null
  },
  "now": {
   "state": "updating",
-  "commit": "02661599c8098681ad14c1fd338b2d14134c3ab7",
-  "pull": null,
-  "step": "merge",
+  "commit": "531e26dcf74d879930a6ddb71c57ee5ae86f023c",
+  "pull": {
+   "number": 213,
+   "title": "Update Docker image ghcr.io/bulwarkmail/webmail to v1.22.2 (#213)",
+   "cards": [
+    "bulwark"
+   ]
+  },
+  "step": "waiting",
   "step_since": null,
   "started": null,
   "queued": [
@@ -35,14 +41,6 @@
     "since": "2026-12-02T17:33:26Z"
    },
    {
-    "number": 213,
-    "title": "Update Docker image ghcr.io/bulwarkmail/webmail to v1.22.2",
-    "cards": [
-     "bulwark"
-    ],
-    "since": "2026-12-03T01:17:30Z"
-   },
-   {
     "number": 214,
     "title": "Update Docker image stalwartlabs/stalwart-migrate to v1.0.9",
     "cards": [
@@ -52,8 +50,8 @@
    }
   ],
   "stuck": null,
-  "action": "merged #210",
-  "waiting": "no queued update is ready"
+  "action": "merged #213",
+  "waiting": null
  },
  "applications": [
   {
@@ -634,6 +632,17 @@
  ],
  "commits": [
   {
+   "commit": "531e26dcf74d879930a6ddb71c57ee5ae86f023c",
+   "title": "Update Docker image ghcr.io/bulwarkmail/webmail to v1.22.2 (#213)",
+   "author": "renovate[bot]",
+   "date": "2026-12-03T01:21:09Z",
+   "pull": 213,
+   "cards": [
+    "bulwark"
+   ],
+   "verdict": null
+  },
+  {
    "commit": "02661599c8098681ad14c1fd338b2d14134c3ab7",
    "title": "Update Helm chart kube-prometheus-stack to v94.2.2 (#210)",
    "author": "renovate[bot]",
@@ -1011,21 +1020,6 @@
     "description": "Ring 0: converged, load settled after 3 min, smoke 17 hosts, e2e 56 passed, 9 skipped; data 4/4 apps intact, storage: Garage v2.5.0, rclone\u2026",
     "date": "2026-11-26T00:09:54Z"
    }
-  },
-  {
-   "commit": "61b07ce3622955b286eb238b4b5e071308055b04",
-   "title": "Operator step for the Member Gateway's UDP port (478c638)",
-   "author": "stephan271",
-   "date": "2026-11-24T14:05:20Z",
-   "pull": 182,
-   "cards": [
-    "smallworlds-root"
-   ],
-   "verdict": {
-    "state": "success",
-    "description": "Ring 0: converged, load settled after 2 min, smoke 17 hosts, e2e 56 passed, 9 skipped; data 4/4 apps intact, storage: Garage v2.5.0, rclone\u2026",
-    "date": "2026-11-24T14:19:08Z"
-   }
   }
  ],
  "pulls": [
@@ -1110,21 +1104,6 @@
    "cards": [
     "garage",
     "garage-backup"
-   ]
-  },
-  {
-   "number": 213,
-   "title": "Update Docker image ghcr.io/bulwarkmail/webmail to v1.22.2",
-   "author": "renovate[bot]",
-   "created": "2026-12-03T01:17:30Z",
-   "draft": false,
-   "queued": true,
-   "rejected": false,
-   "labels": [
-    "ring0-queue"
-   ],
-   "cards": [
-    "bulwark"
    ]
   },
   {
