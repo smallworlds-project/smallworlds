@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-03T11:12:25Z",
+ "updated": "2026-12-03T11:32:46Z",
  "repository": "stephan271/smallworlds",
  "branch": "main",
  "head": {
@@ -33,6 +33,14 @@
      "garage-backup"
     ],
     "since": "2026-12-02T17:33:26Z"
+   },
+   {
+    "number": 215,
+    "title": "Update Docker image stalwartlabs/stalwart to v1.2.2",
+    "cards": [
+     "stalwart"
+    ],
+    "since": "2026-12-03T11:32:23Z"
    }
   ],
   "stuck": null,
@@ -1095,6 +1103,21 @@
    "cards": [
     "garage",
     "garage-backup"
+   ]
+  },
+  {
+   "number": 215,
+   "title": "Update Docker image stalwartlabs/stalwart to v1.2.2",
+   "author": "renovate[bot]",
+   "created": "2026-12-03T11:32:23Z",
+   "draft": false,
+   "queued": true,
+   "rejected": false,
+   "labels": [
+    "ring0-queue"
+   ],
+   "cards": [
+    "stalwart"
    ]
   }
  ]
