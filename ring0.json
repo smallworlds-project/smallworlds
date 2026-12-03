@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-03T19:56:39Z",
+ "updated": "2026-12-03T19:58:43Z",
  "repository": "stephan271/smallworlds",
  "branch": "main",
  "head": {
@@ -37,7 +37,7 @@
   ],
   "stuck": null,
   "action": "merged #216",
-  "waiting": null
+  "waiting": "no queued update is ready"
  },
  "applications": [
   {
