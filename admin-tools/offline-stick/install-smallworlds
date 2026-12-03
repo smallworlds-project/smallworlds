@@ -1,0 +1,106 @@
+#!/usr/bin/env bash
+# Installs SmallWorlds on this Linux machine from this USB stick, without internet.
+# Made by admin-tools/make-offline-stick.sh; see README.txt beside it.
+#
+#   sudo bash /run/media/<you>/<stick>/install-smallworlds [--domain D] [--apps A] [installer options]
+#
+# Domain and applications default to smallworlds-settings.env on the stick.
+# Every other option goes to the installer (smallworlds-offline-install --help).
+# Running it again continues where it stopped: finished stages are skipped.
+set -euo pipefail
+
+stick="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+bundle="$stick/smallworlds-offline"
+state=/var/lib/smallworlds-offline
+tool="$state/tool"
+
+say() { printf '>>> %s\n' "$*"; }
+die() { printf '!!! %s\n' "$*" >&2; exit 1; }
+
+[ "$(id -u)" = 0 ] || die "run it as root: sudo bash $stick/install-smallworlds"
+[ -f "$bundle/SHA256SUMS" ] || die "no Offline Bundle at $bundle"
+
+# What the installer needs from the operating system. The stick carries no OS
+# packages, so a missing one must be installed before the laptop goes offline.
+missing=()
+for command in python3 git tar curl sha256sum openssl ip systemctl; do
+    command -v "$command" >/dev/null 2>&1 || missing+=("$command")
+done
+if ! python3 -c 'import sys; sys.exit(0 if sys.version_info >= (3, 11) else 1)' 2>/dev/null; then
+    missing+=("python3>=3.11")
+fi
+if [ "${#missing[@]}" -gt 0 ]; then
+    die "missing on this machine: ${missing[*]}
+    Debian/Ubuntu: apt install git curl openssl iproute2 python3
+    Fedora:        dnf install git-core curl openssl iproute python3"
+fi
+# K3s needs an address that is not loopback (the bootstrap adds the default
+# route K3s also wants, if there is none).
+if ! ip -4 -o addr show scope global 2>/dev/null | grep -q .; then
+    die "this machine has no network address; K3s needs one. Join a network (no internet needed),
+    or, on a laptop on its own, make one that stays (the community's address must not change):
+        nmcli connection add type dummy ifname sw0 con-name smallworlds ipv4.method manual ipv4.addresses 10.99.0.1/24
+        nmcli connection up smallworlds"
+fi
+
+# The settings the stick was made with; the command line wins.
+domain="" apps=""
+if [ -f "$stick/smallworlds-settings.env" ]; then
+    domain="$(sed -n 's/^DOMAIN=//p' "$stick/smallworlds-settings.env")"
+    apps="$(sed -n 's/^APPS=//p' "$stick/smallworlds-settings.env")"
+fi
+pass=()
+backup_dir_given=""
+while [ $# -gt 0 ]; do
+    case "$1" in
+        --domain) domain="$2"; shift 2 ;;
+        --apps) apps="$2"; shift 2 ;;
+        --backup-dir|--backup-dir=*) backup_dir_given=1; pass+=("$1"); shift ;;
+        *) pass+=("$1"); shift ;;
+    esac
+done
+[ -n "$domain" ] || die "which domain? --domain example.org (as before: passkeys are bound to it)"
+[ -n "$apps" ] || die "which applications? --apps nextcloud,immich,jitsi,euro-office"
+if [ -z "$backup_dir_given" ]; then
+    # A laptop has one disk. Recovery Points then guard against mistakes only;
+    # the data stick (make-data-stick.sh) is the copy that survives the disk.
+    say "Recovery Points go on this machine's only disk (--backup-dir <second disk> to change that)"
+    pass+=(--backup-on-same-disk)
+fi
+
+# The installer comes from the bundle itself, so stick and tool always match.
+# It stays on this machine: restore-smallworlds runs it again later.
+mkdir -p "$state"
+if [ -d "$tool/.git" ]; then
+    git -C "$tool" fetch -q "$bundle/git/smallworlds.bundle" offline-base
+    git -C "$tool" checkout -q -f -B offline-base FETCH_HEAD
+else
+    git clone -q -b offline-base "$bundle/git/smallworlds.bundle" "$tool"
+fi
+say "installer from the bundle at $(git -C "$tool" rev-parse --short=12 HEAD)"
+
+status=0
+"$tool/smallworlds-offline-install" --bundle "$bundle" --domain "$domain" --apps "$apps" "${pass[@]}" || status=$?
+
+# This machine is a device of the community too: its names and its CA.
+if [ -s "$state/hosts" ]; then
+    begin="# smallworlds-offline begin" end="# smallworlds-offline end"
+    sed -i "/^$begin\$/,/^$end\$/d" /etc/hosts
+    printf '%s\n%s\n%s\n' "$begin" "$(cat "$state/hosts")" "$end" >> /etc/hosts
+    say "/etc/hosts names the community's addresses"
+fi
+if [ -s "$state/smallworlds-ca.crt" ]; then
+    if command -v update-ca-certificates >/dev/null 2>&1; then
+        cp "$state/smallworlds-ca.crt" /usr/local/share/ca-certificates/smallworlds-offline.crt
+        update-ca-certificates >/dev/null
+    elif command -v update-ca-trust >/dev/null 2>&1; then
+        cp "$state/smallworlds-ca.crt" /etc/pki/ca-trust/source/anchors/smallworlds-offline.crt
+        update-ca-trust extract
+    fi
+    say "this machine trusts the Cluster CA; Firefox and Chrome keep their own list: import"
+    say "  $state/smallworlds-ca.crt there (Settings → Certificates → Authorities → Import)"
+fi
+if [ "$status" = 0 ]; then
+    say "done. With the data stick: sudo bash <data stick>/restore-smallworlds"
+fi
+exit "$status"

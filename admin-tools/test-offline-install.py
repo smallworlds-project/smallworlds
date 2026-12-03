@@ -116,6 +116,15 @@ class Bootstrap(unittest.TestCase):
         for key in re.findall(r"^(\w+)=", config, re.M):
             self.assertRegex(script, rf'{key}="\$\{{{key}', f"the bootstrap does not read {key}")
 
+    def test_one_disk_only_when_asked(self):
+        config = install.bootstrap_config(self.args(), "a" * 40, Path("/s.yaml"), "run")
+        self.assertIn("ALLOW_SHARED_BACKUP_DISK=''", config)
+        args = self.args()
+        args.backup_on_same_disk = True
+        config = install.bootstrap_config(args, "a" * 40, Path("/s.yaml"), "run")
+        self.assertIn("ALLOW_SHARED_BACKUP_DISK='1'", config)
+        self.assertIn('[ "$ALLOW_SHARED_BACKUP_DISK" = "1" ]', BOOTSTRAP.read_text())
+
     def test_image_names_match_the_bundle(self):
         """The bootstrap names an imported image as make-offline-bundle.py's
         image_name does, and adds the digest as a second name."""

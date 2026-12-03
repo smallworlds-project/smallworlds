@@ -1,0 +1,24 @@
+#!/usr/bin/env bash
+# Restores the community's data from this USB stick into the SmallWorlds this
+# machine already runs (installed with install-smallworlds). Made by
+# admin-tools/make-data-stick.sh; see README.txt beside it.
+#
+#   sudo bash /run/media/<you>/<stick>/restore-smallworlds [--age-identity <file>] [installer options]
+#
+# Without --age-identity, age asks for the passphrase the export's secrets were
+# encrypted with. The restored applications stop until their data is back.
+# Running it again continues where it stopped.
+set -euo pipefail
+
+stick="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+export_dir="$stick/smallworlds-export"
+tool=/var/lib/smallworlds-offline/tool
+
+die() { printf '!!! %s\n' "$*" >&2; exit 1; }
+
+[ "$(id -u)" = 0 ] || die "run it as root: sudo bash $stick/restore-smallworlds"
+[ -f "$export_dir/manifest.json" ] || die "no data export at $export_dir"
+[ -x "$tool/smallworlds-offline-install" ] \
+    || die "SmallWorlds is not installed on this machine yet: run install-smallworlds from the software stick first"
+
+exec "$tool/smallworlds-offline-install" --restore-only --export "$export_dir" "$@"

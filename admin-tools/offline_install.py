@@ -2,7 +2,8 @@
 """Install a community on this machine, without internet (offline route, tool 3).
 
     sudo ./smallworlds-offline-install --bundle /media/bundle --domain example.org \\
-        --apps nextcloud,immich,jitsi,euro-office --backup-dir /mnt/disk2/smallworlds-backup
+        --apps nextcloud,immich,jitsi,euro-office --backup-dir /mnt/disk2/smallworlds-backup \\
+        [--export /media/export]
 
 Decision: docs/adr/0069. Design: plans-and-walkthroughs/design-offline-install.md.
 Runs on the Cluster Node as root, Python standard library only. Every stage can
@@ -22,6 +23,8 @@ passwords) or checked and skipped (the bundle's checksums, images).
               once and kept in /var/lib/smallworlds-offline/secrets.env
   bootstrap   infrastructure/local/bootstrap-local-node.sh from this checkout, in
               bundle mode: K3s, every image, the git server, Argo CD, the root app
+  restore     with --export: the gate holds each restored application until its
+              secrets, databases, buckets and volumes are back (offline_restore.py)
   verify      waits until every Application is Synced and Healthy
   handover    addresses, the hosts line, where the credentials and the CA root are
 
@@ -135,6 +138,95 @@ def preflight(args) -> None:
                            "checkout the bundle was made from (git clone -b offline-base <bundle>/git/smallworlds.bundle)")
     STATE.mkdir(mode=0o755, parents=True, exist_ok=True)
     verify_bundle(args.bundle, STATE)
+    args.base_commit = bundle_commit(args.bundle)
+    if args.export:
+        prepare_restore(args)
+
+
+# --- the export ----------------------------------------------------------------------
+
+# Namespaces whose application only some communities run; every other one with
+# data in an export is part of the platform. The Member Network is off offline.
+OFFLINE_OFF = {"member-network"}
+
+
+def deployed_namespace(namespace: str, apps: list[str], optional: list[str]) -> bool:
+    if namespace in OFFLINE_OFF:
+        return False
+    return namespace in apps or namespace not in optional
+
+
+def prepare_restore(args) -> None:
+    """Read, check and decrypt the export before anything is installed."""
+    restore_tools = load("offline_restore", HERE / "offline_restore.py")
+    args.manifest = restore_tools.read_manifest(args.export, args.domain, args.accept_inconsistent)
+    restore_tools.verify_export(args.export, STATE, run)
+    age = restore_tools.age_binary(args.bundle, STATE, run)
+    args.restore_secrets = restore_tools.decrypt_secrets(args.export, args.manifest, age, args.age_identity)
+    args.restored_values = restore_tools.cluster_values(args.restore_secrets)
+    optional = load("offline_repo", HERE / "generate_offline_repository.py").OPTIONAL_APPS
+    args.restore_namespaces, skipped = restore_tools.restorable(
+        args.manifest, lambda ns: deployed_namespace(ns, args.apps, optional))
+    for namespace in skipped:
+        print(f"!!! the export holds data of {namespace}, which this install does not run: it stays in the export",
+              file=sys.stderr)
+    say(f"export of {args.manifest['domain']} from {args.manifest.get('finished', '?')}: restoring "
+        f"{', '.join(args.restore_namespaces) or 'nothing'}")
+    if args.manifest.get("base_commit") and args.base_commit and args.manifest["base_commit"] != args.base_commit:
+        print(f"!!! the export was taken at base {args.manifest['base_commit'][:12]}, this install is "
+              f"{args.base_commit[:12]}: applications older than the data refuse it; make the bundle "
+              "with --ref <the export's base commit>", file=sys.stderr)
+
+
+def bundle_commit(bundle: Path) -> str:
+    result = run(["git", "bundle", "list-heads", str(bundle / "git/smallworlds.bundle"), "refs/heads/offline-base"],
+                 check=False)
+    return result.stdout.split()[0] if result.returncode == 0 and result.stdout.strip() else ""
+
+
+def write_gate(args) -> None:
+    """The gate policy, before K3s starts, unless every namespace is restored."""
+    restore_tools = load("offline_restore", HERE / "offline_restore.py")
+    pending = pending_namespaces(args.restore_namespaces)
+    if not pending:
+        return
+    restore_tools.GATE_FILE.parent.mkdir(parents=True, exist_ok=True)
+    restore_tools.GATE_FILE.write_text(restore_tools.gate_policy(pending))
+    say(f"restore gate set for {', '.join(pending)}")
+
+
+def bundle_image(bundle: Path, prefix: str) -> str:
+    lines = (bundle / "images/images.tsv").read_text().splitlines()
+    found = sorted({line.split("\t")[0] for line in lines[1:] if line.startswith(prefix)})
+    if len(found) != 1:
+        raise InstallError(f"the bundle should hold one {prefix}* image, found {found or 'none'}")
+    return found[0]
+
+
+def restore_images(bundle: Path) -> dict[str, str]:
+    """The two images a restore runs its Pods with, both in the bundle (and so
+    in the node's image store after the bootstrap)."""
+    return {"rclone": bundle_image(bundle, "docker.io/rclone/rclone:"),
+            "helper": bundle_image(bundle, "docker.io/alpine/k8s:")}
+
+
+def pending_namespaces(namespaces: list[str]) -> list[str]:
+    def done(ns: str) -> list[str]:
+        record = STATE / "restore" / f"{ns}.json"
+        return json.loads(record.read_text()) if record.exists() else []
+    return [ns for ns in namespaces if "release" not in done(ns)]
+
+
+def restore_data(args) -> None:
+    restore_tools = load("offline_restore", HERE / "offline_restore.py")
+    say(f"restoring the export (at most {args.restore_timeout // 60} minutes)")
+    try:
+        waiting = restore_tools.restore(restore_tools.Kube(KUBECONFIG), args.restore_namespaces, args.manifest,
+                                        args.restore_secrets, args.export, STATE, args.images, args.restore_timeout)
+    except restore_tools.RestoreError as error:
+        raise InstallError(f"restore: {error}\nRun this again once the reason is fixed; finished steps are kept.")
+    if waiting:
+        raise InstallError(f"restore not finished for {', '.join(waiting)}; run this again to continue")
 
 
 # --- the Cluster CA ------------------------------------------------------------------
@@ -195,11 +287,14 @@ SECRET_VALUES = {"KC_PASS": password, "KC_OPERATOR_PASS": password, "INVITE_SECR
                  "GARAGE_BACKUP_ADMIN_TOKEN": lambda: secrets.token_hex(32)}
 
 
-def cluster_secret_values(path: Path) -> dict[str, str]:
-    """Generated once; a second run must hand the cluster the same values."""
+def cluster_secret_values(path: Path, restored: dict[str, str] | None = None) -> dict[str, str]:
+    """Generated once; a second run must hand the cluster the same values. Values
+    restored data depends on (Keycloak's passwords live in its database) come
+    from the export and win."""
     values = {}
     if path.exists():
         values = dict(line.split("=", 1) for line in path.read_text().splitlines() if "=" in line)
+    values.update(restored or {})
     for key, make in SECRET_VALUES.items():
         values.setdefault(key, make())
     path.write_text("".join(f"{key}={value}\n" for key, value in values.items()))
@@ -317,12 +412,13 @@ def bootstrap_config(args, head: str, secrets_file: Path, run_id: str) -> str:
               "NODE_NAME": "smallworlds-local-node", "PROFILE_ID": f"offline-{args.domain}",
               "BOOTSTRAP_RUN_ID": run_id, "SECRETS_MANIFEST": str(secrets_file),
               "SMALLWORLDS_BUNDLE": str(args.bundle), "OFFLINE_REPOSITORY": str(STATE / "git"),
-              "CLUSTER_CA_DIR": str(STATE / "ca" / "issuing"), "NODE_IP": args.node_ip or ""}
+              "CLUSTER_CA_DIR": str(STATE / "ca" / "issuing"), "NODE_IP": args.node_ip or "",
+              "ALLOW_SHARED_BACKUP_DISK": "1" if getattr(args, "backup_on_same_disk", False) else ""}
     return "".join(f"{key}='{value}'\n" for key, value in values.items())
 
 
 def bootstrap(args, head: str) -> None:
-    values = cluster_secret_values(STATE / "secrets.env")
+    values = cluster_secret_values(STATE / "secrets.env", args.restored_values)
     run_id = f"offline-{time.strftime('%Y%m%dT%H%M%SZ', time.gmtime())}-{secrets.token_hex(4)}"
     run_dir = Path(tempfile.mkdtemp(prefix="sw-offline-bootstrap-"))
     try:
@@ -340,6 +436,93 @@ def bootstrap(args, head: str) -> None:
                                "reason above is fixed — finished steps are skipped")
     finally:
         shutil.rmtree(run_dir, ignore_errors=True)
+
+
+# --- restoring into a running install (--restore-only) ---------------------------------------
+
+INSTALL_RECORD = STATE / "install.json"
+SECRETS_ADDON = Path("/var/lib/rancher/k3s/server/manifests/smallworlds-secrets.yaml")
+
+
+def keep_for_restore(args) -> None:
+    """What a later --restore-only needs without the bundle: this install's
+    settings, the two images a restore runs, and age."""
+    record = {"domain": args.domain, "apps": args.apps, "photos": args.photos, "admin_email": args.admin_email,
+              "base_commit": args.base_commit, "images": {}}
+    try:
+        record["images"] = restore_images(args.bundle)
+    except InstallError as error:
+        print(f"!!! {error}: a later --restore-only will need the bundle's images", file=sys.stderr)
+    INSTALL_RECORD.write_text(json.dumps(record, indent=2) + "\n")
+    try:
+        load("offline_restore", HERE / "offline_restore.py").age_binary(args.bundle, STATE, run)
+    except Exception as error:  # an old bundle without age: only a restore needs it
+        print(f"!!! {error}", file=sys.stderr)
+
+
+def read_install_record() -> dict:
+    if not INSTALL_RECORD.exists() or not Path(KUBECONFIG).exists():
+        raise InstallError(f"no offline install on this machine ({INSTALL_RECORD} or {KUBECONFIG} is missing): "
+                           "install first, or install and restore in one go with --bundle … --export …")
+    record = json.loads(INSTALL_RECORD.read_text())
+    if set(record.get("images") or {}) != {"rclone", "helper"}:
+        raise InstallError(f"{INSTALL_RECORD} names no restore images: run the install again from its bundle")
+    return record
+
+
+def restore_only(args) -> int:
+    """Restore an export into the community this machine already runs: hold the
+    restored applications at the gate, replace their data, release them."""
+    if os.geteuid() != 0:
+        raise InstallError("run as root (sudo): the restore writes to /var/lib and K3s' manifests")
+    record = read_install_record()
+    args.domain, args.apps, args.admin_email = record["domain"], record["apps"], record["admin_email"]
+    args.base_commit, args.images, args.bundle = record.get("base_commit", ""), record["images"], None
+    prepare_restore(args)
+    if not args.restore_namespaces:
+        say("the export holds nothing this install runs; nothing to do")
+        return 0
+    restore_tools = load("offline_restore", HERE / "offline_restore.py")
+    kube = restore_tools.Kube(KUBECONFIG)
+    # Keycloak's administrator passwords are in its database: the restored
+    # realm keeps the exported ones, so the Secret (and the manifest K3s
+    # applies again at every start) takes them over.
+    values = cluster_secret_values(STATE / "secrets.env", args.restored_values)
+    SECRETS_ADDON.write_text(secrets_manifest(values, args.domain, args.admin_email))
+    os.chmod(SECRETS_ADDON, 0o600)
+    kube("apply", "-f", str(SECRETS_ADDON))
+    digest = hashlib.sha256((args.export / "SHA256SUMS").read_bytes()).hexdigest()
+    try:
+        restore_tools.clear_previous_restore(kube, STATE, args.restore_namespaces, digest)
+        pending = pending_namespaces(args.restore_namespaces)
+        if pending:
+            restore_tools.apply_gate(kube, pending)
+            say(f"restore gate set for {', '.join(pending)}; their running Pods are stopped")
+            restore_tools.hold_running_applications(kube, pending)
+    except restore_tools.RestoreError as error:
+        raise InstallError(f"restore: {error}")
+    restore_data(args)
+    # Applications without data in the export still sign in with Keycloak,
+    # which now holds the exported client secrets.
+    exists = lambda ns: kube.json("get", "namespace", ns) is not None  # noqa: E731
+    others = restore_tools.client_secret_namespaces(args.restore_secrets, args.restore_namespaces, exists)
+    restore_tools.restore_client_secrets(kube, args.restore_secrets, others, restart=True)
+    for namespace in unregistered_clients(kube, args.restore_secrets):
+        print(f"!!! {namespace}: the export's Keycloak has no sign-in client for it (the exported community did "
+              f"not run it). Register it again: kubectl delete secret keycloak-secret -n {namespace}, then sync "
+              f"its Application in Argo CD", file=sys.stderr)
+    waiting = verify(args.verify_timeout)
+    say("the export is restored")
+    if waiting:
+        print(f"!!! not yet ready: {', '.join(waiting)}", file=sys.stderr)
+        return 1
+    return 0
+
+
+def unregistered_clients(kube, exported: list[dict]) -> list[str]:
+    have = {s["metadata"]["namespace"] for s in exported if s["metadata"]["name"] == "keycloak-secret"}
+    listing = kube.json("get", "secrets", "-A", "--field-selector", "metadata.name=keycloak-secret") or {}
+    return sorted({item["metadata"]["namespace"] for item in listing.get("items", [])} - have)
 
 
 # --- verify and hand over -------------------------------------------------------------------
@@ -394,8 +577,10 @@ def handover(args, node_ip: str) -> None:
     print(f"  Credentials:  {credentials} (root only)")
     print(f"  Cluster CA:   {STATE / 'smallworlds-ca.crt'} — install it on every device that uses the community")
     print(f"  Kubeconfig:   {KUBECONFIG}")
+    line = f"{node_ip} {' '.join(hostnames(args.domain, args.apps))}"
+    (STATE / "hosts").write_text(line + "\n")  # the stick's launcher adds it to this machine's /etc/hosts
     print("  Until your LAN's DNS answers for the community, add this line to each device's hosts file:")
-    print(f"    {node_ip} {' '.join(hostnames(args.domain, args.apps))}")
+    print(f"    {line}")
 
 
 def node_address(explicit: str | None) -> str:
@@ -408,9 +593,9 @@ def node_address(explicit: str | None) -> str:
 
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
-    parser.add_argument("--bundle", required=True, type=Path, help="the Offline Bundle directory")
-    parser.add_argument("--domain", required=True, help="the community's domain, as before (passkeys are bound to it)")
-    parser.add_argument("--apps", required=True, help="optional applications, comma-separated")
+    parser.add_argument("--bundle", type=Path, help="the Offline Bundle directory")
+    parser.add_argument("--domain", help="the community's domain, as before (passkeys are bound to it)")
+    parser.add_argument("--apps", help="optional applications, comma-separated")
     parser.add_argument("--photos", default="gallery", choices=["gallery", "immich"])
     parser.add_argument("--admin-email", help="default admin@<domain>")
     parser.add_argument("--data-dir", default="/var/lib/smallworlds-data")
@@ -418,8 +603,29 @@ def main(argv: list[str] | None = None) -> int:
                         help="on a different disk than --data-dir")
     parser.add_argument("--node-ip", help="this machine's LAN address (default: detected)")
     parser.add_argument("--verify-timeout", type=int, default=3600, help="seconds")
+    parser.add_argument("--export", type=Path, help="a data export to restore (export-community-data.py)")
+    parser.add_argument("--age-identity", type=Path,
+                        help="the export's age identity, if it was encrypted to a recipient (default: passphrase)")
+    parser.add_argument("--accept-inconsistent", action="store_true",
+                        help="restore an export taken without a quiet period")
+    parser.add_argument("--restore-timeout", type=int, default=6 * 3600, help="seconds")
+    parser.add_argument("--restore-only", action="store_true",
+                        help="restore --export into the community this machine already runs (no bundle needed)")
+    parser.add_argument("--backup-on-same-disk", action="store_true",
+                        help="allow --backup-dir on the disk of --data-dir (a laptop): a failing disk then "
+                             "loses the data and its backups together")
     args = parser.parse_args(argv)
+    args.export = args.export.resolve() if args.export else None
+    args.restored_values, args.restore_namespaces = {}, []
+    if args.restore_only:
+        if not args.export:
+            parser.error("--restore-only needs --export")
+        return restore_only(args)
+    for required in ("bundle", "domain", "apps"):
+        if not getattr(args, required):
+            parser.error(f"--{required} is required (or --restore-only)")
     args.bundle = args.bundle.resolve()
+    args.base_commit, args.images = "", {}
     args.apps = [app for app in args.apps.split(",") if app]
     args.admin_email = args.admin_email or f"admin@{args.domain}"
 
@@ -428,9 +634,16 @@ def main(argv: list[str] | None = None) -> int:
     # What members install on their devices: the certificate only, readable by all.
     shutil.copyfile(STATE / "ca" / "root.crt", STATE / "smallworlds-ca.crt")
     os.chmod(STATE / "smallworlds-ca.crt", 0o644)
+    if args.restore_namespaces:
+        args.images = restore_images(args.bundle)
     head = repository(args)
     place_extras(args.bundle, STATE / "extras")
+    keep_for_restore(args)
+    if args.restore_namespaces:
+        write_gate(args)
     bootstrap(args, head)
+    if args.restore_namespaces:
+        restore_data(args)
     waiting = verify(args.verify_timeout)
     handover(args, node_address(args.node_ip))
     if waiting:

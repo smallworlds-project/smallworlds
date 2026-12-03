@@ -116,7 +116,7 @@ class Facts(unittest.TestCase):
                         app("garage", "garage-system", "https://github.com/Stephan271/smallworlds", self.SHA),
                         app("nextcloud", "nextcloud")]
         ingresses = [{"spec": {"rules": [{"host": "cloud.example.org"}]}},
-                     {"spec": {"rules": [{"host": "auth.example.org"}]}}]
+                     {"spec": {"rules": [{"host": "identity.example.org"}]}}]
         pods = [{"spec": {"containers": [{"image": "b:1"}], "initContainers": [{"image": "a:1"}]}}]
         facts = export.facts_in(applications, ingresses, pods)
         self.assertEqual((facts["domain"], facts["overlay"]["commit"], facts["base_commit"], facts["images"]),

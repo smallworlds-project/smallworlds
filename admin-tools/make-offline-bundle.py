@@ -20,6 +20,7 @@ Service and Community Application that commit supports, linux/amd64 only:
   extras/nextcloud-apps/   the app-store apps Nextcloud's jobs install
   extras/ml-cache/         Gallery's default machine-learning models, laid out as its
                            /cache (proven: the image loads them all with no network)
+  extras/tools/            age, which decrypts a data export's secrets offline
   README.md, SHA256SUMS
 
 Choices this bundle makes for now (ADR 0069, Operator's decision 2026-12-02):
@@ -76,6 +77,10 @@ EXCLUDED_APPLICATIONS = {
 }
 APPLICATION_PATHS = {"immich": "infrastructure/kubernetes/tenants/gallery"}  # photos are Gallery
 EXCLUDED_NEXTCLOUD_APPS = {"richdocuments": "Collabora's connector"}
+# age decrypts the data export's secrets offline (the node may not have it).
+# Pinned like the Bootstrap Pins; the digest is the one GitHub lists for the asset.
+AGE_URL = "https://github.com/FiloSottile/age/releases/download/v1.3.1/age-v1.3.1-linux-amd64.tar.gz"
+AGE_SHA256 = "bdc69c09cbdd6cf8b1f333d372a1f58247b3a33146406333e30c0f26e8f51377"
 
 # Gallery's default models (open-noodle/gallery server/src/dtos/config.dto.ts):
 # search, faces and text are on by default; its own pet and depth models are off.
@@ -928,6 +933,7 @@ Gallery; the office suite is Euro-Office.
 | `images/` | One archive per image; `images.tsv` gives reference, archive, digest and users |
 | `extras/nextcloud-apps/` | App-store apps for Nextcloud {facts['nextcloud'] or '?'}, with signatures (`apps.tsv`) |
 | `extras/ml-cache/` | Gallery's default models, laid out as its `/cache` |
+| `extras/tools/` | `age`'s release archive (pinned digest), to decrypt a data export's secrets offline |
 
 Before the bundle was finished, every Application was rendered from these
 files alone without network.
@@ -1160,6 +1166,9 @@ def build(args, base: Path, work: Path) -> int:
         say(f"Gallery's models, fetched by {split_reference(ml_image)[0]} itself ({engine})")
         preload_models(engine, source_reference(ml_image).removeprefix("docker://"), ml_cache)
         ml_stamp.write_text(ml_image + "\n")
+
+    say("age, for the data export's secrets")
+    download(AGE_URL, out / "extras/tools" / AGE_URL.rsplit("/", 1)[1], AGE_SHA256)
 
     # 7. Git.
     say("git bundle")

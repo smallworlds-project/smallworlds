@@ -299,11 +299,12 @@ def facts_in(applications: list[dict], ingresses: list[dict], pods: list[dict]) 
                       if BASE_REPO in source(a).get("repoURL", "").lower()}
     base_commits = sorted(r for r in base_revisions if r and re.fullmatch(r"[0-9a-f]{40}", r))
     hosts = [rule.get("host", "") for ing in ingresses for rule in (ing.get("spec") or {}).get("rules") or []]
-    auth = next((h for h in hosts if h.startswith("auth.")), "")
+    # Keycloak answers at identity.<domain> (tenants/keycloak/values.yaml).
+    identity = next((h for h in hosts if h.startswith("identity.")), "")
     images = sorted({c["image"] for pod in pods for kind in ("containers", "initContainers")
                      for c in (pod.get("spec") or {}).get(kind) or []})
     return {
-        "domain": auth.split(".", 1)[1] if auth else "",
+        "domain": identity.split(".", 1)[1] if identity else "",
         "overlay": {"repo": source(root).get("repoURL", "") if root else "",
                     "commit": source(root).get("targetRevision", "") if root else ""},
         "base_commit": base_commits[0] if len(base_commits) == 1 else "",

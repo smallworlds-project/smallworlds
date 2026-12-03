@@ -90,6 +90,8 @@
 #                     SW_SKIP_FIREWALL_CHECK=1 on the installer)
 #   SECRETS_MANIFEST  optional path to a pre-generated secrets manifest that
 #                     is moved into the k3s auto-apply manifests dir
+#   ALLOW_SHARED_BACKUP_DISK "1" = accept BACKUP_DIR on the disk of DATA_DIR (a
+#                     laptop with one disk); warned about, never the default
 #   NODE_IP           this machine's LAN address; default: the source address
 #                     of the route to the internet, else the first address.
 #
@@ -190,6 +192,7 @@ MANAGE_DNS="${MANAGE_DNS:-}"
 DNS_SUBDOMAINS="${DNS_SUBDOMAINS:-}"
 DATA_DIR="${DATA_DIR:-/var/lib/smallworlds-data}"
 BACKUP_DIR="${BACKUP_DIR:-/var/lib/smallworlds-backup}"
+ALLOW_SHARED_BACKUP_DISK="${ALLOW_SHARED_BACKUP_DISK:-}"
 OBJECT_STORAGE="${OBJECT_STORAGE:-garage}"
 LIBRARY_DIR="${LIBRARY_DIR:-}"
 HOST_FIREWALL="${HOST_FIREWALL:-}"
@@ -771,7 +774,13 @@ else
     # until the disk it shares dies. Refuse rather than pretend.
     DATA_DEVICE=$(df --output=source "$DATA_DIR" 2>/dev/null | tail -1)
     BACKUP_DEVICE=$(df --output=source "$BACKUP_DIR" 2>/dev/null | tail -1)
-    if [ "$DATA_DEVICE" = "$BACKUP_DEVICE" ]; then
+    if [ "$DATA_DEVICE" = "$BACKUP_DEVICE" ] && [ "$ALLOW_SHARED_BACKUP_DISK" = "1" ]; then
+        # A laptop has one disk. The Operator was told what this costs; keep
+        # saying it, so nobody mistakes these Recovery Points for a backup.
+        echo -e "${YELLOW}DATA_DIR and BACKUP_DIR are both on $DATA_DEVICE (ALLOW_SHARED_BACKUP_DISK=1).${NC}" >&2
+        echo "The Recovery Points protect against mistakes, not against losing this disk:" >&2
+        echo "keep a data export (export-community-data.py) somewhere else." >&2
+    elif [ "$DATA_DEVICE" = "$BACKUP_DEVICE" ]; then
         echo -e "${RED}DATA_DIR and BACKUP_DIR are both on $DATA_DEVICE.${NC}" >&2
         echo "Backups must survive the loss of the operational disk, so they may not" >&2
         echo "share one. Point BACKUP_DIR at a second disk and re-run:" >&2

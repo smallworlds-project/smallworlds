@@ -399,8 +399,9 @@ DOMAIN=<your-domain> npx playwright test   # shallow (OIDC redirect) checks
 
 A community can be installed and kept running on a network with no internet
 access (`docs/adr/0069`). Three tools do it: the **Offline Bundle** and the data
-export are made while online, the offline install runs without. Restoring an
-export in the offline install is not built yet.
+export are made while online, the offline install runs without and restores
+the export, at install time or later. Two USB sticks carry them to a machine
+that has never been online (below).
 
 `admin-tools/make-offline-bundle.py` stores every file an install downloads,
 for every Application of one base commit (linux/amd64; photos are Gallery, the
@@ -509,3 +510,65 @@ Nextcloud's own HTTP client reads only its own bundle, so its OIDC job imports
 the root (`occ security:certificates:import`) when the file is mounted. Java
 (Keycloak) is not covered and calls no other application. Stalwart, built in
 Rust, is not proven yet.
+
+**Restoring an export.** `--export <dir>` restores it during the install;
+`--restore-only --export <dir>` restores it into a community this machine
+already runs, without the bundle (the install keeps what it needs in
+`/var/lib/smallworlds-offline/install.json` and `tools/age`). The export must
+be of the same domain, and taken with a quiet period unless
+`--accept-inconsistent`. `age` decrypts the secrets (a passphrase, or
+`--age-identity`). Keycloak is restored first, so members keep their accounts
+and passkeys; the Keycloak administrator passwords become the exported ones
+(also in `secrets.env` and K3s's `smallworlds-secrets.yaml`).
+
+A third `MutatingAdmissionPolicy`, the **restore gate**
+(`offline_restore.py`), holds the restored applications: every Pod a
+ReplicaSet or StatefulSet owns in those namespaces mounts the ConfigMap
+`restore-complete`, which does not exist yet, so it waits in
+`ContainerCreating`. A volume that is declared but not mounted does not hold
+a Pod; it must be mounted. CNPG's instance Pods, Jobs and the helper Pods run.
+Per namespace, the restore then puts back the OIDC client secret, each
+database (`pg_restore --clean --if-exists` as the superuser, keeping owners,
+because extensions need one), each bucket (an `rclone` Pod), each volume (a
+helper Pod unpacks the tar with numeric owners; Nextcloud's `config.php` gets
+the new database password), and finally creates `restore-complete`. When every
+namespace is released, the gate is removed. In `--restore-only`, the running
+Pods are deleted first and come back gated, applications without data in the
+export get the exported client secret and are restarted, and one the export's
+Keycloak has no client for is named, with how to register it again. The gate
+leaves Jobs alone (Garage's and CNPG's init Jobs must run), so the restore
+suspends the held namespaces' CronJobs until their release; Argo CD leaves
+`suspend` alone, because no manifest sets it. Progress
+is kept in `/var/lib/smallworlds-offline/restore/`; a rerun continues, and
+another export starts over.
+
+**USB sticks.** For a machine (a laptop will do) that should get the
+community from a stick by one command:
+
+```bash
+./admin-tools/make-offline-stick.sh /run/media/$USER/STICK --ref <verified commit> \
+    --domain example.org --apps nextcloud,immich,jitsi,euro-office
+./admin-tools/make-data-stick.sh /run/media/$USER/DATA --kubeconfig <file>     # later, or the same stick
+```
+
+On the machine: `sudo bash <stick>/install-smallworlds`, then
+`sudo bash <data stick>/restore-smallworlds`. The software stick holds the
+bundle (about 11 GB: a 16 GB stick, 32 GB to leave room for the next one) on
+exFAT, ext4, btrfs or xfs. Its launcher clones the installer from the bundle's
+own git bundle into `/var/lib/smallworlds-offline/tool`, so stick and tool
+always match. Without `--backup-dir` it passes `--backup-on-same-disk`, which
+lets the bootstrap put the Recovery Points on the data's disk
+(`ALLOW_SHARED_BACKUP_DISK=1`, refused otherwise). It then adds the hosts
+line to the machine's `/etc/hosts` and the Cluster CA to its system trust.
+The data stick must have a Linux filesystem, because Nextcloud's object names
+contain `:`. It must be LUKS-encrypted unless `--allow-unencrypted`, since it
+holds everybody's files in the clear. `make-data-stick.sh` measures first and
+stops if the export does not fit. The machine needs Python 3.11, git, curl,
+openssl and iproute from its own installation; the sticks carry no OS packages.
+
+Drilled on a VM with no route out (2026-12-03): `install-smallworlds` from
+the stick with no options, 23 minutes to 21 Applications Synced and Healthy;
+then `restore-smallworlds` with a 1.2 GB export, 7 minutes. A seeded member
+then signed in to Gallery with her passkey, and every file, photo, album,
+share, calendar entry and contact read back unchanged. The node used about
+10 GB of memory and 38 GB of disk.

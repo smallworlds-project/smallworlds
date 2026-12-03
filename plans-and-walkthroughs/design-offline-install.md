@@ -208,6 +208,48 @@ Keycloak's health. Per application:
 
 Without an export the gates are left out, and the community starts empty.
 
+**Built** (2026-12-03): `admin-tools/offline_restore.py`, run by the installer
+with `--export`, or later with `--restore-only`. Two changes from the plan:
+
+- **A declared volume holds nothing; a mounted one does.** The drill disproved
+  the assumption: a Pod naming a missing ConfigMap in `volumes` but mounting it
+  nowhere starts at once. The gate is therefore not a patch in the Offline
+  Repository but a `MutatingAdmissionPolicy` (`smallworlds-restore-gate`,
+  `failurePolicy: Fail`), written to K3s's manifests before K3s starts, that
+  adds the volume **and mounts it** (`/run/smallworlds/restore-complete`) into
+  every container and init container of Pods a ReplicaSet or StatefulSet owns
+  in the restored namespaces. CNPG's instance Pods, Jobs and the restore's own
+  Pods are not touched. When every namespace is released the policy is
+  deleted; the ConfigMaps stay, harmless.
+- **Fix-ups**: only Nextcloud's `config.php` password (the host is the same
+  Service name). The 33:33 ownership comes with the tar (`--numeric-owner`).
+  `occ maintenance:data-fingerprint` is not run: the restored community is new
+  to every client anyway.
+
+`pg_restore` runs as the superuser with `--clean --if-exists`, keeping the
+dump's owners: the roles are the same, and Gallery's vector extensions need a
+superuser. `roles.sql` runs first with errors allowed (the roles CNPG made
+exist). Keycloak's administrator passwords live in its database, so the
+installer takes them from the export before the bootstrap writes the Cluster
+Secrets. Progress per namespace is kept in
+`/var/lib/smallworlds-offline/restore/<ns>.json`; a rerun continues, an
+export with another `SHA256SUMS` starts over.
+
+CronJobs are not gated (their Pods belong to Jobs, like Garage's and CNPG's
+init Jobs, which must run). Nextcloud's runs every five minutes, so each
+round suspends the CronJobs of a namespace not yet released, stops their
+running Jobs, and resumes at the release only those it suspended. Argo CD
+leaves `suspend` alone (checked: the Application stays Synced), because no
+manifest sets it.
+
+`--restore-only` restores into a running community: the gate is applied, the
+namespaces' workload Pods are deleted until none runs ungated, and after the
+restore every other application with a `keycloak-secret` in the export gets
+it back and is restarted (the restored Keycloak holds the exported client
+secrets). An application the exported community did not run has no client in
+the restored Keycloak; the tool names it, and deleting its `keycloak-secret`
+and syncing it registers it again.
+
 ### 3.6 Trusting the Cluster CA inside the cluster
 
 Nine applications call Keycloak by its public name from inside the cluster
@@ -314,6 +356,34 @@ Found on the way: the OIDC job runs without `set -e`, so a failing
 `user_oidc:provider` leaves it Succeeded with no provider configured. The
 bundle's job, which lacks the `app:enable`, did exactly that.
 
+### 3.10 Two USB sticks
+
+**Built** (2026-12-03) for a machine that has never been online, a laptop
+included. `admin-tools/make-offline-stick.sh <mount> [--ref …] [--domain …
+--apps …]` makes (or reuses) the bundle and copies it with two launchers
+(`admin-tools/offline-stick/`) and a README. `sudo bash
+<stick>/install-smallworlds` clones the installer from the bundle's own git
+bundle into `/var/lib/smallworlds-offline/tool`, so stick and tool cannot
+disagree. It runs the install with the stick's settings, adds the hosts line
+to the machine's own `/etc/hosts`, and adds the Cluster CA to its system trust.
+A laptop has one disk: without `--backup-dir` the launcher passes
+`--backup-on-same-disk`, the bootstrap's explicit opt-in
+(`ALLOW_SHARED_BACKUP_DISK=1`) to the two-disk rule, with a warning that the
+Recovery Points then only guard against mistakes.
+
+`admin-tools/make-data-stick.sh <mount> --kubeconfig …` runs the export
+(`--plan` first, stopping if it does not fit) and puts `restore-smallworlds`
+beside it, which runs the installed tool with `--restore-only`. The data stick
+needs a Linux filesystem (Nextcloud's objects are named `urn:oid:<n>`, and
+FAT/exFAT refuse `:`) and must be LUKS-encrypted unless the Operator says
+`--allow-unencrypted`. The software stick takes exFAT: no file has such a
+name, and the largest (Euro-Office) is 2.5 GB.
+
+Size without user data: the bundle is 11 GB (images 9.2 GB, extras 0.8 GB,
+bootstrap 0.26 GB, the rest small), so a 16 GB stick, or 32 GB to keep the
+next bundle beside it. The machine needs Python 3.11, git, curl, openssl and
+iproute from its own installation: the sticks carry no OS packages.
+
 ## 4. Members' devices
 
 A device must trust the root certificate before anything works: browsers
@@ -342,8 +412,8 @@ the Applications, because a comparison error stays cached for the old commit.
 | Status | What |
 |---|---|
 | **Proven** (2026-12-02) | K3s and pods run from sparse amd64 archives imported with `ctr`; Argo CD reads `git://` from an in-cluster `git daemon` (SHA and `HEAD`); every Application renders from the bundle without network; Gallery's models load without network; every Pod trusts the Cluster CA through one admission policy (Nextcloud through its own import); Nextcloud's apps and Gallery's models come from the bundle (Nextcloud's sign-in redirects to Keycloak, Gallery's ML answers); **the whole install on a VM with no route out** (Ring 1's selection: 21 Applications Synced and Healthy, CNPG, Garage, Keycloak and Headscale included; from a LAN device that trusts only the Cluster CA, every application answers with a verified certificate and Keycloak's OIDC discovery works) |
-| **Assumed** | a missing-ConfigMap volume holds a pod until it appears |
-| **Unknown, drill decides** | Stalwart (Rust) and Bulwark trusting the root; Android apps; a logical restore of Gallery's VectorChord indexes and Keycloak |
+| **Proven** (2026-12-03) | **the two-stick route** on a VM with no route out: `install-smallworlds` with no options (one disk, `--backup-on-same-disk`), 23 minutes to 21 Applications Synced and Healthy; then `restore-smallworlds` of a 1.2 GB export (Keycloak, Gallery with its vector extensions, Nextcloud, join, Headscale) into the running community, 7 minutes. `seed.py check`: a passkey sign-in through the restored Keycloak lands on the same Gallery account; every photo's checksum, the largest original byte for byte, album and shared-space roles, every Nextcloud file, the share, the calendar entry and the contact read back unchanged. A mounted gate holds a Pod; a declared but unmounted one does not |
+| **Unknown, drill decides** | Stalwart (Rust) and Bulwark trusting the root; Android apps; Forgejo and Stalwart data in an export (the drilled community ran neither) |
 
 **The drill** is a disposable VM without a route out: bundle and export of a
 seeded community, the offline install, then sign-in, files and photos checked

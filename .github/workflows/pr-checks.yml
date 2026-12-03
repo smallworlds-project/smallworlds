@@ -89,6 +89,8 @@ jobs:
           - test-member-network-patches.py
           - test-offline-bundle.py
           - test-offline-install.py
+          - test-offline-restore.py
+          - test-offline-stick.sh
           - test-offline-repository.py
           - test-release-notes.py
           - test-stalwart-dns-push.py
