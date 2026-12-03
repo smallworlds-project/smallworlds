@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-03T02:07:00Z",
+ "updated": "2026-12-03T03:01:41Z",
  "repository": "stephan271/smallworlds",
  "branch": "main",
  "head": {
@@ -36,7 +36,7 @@
    }
   ],
   "stuck": null,
-  "action": "merged #214",
+  "action": "merge queue failed: RemoteDisconnected: Remote end closed connection without response",
   "waiting": "no queued update is ready"
  },
  "applications": [
