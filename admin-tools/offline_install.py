@@ -26,6 +26,9 @@ passwords) or checked and skipped (the bundle's checksums, images).
   restore     with --export: the gate holds each restored application until its
               secrets, databases, buckets and volumes are back (offline_restore.py)
   verify      waits until every Application is Synced and Healthy
+  lan dns     smallworlds-lan-dns: this machine's dnsmasq answers for the
+              community's names on its LAN address, for devices without a hosts
+              file (phones); --no-lan-dns removes it
   handover    addresses, the hosts line, where the credentials and the CA root are
 
 The base and the overlay come from the bundle; this tool and the bootstrap script
@@ -42,7 +45,9 @@ import json
 import os
 import secrets
 import shutil
+import socket
 import string
+import struct
 import subprocess
 import sys
 import tempfile
@@ -563,7 +568,7 @@ def hostnames(domain: str, apps: list[str]) -> list[str]:
     return [f"{sub}.{domain}" for sub in subs]
 
 
-def handover(args, node_ip: str) -> None:
+def handover(args, node_ip: str, lan_dns_answers: bool = False) -> None:
     values = cluster_secret_values(STATE / "secrets.env")
     credentials = STATE / "credentials.txt"
     credentials.write_text(
@@ -579,8 +584,145 @@ def handover(args, node_ip: str) -> None:
     print(f"  Kubeconfig:   {KUBECONFIG}")
     line = f"{node_ip} {' '.join(hostnames(args.domain, args.apps))}"
     (STATE / "hosts").write_text(line + "\n")  # the stick's launcher adds it to this machine's /etc/hosts
-    print("  Until your LAN's DNS answers for the community, add this line to each device's hosts file:")
+    if lan_dns_answers:
+        print(f"  Names:        give devices {node_ip} as their DNS server (the router's DHCP, or each device's")
+        print("                Wi-Fi settings: DNS manual); a computer can take the hosts line instead:")
+    else:
+        print("  Until your LAN's DNS answers for the community, add this line to each device's hosts file:")
     print(f"    {line}")
+
+
+# --- names for the LAN ---------------------------------------------------------------
+#
+# Phones cannot be given a hosts line: Android and iOS have no file to edit. So
+# this machine answers for the community's names itself, with the dnsmasq most
+# Linux desktops already carry (NetworkManager and libvirt depend on it). It
+# listens on the node's address only, so the machine's own resolver
+# (systemd-resolved on 127.0.0.53), libvirt's and a hotspot's dnsmasq keep
+# theirs. It names exactly the hosts line's names, not the whole domain: a
+# device that uses it while there is internet still reaches the domain's other
+# names, and every other question goes on to this machine's own resolver.
+
+LAN_DNS_CONF = Path("/etc/smallworlds/lan-dns.conf")
+LAN_DNS_UNIT = Path("/etc/systemd/system/smallworlds-lan-dns.service")
+
+
+def lan_dns_config(node_ip: str, names: list[str], port: int = 53,
+                   pid_file: str = "/run/smallworlds-lan-dns.pid") -> str:
+    lines = ["# Written by smallworlds-offline-install: the community's names for the devices",
+             "# on this LAN (doc/local-deployment.md, \"Without internet\"). A re-run rewrites it.",
+             f"port={port}",
+             f"listen-address={node_ip}",
+             "bind-dynamic",
+             "no-hosts",
+             "domain-needed",
+             "bogus-priv",
+             f"pid-file={pid_file}"]
+    lines += [f"address=/{name}/{node_ip}" for name in names]
+    return "\n".join(lines) + "\n"
+
+
+def lan_dns_unit(dnsmasq: str) -> str:
+    return f"""[Unit]
+Description=SmallWorlds: the community's names for the devices on this LAN (dnsmasq)
+Wants=network-online.target
+After=network-online.target
+
+[Service]
+ExecStart={dnsmasq} --keep-in-foreground --conf-file={LAN_DNS_CONF}
+Restart=on-failure
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target
+"""
+
+
+def ask_dns(server: str, name: str, port: int = 53, timeout: float = 3.0) -> list[str]:
+    """The A records `server` answers for `name`: one UDP query, standard library only."""
+    query_id = secrets.randbits(16)
+    question = b"".join(bytes([len(label)]) + label.encode() for label in name.split(".")) + b"\0"
+    question += struct.pack(">HH", 1, 1)  # A, IN
+    try:
+        with socket.socket(socket.AF_INET, socket.SOCK_DGRAM) as sock:
+            sock.settimeout(timeout)
+            sock.sendto(struct.pack(">HHHHHH", query_id, 0x0100, 1, 0, 0, 0) + question, (server, port))
+            data = sock.recv(512)
+    except OSError:
+        return []
+    answer_id, flags, _, count = struct.unpack(">HHHH", data[:8])
+    if answer_id != query_id or flags & 0x000F:
+        return []
+    offset, addresses = 12 + len(question), []
+    for _ in range(count):
+        while data[offset] and data[offset] & 0xC0 != 0xC0:  # the record's name: labels ...
+            offset += 1 + data[offset]
+        offset += 2 if data[offset] else 1                   # ... ending in a pointer or a zero
+        kind, _, _, length = struct.unpack(">HHIH", data[offset:offset + 10])
+        offset += 10
+        if kind == 1 and length == 4:
+            addresses.append(socket.inet_ntoa(data[offset:offset + 4]))
+        offset += length
+    return addresses
+
+
+def lan_firewall_note() -> str:
+    """The node asks itself over loopback, past the firewall; phones do not."""
+    if run(["systemctl", "is-active", "--quiet", "firewalld"], check=False).returncode == 0:
+        return ("firewalld is active: let 53/udp and 53/tcp in "
+                "(firewall-cmd --permanent --add-service=dns && firewall-cmd --reload)")
+    if shutil.which("ufw") and "Status: active" in run(["ufw", "status"], check=False).stdout:
+        return "ufw is active: let 53/udp and 53/tcp in (ufw allow 53)"
+    return ""
+
+
+def lan_dns(args, node_ip: str) -> bool:
+    """Start or update smallworlds-lan-dns, or remove it with --no-lan-dns. True when it answers."""
+    if args.no_lan_dns:
+        if LAN_DNS_UNIT.exists():
+            run(["systemctl", "disable", "--now", LAN_DNS_UNIT.name], check=False)
+            LAN_DNS_UNIT.unlink()
+            LAN_DNS_CONF.unlink(missing_ok=True)
+            run(["systemctl", "daemon-reload"], check=False)
+            say("names for the LAN: smallworlds-lan-dns removed (--no-lan-dns)")
+        return False
+    try:
+        socket.inet_aton(node_ip)
+    except OSError:
+        say(f"names for the LAN: skipped, this machine's address is unknown ({node_ip})")
+        return False
+    dnsmasq = shutil.which("dnsmasq")
+    if not dnsmasq:
+        say("names for the LAN: no dnsmasq on this machine, so phones cannot find the community")
+        say("  (they have no hosts file). Install it while the machine is online "
+            "(Debian/Ubuntu: apt install dnsmasq-base, Fedora: dnf install dnsmasq) and run this again,")
+        say("  or enter the hosts line's names in the router's DNS")
+        return False
+    names = hostnames(args.domain, args.apps)
+    changed = False
+    for path, content in ((LAN_DNS_CONF, lan_dns_config(node_ip, names)), (LAN_DNS_UNIT, lan_dns_unit(dnsmasq))):
+        if not path.exists() or path.read_text() != content:
+            path.parent.mkdir(parents=True, exist_ok=True)
+            path.write_text(content)
+            changed = True
+    if changed:
+        run(["systemctl", "daemon-reload"])
+    run(["systemctl", "enable", LAN_DNS_UNIT.name], check=False)
+    run(["systemctl", "restart" if changed else "start", LAN_DNS_UNIT.name], check=False)
+    for _ in range(10):
+        if ask_dns(node_ip, names[0]) == [node_ip]:
+            say(f"names for the LAN: {node_ip} answers for the community's names (smallworlds-lan-dns)")
+            note = lan_firewall_note()
+            if note:
+                say(f"  {note}")
+            return True
+        time.sleep(1)
+    journal = run(["journalctl", "-u", LAN_DNS_UNIT.name, "-n", "5", "--no-pager", "-o", "cat"], check=False)
+    say(f"names for the LAN: smallworlds-lan-dns does not answer on {node_ip}:53")
+    for line in journal.stdout.strip().splitlines():
+        say(f"  {line}")
+    say("  Port 53 taken? ss -lunp 'sport = :53' shows by whom (a hotspot's own dnsmasq listens on its address)")
+    return False
 
 
 def node_address(explicit: str | None) -> str:
@@ -602,6 +744,8 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--backup-dir", default="/var/lib/smallworlds-backup",
                         help="on a different disk than --data-dir")
     parser.add_argument("--node-ip", help="this machine's LAN address (default: detected)")
+    parser.add_argument("--no-lan-dns", action="store_true",
+                        help="no dnsmasq answering for the community's names on the LAN (the router's DNS does)")
     parser.add_argument("--verify-timeout", type=int, default=3600, help="seconds")
     parser.add_argument("--export", type=Path, help="a data export to restore (export-community-data.py)")
     parser.add_argument("--age-identity", type=Path,
@@ -645,7 +789,8 @@ def main(argv: list[str] | None = None) -> int:
     if args.restore_namespaces:
         restore_data(args)
     waiting = verify(args.verify_timeout)
-    handover(args, node_address(args.node_ip))
+    node_ip = node_address(args.node_ip)
+    handover(args, node_ip, lan_dns(args, node_ip))
     if waiting:
         print(f"!!! not yet ready: {', '.join(waiting)}", file=sys.stderr)
         return 1

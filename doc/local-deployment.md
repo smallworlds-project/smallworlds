@@ -497,6 +497,39 @@ line, where the credentials are and the root certificate members install
 or skipped. A machine without a default route gets a placeholder one, because
 K3s will not start without it. The Member Network is off offline.
 
+**Names on the LAN.** Phones have no hosts file to edit, so the node answers
+for the community's names itself: `smallworlds-lan-dns`, a systemd service
+running the machine's own `dnsmasq` (NetworkManager and libvirt depend on it,
+so most desktops have it; the bundle carries no OS packages). It listens on
+the node's address only, port 53, beside systemd-resolved, libvirt's and a
+hotspot's dnsmasq. It names exactly the hosts line's names, not the whole
+domain, and passes every other question on to the machine's own resolver, so
+a device using it still has the internet whenever the machine does. The
+installer asks it once for `identity.<domain>` before it says so;
+`/etc/smallworlds/lan-dns.conf` is rewritten on every run (a new address
+included). Devices get the node's address as their DNS server, from the
+router's DHCP (a FRITZ!Box calls it "Local DNS server") or in each device's
+Wi-Fi settings; Android's Private DNS must be off or automatic. Without
+`dnsmasq` the install goes on and says so; `--no-lan-dns` removes the service
+where the router's DNS names the community instead. A firewalld or ufw in
+front lets the node's own check through (loopback) but not phones: the
+installer says which ports to open.
+
+**Members' devices and invitations.** Before a member opens an invitation,
+their device must be on the LAN, find the names (above, or the hosts line),
+and trust `smallworlds-ca.crt`: browsers refuse a passkey on a page with a
+certificate error. iOS needs the installed profile switched on under
+Settings → General → About → Certificate Trust Settings; on Android a
+user-installed CA reaches browsers, not necessarily the Nextcloud and Gallery
+apps (`design-offline-install.md` §4). The Invitation Desk needs no tailnet offline: its
+LAN router (`join-desk-ingress.yaml`) admits the private ranges, so the
+Operator opens `https://join.<domain>/desk` on the node or another LAN
+device and signs in as `operator` (`credentials.txt`). An invitation goes
+over as a QR code or printed card; the member should create the passkey on
+the device itself (or a security key), because a passkey made with a phone
+for another device goes through a relay on the internet. Members restored
+from an export keep their accounts and passkeys and need no invitation.
+
 **Pods trust the Cluster CA.** Applications call each other by their public
 names (OIDC discovery and token exchange, Euro-Office's callbacks to
 Nextcloud), and no image trusts the Cluster CA. The bootstrap writes
@@ -568,7 +601,8 @@ The data stick must have a Linux filesystem, because Nextcloud's object names
 contain `:`. It must be LUKS-encrypted unless `--allow-unencrypted`, since it
 holds everybody's files in the clear. `make-data-stick.sh` measures first and
 stops if the export does not fit. The machine needs Python 3.11, git, curl,
-openssl and iproute from its own installation; the sticks carry no OS packages.
+openssl and iproute from its own installation, and dnsmasq for the names on
+the LAN; the sticks carry no OS packages.
 
 Drilled on a VM with no route out (2026-12-03): `install-smallworlds` from
 the stick with no options, 23 minutes to 21 Applications Synced and Healthy;

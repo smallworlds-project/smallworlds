@@ -8,8 +8,10 @@ policy and the git server were run against K3s v1.36.5 with no network on
 2026-12-02; the whole install is proven by the VM drill
 (plans-and-walkthroughs/design-offline-install.md §6).
 """
+import getpass
 import importlib.util
 import re
+import shutil
 import subprocess
 import sys
 import tempfile
@@ -285,6 +287,95 @@ class Handover(unittest.TestCase):
             {"metadata": {"name": "b"}, "status": {"health": {"status": "Progressing"}, "sync": {"status": "Synced"}}},
             {"metadata": {"name": "c"}, "status": {}}]}
         self.assertEqual(install.unready_applications(listing), ["b (Progressing, Synced)", "c (Unknown, Unknown)"])
+
+
+class LanDns(unittest.TestCase):
+    """smallworlds-lan-dns: phones have no hosts file, so the node names the community."""
+    NAMES = install.hostnames("example.org", ["nextcloud", "immich"])
+
+    def setUp(self):
+        self.tmp = tempfile.TemporaryDirectory()
+        tmp = Path(self.tmp.name)
+        self.saved = install.LAN_DNS_CONF, install.LAN_DNS_UNIT, install.run, install.ask_dns, install.shutil.which
+        install.LAN_DNS_CONF, install.LAN_DNS_UNIT = tmp / "lan-dns.conf", tmp / "smallworlds-lan-dns.service"
+        self.calls = []
+
+        def run(cmd, **_):
+            self.calls.append(cmd)
+            return subprocess.CompletedProcess(cmd, 1, "", "")
+        install.run = run
+        install.ask_dns = lambda server, name, **_: [server]
+        install.shutil.which = lambda tool: "/usr/sbin/dnsmasq" if tool == "dnsmasq" else None
+        self.args = type("Args", (), {"no_lan_dns": False, "domain": "example.org", "apps": ["nextcloud", "immich"]})
+
+    def tearDown(self):
+        (install.LAN_DNS_CONF, install.LAN_DNS_UNIT, install.run, install.ask_dns, install.shutil.which) = self.saved
+        self.tmp.cleanup()
+
+    def test_it_names_exactly_the_hosts_line(self):
+        config = install.lan_dns_config("192.168.1.20", self.NAMES)
+        named = re.findall(r"^address=/([^/]+)/192\.168\.1\.20$", config, re.M)
+        self.assertEqual(named, self.NAMES)
+        self.assertNotIn("address=/example.org/", config, "the whole domain would hide its other names")
+        self.assertIn("listen-address=192.168.1.20\n", config)
+
+    @unittest.skipUnless(shutil.which("dnsmasq"), "no dnsmasq here")
+    def test_a_real_dnsmasq_answers_and_the_query_reads_it(self):
+        conf = Path(self.tmp.name) / "real.conf"
+        conf.write_text(install.lan_dns_config("127.0.0.1", self.NAMES, port=15353,
+                                               pid_file=str(Path(self.tmp.name) / "pid")))
+        ask = self.saved[3]
+        dnsmasq = subprocess.Popen([shutil.which("dnsmasq"), "--keep-in-foreground", f"--conf-file={conf}",
+                                    f"--user={getpass.getuser()}"], stderr=subprocess.DEVNULL)
+        try:
+            for _ in range(50):
+                if ask("127.0.0.1", self.NAMES[0], port=15353, timeout=0.2):
+                    break
+            for name in self.NAMES + ["deeper." + self.NAMES[-1]]:
+                self.assertEqual(ask("127.0.0.1", name, port=15353), ["127.0.0.1"], name)
+        finally:
+            dnsmasq.terminate()
+            dnsmasq.wait()
+
+    def test_written_once_then_only_started(self):
+        self.assertTrue(install.lan_dns(self.args, "192.168.1.20"))
+        self.assertIn("ExecStart=/usr/sbin/dnsmasq --keep-in-foreground", install.LAN_DNS_UNIT.read_text())
+        self.assertIn(["systemctl", "restart", "smallworlds-lan-dns.service"], self.calls)
+        self.calls.clear()
+        self.assertTrue(install.lan_dns(self.args, "192.168.1.20"))
+        self.assertIn(["systemctl", "start", "smallworlds-lan-dns.service"], self.calls)
+        self.assertNotIn(["systemctl", "daemon-reload"], self.calls)
+
+    def test_a_new_address_rewrites_and_restarts(self):
+        install.lan_dns(self.args, "192.168.1.20")
+        self.calls.clear()
+        install.lan_dns(self.args, "192.168.1.21")
+        self.assertIn("listen-address=192.168.1.21", install.LAN_DNS_CONF.read_text())
+        self.assertIn(["systemctl", "restart", "smallworlds-lan-dns.service"], self.calls)
+
+    def test_without_dnsmasq_the_install_goes_on(self):
+        install.shutil.which = lambda tool: None
+        self.assertFalse(install.lan_dns(self.args, "192.168.1.20"))
+        self.assertFalse(install.LAN_DNS_UNIT.exists())
+
+    def test_an_unknown_address_is_skipped(self):
+        self.assertFalse(install.lan_dns(self.args, "<node address>"))
+        self.assertEqual(self.calls, [])
+
+    def test_no_answer_is_reported_not_fatal(self):
+        install.ask_dns = lambda server, name, **_: []
+        sleep, install.time.sleep = install.time.sleep, (lambda _: None)
+        try:
+            self.assertFalse(install.lan_dns(self.args, "192.168.1.20"))
+        finally:
+            install.time.sleep = sleep
+
+    def test_no_lan_dns_removes_it(self):
+        install.lan_dns(self.args, "192.168.1.20")
+        self.args.no_lan_dns = True
+        self.assertFalse(install.lan_dns(self.args, "192.168.1.20"))
+        self.assertFalse(install.LAN_DNS_UNIT.exists() or install.LAN_DNS_CONF.exists())
+        self.assertIn(["systemctl", "disable", "--now", "smallworlds-lan-dns.service"], self.calls)
 
 
 if __name__ == "__main__":

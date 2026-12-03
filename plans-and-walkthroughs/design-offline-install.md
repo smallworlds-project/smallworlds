@@ -403,6 +403,14 @@ user-installed CAs unless the app opts in**: browsers work, but the Nextcloud
 and Gallery apps must each be checked. This is the largest risk for members
 who mostly use their phones.
 
+Phones also cannot take a hosts line. The install therefore starts
+`smallworlds-lan-dns` on the node: the machine's own dnsmasq, on the node's
+address only, naming exactly the hosts line's names and forwarding the rest
+(`--no-lan-dns` where the router's DNS does it). Devices are given the node
+as their DNS server, by the router's DHCP or by hand. Not covered: a laptop
+that is itself the Wi-Fi hotspot. NetworkManager's shared mode hands out
+10.42.0.0/24, the pod network, and runs its own dnsmasq on that address.
+
 ## 5. Later: updating an offline community
 
 A new bundle, made online, brought over. `--update` imports the new images,
