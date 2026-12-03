@@ -226,6 +226,30 @@ Known exceptions, each to be proven by the drill: Nextcloud's HTTP client uses
 its own bundle (`occ security:certificates:import`), and Stalwart is Rust and
 may compile its roots in.
 
+**Built** (2026-12-02), differently: not patches in the Offline Repository but
+a `MutatingAdmissionPolicy` the bootstrap writes beside the pull policy
+(`cluster_trust_policy`), mounting `/var/lib/smallworlds-offline/trust` from
+the node. It reaches every Pod, including those CNPG, the Prometheus operator
+and Helm hooks create, needs no rendering on the node, and leaves what Argo CD
+compares untouched. A ConfigMap would have had to be copied into every
+namespace, and ClusterTrustBundle is not served by K3s 1.36. `DENO_CERT` was
+added for Jitsi's OIDC adapter, which is Deno and keeps its own store.
+
+The VM drill, from the Pods themselves against `identity.familie.test`:
+Nextcloud's HTTP client failed (cURL error 60) until its OIDC job imported the
+root, then 200; Gallery (Node), Jitsi's adapter (Deno), Python, curl,
+Euro-Office calling Nextcloud and Go (helm) 200, while the same Go request
+from `kube-system`, which the policy leaves out, failed with "unknown
+authority". CNPG accepted mutated instance Pods (clusters healthy, no restart
+loop). `join` is not among the callers: it reaches Keycloak in the cluster
+over HTTP, and its NetworkPolicy rightly refuses the public name. Stalwart and
+Bulwark are not in Ring 1's selection and remain unproven.
+
+The drill also showed that Nextcloud cannot install `user_oidc` and the office
+connector offline (`occ app:install` asks the app store), and that nothing
+yet puts the bundle's `extras/` (those apps, Gallery's models) into the
+cluster. Sign-in to Nextcloud needs both.
+
 ### 3.7 What else changes offline
 
 - **Member Network: off.** It keeps member applications off the public
@@ -279,9 +303,9 @@ the Applications, because a comparison error stays cached for the old commit.
 
 | Status | What |
 |---|---|
-| **Proven** (2026-12-02) | K3s and pods run from sparse amd64 archives imported with `ctr`; Argo CD reads `git://` from an in-cluster `git daemon` (SHA and `HEAD`); every Application renders from the bundle without network; Gallery's models load without network; **the whole install on a VM with no route out** (Ring 1's selection: 21 Applications Synced and Healthy, CNPG, Garage, Keycloak and Headscale included; from a LAN device that trusts only the Cluster CA, every application answers with a verified certificate and Keycloak's OIDC discovery works) |
+| **Proven** (2026-12-02) | K3s and pods run from sparse amd64 archives imported with `ctr`; Argo CD reads `git://` from an in-cluster `git daemon` (SHA and `HEAD`); every Application renders from the bundle without network; Gallery's models load without network; every Pod trusts the Cluster CA through one admission policy (Nextcloud through its own import); **the whole install on a VM with no route out** (Ring 1's selection: 21 Applications Synced and Healthy, CNPG, Garage, Keycloak and Headscale included; from a LAN device that trusts only the Cluster CA, every application answers with a verified certificate and Keycloak's OIDC discovery works) |
 | **Assumed** | a missing-ConfigMap volume holds a pod until it appears |
-| **Unknown, drill decides** | the trust patch for each of the nine applications (needed: from Nextcloud's pod, Keycloak's certificate does not verify, so sign-in fails); Nextcloud's own bundle; Stalwart; Android apps; a logical restore of Gallery's VectorChord indexes and Keycloak |
+| **Unknown, drill decides** | Stalwart (Rust) and Bulwark trusting the root; Android apps; a logical restore of Gallery's VectorChord indexes and Keycloak; delivering `extras/` (Nextcloud apps, Gallery's models) |
 
 **The drill** is a disposable VM without a route out: bundle and export of a
 seeded community, the offline install, then sign-in, files and photos checked

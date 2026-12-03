@@ -108,8 +108,11 @@ image is present.
   member's device and in the trust store of every application that calls
   another over HTTPS. Single sign-on depends on that: OIDC discovery fails on
   an untrusted certificate. Certificates are long-lived, so nothing waits on a
-  renewal. Which applications need the root, and how each one takes it, is
-  worked out while the offline install is built.
+  renewal. Every Pod is given the root by an admission policy that mounts it
+  from the node (one node, so a host directory reaches every namespace; K3s
+  1.36 does not serve ClusterTrustBundle), at the system bundle's path and
+  through the variables Go, OpenSSL, Python, Node and Deno read. Nextcloud's
+  HTTP client keeps its own bundle and imports the root in its OIDC job.
 - **Names**: the LAN-only route as it is today: the `coredns-custom` override in
   the cluster and the hosts line (or the router's DNS) on devices.
 - **Time**: the network must provide it (the router, or the node itself as an

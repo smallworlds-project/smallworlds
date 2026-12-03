@@ -488,3 +488,17 @@ line, where the credentials are and the root certificate members install
 (`smallworlds-ca.crt`). Every step can be run again: finished steps are kept
 or skipped. A machine without a default route gets a placeholder one, because
 K3s will not start without it. The Member Network is off offline.
+
+**Pods trust the Cluster CA.** Applications call each other by their public
+names (OIDC discovery and token exchange, Euro-Office's callbacks to
+Nextcloud), and no image trusts the Cluster CA. The bootstrap writes
+`/var/lib/smallworlds-offline/trust` (the root, and the node's system bundle
+with the root appended) before K3s starts, and a second
+`MutatingAdmissionPolicy` mounts it into every container of every Pod outside
+`kube-system`: over `/etc/ssl/certs/ca-certificates.crt`, and named by
+`SSL_CERT_FILE`, `REQUESTS_CA_BUNDLE`, `CURL_CA_BUNDLE`, `NODE_EXTRA_CA_CERTS`
+and `DENO_CERT`. Go, Python, Node, Deno, curl and PHP's curl verify with it.
+Nextcloud's own HTTP client reads only its own bundle, so its OIDC job imports
+the root (`occ security:certificates:import`) when the file is mounted. Java
+(Keycloak) is not covered and calls no other application. Stalwart, built in
+Rust, is not proven yet.

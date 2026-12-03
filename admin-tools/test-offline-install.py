@@ -164,6 +164,59 @@ class Bootstrap(unittest.TestCase):
             self.assertIn(f"for list in containers initContainers", script)
 
 
+class ClusterTrust(unittest.TestCase):
+    """Every Pod is given the root (VM drill, 2026-12-02: without it OIDC discovery
+    from Nextcloud's Pod failed verification; with it Python, Node, Deno, curl and
+    Euro-Office verify, and Nextcloud once its job imports the root)."""
+
+    def function(self, name: str) -> str:
+        return re.search(rf"^{name}\(\) \{{$.*?^\}}$", BOOTSTRAP.read_text(), re.M | re.S).group(0)
+
+    def test_the_trust_directory(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp) / "root.crt"
+            openssl("req", "-x509", "-newkey", "ec", "-pkeyopt", "ec_paramgen_curve:P-256", "-nodes",
+                    "-keyout", str(Path(tmp) / "root.key"), "-out", str(root), "-subj", "/CN=test root",
+                    "-days", "1")
+            directory = Path(tmp) / "trust"
+            for _ in range(2):  # a rerun replaces, never appends
+                subprocess.run(["bash", "-c", f"set -euo pipefail\n{self.function('write_cluster_trust')}\n"
+                                              f"write_cluster_trust '{root}' '{directory}'"], check=True)
+            self.assertEqual((directory / "cluster-ca.crt").read_text(), root.read_text())
+            bundle = (directory / "ca-certificates.crt").read_text()
+            self.assertTrue(bundle.endswith(root.read_text()))
+            self.assertEqual(bundle.count(root.read_text()), 1)
+            for path in (directory, directory / "cluster-ca.crt", directory / "ca-certificates.crt"):
+                self.assertTrue(path.stat().st_mode & 0o004, f"{path.name} must be readable by every container user")
+
+    def test_the_policy_reaches_every_runtime(self):
+        out = subprocess.run(["bash", "-c", f"{self.function('cluster_trust_policy')}\n"
+                                            "cluster_trust_policy /var/lib/smallworlds-offline/trust"],
+                             capture_output=True, text=True, check=True).stdout
+        self.assertEqual(out.count("kind: MutatingAdmissionPolicy\n"), 2)
+        self.assertEqual(out.count("kind: MutatingAdmissionPolicyBinding\n"), 2)
+        self.assertIn("object.spec.containers.filter", out)
+        self.assertIn("object.spec.initContainers.filter", out)
+        self.assertIn('path: "/var/lib/smallworlds-offline/trust", type: "Directory"', out)
+        self.assertIn("values: [kube-system]", out)
+        for variable in ("SSL_CERT_FILE", "REQUESTS_CA_BUNDLE", "CURL_CA_BUNDLE", "NODE_EXTRA_CA_CERTS", "DENO_CERT"):
+            self.assertEqual(out.count(f'name: "{variable}"'), 2, variable)
+        self.assertIn('mountPath: "/etc/ssl/certs/ca-certificates.crt", subPath: "ca-certificates.crt"', out)
+
+    def test_written_only_with_a_cluster_ca_before_k3s_starts(self):
+        script = BOOTSTRAP.read_text()
+        written = script.index("> /var/lib/rancher/k3s/server/manifests/cluster-ca-trust.yaml")
+        self.assertLess(written, script.index('sh "$K3S_INSTALLER" server'))
+        block = script[script.rindex('if [ -n "$CLUSTER_CA_DIR" ]; then', 0, written):written]
+        self.assertIn('write_cluster_trust "$CLUSTER_CA_DIR/ca.crt"', block)
+
+    def test_nextcloud_imports_the_mounted_root(self):
+        job = (ROOT / "infrastructure/kubernetes/tenants/nextcloud/oidc-config-job.yaml").read_text()
+        imported = job.index("occ security:certificates:import /etc/smallworlds/trust/cluster-ca.crt")
+        self.assertLess(imported, job.index("occ user_oidc:provider"))
+        self.assertIn("test -s /etc/smallworlds/trust/cluster-ca.crt; then", job)
+
+
 class Handover(unittest.TestCase):
     def test_hosts_line(self):
         names = install.hostnames("example.org", ["nextcloud", "immich", "euro-office", "jitsi"])

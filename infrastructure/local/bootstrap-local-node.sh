@@ -112,6 +112,9 @@
 #                     self-signed: tls.crt, tls.key and the root as ca.crt.
 #                     They become the Secret cert-manager/cluster-ca behind a
 #                     CA issuer named letsencrypt-prod, so no Ingress changes.
+#                     Every Pod outside kube-system is given the root to trust
+#                     from CLUSTER_TRUST_DIR (default
+#                     /var/lib/smallworlds-offline/trust) by an admission policy.
 set -euo pipefail
 
 GREEN='\033[0;32m'; CYAN='\033[0;36m'; YELLOW='\033[1;33m'; RED='\033[0;31m'; NC='\033[0m'
@@ -201,6 +204,7 @@ NODE_IP="${NODE_IP:-}"
 SMALLWORLDS_BUNDLE="${SMALLWORLDS_BUNDLE:-}"
 OFFLINE_REPOSITORY="${OFFLINE_REPOSITORY:-/var/lib/smallworlds-offline/git}"
 CLUSTER_CA_DIR="${CLUSTER_CA_DIR:-}"
+CLUSTER_TRUST_DIR="${CLUSTER_TRUST_DIR:-/var/lib/smallworlds-offline/trust}"
 
 # What gets installed is pinned, not "whatever upstream serves today": the K3s
 # version, the K3s install script and the Argo CD manifest come from
@@ -1118,6 +1122,111 @@ POLICY
     } > /var/lib/rancher/k3s/server/manifests/offline-pull-policy.yaml
 fi
 
+# write_cluster_trust <root certificate> <directory>: what every Pod is given
+# to trust — cluster-ca.crt (the root alone) and ca-certificates.crt (the
+# node's system bundle plus the root, so anything public still verifies when
+# the LAN has internet after all). Readable by every container user.
+write_cluster_trust() {
+    local root=$1 directory=$2 system
+    install -d -m 755 "$directory"
+    install -m 644 "$root" "$directory/cluster-ca.crt"
+    for system in /etc/ssl/certs/ca-certificates.crt /etc/pki/tls/certs/ca-bundle.crt; do
+        [ -r "$system" ] && break
+        system=""
+    done
+    cat ${system:+"$system"} "$root" > "$directory/ca-certificates.crt.new"
+    chmod 644 "$directory/ca-certificates.crt.new"
+    mv "$directory/ca-certificates.crt.new" "$directory/ca-certificates.crt"
+    if command -v selinuxenabled >/dev/null 2>&1 && selinuxenabled; then
+        chcon -R -t container_file_t "$directory"
+    fi
+}
+
+# cluster_trust_policy <directory>: an admission policy giving every container
+# of every Pod outside kube-system the Cluster CA, at the places runtimes look:
+# the directory itself at /etc/smallworlds/trust, the bundle over the system
+# bundle path of Debian, Ubuntu and Alpine images (Go, OpenSSL, curl, PHP's
+# curl), SSL_CERT_FILE (Go, OpenSSL, Python), REQUESTS_CA_BUNDLE and
+# CURL_CA_BUNDLE, NODE_EXTRA_CA_CERTS (Node keeps its own store otherwise) and
+# DENO_CERT (Deno likewise: Jitsi's OIDC adapter). One node, so a hostPath
+# reaches every namespace; a ConfigMap would have to be copied into each, and
+# ClusterTrustBundle is not served by K3s 1.36. Like the pull policy it
+# mutates Pods, not what Argo CD compares, and covers Pods operators and
+# Helm hooks create. A container that already mounts either path is left alone.
+cluster_trust_policy() {
+    local directory=$1 list suffix
+    for list in containers initContainers; do
+        suffix=""; [ "$list" = initContainers ] && suffix="-init"
+        cat <<POLICY
+apiVersion: admissionregistration.k8s.io/v1
+kind: MutatingAdmissionPolicy
+metadata:
+  name: smallworlds-cluster-ca-trust${suffix}
+spec:
+  matchConstraints:
+    namespaceSelector:
+      matchExpressions:
+        - key: kubernetes.io/metadata.name
+          operator: NotIn
+          values: [kube-system]
+    resourceRules:
+      - apiGroups: [""]
+        apiVersions: ["v1"]
+        operations: ["CREATE"]
+        resources: ["pods"]
+  matchConditions:
+    - name: has-${list,,}
+      expression: has(object.spec.${list})
+  variables:
+    - name: bundle
+      expression: '"/etc/smallworlds/trust/ca-certificates.crt"'
+    - name: root
+      expression: '"/etc/smallworlds/trust/cluster-ca.crt"'
+  failurePolicy: Ignore
+  reinvocationPolicy: IfNeeded
+  mutations:
+    - patchType: ApplyConfiguration
+      applyConfiguration:
+        expression: >
+          Object{spec: Object.spec{
+            volumes: [Object.spec.volumes{name: "smallworlds-trust",
+              hostPath: Object.spec.volumes.hostPath{path: "${directory}", type: "Directory"}}],
+            ${list}: object.spec.${list}.filter(c, !c.?volumeMounts.orValue([]).exists(m,
+                m.mountPath == "/etc/smallworlds/trust" || m.mountPath == "/etc/ssl/certs/ca-certificates.crt")).map(c,
+              Object.spec.${list}{name: c.name,
+                volumeMounts: [
+                  Object.spec.${list}.volumeMounts{name: "smallworlds-trust",
+                    mountPath: "/etc/smallworlds/trust", readOnly: true},
+                  Object.spec.${list}.volumeMounts{name: "smallworlds-trust",
+                    mountPath: "/etc/ssl/certs/ca-certificates.crt", subPath: "ca-certificates.crt", readOnly: true}],
+                env: [
+                  Object.spec.${list}.env{name: "SSL_CERT_FILE", value: variables.bundle},
+                  Object.spec.${list}.env{name: "REQUESTS_CA_BUNDLE", value: variables.bundle},
+                  Object.spec.${list}.env{name: "CURL_CA_BUNDLE", value: variables.bundle},
+                  Object.spec.${list}.env{name: "NODE_EXTRA_CA_CERTS", value: variables.root},
+                  Object.spec.${list}.env{name: "DENO_CERT", value: variables.root}]})}}
+---
+apiVersion: admissionregistration.k8s.io/v1
+kind: MutatingAdmissionPolicyBinding
+metadata:
+  name: smallworlds-cluster-ca-trust${suffix}
+spec:
+  policyName: smallworlds-cluster-ca-trust${suffix}
+---
+POLICY
+    done
+}
+
+# Pods call the applications by their public names (OIDC discovery and token
+# exchange, Euro-Office's callbacks), and those certificates come from the
+# Cluster CA, which no image trusts. Written before K3s starts, so no Pod
+# starts without it. Nextcloud's own HTTP client keeps its own bundle: its OIDC
+# job imports /etc/smallworlds/trust/cluster-ca.crt when the file is there.
+if [ -n "$CLUSTER_CA_DIR" ]; then
+    write_cluster_trust "$CLUSTER_CA_DIR/ca.crt" "$CLUSTER_TRUST_DIR"
+    cluster_trust_policy "$CLUSTER_TRUST_DIR" > /var/lib/rancher/k3s/server/manifests/cluster-ca-trust.yaml
+fi
+
 # Operator-provided secrets (generated by smallworlds-init.sh)
 if [ -n "$SECRETS_MANIFEST" ] && [ -f "$SECRETS_MANIFEST" ]; then
     mv "$SECRETS_MANIFEST" /var/lib/rancher/k3s/server/manifests/smallworlds-secrets.yaml
@@ -1224,6 +1333,11 @@ if [ -n "$SMALLWORLDS_BUNDLE" ]; then
     # git:// because Argo CD resolves revisions with go-git, which reads
     # smart protocols only — a directory behind a web server would not do.
     ARGOCD_IMAGE="$(grep -m1 -oE 'quay\.io/argoproj/argocd:[^"[:space:]]+' "$ARGOCD_MANIFEST")"
+    # A container may read a host directory under SELinux only by its label;
+    # what the installer writes in it later inherits the label.
+    if command -v selinuxenabled >/dev/null 2>&1 && selinuxenabled; then
+        chcon -R -t container_file_t "$OFFLINE_REPOSITORY"
+    fi
     cat > /var/lib/rancher/k3s/server/manifests/offline-git.yaml <<GITSERVER
 apiVersion: v1
 kind: Namespace
