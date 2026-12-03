@@ -1,19 +1,25 @@
 {
  "schema": 1,
- "updated": "2026-12-03T01:42:31Z",
+ "updated": "2026-12-03T01:46:35Z",
  "repository": "stephan271/smallworlds",
  "branch": "main",
  "head": {
-  "commit": "531e26dcf74d879930a6ddb71c57ee5ae86f023c",
-  "state": "success",
-  "description": "Ring 0: converged, load settled after 2 min, smoke 17 hosts, e2e 56 passed, 9 skipped; data 4/4 apps intact, storage: Garage v2.5.0, rclone\u2026",
-  "date": "2026-12-03T01:41:04Z"
+  "commit": "60320a6f5de336d0a666bdfb42ed8dc7ccac7d6d",
+  "state": null,
+  "description": null,
+  "date": null
  },
  "now": {
   "state": "updating",
-  "commit": "531e26dcf74d879930a6ddb71c57ee5ae86f023c",
-  "pull": null,
-  "step": "merge",
+  "commit": "60320a6f5de336d0a666bdfb42ed8dc7ccac7d6d",
+  "pull": {
+   "number": 214,
+   "title": "Update Docker image stalwartlabs/stalwart-migrate to v1.0.9 (#214)",
+   "cards": [
+    "stalwart"
+   ]
+  },
+  "step": "waiting",
   "step_since": null,
   "started": null,
   "queued": [
@@ -33,19 +39,11 @@
      "garage-backup"
     ],
     "since": "2026-12-02T17:33:26Z"
-   },
-   {
-    "number": 214,
-    "title": "Update Docker image stalwartlabs/stalwart-migrate to v1.0.9",
-    "cards": [
-     "stalwart"
-    ],
-    "since": "2026-12-03T01:17:42Z"
    }
   ],
   "stuck": null,
-  "action": "merged #213",
-  "waiting": "no queued update is ready"
+  "action": "merged #214",
+  "waiting": null
  },
  "applications": [
   {
@@ -626,6 +624,17 @@
  ],
  "commits": [
   {
+   "commit": "60320a6f5de336d0a666bdfb42ed8dc7ccac7d6d",
+   "title": "Update Docker image stalwartlabs/stalwart-migrate to v1.0.9 (#214)",
+   "author": "renovate[bot]",
+   "date": "2026-12-03T01:46:20Z",
+   "pull": 214,
+   "cards": [
+    "stalwart"
+   ],
+   "verdict": null
+  },
+  {
    "commit": "531e26dcf74d879930a6ddb71c57ee5ae86f023c",
    "title": "Update Docker image ghcr.io/bulwarkmail/webmail to v1.22.2 (#213)",
    "author": "renovate[bot]",
@@ -1003,21 +1012,6 @@
     "description": "Ring 0: converged, load settled after 2 min, smoke 17 hosts, e2e 56 passed, 9 skipped; data 4/4 apps intact, storage: Garage v2.5.0, rclone\u2026",
     "date": "2026-11-26T00:34:57Z"
    }
-  },
-  {
-   "commit": "7e7aed5f080a19acb6b508dca475d6b4db943829",
-   "title": "Update Helm chart kube-prometheus-stack to v93.9.0 (#183)",
-   "author": "renovate[bot]",
-   "date": "2026-11-25T23:49:00Z",
-   "pull": 183,
-   "cards": [
-    "kube-prometheus-stack"
-   ],
-   "verdict": {
-    "state": "success",
-    "description": "Ring 0: converged, load settled after 3 min, smoke 17 hosts, e2e 56 passed, 9 skipped; data 4/4 apps intact, storage: Garage v2.5.0, rclone\u2026",
-    "date": "2026-11-26T00:09:54Z"
-   }
   }
  ],
  "pulls": [
@@ -1102,21 +1096,6 @@
    "cards": [
     "garage",
     "garage-backup"
-   ]
-  },
-  {
-   "number": 214,
-   "title": "Update Docker image stalwartlabs/stalwart-migrate to v1.0.9",
-   "author": "renovate[bot]",
-   "created": "2026-12-03T01:17:42Z",
-   "draft": false,
-   "queued": true,
-   "rejected": false,
-   "labels": [
-    "ring0-queue"
-   ],
-   "cards": [
-    "stalwart"
    ]
   }
  ]
