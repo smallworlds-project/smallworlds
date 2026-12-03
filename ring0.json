@@ -1,13 +1,13 @@
 {
  "schema": 1,
- "updated": "2026-12-03T19:40:15Z",
+ "updated": "2026-12-03T19:42:18Z",
  "repository": "stephan271/smallworlds",
  "branch": "main",
  "head": {
   "commit": "32fe127de4d3bdff0a65b4b3167a55fba3356a47",
-  "state": null,
-  "description": null,
-  "date": null
+  "state": "pending",
+  "description": "Ring 0 is syncing and verifying this commit",
+  "date": "2026-12-03T19:41:05Z"
  },
  "now": {
   "state": "updating",
@@ -19,9 +19,9 @@
     "kube-prometheus-stack"
    ]
   },
-  "step": "waiting",
-  "step_since": null,
-  "started": null,
+  "step": "sync",
+  "step_since": "2026-12-03T19:41:05Z",
+  "started": "2026-12-03T19:41:05Z",
   "queued": [
    {
     "number": 211,
@@ -61,8 +61,8 @@
     "quay.io/jetstack/cert-manager-webhook:v1.21.3"
    ],
    "operation": {
-    "phase": "Succeeded",
-    "finished": "2026-12-03T11:40:50Z",
+    "phase": "Running",
+    "finished": null,
     "message": null
    },
    "wave": -10
@@ -118,8 +118,8 @@
     "docker.io/hetzner/cert-manager-webhook-hetzner:v0.9.1"
    ],
    "operation": {
-    "phase": "Succeeded",
-    "finished": "2026-12-03T11:40:18Z",
+    "phase": "Running",
+    "finished": null,
     "message": null
    },
    "wave": -9
@@ -194,8 +194,8 @@
     "rclone/rclone:1.76@sha256:7cbeec24a44f206067597c0368be4de90ae19a64d5113c7d1938bd737a81e466"
    ],
    "operation": {
-    "phase": "Succeeded",
-    "finished": "2026-12-03T11:40:07Z",
+    "phase": "Running",
+    "finished": null,
     "message": null
    },
    "wave": 0
@@ -287,7 +287,7 @@
    "sync": "Synced",
    "source": "chart",
    "chart": "kube-prometheus-stack",
-   "version": "94.2.2",
+   "version": "94.3.0",
    "revision": null,
    "images": [
     "docker.io/grafana/grafana:13.3.2-distroless",
@@ -301,7 +301,7 @@
    ],
    "operation": {
     "phase": "Succeeded",
-    "finished": "2026-12-03T11:41:53Z",
+    "finished": "2026-12-03T19:42:16Z",
     "message": null
    },
    "wave": 0
@@ -357,7 +357,7 @@
    "images": [],
    "operation": {
     "phase": "Succeeded",
-    "finished": "2026-12-03T11:39:40Z",
+    "finished": "2026-12-03T19:41:45Z",
     "message": null
    },
    "wave": 0
@@ -395,8 +395,8 @@
     "ghcr.io/bulwarkmail/webmail:1.22.2@sha256:707097284fdb66163c6fc4a6349fb0b82029054097063eb257b017eee2832e83"
    ],
    "operation": {
-    "phase": "Succeeded",
-    "finished": "2026-12-03T11:41:22Z",
+    "phase": "Running",
+    "finished": null,
     "message": null
    },
    "wave": 1
@@ -414,8 +414,8 @@
     "python:3.15-slim@sha256:08a4c22c92b79ec821a7ad49768480039ee5b7accac3955228e75366e30abc8e"
    ],
    "operation": {
-    "phase": "Succeeded",
-    "finished": "2026-12-03T11:40:24Z",
+    "phase": "Running",
+    "finished": null,
     "message": null
    },
    "wave": 1
@@ -632,7 +632,11 @@
    "cards": [
     "kube-prometheus-stack"
    ],
-   "verdict": null
+   "verdict": {
+    "state": "pending",
+    "description": "Ring 0 is syncing and verifying this commit",
+    "date": "2026-12-03T19:41:05Z"
+   }
   },
   {
    "commit": "fc2e62f0a425e1b1c7cf4b44ac926a934ab1d8a0",
