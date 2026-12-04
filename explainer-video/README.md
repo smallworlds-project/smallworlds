@@ -7,7 +7,8 @@ voice (Kokoro through sherpa-onnx), and ffmpeg for the final mux.
 | Video | Folder | For |
 |---|---|---|
 | Your community's own digital world (about 4:40) | `videos/overview/` | anyone new to SmallWorlds |
-| Operating a SmallWorlds cluster, episodes 1–4 | planned | operators |
+| Operating a SmallWorlds cluster — 1. How it is built and installed (about 3:20) | `videos/ops1-built/` | operators |
+| … 2. Members, data and safety · 3. Updates you decide on · 4. A community without internet | `videos/ops2-safety/`, `ops3-updates/`, `ops4-offline/` (narration only so far) | operators |
 
 ```bash
 npm install                      # GSAP and the speech synthesis (sherpa-onnx)
@@ -30,10 +31,20 @@ there), and the voice model `kokoro-en-v0_19` from the sherpa-onnx releases
   sentences and words (`cue`, `sent`, `word` in `src/core.js`), so they follow the
   narration when its text or pace changes.
 - `src/` — what every video shares: the timeline, background, icons, logo,
-  painters for photos and QR codes, the chapter bar.
+  painters for photos and QR codes, the chapter bar; for the operator series also
+  the episode sting (`series.js`) and a browser window that frames real
+  screenshots (`shot.js`).
+- `capture/` — makes those screenshots. `capture/wizard.sh` runs the real setup
+  wizard against a stub checkout (nothing is created anywhere), answers its
+  Hetzner, GitHub and DNS checks with the wizard's own success messages, and
+  writes `videos/ops1-built/shots/`: one PNG per screen plus `wizard-boxes.js`,
+  the positions of the parts the video frames. Run it again after the wizard
+  changes; the scenes frame by those boxes, not by fixed coordinates.
 
 Decisions: voice `bm_george` at speed 1.0, synthesised sentence by sentence with
 pauses of 0.4 s after a fragment of up to three words, 0.6 s after a sentence and
 1.2 s between scenes; no music; the narration says what SmallWorlds gives rather
-than what it is against. App windows are stylized, not screenshots. Rendered MP4s
+than what it is against. In the overview, app windows are stylized; the operator
+series shows real screenshots of the tools an operator uses (wizard, Desks,
+Boards) and stylized pictures for the concepts, with example data only. Rendered MP4s
 are not committed (`out/*.mp4` is ignored); the subtitles are.

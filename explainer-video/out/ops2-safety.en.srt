@@ -1,0 +1,186 @@
+1
+00:00:00,800 --> 00:00:03,782
+Episode two: members, data, and safety.
+
+2
+00:00:05,582 --> 00:00:08,923
+Every member signs in through
+Keycloak, with a passkey.
+
+3
+00:00:09,523 --> 00:00:12,311
+There are no passwords in
+the members' realm at all.
+
+4
+00:00:12,911 --> 00:00:16,401
+The operator's administrator
+account lives in a separate realm,
+
+5
+00:00:16,401 --> 00:00:17,675
+apart from the members.
+
+6
+00:00:18,275 --> 00:00:22,364
+Each application registers itself
+with Keycloak when it is installed.
+
+7
+00:00:23,964 --> 00:00:26,034
+People join by invitation.
+
+8
+00:00:26,634 --> 00:00:30,531
+On the Invitation Desk, which
+answers only on the private network,
+
+9
+00:00:30,531 --> 00:00:34,900
+the operator creates a short code, and
+shows it as a QR code or prints it.
+
+10
+00:00:35,500 --> 00:00:39,640
+The code travels in the link's fragment,
+so it never reaches a server log,
+
+11
+00:00:39,640 --> 00:00:41,654
+and the cluster keeps only its hash.
+
+12
+00:00:42,254 --> 00:00:45,078
+The new member creates a
+passkey on their own device,
+
+13
+00:00:45,078 --> 00:00:46,729
+and is signed in straight away.
+
+14
+00:00:48,329 --> 00:00:49,452
+Now the data.
+
+15
+00:00:49,852 --> 00:00:54,640
+Every application database is archived
+continuously: a full backup every night,
+
+16
+00:00:54,640 --> 00:00:59,610
+and every change in between, so it can be
+restored to any moment of the past week.
+
+17
+00:01:00,210 --> 00:01:01,293
+Cluster resources,
+
+18
+00:01:01,293 --> 00:01:05,806
+file volumes and buckets are copied
+every night to a separate backup store.
+
+19
+00:01:06,406 --> 00:01:10,046
+From there, a replicator can copy
+all of it to a second place,
+
+20
+00:01:10,046 --> 00:01:11,984
+at a storage provider you choose.
+
+21
+00:01:12,584 --> 00:01:16,461
+Before an update changes a
+database, a fresh backup is taken.
+
+22
+00:01:17,061 --> 00:01:19,177
+If it fails, the update waits.
+
+23
+00:01:19,777 --> 00:01:24,952
+Members can also keep an append-only copy
+of their own photos on a device at home.
+
+24
+00:01:25,552 --> 00:01:28,367
+And the restore is drilled,
+on a throwaway cluster,
+
+25
+00:01:28,367 --> 00:01:30,188
+by a script you can run yourself.
+
+26
+00:01:31,788 --> 00:01:34,288
+The network decides who can reach what.
+
+27
+00:01:34,888 --> 00:01:37,417
+The Traefik router has three entrances.
+
+28
+00:01:38,017 --> 00:01:40,678
+The public one carries
+what guests may see.
+
+29
+00:01:41,278 --> 00:01:45,133
+The operators' entrance is reached
+only through the private gateway:
+
+30
+00:01:45,133 --> 00:01:49,669
+a node on the operator's own Tailscale
+network, whose control server, Headscale,
+
+31
+00:01:49,669 --> 00:01:50,803
+runs in the cluster.
+
+32
+00:01:51,403 --> 00:01:54,031
+With the Member Network
+switched on, a second,
+
+33
+00:01:54,031 --> 00:01:57,002
+separate network does the
+same for members' devices,
+
+34
+00:01:57,002 --> 00:01:59,458
+and only share links
+and calls stay public.
+
+35
+00:02:00,058 --> 00:02:04,591
+Every operator interface comes as a pair:
+one route through the private network,
+
+36
+00:02:04,591 --> 00:02:07,764
+one for the home network only,
+and none on the internet.
+
+37
+00:02:08,364 --> 00:02:12,095
+Underneath, there are rate limits
+and security headers at the edge,
+
+38
+00:02:12,095 --> 00:02:16,382
+databases that answer only their own
+application, and a firewall on the node.
+
+39
+00:02:16,982 --> 00:02:20,120
+Some hardening is still open,
+and the handbook lists it.
+
+40
+00:02:21,720 --> 00:02:26,220
+Next episode: how updates reach your
+world, and how you stay in charge of them.
