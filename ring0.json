@@ -1,27 +1,21 @@
 {
  "schema": 1,
- "updated": "2026-12-04T14:37:27Z",
+ "updated": "2026-12-04T14:41:44Z",
  "repository": "stephan271/smallworlds",
  "branch": "main",
  "head": {
   "commit": "642407c53f2aa88378699f41f42ad308b813ef24",
-  "state": "pending",
-  "description": "Ring 0 is syncing and verifying this commit",
-  "date": "2026-12-04T14:24:51Z"
+  "state": "success",
+  "description": "Ring 0: converged, load settled after 2 min, smoke 17 hosts, e2e 56 passed, 9 skipped; data 4/4 apps intact, storage: Garage v2.5.0, rclone\u2026",
+  "date": "2026-12-04T14:40:50Z"
  },
  "now": {
   "state": "updating",
   "commit": "642407c53f2aa88378699f41f42ad308b813ef24",
-  "pull": {
-   "number": 220,
-   "title": "Update sherpa-onnx-node to v2 and give Kokoro a lexicon (#220)",
-   "cards": [
-    "repository"
-   ]
-  },
-  "step": "quiet",
-  "step_since": "2026-12-04T14:35:50Z",
-  "started": "2026-12-04T14:24:50Z",
+  "pull": null,
+  "step": "merge",
+  "step_since": null,
+  "started": null,
   "queued": [
    {
     "number": 211,
@@ -43,7 +37,7 @@
   ],
   "stuck": null,
   "action": "merged #220",
-  "waiting": null
+  "waiting": "no queued update is ready"
  },
  "applications": [
   {
@@ -633,9 +627,9 @@
     "repository"
    ],
    "verdict": {
-    "state": "pending",
-    "description": "Ring 0 is syncing and verifying this commit",
-    "date": "2026-12-04T14:24:51Z"
+    "state": "success",
+    "description": "Ring 0: converged, load settled after 2 min, smoke 17 hosts, e2e 56 passed, 9 skipped; data 4/4 apps intact, storage: Garage v2.5.0, rclone\u2026",
+    "date": "2026-12-04T14:40:50Z"
    }
   },
   {
