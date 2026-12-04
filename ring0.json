@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-04T18:47:32Z",
+ "updated": "2026-12-04T19:42:29Z",
  "repository": "stephan271/smallworlds",
  "branch": "main",
  "head": {
@@ -33,6 +33,22 @@
      "garage-backup"
     ],
     "since": "2026-12-02T17:33:26Z"
+   },
+   {
+    "number": 221,
+    "title": "Update dependency @playwright/test to v1.65.2",
+    "cards": [
+     "canary-follower"
+    ],
+    "since": "2026-12-04T19:40:44Z"
+   },
+   {
+    "number": 222,
+    "title": "Update Helm chart kube-prometheus-stack to v94.4.0",
+    "cards": [
+     "kube-prometheus-stack"
+    ],
+    "since": "2026-12-04T19:40:53Z"
    }
   ],
   "stuck": null,
@@ -1001,6 +1017,36 @@
    "cards": [
     "garage",
     "garage-backup"
+   ]
+  },
+  {
+   "number": 221,
+   "title": "Update dependency @playwright/test to v1.65.2",
+   "author": "renovate[bot]",
+   "created": "2026-12-04T19:40:44Z",
+   "draft": false,
+   "queued": true,
+   "rejected": false,
+   "labels": [
+    "ring0-queue"
+   ],
+   "cards": [
+    "canary-follower"
+   ]
+  },
+  {
+   "number": 222,
+   "title": "Update Helm chart kube-prometheus-stack to v94.4.0",
+   "author": "renovate[bot]",
+   "created": "2026-12-04T19:40:53Z",
+   "draft": false,
+   "queued": true,
+   "rejected": false,
+   "labels": [
+    "ring0-queue"
+   ],
+   "cards": [
+    "kube-prometheus-stack"
    ]
   }
  ]
