@@ -5,17 +5,18 @@
 // page) of the selectors the capture recorded. Framing by box means a
 // recaptured screen still lands on the right part.
 //
-//   const w = shotWin(s, { left, top, width, height, url, dir: 'shots' });
+//   const w = shotWin(s, { left, top, width, height, url, dir: 'shots' });   // or phone: true
 //   w.show('wizard-2-hetzner', at, w.box('wizard-2-hetzner', '#check-hetzner'));
 //   w.move('wizard-2-hetzner', rect, at, dur);  w.mark('wizard-2-hetzner', rect, at, until);
-function shotWin(s, { left, top, width, height, url, dir }) {
+function shotWin(s, { left, top, width, height, url, dir, phone = false }) {
   const el = document.createElement('div');
-  el.className = 'win shotwin';
+  el.className = phone ? 'shotwin phone' : 'win shotwin';
   el.style.cssText = `left:${left}px;top:${top}px;width:${width}px;height:${height}px`;
-  el.innerHTML = `<div class="bar"><i></i><i></i><i></i><span>${url}</span></div><div class="view"></div>`;
+  el.innerHTML = phone ? '<div class="view"></div>' : `<div class="bar"><i></i><i></i><i></i><span>${url}</span></div><div class="view"></div>`;
   s.el.appendChild(el);
   const view = el.querySelector('.view');
-  const vw = width, vh = height - 54;
+  // A phone is a bezel around the screen; a browser window has its address bar.
+  const vw = phone ? width - 24 : width, vh = phone ? height - 24 : height - 54;
   const layers = {};
   const info = (name) => {
     const i = window.SHOTS && window.SHOTS[name];
@@ -60,9 +61,9 @@ function shotWin(s, { left, top, width, height, url, dir }) {
   return {
     el, box, join,
     // Cut (or cross-fade) to an image, already framed on a box.
-    show(name, at, r, fadeIn = 0.45) {
+    show(name, at, r, fadeIn = 0.45, pad = 28) {
       const l = layer(name);
-      tl.set(l, { ...cam(name, r || [0, 0, ...info(name).size]) }, at);
+      tl.set(l, { ...cam(name, r || [0, 0, ...info(name).size], pad) }, at);
       tl.to(l, { autoAlpha: 1, duration: fadeIn, ease: 'power1.out' }, at);
       if (current && current !== l) tl.to(current, { autoAlpha: 0, duration: fadeIn, ease: 'power1.in' }, at + 0.05);
       current = l;

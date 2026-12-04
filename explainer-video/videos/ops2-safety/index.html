@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Operating a SmallWorlds cluster — 2. Members, data and safety</title>
+<link rel="stylesheet" href="../../src/style.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="stage">
+  <canvas id="bg" width="1920" height="1080"></canvas>
+  <div id="vignette"></div>
+</div>
+<script src="../../node_modules/gsap/dist/gsap.min.js"></script>
+<script src="../../build/ops2-safety/timeline.js"></script>
+<script>
+  window.MOOD = {
+    intro: ['#0e5a6b', '#123a7a'], identity: ['#2a2a7c', '#0e5a6b'], invite: ['#0d4f5f', '#2a2a7c'],
+    data: ['#0e4a66', '#1d2b70'], net: ['#3d2a86', '#0d4f5f'], outro: ['#0e5a6b', '#123a7a'],
+  };
+  window.CHAPTERS = [['Identity', 'identity', 'identity'], ['Invitations', 'invite', 'invite'],
+    ['Data and backups', 'data', 'data'], ['Network', 'net', 'outro']];
+  window.BRAND_FROM = 'identity';
+  window.HUD_TO_END = true;
+</script>
+<script src="../../src/core.js"></script>
+<script src="shots/join-boxes.js"></script>
+<script src="../../src/series.js"></script>
+<script src="../../src/shot.js"></script>
+<script src="scenes-people.js"></script>
+<script src="scenes-data.js"></script>
+<script src="../../src/hud.js"></script>
+<script>
+  // In a browser: index.html?t=42 shows second 42, ?play plays (without sound).
+  const q = new URLSearchParams(location.search);
+  // Every screenshot must be decoded before the first frame is taken.
+  const loaded = (i) => (i.complete ? Promise.resolve() : new Promise((r) => { i.onload = i.onerror = r; }))
+    .then(() => { if (!i.naturalWidth) throw new Error('screenshot missing: ' + i.src); });
+  Promise.all([document.fonts.ready, ...[...document.images].map(loaded)]).then(() => {
+    window.seek(Number(q.get('t') || 0));
+    window.READY = true;
+    if (q.has('play')) {
+      const t0 = performance.now() - Number(q.get('t') || 0) * 1000;
+      (function loop() { window.seek(((performance.now() - t0) / 1000) % PLAN.total); requestAnimationFrame(loop); })();
+    }
+  });
+</script>
+</body>
+</html>

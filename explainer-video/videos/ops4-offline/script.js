@@ -2,7 +2,7 @@
 module.exports = {
   title: 'Operating a SmallWorlds cluster — 4. A community without internet',
   lines: [
-    { scene: 'intro', part: 'this', text: 'Episode four: a community without internet.' },
+    { scene: 'intro', part: 'this', pause: 1.5, text: 'Episode four: a community without internet.' },
     { scene: 'intro', part: 'why', text: 'A family or a group on one network should keep its photos, files and calls when the internet is gone, and be able to set everything up again without it.', hold: 0.4 },
 
     // Three tools

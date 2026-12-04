@@ -1,199 +1,199 @@
 1
-00:00:00,800 --> 00:00:03,461
+00:00:02,300 --> 00:00:04,961
 Episode three: updates you decide on.
 
 2
-00:00:05,261 --> 00:00:08,326
+00:00:06,761 --> 00:00:09,826
 New versions of every component
 are found by Renovate,
 
 3
-00:00:08,326 --> 00:00:10,597
+00:00:09,826 --> 00:00:12,097
 which opens a pull request for each one.
 
 4
-00:00:11,197 --> 00:00:15,670
+00:00:12,697 --> 00:00:17,172
 Minor updates and patches join a queue,
 and they are merged one at a time,
 
 5
-00:00:15,670 --> 00:00:18,209
+00:00:17,172 --> 00:00:19,712
 so every verdict is about a single update.
 
 6
-00:00:19,809 --> 00:00:21,474
+00:00:21,312 --> 00:00:22,976
 The queue feeds Ring Zero:
 
 7
-00:00:21,474 --> 00:00:25,763
+00:00:22,976 --> 00:00:27,265
 a canary cluster with every application
 and plenty of example data.
 
 8
-00:00:26,363 --> 00:00:29,540
+00:00:27,865 --> 00:00:31,042
 Its follower merges one
 update, then verifies it.
 
 9
-00:00:30,140 --> 00:00:34,008
+00:00:31,642 --> 00:00:35,510
 It backs up any database the update
 may change, syncs everything,
 
 10
-00:00:34,008 --> 00:00:37,936
+00:00:35,510 --> 00:00:39,438
 waits for the node to settle, and
 tests every address from inside.
 
 11
-00:00:38,536 --> 00:00:42,964
+00:00:40,038 --> 00:00:44,467
 It runs the end-to-end tests with real
 sign-ins, checks the example data,
 
 12
-00:00:42,964 --> 00:00:46,240
+00:00:44,467 --> 00:00:47,743
 and waits five quiet minutes
 without a critical alert.
 
 13
-00:00:46,840 --> 00:00:50,691
+00:00:48,343 --> 00:00:52,199
 The verdict is a status on the
 commit: verified, or rejected.
 
 14
-00:00:51,291 --> 00:00:55,693
+00:00:52,799 --> 00:00:57,196
 A rejected update is reverted at
 once, unless it touched a database.
 
 15
-00:00:56,293 --> 00:00:59,537
+00:00:57,796 --> 00:01:01,036
 Then the way back is the backup,
 and it becomes an incident.
 
 16
-00:01:00,137 --> 00:01:03,315
+00:01:01,636 --> 00:01:04,813
 About forty updates a
 day can pass this way.
 
 17
-00:01:04,915 --> 00:01:10,039
+00:01:06,413 --> 00:01:11,536
 When Ring Zero cannot move on by itself, it
 opens an incident and calls the steward.
 
 18
-00:01:10,639 --> 00:01:14,736
+00:01:12,136 --> 00:01:16,234
 The steward is an AI agent that
 runs in a GitHub workflow.
 
 19
-00:01:15,336 --> 00:01:18,087
+00:01:16,834 --> 00:01:19,585
 It may look at Ring Zero
 but not at its secrets,
 
 20
-00:01:18,087 --> 00:01:20,552
+00:01:19,585 --> 00:01:22,050
 and it fixes forward
 through pull requests.
 
 21
-00:01:21,152 --> 00:01:22,942
+00:01:22,650 --> 00:01:24,440
 It cannot change what judges it:
 
 22
-00:01:22,942 --> 00:01:26,243
+00:01:24,440 --> 00:01:27,741
 a change to the tests or to the
 canary waits for the owner.
 
 23
-00:01:26,843 --> 00:01:29,743
+00:01:28,341 --> 00:01:31,243
 After three attempts, it
 hands over to a person.
 
 24
-00:01:30,343 --> 00:01:34,887
+00:01:31,843 --> 00:01:36,386
 Major upgrades go to the steward too,
 one at a time, while the queue is idle.
 
 25
-00:01:35,487 --> 00:01:38,199
+00:01:36,986 --> 00:01:39,698
 All of it is public, on
 the Ring Zero board.
 
 26
-00:01:39,799 --> 00:01:43,618
+00:01:41,298 --> 00:01:45,113
 Your cluster is in Ring Two, and
 none of this reaches it on its own.
 
 27
-00:01:44,218 --> 00:01:47,328
+00:01:45,713 --> 00:01:48,823
 You run the Update Desk
 on your own computer.
 
 28
-00:01:47,928 --> 00:01:51,025
+00:01:49,423 --> 00:01:52,520
 It shows the verified states
 since your last update,
 
 29
-00:01:51,025 --> 00:01:53,288
+00:01:52,520 --> 00:01:54,783
 and any manual step one of them needs.
 
 30
-00:01:53,888 --> 00:01:58,657
+00:01:55,383 --> 00:02:00,152
 One button at a time, it commits to your
 overlay, pushes, moves the cluster's pin,
 
 31
-00:01:58,657 --> 00:02:01,682
+00:02:00,152 --> 00:02:03,176
 and follows the rollout
 until everything is healthy.
 
 32
-00:02:02,282 --> 00:02:03,916
+00:02:03,776 --> 00:02:05,410
 It keeps no state of its own:
 
 33
-00:02:03,916 --> 00:02:07,240
+00:02:05,410 --> 00:02:08,735
 where you stand is read from
 your overlay and your cluster.
 
 34
-00:02:07,840 --> 00:02:09,236
+00:02:09,335 --> 00:02:10,723
 If you prefer releases,
 
 35
-00:02:09,236 --> 00:02:13,545
+00:02:10,723 --> 00:02:15,007
 a version is tagged only after
 seventy-two hours verified on Ring Zero,
 
 36
-00:02:13,545 --> 00:02:16,883
+00:02:15,007 --> 00:02:18,325
 and your Follow Policy decides
 when you are offered it.
 
 37
-00:02:18,483 --> 00:02:22,393
+00:02:19,925 --> 00:02:23,833
 Day to day, the Operator Board
 shows whether the cluster is well,
 
 38
-00:02:22,393 --> 00:02:24,558
+00:02:23,833 --> 00:02:25,997
 and turns red only for a real alert.
 
 39
-00:02:25,158 --> 00:02:27,992
+00:02:26,597 --> 00:02:29,431
 Alerts reach your phone
 as push notifications,
 
 40
-00:02:27,992 --> 00:02:31,811
+00:02:29,431 --> 00:02:33,251
 and an outside heartbeat notices
 when the cluster goes silent.
 
 41
-00:02:32,411 --> 00:02:34,810
+00:02:33,851 --> 00:02:36,253
 The technical handbook covers the rest.
 
 42
-00:02:35,410 --> 00:02:38,385
+00:02:36,853 --> 00:02:39,827
 Last episode: a community
 without internet.

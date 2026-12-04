@@ -63,8 +63,8 @@ const cues = lines.map((line, i) => {
     const prev = lines[i - 1];
     const lastSentence = spoken[i - 1][spoken[i - 1].length - 1].text;
     silence(prev.scene !== line.scene ? GAP.scene : words(lastSentence) <= 3 ? GAP.short : GAP.sentence);
-    if (line.pause) silence(line.pause);
   }
+  if (line.pause) silence(line.pause);
   const start = t;
   const sents = spoken[i].map((s, k) => {
     if (k > 0) silence(words(spoken[i][k - 1].text) <= 3 ? GAP.short : GAP.sentence);

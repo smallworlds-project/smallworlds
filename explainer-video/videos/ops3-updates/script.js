@@ -2,7 +2,7 @@
 module.exports = {
   title: 'Operating a SmallWorlds cluster — 3. Updates you decide on',
   lines: [
-    { scene: 'intro', part: 'this', text: 'Episode three: updates you decide on.', hold: 0.6 },
+    { scene: 'intro', part: 'this', pause: 1.5, text: 'Episode three: updates you decide on.', hold: 0.6 },
 
     // The queue
     { scene: 'queue', part: 'renovate', text: 'New versions of every component are found by Renovate, which opens a pull request for each one.' },

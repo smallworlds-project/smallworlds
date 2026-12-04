@@ -2,7 +2,7 @@
 module.exports = {
   title: 'Operating a SmallWorlds cluster — 2. Members, data and safety',
   lines: [
-    { scene: 'intro', part: 'this', text: 'Episode two: members, data, and safety.', hold: 0.6 },
+    { scene: 'intro', part: 'this', pause: 1.5, text: 'Episode two: members, data, and safety.', hold: 0.6 },
 
     // Identity
     { scene: 'identity', part: 'keycloak', text: 'Every member signs in through Keycloak, with a passkey.' },

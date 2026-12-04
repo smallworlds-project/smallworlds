@@ -65,7 +65,6 @@
 .nodebox { position: absolute; left: 1360px; top: 360px; width: 440px; height: 460px; padding: 30px; }
 .nodebox h4 { display: flex; align-items: center; gap: 14px; font: 700 32px/1 var(--display); }
 .nodebox h4 .ico { font-size: 44px; color: var(--teal); }
-.verdict { position: absolute; width: 46px; height: 46px; border-radius: 50%; display: grid; place-items: center; font-size: 30px; color: #052032; }
 
 .stepc { left: 900px; width: 900px; height: 180px; padding: 0 36px; display: flex; align-items: center; gap: 28px; }
 .stepc .num { width: 64px; height: 64px; border-radius: 50%; flex: none; display: grid; place-items: center; background: var(--teal); color: #052032; font: 800 32px/1 var(--display); }

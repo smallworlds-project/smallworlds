@@ -8,7 +8,8 @@ voice (Kokoro through sherpa-onnx), and ffmpeg for the final mux.
 |---|---|---|
 | Your community's own digital world (about 4:40) | `videos/overview/` | anyone new to SmallWorlds |
 | Operating a SmallWorlds cluster — 1. How it is built and installed (about 3:20) | `videos/ops1-built/` | operators |
-| … 2. Members, data and safety · 3. Updates you decide on · 4. A community without internet | `videos/ops2-safety/`, `ops3-updates/`, `ops4-offline/` (narration only so far) | operators |
+| … 2. Members, data and safety (about 2:30) | `videos/ops2-safety/` | operators |
+| … 3. Updates you decide on · 4. A community without internet | `videos/ops3-updates/`, `ops4-offline/` (narration only so far) | operators |
 
 ```bash
 npm install                      # GSAP and the speech synthesis (sherpa-onnx)
@@ -40,6 +41,9 @@ there), and the voice model `kokoro-en-v0_19` from the sherpa-onnx releases
   writes `videos/ops1-built/shots/`: one PNG per screen plus `wizard-boxes.js`,
   the positions of the parts the video frames. Run it again after the wizard
   changes; the scenes frame by those boxes, not by fixed coordinates.
+  `capture/join.sh` does the same for the Invitation Desk and the join page
+  (join's own code against its test fake Keycloak, a virtual passkey on the
+  phone) into `videos/ops2-safety/shots/`.
 
 Decisions: voice `bm_george` at speed 1.0, synthesised sentence by sentence with
 pauses of 0.4 s after a fragment of up to three words, 0.6 s after a sentence and

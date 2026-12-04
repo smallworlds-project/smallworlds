@@ -189,3 +189,6 @@ svg { overflow: visible; }
 .shotwin .layer { position: absolute; left: 0; top: 0; transform-origin: 0 0; }
 .shotwin .layer img { display: block; }
 .shotwin .mark { position: absolute; border-radius: 12px; border: 3px solid #ff9f1c; box-shadow: 0 0 0 6px rgba(255,159,28,.25), 0 0 30px rgba(255,159,28,.45); }
+.shotwin.phone { position: absolute; border-radius: 52px; border: 12px solid #22355a; overflow: hidden; }
+.shotwin.phone .view { top: 0; border-radius: 40px; background: #f3f2ee; }
+.verdict { position: absolute; width: 46px; height: 46px; border-radius: 50%; display: grid; place-items: center; font-size: 30px; color: #052032; }
