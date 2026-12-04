@@ -6,11 +6,13 @@ voice (Kokoro through sherpa-onnx), and ffmpeg for the final mux.
 
 | Video | Folder | For |
 |---|---|---|
-| Your community's own digital world (about 4:40) | `videos/overview/` | anyone new to SmallWorlds |
-| Operating a SmallWorlds cluster — 1. How it is built and installed (about 3:20) | `videos/ops1-built/` | operators |
-| … 2. Members, data and safety (about 2:30) | `videos/ops2-safety/` | operators |
-| … 3. Updates you decide on (about 2:45) | `videos/ops3-updates/` | operators |
-| … 4. A community without internet (about 2:00) | `videos/ops4-offline/` | operators |
+| [Your community's own digital world](https://www.youtube.com/watch?v=SlmCuCO0QyM) (4:38) | `videos/overview/` | anyone new to SmallWorlds |
+| Operating a SmallWorlds cluster — [1. How it is built and installed](https://www.youtube.com/watch?v=UUzfy5GgXNU) (3:21) | `videos/ops1-built/` | operators |
+| … [2. Members, data and safety](https://www.youtube.com/watch?v=14mJ1rjMlj0) (2:31) | `videos/ops2-safety/` | operators |
+| … [3. Updates you decide on](https://www.youtube.com/watch?v=YR_JC0546Yg) (2:43) | `videos/ops3-updates/` | operators |
+| … [4. A community without internet](https://www.youtube.com/watch?v=3pfuS2prmjk) (1:57) | `videos/ops4-offline/` | operators |
+
+Published on the [SmallWorlds YouTube channel](https://www.youtube.com/@SmallWorlds-j3q), with the subtitles from `out/`.
 
 ```bash
 npm install                      # GSAP and the speech synthesis (sherpa-onnx)

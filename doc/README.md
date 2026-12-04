@@ -30,6 +30,10 @@ behind it.
 
 ## Where to start
 
+- **You want the picture first:** the video series *Operating a SmallWorlds
+  cluster*, about ten minutes in all: [1. How it is built and installed](https://www.youtube.com/watch?v=UUzfy5GgXNU),
+  [2. Members, data and safety](https://www.youtube.com/watch?v=14mJ1rjMlj0), [3. Updates you decide on](https://www.youtube.com/watch?v=YR_JC0546Yg),
+  [4. A community without internet](https://www.youtube.com/watch?v=3pfuS2prmjk).
 - **You are about to install a community:** chapters 1, 2 and 3, then the
   step-by-step guide [Installing on a Contabo VPS with Datalix S3](install-contabo-datalix.md)
   if that is your combination. Its steps 7–14 are the post-install order for
