@@ -10,7 +10,7 @@ voice (Kokoro through sherpa-onnx), and ffmpeg for the final mux.
 | Operating a SmallWorlds cluster — 1. How it is built and installed (about 3:20) | `videos/ops1-built/` | operators |
 | … 2. Members, data and safety (about 2:30) | `videos/ops2-safety/` | operators |
 | … 3. Updates you decide on (about 2:45) | `videos/ops3-updates/` | operators |
-| … 4. A community without internet | `videos/ops4-offline/` (narration only so far) | operators |
+| … 4. A community without internet (about 2:00) | `videos/ops4-offline/` | operators |
 
 ```bash
 npm install                      # GSAP and the speech synthesis (sherpa-onnx)
@@ -51,6 +51,8 @@ there), and the voice model `kokoro-en-v0_19` from the sherpa-onnx releases
   `origin/ring-state` (fetch it first for a newer picture); and
   `capture/operator_board.sh` draws the Operator Board from documents its own
   `state.build()` makes of example readings, once all well and once with an alert.
+  Episode 4 captures nothing: its tools are command-line scripts, drawn with the
+  commands and drill figures of `doc/local-deployment.md`.
 
 Decisions: voice `bm_george` at speed 1.0, synthesised sentence by sentence with
 pauses of 0.4 s after a fragment of up to three words, 0.6 s after a sentence and
