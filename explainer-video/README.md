@@ -9,7 +9,8 @@ voice (Kokoro through sherpa-onnx), and ffmpeg for the final mux.
 | Your community's own digital world (about 4:40) | `videos/overview/` | anyone new to SmallWorlds |
 | Operating a SmallWorlds cluster — 1. How it is built and installed (about 3:20) | `videos/ops1-built/` | operators |
 | … 2. Members, data and safety (about 2:30) | `videos/ops2-safety/` | operators |
-| … 3. Updates you decide on · 4. A community without internet | `videos/ops3-updates/`, `ops4-offline/` (narration only so far) | operators |
+| … 3. Updates you decide on (about 2:45) | `videos/ops3-updates/` | operators |
+| … 4. A community without internet | `videos/ops4-offline/` (narration only so far) | operators |
 
 ```bash
 npm install                      # GSAP and the speech synthesis (sherpa-onnx)
@@ -43,7 +44,13 @@ there), and the voice model `kokoro-en-v0_19` from the sherpa-onnx releases
   changes; the scenes frame by those boxes, not by fixed coordinates.
   `capture/join.sh` does the same for the Invitation Desk and the join page
   (join's own code against its test fake Keycloak, a virtual passkey on the
-  phone) into `videos/ops2-safety/shots/`.
+  phone) into `videos/ops2-safety/shots/`. For episode 3, `capture/update_desk.sh`
+  runs the real Update Desk on this checkout's main history with Ring 0's cached
+  verdicts, a throwaway overlay and the Desk's fake kubectl, and steps through
+  one update; `capture/ring0_board.sh` draws the Ring 0 board from
+  `origin/ring-state` (fetch it first for a newer picture); and
+  `capture/operator_board.sh` draws the Operator Board from documents its own
+  `state.build()` makes of example readings, once all well and once with an alert.
 
 Decisions: voice `bm_george` at speed 1.0, synthesised sentence by sentence with
 pauses of 0.4 s after a fragment of up to three words, 0.6 s after a sentence and
