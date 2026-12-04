@@ -1,0 +1,338 @@
+1
+00:00:00,800 --> 00:00:01,876
+Our photos.
+
+2
+00:00:02,276 --> 00:00:03,372
+Our files.
+
+3
+00:00:03,772 --> 00:00:05,147
+Our conversations.
+
+4
+00:00:05,547 --> 00:00:10,007
+More and more of our lives sits on the
+servers of a few large corporations.
+
+5
+00:00:10,607 --> 00:00:13,743
+They set the terms, and they
+can change them overnight.
+
+6
+00:00:14,343 --> 00:00:19,157
+Even what we share with the people closest
+to us passes through someone else's hands.
+
+7
+00:00:20,957 --> 00:00:24,122
+SmallWorlds puts all of
+this back into your hands.
+
+8
+00:00:24,722 --> 00:00:29,410
+Every community, a family, a club, a
+neighbourhood, runs its own digital world.
+
+9
+00:00:30,010 --> 00:00:31,090
+Open source.
+
+10
+00:00:31,490 --> 00:00:32,544
+No ads.
+
+11
+00:00:32,944 --> 00:00:34,660
+Nobody else's terms.
+
+12
+00:00:35,060 --> 00:00:38,755
+Just the everyday apps you need,
+on a server that belongs to you.
+
+13
+00:00:40,555 --> 00:00:42,584
+It starts with an invitation.
+
+14
+00:00:43,184 --> 00:00:46,501
+Lena scans a code, and her
+phone creates a passkey.
+
+15
+00:00:47,101 --> 00:00:49,993
+From now on, one sign-in opens every app.
+
+16
+00:00:50,593 --> 00:00:54,441
+Her phone backs up each new photo
+to the family's own server.
+
+17
+00:00:55,041 --> 00:00:58,300
+After the holidays, she sends
+grandma a link to the album,
+
+18
+00:00:58,300 --> 00:00:59,873
+and grandma simply opens it.
+
+19
+00:01:00,873 --> 00:01:04,479
+Down the road, the choir keeps its
+sheet music in shared folders,
+
+20
+00:01:04,479 --> 00:01:07,363
+and edits its budget together,
+right in the browser.
+
+21
+00:01:07,963 --> 00:01:10,590
+On Thursday evening they
+meet on a video call,
+
+22
+00:01:10,590 --> 00:01:13,787
+and a guest from another choir
+joins with a simple link.
+
+23
+00:01:14,387 --> 00:01:18,043
+The children sketch the stage
+plan on a shared whiteboard.
+
+24
+00:01:18,643 --> 00:01:23,188
+Whoever wants one gets an email
+address with the community's own name.
+
+25
+00:01:23,788 --> 00:01:28,840
+And everything sits behind one dashboard:
+one place, one sign-in, all your apps.
+
+26
+00:01:30,840 --> 00:01:35,248
+Setting up a small world takes one
+guided setup, in your web browser.
+
+27
+00:01:35,848 --> 00:01:37,879
+You choose your apps and your domain,
+
+28
+00:01:37,879 --> 00:01:40,789
+and about twenty minutes
+later your world is running.
+
+29
+00:01:41,389 --> 00:01:44,481
+It can live on a rented
+server from a cloud provider.
+
+30
+00:01:45,081 --> 00:01:50,027
+Hetzner, OVH and Contabo are examples,
+and many others work just as well.
+
+31
+00:01:50,627 --> 00:01:53,998
+A server like that costs
+around twenty euros a month.
+
+32
+00:01:54,598 --> 00:01:58,878
+Or your world lives on a computer at
+home, on hardware you already have.
+
+33
+00:01:59,478 --> 00:02:03,738
+Your world can even run at home on
+its own, without any internet at all.
+
+34
+00:02:04,338 --> 00:02:06,597
+One stick carries the software.
+
+35
+00:02:07,197 --> 00:02:09,466
+A second one carries your data.
+
+36
+00:02:10,066 --> 00:02:13,081
+New versions simply
+arrive on the next stick.
+
+37
+00:02:14,881 --> 00:02:19,517
+Behind the scenes, everything your server
+should be is written down, in one place.
+
+38
+00:02:20,117 --> 00:02:24,715
+The server keeps itself in exactly that
+state, and puts right whatever drifts.
+
+39
+00:02:25,315 --> 00:02:27,809
+Updates arrive by themselves, too.
+
+40
+00:02:28,409 --> 00:02:33,057
+Each one first goes to a test world
+full of example data, called Ring Zero.
+
+41
+00:02:33,657 --> 00:02:38,303
+There it is installed, tested, and watched,
+before any real community is offered it.
+
+42
+00:02:38,903 --> 00:02:42,393
+If an update fails, Ring Zero
+takes it back on its own.
+
+43
+00:02:42,993 --> 00:02:46,277
+And when something gets stuck,
+an AI steward repairs it,
+
+44
+00:02:46,277 --> 00:02:48,388
+and the same tests judge the repair.
+
+45
+00:02:50,188 --> 00:02:53,151
+Your community decides
+when an update arrives.
+
+46
+00:02:53,751 --> 00:02:57,934
+The Update Desk shows your operator
+what Ring Zero has verified.
+
+47
+00:02:58,534 --> 00:03:02,284
+One button at a time, your server
+moves there, whenever you are ready.
+
+48
+00:03:02,884 --> 00:03:07,053
+Every change is recorded, so you can
+always see what changed, and when.
+
+49
+00:03:07,653 --> 00:03:10,127
+And your whole community fits on a stick.
+
+50
+00:03:10,727 --> 00:03:12,535
+Photos and albums.
+
+51
+00:03:12,935 --> 00:03:15,525
+Files, calendars and contacts.
+
+52
+00:03:16,125 --> 00:03:18,254
+Mail, and every member's account.
+
+53
+00:03:18,854 --> 00:03:22,200
+All of it can move to another
+machine, whenever you choose.
+
+54
+00:03:24,000 --> 00:03:28,442
+Signing in works with passkeys only,
+so there are no passwords to steal.
+
+55
+00:03:29,042 --> 00:03:33,677
+Every app keeps its own database, and
+backups run every day by themselves.
+
+56
+00:03:34,277 --> 00:03:37,797
+Your operator can keep a
+second copy in another place.
+
+57
+00:03:38,397 --> 00:03:41,413
+The admin side cannot be
+seen from the internet.
+
+58
+00:03:42,013 --> 00:03:46,171
+It answers only on the operator's own
+devices, through a private network.
+
+59
+00:03:46,771 --> 00:03:48,143
+With one switch at setup,
+
+60
+00:03:48,143 --> 00:03:51,601
+the members' apps can move into
+a private network of their own.
+
+61
+00:03:52,201 --> 00:03:56,088
+Members join it with the standard
+Tailscale app and their passkey,
+
+62
+00:03:56,088 --> 00:03:57,502
+with no outside account.
+
+63
+00:03:58,102 --> 00:04:02,486
+Guests still open share links and join
+calls, without installing anything.
+
+64
+00:04:03,086 --> 00:04:07,431
+Three doors: one for guests, one for
+members, and one for the operator.
+
+65
+00:04:09,431 --> 00:04:12,870
+SmallWorlds is still a prototype,
+and it is growing fast.
+
+66
+00:04:13,470 --> 00:04:16,636
+Every small world needs one
+person who looks after it,
+
+67
+00:04:16,636 --> 00:04:19,392
+and the tools are built
+to make that job light.
+
+68
+00:04:19,992 --> 00:04:23,585
+It is open source, and everyone
+who wants to help is welcome.
+
+69
+00:04:24,185 --> 00:04:26,837
+If you would like to run
+a small world yourself,
+
+70
+00:04:26,837 --> 00:04:29,599
+the operator series shows
+how it works underneath.
+
+71
+00:04:30,199 --> 00:04:31,450
+SmallWorlds.
+
+72
+00:04:31,850 --> 00:04:35,061
+Every community in control
+of its digital world.
