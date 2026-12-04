@@ -1,19 +1,25 @@
 {
  "schema": 1,
- "updated": "2026-12-04T09:13:01Z",
+ "updated": "2026-12-04T09:25:38Z",
  "repository": "stephan271/smallworlds",
  "branch": "main",
  "head": {
-  "commit": "31f8eecd583e06cc576d2ff85b8d579830ca6f29",
-  "state": "success",
-  "description": "Ring 0: backup 1 databases, converged, load settled after 3 min, smoke 17 hosts, e2e 56 passed, 9 skipped; data 4/4 apps intact, storage: G\u2026",
-  "date": "2026-12-04T08:48:52Z"
+  "commit": "026ec374c20180e77cd624491372f01f0091d04f",
+  "state": null,
+  "description": null,
+  "date": null
  },
  "now": {
   "state": "updating",
-  "commit": "31f8eecd583e06cc576d2ff85b8d579830ca6f29",
-  "pull": null,
-  "step": "merge",
+  "commit": "026ec374c20180e77cd624491372f01f0091d04f",
+  "pull": {
+   "number": 217,
+   "title": "Accept ADR 0069: the offline route is built",
+   "cards": [
+    "repository"
+   ]
+  },
+  "step": "waiting",
   "step_since": null,
   "started": null,
   "queued": [
@@ -618,6 +624,28 @@
  ],
  "commits": [
   {
+   "commit": "026ec374c20180e77cd624491372f01f0091d04f",
+   "title": "Accept ADR 0069: the offline route is built",
+   "author": "stephan271",
+   "date": "2026-12-04T09:25:30Z",
+   "pull": 217,
+   "cards": [
+    "repository"
+   ],
+   "verdict": null
+  },
+  {
+   "commit": "6289a769d50e7546c323f64b9cfe9ecd3aba35b1",
+   "title": "Accept ADR 0069: the offline route is built",
+   "author": "stephan271",
+   "date": "2026-12-04T09:12:38Z",
+   "pull": null,
+   "cards": [
+    "repository"
+   ],
+   "verdict": null
+  },
+  {
    "commit": "31f8eecd583e06cc576d2ff85b8d579830ca6f29",
    "title": "Offline route: Offline Bundle and data export (ADR 0069)",
    "author": "stephan271",
@@ -938,36 +966,6 @@
     "description": "Ring 0: backup 1 databases, converged, load settled after 2 min, smoke 17 hosts, e2e 56 passed, 9 skipped; data 4/4 apps intact, storage: G\u2026",
     "date": "2026-12-01T03:54:55Z"
    }
-  },
-  {
-   "commit": "162655c29e36b97bf17ad434c97716d2d0cbffa9",
-   "title": "Update Helm chart kube-prometheus-stack to v94.2.0 (#203)",
-   "author": "renovate[bot]",
-   "date": "2026-11-30T21:23:04Z",
-   "pull": 203,
-   "cards": [
-    "kube-prometheus-stack"
-   ],
-   "verdict": {
-    "state": "success",
-    "description": "Ring 0: converged, load settled after 2 min, smoke 17 hosts, e2e 56 passed, 9 skipped; data 4/4 apps intact, storage: Garage v2.5.0, rclone\u2026",
-    "date": "2026-11-30T21:44:24Z"
-   }
-  },
-  {
-   "commit": "10da2c489da508018512d3ec8750cf8c2151df97",
-   "title": "Update Helm chart kube-prometheus-stack to v94.1.0 (steward) (#201)",
-   "author": "smallworlds-steward[bot]",
-   "date": "2026-11-29T20:29:47Z",
-   "pull": 201,
-   "cards": [
-    "kube-prometheus-stack"
-   ],
-   "verdict": {
-    "state": "success",
-    "description": "Ring 0: converged, load settled after 2 min, smoke 17 hosts, e2e 56 passed, 9 skipped; data 4/4 apps intact, storage: Garage v2.5.0, rclone\u2026",
-    "date": "2026-11-29T20:49:31Z"
-   }
   }
  ],
  "pulls": [
@@ -1039,19 +1037,6 @@
    "cards": [
     "garage",
     "garage-backup"
-   ]
-  },
-  {
-   "number": 217,
-   "title": "Accept ADR 0069: the offline route is built",
-   "author": "stephan271",
-   "created": "2026-12-04T09:12:46Z",
-   "draft": false,
-   "queued": false,
-   "rejected": false,
-   "labels": [],
-   "cards": [
-    "repository"
    ]
   }
  ]
