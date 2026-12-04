@@ -1,21 +1,28 @@
 {
  "schema": 1,
- "updated": "2026-12-04T08:18:40Z",
+ "updated": "2026-12-04T08:31:01Z",
  "repository": "stephan271/smallworlds",
  "branch": "main",
  "head": {
-  "commit": "32fe127de4d3bdff0a65b4b3167a55fba3356a47",
-  "state": "success",
-  "description": "Ring 0: converged, load settled after 2 min, smoke 17 hosts, e2e 56 passed, 9 skipped; data 4/4 apps intact, storage: Garage v2.5.0, rclone\u2026",
-  "date": "2026-12-03T19:56:37Z"
+  "commit": "31f8eecd583e06cc576d2ff85b8d579830ca6f29",
+  "state": "pending",
+  "description": "Ring 0 is syncing and verifying this commit",
+  "date": "2026-12-04T08:30:12Z"
  },
  "now": {
   "state": "updating",
-  "commit": "32fe127de4d3bdff0a65b4b3167a55fba3356a47",
-  "pull": null,
-  "step": "merge",
-  "step_since": null,
-  "started": null,
+  "commit": "31f8eecd583e06cc576d2ff85b8d579830ca6f29",
+  "pull": {
+   "number": 209,
+   "title": "Offline route: Offline Bundle and data export (ADR 0069)",
+   "cards": [
+    "nextcloud",
+    "repository"
+   ]
+  },
+  "step": "sync",
+  "step_since": "2026-12-04T08:30:44Z",
+  "started": "2026-12-04T08:30:12Z",
   "queued": [
    {
     "number": 211,
@@ -126,7 +133,7 @@
    "source": "base",
    "chart": null,
    "version": null,
-   "revision": "32fe127de4d3bdff0a65b4b3167a55fba3356a47",
+   "revision": "31f8eecd583e06cc576d2ff85b8d579830ca6f29",
    "images": [
     "ghcr.io/cloudnative-pg/plugin-barman-cloud:v0.14.0"
    ],
@@ -350,8 +357,8 @@
    "revision": "93bb6240dd36989e106ba149c253afc43581d720",
    "images": [],
    "operation": {
-    "phase": "Succeeded",
-    "finished": "2026-12-03T19:41:45Z",
+    "phase": "Running",
+    "finished": null,
     "message": null
    },
    "wave": 0
@@ -618,6 +625,22 @@
  ],
  "commits": [
   {
+   "commit": "31f8eecd583e06cc576d2ff85b8d579830ca6f29",
+   "title": "Offline route: Offline Bundle and data export (ADR 0069)",
+   "author": "stephan271",
+   "date": "2026-12-04T08:29:27Z",
+   "pull": 209,
+   "cards": [
+    "nextcloud",
+    "repository"
+   ],
+   "verdict": {
+    "state": "pending",
+    "description": "Ring 0 is syncing and verifying this commit",
+    "date": "2026-12-04T08:30:12Z"
+   }
+  },
+  {
    "commit": "32fe127de4d3bdff0a65b4b3167a55fba3356a47",
    "title": "Update Helm chart kube-prometheus-stack to v94.3.0 (#216)",
    "author": "renovate[bot]",
@@ -633,6 +656,28 @@
    }
   },
   {
+   "commit": "51489a6c334a837fc16dfa9a4efdd8d0fdab034a",
+   "title": "Offline: the node names the community for phones on the LAN",
+   "author": "stephan271",
+   "date": "2026-12-03T17:13:19Z",
+   "pull": null,
+   "cards": [
+    "repository"
+   ],
+   "verdict": null
+  },
+  {
+   "commit": "a63c55a1f4b5222408c9ec81d113ed7b6dc69fb8",
+   "title": "Offline stick: read every file back before calling the stick ready",
+   "author": "stephan271",
+   "date": "2026-12-03T14:02:40Z",
+   "pull": null,
+   "cards": [
+    "repository"
+   ],
+   "verdict": null
+  },
+  {
    "commit": "fc2e62f0a425e1b1c7cf4b44ac926a934ab1d8a0",
    "title": "Update Docker image stalwartlabs/stalwart to v1.2.2 (#215)",
    "author": "renovate[bot]",
@@ -646,6 +691,41 @@
     "description": "Ring 0: backup 1 databases, converged, load settled after 2 min, smoke 17 hosts, e2e 56 passed, 9 skipped; data 4/4 apps intact, storage: G\u2026",
     "date": "2026-12-03T11:53:54Z"
    }
+  },
+  {
+   "commit": "703d5897e44ead34db37cd393e63f626830d0fd9",
+   "title": "Offline: restore a data export, and two USB sticks (tool 3, part 5)",
+   "author": "stephan271",
+   "date": "2026-12-03T11:31:11Z",
+   "pull": null,
+   "cards": [
+    "repository"
+   ],
+   "verdict": null
+  },
+  {
+   "commit": "9365c3d1b8f2dcf7c03ae4db246c8e957b803ebd",
+   "title": "Offline: Nextcloud's apps and Gallery's models come from the bundle (tool 3, part 4)",
+   "author": "stephan271",
+   "date": "2026-12-03T08:24:01Z",
+   "pull": null,
+   "cards": [
+    "nextcloud",
+    "repository"
+   ],
+   "verdict": null
+  },
+  {
+   "commit": "7e6042fc7a927e14b0f96e93db3e5889192a9de6",
+   "title": "Offline: every Pod trusts the Cluster CA (tool 3, part 3)",
+   "author": "stephan271",
+   "date": "2026-12-03T08:08:56Z",
+   "pull": null,
+   "cards": [
+    "nextcloud",
+    "repository"
+   ],
+   "verdict": null
   },
   {
    "commit": "60320a6f5de336d0a666bdfb42ed8dc7ccac7d6d",
@@ -678,6 +758,28 @@
    }
   },
   {
+   "commit": "dfd08c165ca0b8b803651dc728f0e4db0fe9c4e8",
+   "title": "Install a community offline: bootstrap bundle mode and the installer (tool 3, part 2)",
+   "author": "stephan271",
+   "date": "2026-12-02T19:25:02Z",
+   "pull": null,
+   "cards": [
+    "repository"
+   ],
+   "verdict": null
+  },
+  {
+   "commit": "4f84e7ae3b03a20a3ce4b5168a46aae5f2ffd2c9",
+   "title": "Generate the Offline Repository Argo CD reads offline (tool 3, part 1)",
+   "author": "stephan271",
+   "date": "2026-12-02T17:32:14Z",
+   "pull": null,
+   "cards": [
+    "repository"
+   ],
+   "verdict": null
+  },
+  {
    "commit": "02661599c8098681ad14c1fd338b2d14134c3ab7",
    "title": "Update Helm chart kube-prometheus-stack to v94.2.2 (#210)",
    "author": "renovate[bot]",
@@ -691,6 +793,50 @@
     "description": "Ring 0: converged, load settled after 2 min, smoke 17 hosts, e2e 56 passed, 9 skipped; data 4/4 apps intact, storage: Garage v2.5.0, rclone\u2026",
     "date": "2026-12-02T13:36:12Z"
    }
+  },
+  {
+   "commit": "d9e2d77b68d339e57ba1957cf579adeaa05d5754",
+   "title": "Export a community's data for the offline route (tool 2)",
+   "author": "stephan271",
+   "date": "2026-12-02T13:10:46Z",
+   "pull": null,
+   "cards": [
+    "repository"
+   ],
+   "verdict": null
+  },
+  {
+   "commit": "5cfd06ccad6eb6e58fdd9fd792419e4a430246ad",
+   "title": "Design the data export and the offline install; retry ghcr.io 403s",
+   "author": "stephan271",
+   "date": "2026-12-02T12:29:22Z",
+   "pull": null,
+   "cards": [
+    "repository"
+   ],
+   "verdict": null
+  },
+  {
+   "commit": "b2b7649d36b9d58f3a207c9bf37ed19bd4a2d25b",
+   "title": "Make the Offline Bundle without a registry, for every application",
+   "author": "stephan271",
+   "date": "2026-12-02T11:43:23Z",
+   "pull": null,
+   "cards": [
+    "repository"
+   ],
+   "verdict": null
+  },
+  {
+   "commit": "9e707fb9ce6c3f6f041ad944e7635b49c8a8a2a3",
+   "title": "Add an offline bundle of everything an install downloads",
+   "author": "stephan271",
+   "date": "2026-12-02T09:02:14Z",
+   "pull": null,
+   "cards": [
+    "repository"
+   ],
+   "verdict": null
   },
   {
    "commit": "0f818c22e9b175057297dc58aaa4819c17eb65b4",
@@ -829,187 +975,6 @@
     "description": "Ring 0: converged, load settled after 2 min, smoke 17 hosts, e2e 56 passed, 9 skipped; data 4/4 apps intact, storage: Garage v2.5.0, rclone\u2026",
     "date": "2026-11-29T20:49:31Z"
    }
-  },
-  {
-   "commit": "e18ebc29900b3c8b5836182c46ff11af84d6f619",
-   "title": "Update Docker image docker.io/headscale/headscale to v0.29.8 (#199)",
-   "author": "renovate[bot]",
-   "date": "2026-11-29T16:51:43Z",
-   "pull": 199,
-   "cards": [
-    "headscale",
-    "member-network"
-   ],
-   "verdict": {
-    "state": "success",
-    "description": "Ring 0: converged, load settled after 2 min, smoke 17 hosts, e2e 56 passed, 9 skipped; data 4/4 apps intact, storage: Garage v2.5.0, rclone\u2026",
-    "date": "2026-11-29T17:11:28Z"
-   }
-  },
-  {
-   "commit": "a8ddd59060825284fd2fa2dff22eef032de9a0ff",
-   "title": "Update Docker image stalwartlabs/stalwart to v1.2.1 (#197)",
-   "author": "renovate[bot]",
-   "date": "2026-11-29T05:44:28Z",
-   "pull": 197,
-   "cards": [
-    "stalwart"
-   ],
-   "verdict": {
-    "state": "success",
-    "description": "Ring 0: backup 1 databases, converged, load settled after 2 min, smoke 17 hosts, e2e 56 passed, 9 skipped; data 4/4 apps intact, storage: G\u2026",
-    "date": "2026-11-29T06:03:39Z"
-   }
-  },
-  {
-   "commit": "d97f0dfbc0f1685a0cf6e82ef73874d6c15fe054",
-   "title": "Update Helm chart nextcloud to v9.4.6 (#196)",
-   "author": "renovate[bot]",
-   "date": "2026-11-29T00:56:37Z",
-   "pull": 196,
-   "cards": [
-    "nextcloud"
-   ],
-   "verdict": {
-    "state": "success",
-    "description": "Ring 0: backup 1 databases, converged, load settled after 2 min, smoke 17 hosts, e2e 56 passed, 9 skipped; data 4/4 apps intact, storage: G\u2026",
-    "date": "2026-11-29T01:16:38Z"
-   }
-  },
-  {
-   "commit": "37a3136b5be592e2fdf0e4cddfa4f19866f4b0a4",
-   "title": "Update Docker image ghcr.io/bulwarkmail/webmail to v1.22.1 (#195)",
-   "author": "renovate[bot]",
-   "date": "2026-11-29T00:31:04Z",
-   "pull": 195,
-   "cards": [
-    "bulwark"
-   ],
-   "verdict": {
-    "state": "success",
-    "description": "Ring 0: converged, load settled after 2 min, smoke 17 hosts, e2e 56 passed, 9 skipped; data 4/4 apps intact, storage: Garage v2.5.0, rclone\u2026",
-    "date": "2026-11-29T00:51:28Z"
-   }
-  },
-  {
-   "commit": "643910fbed4234f42fbe508103c78141712ca1b1",
-   "title": "Update Helm chart kube-prometheus-stack to v93.11.0 (#194)",
-   "author": "renovate[bot]",
-   "date": "2026-11-28T14:03:20Z",
-   "pull": 194,
-   "cards": [
-    "kube-prometheus-stack"
-   ],
-   "verdict": {
-    "state": "success",
-    "description": "Ring 0: converged, load settled after 3 min, smoke 17 hosts, e2e 56 passed, 9 skipped; data 4/4 apps intact, storage: Garage v2.5.0, rclone\u2026",
-    "date": "2026-11-28T14:24:19Z"
-   }
-  },
-  {
-   "commit": "42c559c3cecb47fb6a657a547cd887dde702b6c2",
-   "title": "Update Helm chart traefik to v43 (#193)",
-   "author": "smallworlds-steward[bot]",
-   "date": "2026-11-28T03:56:49Z",
-   "pull": 193,
-   "cards": [
-    "traefik"
-   ],
-   "verdict": {
-    "state": "success",
-    "description": "Ring 0: converged, load settled after 2 min, smoke 17 hosts, e2e 56 passed, 9 skipped; data 4/4 apps intact, storage: Garage v2.5.0, rclone\u2026",
-    "date": "2026-11-28T04:16:57Z"
-   }
-  },
-  {
-   "commit": "d08a4057474239ba53d41714d05802f02e2aac8a",
-   "title": "Update Helm chart kube-prometheus-stack to v93.10.1 (#191)",
-   "author": "renovate[bot]",
-   "date": "2026-11-28T03:29:53Z",
-   "pull": 191,
-   "cards": [
-    "kube-prometheus-stack"
-   ],
-   "verdict": {
-    "state": "success",
-    "description": "Ring 0: converged, load settled after 3 min, smoke 17 hosts, e2e 56 passed, 9 skipped; data 4/4 apps intact, storage: Garage v2.5.0, rclone\u2026",
-    "date": "2026-11-28T03:51:36Z"
-   }
-  },
-  {
-   "commit": "1d530c7c27ab40d8b40c0715ddf3b7e3bc7d5273",
-   "title": "Update Helm chart traefik to v42.4.3 (#190)",
-   "author": "renovate[bot]",
-   "date": "2026-11-28T03:08:30Z",
-   "pull": 190,
-   "cards": [
-    "traefik"
-   ],
-   "verdict": {
-    "state": "success",
-    "description": "Ring 0: converged, load settled after 2 min, smoke 17 hosts, e2e 56 passed, 9 skipped; data 4/4 apps intact, storage: Garage v2.5.0, rclone\u2026",
-    "date": "2026-11-28T03:29:48Z"
-   }
-  },
-  {
-   "commit": "75775bca71db2d6d435239537cfe20a15c9fc47a",
-   "title": "Update Docker image docker.io/redis to v8.12 (#189)",
-   "author": "renovate[bot]",
-   "date": "2026-11-27T09:08:56Z",
-   "pull": 189,
-   "cards": [
-    "forgejo"
-   ],
-   "verdict": {
-    "state": "success",
-    "description": "Ring 0: backup 1 databases, converged, load settled after 2 min, smoke 17 hosts, e2e 56 passed, 9 skipped; data 4/4 apps intact, storage: G\u2026",
-    "date": "2026-11-27T09:30:55Z"
-   }
-  },
-  {
-   "commit": "ad2573ab2d4b289415cdf62eb16e774926a9d2ba",
-   "title": "Update Docker image docker.io/redis to v8.12 (#188)",
-   "author": "renovate[bot]",
-   "date": "2026-11-27T08:47:06Z",
-   "pull": 188,
-   "cards": [
-    "nextcloud"
-   ],
-   "verdict": {
-    "state": "success",
-    "description": "Ring 0: backup 1 databases, converged, load settled after 2 min, smoke 17 hosts, e2e 56 passed, 9 skipped; data 4/4 apps intact, storage: G\u2026",
-    "date": "2026-11-27T09:08:51Z"
-   }
-  },
-  {
-   "commit": "2395f91f956515394d06241008f22406c1b507ec",
-   "title": "Update Docker image stalwartlabs/stalwart to v1.2.0 (#187)",
-   "author": "renovate[bot]",
-   "date": "2026-11-27T03:11:39Z",
-   "pull": 187,
-   "cards": [
-    "stalwart"
-   ],
-   "verdict": {
-    "state": "success",
-    "description": "Ring 0: backup 1 databases, converged, load settled after 2 min, smoke 17 hosts, e2e 56 passed, 9 skipped; data 4/4 apps intact, storage: G\u2026",
-    "date": "2026-11-27T03:33:23Z"
-   }
-  },
-  {
-   "commit": "c305c930b218835e9d99478044cf5e4525acc234",
-   "title": "Update Helm chart traefik to v42.4.2 (#186)",
-   "author": "renovate[bot]",
-   "date": "2026-11-27T02:51:10Z",
-   "pull": 186,
-   "cards": [
-    "traefik"
-   ],
-   "verdict": {
-    "state": "success",
-    "description": "Ring 0: converged, load settled after 2 min, smoke 17 hosts, e2e 56 passed, 9 skipped; data 4/4 apps intact, storage: Garage v2.5.0, rclone\u2026",
-    "date": "2026-11-27T03:11:34Z"
-   }
   }
  ],
  "pulls": [
@@ -1050,20 +1015,6 @@
    "labels": [],
    "cards": [
     "canary-follower"
-   ]
-  },
-  {
-   "number": 209,
-   "title": "Offline route: Offline Bundle and data export (ADR 0069)",
-   "author": "stephan271",
-   "created": "2026-12-02T09:02:30Z",
-   "draft": false,
-   "queued": false,
-   "rejected": false,
-   "labels": [],
-   "cards": [
-    "nextcloud",
-    "repository"
    ]
   },
   {
