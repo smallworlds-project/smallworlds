@@ -1,28 +1,21 @@
 {
  "schema": 1,
- "updated": "2026-12-04T08:45:49Z",
+ "updated": "2026-12-04T08:50:00Z",
  "repository": "stephan271/smallworlds",
  "branch": "main",
  "head": {
   "commit": "31f8eecd583e06cc576d2ff85b8d579830ca6f29",
-  "state": "pending",
-  "description": "Ring 0 is syncing and verifying this commit",
-  "date": "2026-12-04T08:30:12Z"
+  "state": "success",
+  "description": "Ring 0: backup 1 databases, converged, load settled after 3 min, smoke 17 hosts, e2e 56 passed, 9 skipped; data 4/4 apps intact, storage: G\u2026",
+  "date": "2026-12-04T08:48:52Z"
  },
  "now": {
   "state": "updating",
   "commit": "31f8eecd583e06cc576d2ff85b8d579830ca6f29",
-  "pull": {
-   "number": 209,
-   "title": "Offline route: Offline Bundle and data export (ADR 0069)",
-   "cards": [
-    "nextcloud",
-    "repository"
-   ]
-  },
-  "step": "quiet",
-  "step_since": "2026-12-04T08:43:52Z",
-  "started": "2026-12-04T08:30:12Z",
+  "pull": null,
+  "step": "merge",
+  "step_since": null,
+  "started": null,
   "queued": [
    {
     "number": 211,
@@ -635,9 +628,9 @@
     "repository"
    ],
    "verdict": {
-    "state": "pending",
-    "description": "Ring 0 is syncing and verifying this commit",
-    "date": "2026-12-04T08:30:12Z"
+    "state": "success",
+    "description": "Ring 0: backup 1 databases, converged, load settled after 3 min, smoke 17 hosts, e2e 56 passed, 9 skipped; data 4/4 apps intact, storage: G\u2026",
+    "date": "2026-12-04T08:48:52Z"
    }
   },
   {
