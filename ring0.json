@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-04T09:27:46Z",
+ "updated": "2026-12-04T09:29:53Z",
  "repository": "stephan271/smallworlds",
  "branch": "main",
  "head": {
@@ -189,7 +189,7 @@
    "source": "base",
    "chart": null,
    "version": null,
-   "revision": "31f8eecd583e06cc576d2ff85b8d579830ca6f29",
+   "revision": "026ec374c20180e77cd624491372f01f0091d04f",
    "images": [
     "rclone/rclone:1.76@sha256:7cbeec24a44f206067597c0368be4de90ae19a64d5113c7d1938bd737a81e466"
    ],
@@ -409,7 +409,7 @@
    "source": "base",
    "chart": null,
    "version": null,
-   "revision": "31f8eecd583e06cc576d2ff85b8d579830ca6f29",
+   "revision": "026ec374c20180e77cd624491372f01f0091d04f",
    "images": [
     "python:3.15-slim@sha256:08a4c22c92b79ec821a7ad49768480039ee5b7accac3955228e75366e30abc8e"
    ],
