@@ -22,14 +22,19 @@ const SPEAKER = 9; // bm_george
 const GAP = { short: 0.4, sentence: 0.6, scene: 1.2 };
 const LEAD = 0.8, PRE_ROLL = 0.45, TAIL = 3.0, FPS = 24;
 
-const modelDir = path.join(__dirname, 'build/model/kokoro-en-v0_19');
+// sherpa-onnx 2 no longer ships espeak-ng (its `dataDir` is ignored): Kokoro reads
+// its phonemes from a lexicon, `lexicon-en-us.txt` from the same "tts-models" release.
+const modelRoot = path.join(__dirname, 'build/model');
+const modelDir = path.join(modelRoot, 'kokoro-en-v0_19');
+const lexicon = path.join(modelRoot, 'lexicon-en-us.txt');
+if (!fs.existsSync(lexicon)) throw new Error(`missing ${lexicon}: see README.md (Requirements)`);
 const tts = new sherpa.OfflineTts({
   model: {
     kokoro: {
       model: path.join(modelDir, 'model.onnx'),
       voices: path.join(modelDir, 'voices.bin'),
       tokens: path.join(modelDir, 'tokens.txt'),
-      dataDir: path.join(modelDir, 'espeak-ng-data'),
+      lexicon,
     },
     numThreads: 4,
     provider: 'cpu',
