@@ -1,19 +1,25 @@
 {
  "schema": 1,
- "updated": "2026-12-04T20:08:01Z",
+ "updated": "2026-12-04T20:12:16Z",
  "repository": "stephan271/smallworlds",
  "branch": "main",
  "head": {
-  "commit": "3760e609e5607cf4d1f9001907e8e84ae38b732b",
-  "state": "success",
-  "description": "Ring 0: converged, load settled after 2 min, smoke 17 hosts, e2e 56 passed, 9 skipped; data 4/4 apps intact, storage: Garage v2.5.0, rclone\u2026",
-  "date": "2026-12-04T20:06:35Z"
+  "commit": "dcd0084db2902f863dd02412d65933bd6d739da3",
+  "state": null,
+  "description": null,
+  "date": null
  },
  "now": {
   "state": "updating",
-  "commit": "3760e609e5607cf4d1f9001907e8e84ae38b732b",
-  "pull": null,
-  "step": "merge",
+  "commit": "dcd0084db2902f863dd02412d65933bd6d739da3",
+  "pull": {
+   "number": 222,
+   "title": "Update Helm chart kube-prometheus-stack to v94.4.0 (#222)",
+   "cards": [
+    "kube-prometheus-stack"
+   ]
+  },
+  "step": "waiting",
   "step_since": null,
   "started": null,
   "queued": [
@@ -33,19 +39,11 @@
      "garage-backup"
     ],
     "since": "2026-12-02T17:33:26Z"
-   },
-   {
-    "number": 222,
-    "title": "Update Helm chart kube-prometheus-stack to v94.4.0",
-    "cards": [
-     "kube-prometheus-stack"
-    ],
-    "since": "2026-12-04T19:40:53Z"
    }
   ],
   "stuck": null,
-  "action": "merged #221",
-  "waiting": "no queued update is ready"
+  "action": "merged #222",
+  "waiting": null
  },
  "applications": [
   {
@@ -626,6 +624,17 @@
  ],
  "commits": [
   {
+   "commit": "dcd0084db2902f863dd02412d65933bd6d739da3",
+   "title": "Update Helm chart kube-prometheus-stack to v94.4.0 (#222)",
+   "author": "renovate[bot]",
+   "date": "2026-12-04T20:11:49Z",
+   "pull": 222,
+   "cards": [
+    "kube-prometheus-stack"
+   ],
+   "verdict": null
+  },
+  {
    "commit": "3760e609e5607cf4d1f9001907e8e84ae38b732b",
    "title": "Update dependency @playwright/test to v1.65.2 (#221)",
    "author": "renovate[bot]",
@@ -927,21 +936,6 @@
     "repository"
    ],
    "verdict": null
-  },
-  {
-   "commit": "02661599c8098681ad14c1fd338b2d14134c3ab7",
-   "title": "Update Helm chart kube-prometheus-stack to v94.2.2 (#210)",
-   "author": "renovate[bot]",
-   "date": "2026-12-02T13:15:36Z",
-   "pull": 210,
-   "cards": [
-    "kube-prometheus-stack"
-   ],
-   "verdict": {
-    "state": "success",
-    "description": "Ring 0: converged, load settled after 2 min, smoke 17 hosts, e2e 56 passed, 9 skipped; data 4/4 apps intact, storage: Garage v2.5.0, rclone\u2026",
-    "date": "2026-12-02T13:36:12Z"
-   }
   }
  ],
  "pulls": [
@@ -1013,21 +1007,6 @@
    "cards": [
     "garage",
     "garage-backup"
-   ]
-  },
-  {
-   "number": 222,
-   "title": "Update Helm chart kube-prometheus-stack to v94.4.0",
-   "author": "renovate[bot]",
-   "created": "2026-12-04T19:40:53Z",
-   "draft": false,
-   "queued": true,
-   "rejected": false,
-   "labels": [
-    "ring0-queue"
-   ],
-   "cards": [
-    "kube-prometheus-stack"
    ]
   }
  ]
