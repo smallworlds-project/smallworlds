@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>SmallWorlds — Your community's own digital world</title>
+<link rel="stylesheet" href="../../src/style.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="stage">
+  <canvas id="bg" width="1920" height="1080"></canvas>
+  <div id="vignette"></div>
+</div>
+<script src="../../node_modules/gsap/dist/gsap.min.js"></script>
+<script src="../../build/overview/timeline.js"></script>
+<script>
+  window.MOOD = {
+    problem: ['#5a1f2b', '#1b2a52'], idea: ['#0e5a6b', '#123a7a'], day: ['#0e5a6b', '#3a2a7a'],
+    where: ['#0d4f5f', '#1a2f74'], itself: ['#0d4f5f', '#22307a'], control: ['#12506a', '#2a2a7c'],
+    safety: ['#3d2a86', '#0d4f5f'], close: ['#0e5a6b', '#123a7a'],
+  };
+  window.CHAPTERS = [['Why', 'problem', 'idea'], ['Everyday', 'day', 'day'], ['Where it runs', 'where', 'where'],
+    ['Updates', 'itself', 'control'], ['Safety', 'safety', 'safety']];
+  window.BRAND_FROM = 'day';
+</script>
+<script src="../../src/core.js"></script>
+<script src="scenes-why.js"></script>
+<script src="scenes-day.js"></script>
+<script src="scenes-where.js"></script>
+<script src="scenes-updates.js"></script>
+<script src="scenes-safety.js"></script>
+<script src="scenes-close.js"></script>
+<script src="../../src/hud.js"></script>
+<script>
+  // In a browser: index.html?t=42 shows second 42, ?play plays (without sound).
+  const q = new URLSearchParams(location.search);
+  document.fonts.ready.then(() => {
+    window.seek(Number(q.get('t') || 0));
+    window.READY = true;
+    if (q.has('play')) {
+      const t0 = performance.now() - Number(q.get('t') || 0) * 1000;
+      (function loop() { window.seek(((performance.now() - t0) / 1000) % PLAN.total); requestAnimationFrame(loop); })();
+    }
+  });
+</script>
+</body>
+</html>

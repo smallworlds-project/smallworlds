@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>SmallWorlds channel images</title>
+<link rel="stylesheet" href="../src/style.css">
+<style>
+  html, body { overflow: visible; background: var(--ink); }
+  #pic { position: relative; overflow: hidden; font-family: var(--sans); color: var(--text); -webkit-font-smoothing: antialiased;
+    background: radial-gradient(ellipse at 18% 20%, rgba(14,90,107,.75), transparent 55%), radial-gradient(ellipse at 85% 85%, rgba(42,42,124,.8), transparent 60%), var(--ink); }
+  #pic.thumb { width: 1280px; height: 720px; }
+  #pic.logo { width: 800px; height: 800px; display: grid; place-items: center;
+    background: radial-gradient(circle at 50% 50%, rgba(19,213,245,.28), transparent 62%), radial-gradient(ellipse at 30% 25%, rgba(14,90,107,.9), transparent 70%), var(--ink); }
+  #pic.banner { width: 2560px; height: 1440px; display: grid; place-items: center; }
+  .brand { position: absolute; left: 56px; top: 46px; display: flex; align-items: center; gap: 14px; font: 800 36px/1 var(--display); letter-spacing: -.02em; }
+  .brand b { color: var(--cyan); font-weight: 800; }
+  .label { position: absolute; left: 60px; top: 214px; font: 700 24px/1 var(--mono); letter-spacing: .16em; text-transform: uppercase; color: var(--teal); }
+  .title { position: absolute; left: 56px; top: 258px; width: 640px; font: 800 86px/1.02 var(--display); letter-spacing: -.03em; }
+  .title em { font-style: normal; color: var(--teal); }
+  .shot { position: absolute; overflow: hidden; border-radius: 18px; background: #f5f6f8; box-shadow: 0 30px 80px rgba(0,0,0,.6); border: 1.5px solid rgba(255,255,255,.18); }
+  .shot .bar { height: 34px; background: #1a2b4b; display: flex; align-items: center; gap: 8px; padding: 0 14px; }
+  .shot .bar i { width: 11px; height: 11px; border-radius: 50%; background: #ff6554; }
+  .shot .bar i:nth-child(2) { background: #ffd34e; } .shot .bar i:nth-child(3) { background: #3ee08f; }
+  .shot .view { position: relative; overflow: hidden; }
+  .shot .view img { position: absolute; transform-origin: 0 0; }
+  .phone4 { position: absolute; border-radius: 44px; border: 11px solid #22355a; overflow: hidden; background: #f3f2ee; box-shadow: 0 30px 80px rgba(0,0,0,.6); }
+  .phone4 img { display: block; }
+  .badge { position: absolute; width: 130px; height: 130px; border-radius: 50%; display: grid; place-items: center; font-size: 70px; box-shadow: 0 20px 50px rgba(0,0,0,.5); }
+  .usb4 { position: absolute; display: flex; align-items: center; filter: drop-shadow(0 24px 40px rgba(0,0,0,.55)); }
+  .usb4 .plug { width: 62px; height: 72px; border-radius: 8px 0 0 8px; background: #c9d3e3; }
+  .usb4 .body { width: 330px; height: 140px; border-radius: 22px; padding: 0 30px; display: flex; flex-direction: column; justify-content: center; color: #071d3b;
+    font: 800 46px/1.1 var(--mono); }
+  .usb4 .body small { font: 700 22px/1.2 var(--sans); }
+  .wl { position: absolute; padding: 10px 20px; border-radius: 999px; font: 700 26px/1 var(--display); color: #071d3b; white-space: nowrap; }
+</style>
+</head>
+<body>
+<div id="stage" style="display:none"><canvas id="bg" width="1" height="1"></canvas></div>
+<div id="pic"></div>
+<script src="../node_modules/gsap/dist/gsap.min.js"></script>
+<script>window.PLAN = { scenes: {}, cues: [], total: 1, fps: 24 };</script>
+<script src="../src/core.js"></script>
+<script src="../videos/ops1-built/shots/wizard-boxes.js"></script>
+<script src="../videos/ops3-updates/shots/desk-boxes.js"></script>
+<script>
+  // One picture per ?v=: logo, banner, or the thumbnail of a video.
+  const v = new URLSearchParams(location.search).get('v');
+  const pic = document.getElementById('pic');
+  const brand = `<div class="brand">${logoSvg(54, 'logo-brand')}<span>Small<b>Worlds</b></span></div>`;
+  // A captured screen in a window, showing the box [x, y, w, h] (CSS pixels) at width `width`.
+  const shot = (src, size, [x, y, w, h], { left, top, width, rot = 0, bar = true }) => {
+    const k = width / w;
+    return `<div class="shot" style="left:${left}px;top:${top}px;width:${width}px;transform:rotate(${rot}deg)">${bar ? '<div class="bar"><i></i><i></i><i></i></div>' : ''}
+      <div class="view" style="height:${Math.round(h * k)}px"><img src="${src}" style="width:${size[0]}px;height:${size[1]}px;left:${-x * k}px;top:${-y * k}px;transform:scale(${k})"></div></div>`;
+  };
+  const thumb = (label, title, visual, size = 86) => { pic.className = 'thumb'; pic.innerHTML = `${brand}<div class="label">${label}</div><div class="title" style="font-size:${size}px">${title}</div>${visual}`; };
+  const S = window.SHOTS;
+  const pictures = {
+    logo: () => { pic.className = 'logo'; pic.innerHTML = logoSvg(560, 'logo-big'); },
+    banner: () => {
+      pic.className = 'banner';
+      pic.innerHTML = `<div style="display:flex;align-items:center;gap:60px">${logoSvg(330, 'logo-banner')}
+        <div><div class="wordmark" style="font-size:170px">Small<b>Worlds</b></div>
+        <div class="tagline" style="margin-top:22px;font-size:58px">Every community in <em>control</em> of its digital world.</div></div></div>`;
+    },
+    overview: () => thumb('An introduction', 'Your community\'s own <em>digital world</em>',
+      `<div style="position:absolute;left:740px;top:120px;width:480px;height:480px">${logoSvg(480, 'logo-ov')}
+        <div class="wl" style="left:10px;top:20px;background:var(--coral)">Family</div>
+        <div class="wl" style="left:390px;top:130px;background:var(--sun)">Club</div>
+        <div class="wl" style="left:40px;top:430px;background:var(--violet);color:#fff">Neighbourhood</div></div>`, 72),
+    'ops1-built': () => thumb('Operator series · 1 / 4', 'How it is <em>built and installed</em>',
+      shot('../videos/ops1-built/shots/wizard-7-done.png', S['wizard-7-done'].size, S['wizard-7-done'].spots['#stages'][0], { left: 730, top: 120, width: 500, rot: 3 })),
+    'ops2-safety': () => thumb('Operator series · 2 / 4', 'Members, data <em>and safety</em>',
+      `<div class="phone4" style="left:880px;top:34px;width:300px;transform:rotate(4deg)"><img src="../videos/ops2-safety/shots/join-2-done.png" style="width:278px"></div>
+       <div class="badge" style="left:760px;top:480px;background:#0b2146;border:4px solid var(--teal);color:var(--teal)">${ico('finger')}</div>`),
+    'ops3-updates': () => thumb('Operator series · 3 / 4', 'Updates <em>you decide on</em>',
+      shot('../videos/ops3-updates/shots/desk-6-done.png', S['desk-6-done'].size, [116, 214, 600, 300], { left: 700, top: 150, width: 540, rot: 3 })
+      + `<div class="badge" style="left:640px;top:470px;background:var(--ok);color:#052032">${ico('check', 'stroke-width:3')}</div>`),
+    'ops4-offline': () => thumb('Operator series · 4 / 4', 'A community <em>without internet</em>',
+      `<div class="badge" style="left:1050px;top:80px;width:160px;height:160px;font-size:90px;background:#0b2146;border:4px solid var(--sun);color:var(--sun)">${ico('wifioff')}</div>
+       <div class="usb4" style="left:770px;top:300px;transform:rotate(-6deg)"><div class="plug"></div><div class="body" style="background:var(--sun)">STICK<small>the software</small></div></div>
+       <div class="usb4" style="left:820px;top:480px;transform:rotate(4deg)"><div class="plug"></div><div class="body" style="background:var(--cyan)">DATA<small>the community's data</small></div></div>`),
+  };
+  pictures[v]();
+  const imgs = [...document.images].map((i) => (i.complete ? Promise.resolve() : new Promise((r) => { i.onload = i.onerror = r; })));
+  Promise.all([document.fonts.ready, ...imgs]).then(() => { window.READY = true; });
+</script>
+</body>
+</html>
