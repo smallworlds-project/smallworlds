@@ -1,19 +1,25 @@
 {
  "schema": 1,
- "updated": "2026-12-04T14:18:07Z",
+ "updated": "2026-12-04T14:20:17Z",
  "repository": "stephan271/smallworlds",
  "branch": "main",
  "head": {
-  "commit": "bc748e8b111bbf74b95b7e89be3731baa7b65ba0",
-  "state": "success",
-  "description": "Ring 0: converged, load settled after 2 min, smoke 17 hosts, e2e 56 passed, 9 skipped; data 4/4 apps intact, storage: Garage v2.5.0, rclone\u2026",
-  "date": "2026-12-04T14:14:23Z"
+  "commit": "642407c53f2aa88378699f41f42ad308b813ef24",
+  "state": null,
+  "description": null,
+  "date": null
  },
  "now": {
   "state": "updating",
-  "commit": "bc748e8b111bbf74b95b7e89be3731baa7b65ba0",
-  "pull": null,
-  "step": "merge",
+  "commit": "642407c53f2aa88378699f41f42ad308b813ef24",
+  "pull": {
+   "number": 220,
+   "title": "Update sherpa-onnx-node to v2 and give Kokoro a lexicon (#220)",
+   "cards": [
+    "repository"
+   ]
+  },
+  "step": "waiting",
   "step_since": null,
   "started": null,
   "queued": [
@@ -33,19 +39,11 @@
      "garage-backup"
     ],
     "since": "2026-12-02T17:33:26Z"
-   },
-   {
-    "number": 220,
-    "title": "Update sherpa-onnx-node to v2 and give Kokoro a lexicon",
-    "cards": [
-     "repository"
-    ],
-    "since": "2026-12-04T14:16:39Z"
    }
   ],
   "stuck": null,
-  "action": "merge queue failed: URLError: <urlopen error timed out>",
-  "waiting": "no queued update is ready"
+  "action": "merged #220",
+  "waiting": null
  },
  "applications": [
   {
@@ -626,6 +624,17 @@
  ],
  "commits": [
   {
+   "commit": "642407c53f2aa88378699f41f42ad308b813ef24",
+   "title": "Update sherpa-onnx-node to v2 and give Kokoro a lexicon (#220)",
+   "author": "smallworlds-steward[bot]",
+   "date": "2026-12-04T14:19:44Z",
+   "pull": 220,
+   "cards": [
+    "repository"
+   ],
+   "verdict": null
+  },
+  {
    "commit": "bc748e8b111bbf74b95b7e89be3731baa7b65ba0",
    "title": "Add the overview video and the four-episode operator series",
    "author": "stephan271",
@@ -923,17 +932,6 @@
     "repository"
    ],
    "verdict": null
-  },
-  {
-   "commit": "5cfd06ccad6eb6e58fdd9fd792419e4a430246ad",
-   "title": "Design the data export and the offline install; retry ghcr.io 403s",
-   "author": "stephan271",
-   "date": "2026-12-02T12:29:22Z",
-   "pull": null,
-   "cards": [
-    "repository"
-   ],
-   "verdict": null
   }
  ],
  "pulls": [
@@ -1018,22 +1016,6 @@
    "labels": [
     "ring0-major",
     "steward-prepare-71b2fa003b"
-   ],
-   "cards": [
-    "repository"
-   ]
-  },
-  {
-   "number": 220,
-   "title": "Update sherpa-onnx-node to v2 and give Kokoro a lexicon",
-   "author": "smallworlds-steward[bot]",
-   "created": "2026-12-04T14:16:39Z",
-   "draft": false,
-   "queued": true,
-   "rejected": false,
-   "labels": [
-    "ring0-queue",
-    "steward"
    ],
    "cards": [
     "repository"
