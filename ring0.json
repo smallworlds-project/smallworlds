@@ -1,13 +1,13 @@
 {
  "schema": 1,
- "updated": "2026-12-04T19:46:45Z",
+ "updated": "2026-12-04T19:48:53Z",
  "repository": "stephan271/smallworlds",
  "branch": "main",
  "head": {
   "commit": "3760e609e5607cf4d1f9001907e8e84ae38b732b",
-  "state": null,
-  "description": null,
-  "date": null
+  "state": "pending",
+  "description": "Ring 0 is syncing and verifying this commit",
+  "date": "2026-12-04T19:48:19Z"
  },
  "now": {
   "state": "updating",
@@ -19,9 +19,9 @@
     "canary-follower"
    ]
   },
-  "step": "waiting",
-  "step_since": null,
-  "started": null,
+  "step": "sync",
+  "step_since": "2026-12-04T19:48:19Z",
+  "started": "2026-12-04T19:48:18Z",
   "queued": [
    {
     "number": 211,
@@ -140,7 +140,7 @@
    "source": "base",
    "chart": null,
    "version": null,
-   "revision": "642407c53f2aa88378699f41f42ad308b813ef24",
+   "revision": "3760e609e5607cf4d1f9001907e8e84ae38b732b",
    "images": [
     "ghcr.io/cloudnative-pg/plugin-barman-cloud:v0.14.0"
    ],
@@ -364,9 +364,9 @@
    "revision": "93bb6240dd36989e106ba149c253afc43581d720",
    "images": [],
    "operation": {
-    "phase": "Succeeded",
-    "finished": "2026-12-04T14:25:30Z",
-    "message": null
+    "phase": "Running",
+    "finished": null,
+    "message": "waiting for healthy state of argoproj.io/Application/garage and 1 more resources"
    },
    "wave": 0
   },
@@ -417,7 +417,7 @@
    "source": "base",
    "chart": null,
    "version": null,
-   "revision": "642407c53f2aa88378699f41f42ad308b813ef24",
+   "revision": "3760e609e5607cf4d1f9001907e8e84ae38b732b",
    "images": [
     "python:3.15-slim@sha256:08a4c22c92b79ec821a7ad49768480039ee5b7accac3955228e75366e30abc8e"
    ],
@@ -640,7 +640,11 @@
    "cards": [
     "canary-follower"
    ],
-   "verdict": null
+   "verdict": {
+    "state": "pending",
+    "description": "Ring 0 is syncing and verifying this commit",
+    "date": "2026-12-04T19:48:19Z"
+   }
   },
   {
    "commit": "642407c53f2aa88378699f41f42ad308b813ef24",
