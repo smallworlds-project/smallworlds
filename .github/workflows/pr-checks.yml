@@ -84,8 +84,14 @@ jobs:
           - test-object-storage.py
           - test-pod-gateway.py
           - test-pre-update-backup.sh
+          - test-export-community-data.py
           - test-generate-domain-patches.py
           - test-member-network-patches.py
+          - test-offline-bundle.py
+          - test-offline-install.py
+          - test-offline-restore.py
+          - test-offline-stick.sh
+          - test-offline-repository.py
           - test-release-notes.py
           - test-stalwart-dns-push.py
     steps:

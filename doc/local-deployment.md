@@ -394,3 +394,219 @@ running the tests has the hosts entries in place:
 cd e2e-tests
 DOMAIN=<your-domain> npx playwright test   # shallow (OIDC redirect) checks
 ```
+
+## Without internet
+
+A community can be installed and kept running on a network with no internet
+access (`docs/adr/0069`). Three tools do it: the **Offline Bundle** and the data
+export are made while online, the offline install runs without and restores
+the export, at install time or later. Two USB sticks carry them to a machine
+that has never been online (below).
+
+`admin-tools/make-offline-bundle.py` stores every file an install downloads,
+for every Application of one base commit (linux/amd64; photos are Gallery, the
+office suite is Euro-Office): the base as a `git bundle`, K3s and the Argo CD
+manifest checked against the Bootstrap Pins, every Helm chart and every file a
+kustomization names by URL, each with where it is used, one archive per image,
+Nextcloud's app-store apps and Gallery's models.
+
+```bash
+./admin-tools/make-offline-bundle.py --out <usb disk>/smallworlds-offline --ref <verified commit or tag>
+./admin-tools/make-offline-bundle.py --list-only            # what it would take
+```
+
+About 12 GB. Running it again into the same directory fetches only what is
+missing. Before it finishes, it renders every Application from the bundle
+alone in a network namespace without network, and fails if one still needs the
+internet. It copies no Cluster Secrets and no Recovery Points.
+
+No git hosting, chart repository or registry is needed offline:
+
+- **Charts** sit beside each kustomization (`charts/<name>-<version>/<name>`),
+  where kustomize finds them without pulling, so Argo CD renders exactly as it
+  does online.
+- **Git**: the offline install writes one Offline Repository on the node (the
+  GitOps Overlay with its remote references rewritten to paths, beside the base
+  tree), served to Argo CD by one pod K3s starts itself.
+- **Images**: each archive keeps the image's index or manifest list byte for
+  byte with only the amd64 image inside, so pinned digests stay valid. The
+  offline install imports them with `ctr images import --platform linux/amd64`,
+  tags the digest reference, pins them, and requires `ctr images check` to call
+  every one complete. **Do not use K3s's `agent/images` directory**: it logged
+  success for Collabora's image while dropping its 499 MB layer, and did the
+  same to a Traefik layer in K3s's own airgap archive. It also imports
+  everything again on every start, and unpins an image whose archive is gone.
+  A `MutatingAdmissionPolicy` makes every container `IfNotPresent`, because a
+  pull policy of `Always` (Argo CD's own, or the default for a `latest` tag)
+  asks the registry at every start.
+- **Models**: Gallery's ML image fetched them itself while the bundle was made
+  (Hugging Face, and RapidOCR's addresses for text recognition); with them in
+  its `/cache`, it starts with no network.
+- **What applications download while running** (`extras/`): the offline
+  install unpacks Nextcloud's apps and copies Gallery's models to
+  `/var/lib/smallworlds-offline/extras` before K3s starts. The Offline
+  Repository gives Nextcloud an init container that copies each missing app
+  into `custom_apps` (its OIDC job's `app:install` then says "already
+  installed" and `app:enable` takes over), and turns Gallery's model cache,
+  an `emptyDir` online, into the directory with the models.
+
+Pitfalls found on the way: K3s refuses to start without a default route, even
+with nothing to route to; and a stale registry login in `~/.docker/config.json`
+turns public pulls into "denied", so the tool pulls without stored logins.
+
+`admin-tools/export-community-data.py` takes the community's data from the
+running cluster (design: `plans-and-walkthroughs/design-offline-data-export.md`):
+
+```bash
+./admin-tools/export-community-data.py --kubeconfig <file> --out <disk>/export --plan   # sizes, free space
+./admin-tools/export-community-data.py --kubeconfig <file> --out <disk>/export
+```
+
+It finds the data by asking the cluster: every CNPG database (`pg_dump`, roles
+without passwords), every application bucket named by a `garage-secret`
+(Recovery Points left out; the in-house Garage through a port-forward), every
+application volume (a read-only helper pod streams a tar), and the few Secrets
+restored data needs, encrypted with `age`. The buckets are copied first while
+members work. Then a **quiet period** pauses automatic sync, suspends CronJobs
+and stops the writers, while the buckets are synced again and the databases,
+volumes and secrets are taken. The Private Gateway and both Headscales keep
+running, because the Operator may be reaching the cluster through them. If
+the tool dies in the quiet period, `--resume-apps` starts everything again
+from the state it saved in the export directory. It warns when the export is
+not on an encrypted disk, and prints the base commit to make the bundle from.
+
+`smallworlds-offline-install` installs the community on the node itself, as
+root, with the bundle on a disk attached to it (design:
+`plans-and-walkthroughs/design-offline-install.md`):
+
+```bash
+git clone -b offline-base /media/bundle/git/smallworlds.bundle smallworlds
+sudo smallworlds/smallworlds-offline-install --bundle /media/bundle --domain example.org \
+    --apps nextcloud,immich,jitsi,euro-office --backup-dir /mnt/disk2/smallworlds-backup
+```
+
+It checks the bundle's `SHA256SUMS` and makes the **Cluster CA**: a root valid
+for ten years that may only vouch for names under the domain (X.509 name
+constraints, no IP addresses), and an issuing CA valid for two years. The root
+key stays on the node, in `/var/lib/smallworlds-offline/ca`, readable by root
+only. It writes the Offline Repository and generates the Cluster Secrets once,
+in `secrets.env` beside it. Then it runs `bootstrap-local-node.sh` in bundle
+mode, waits until every Application is Synced and Healthy, and prints the hosts
+line, where the credentials are and the root certificate members install
+(`smallworlds-ca.crt`). Every step can be run again: finished steps are kept
+or skipped. A machine without a default route gets a placeholder one, because
+K3s will not start without it. The Member Network is off offline.
+
+**Names on the LAN.** Phones have no hosts file to edit, so the node answers
+for the community's names itself: `smallworlds-lan-dns`, a systemd service
+running the machine's own `dnsmasq` (NetworkManager and libvirt depend on it,
+so most desktops have it; the bundle carries no OS packages). It listens on
+the node's address only, port 53, beside systemd-resolved, libvirt's and a
+hotspot's dnsmasq. It names exactly the hosts line's names, not the whole
+domain, and passes every other question on to the machine's own resolver, so
+a device using it still has the internet whenever the machine does. The
+installer asks it once for `identity.<domain>` before it says so;
+`/etc/smallworlds/lan-dns.conf` is rewritten on every run (a new address
+included). Devices get the node's address as their DNS server, from the
+router's DHCP (a FRITZ!Box calls it "Local DNS server") or in each device's
+Wi-Fi settings; Android's Private DNS must be off or automatic. Without
+`dnsmasq` the install goes on and says so; `--no-lan-dns` removes the service
+where the router's DNS names the community instead. A firewalld or ufw in
+front lets the node's own check through (loopback) but not phones: the
+installer says which ports to open.
+
+**Members' devices and invitations.** Before a member opens an invitation,
+their device must be on the LAN, find the names (above, or the hosts line),
+and trust `smallworlds-ca.crt`: browsers refuse a passkey on a page with a
+certificate error. iOS needs the installed profile switched on under
+Settings → General → About → Certificate Trust Settings; on Android a
+user-installed CA reaches browsers, not necessarily the Nextcloud and Gallery
+apps (`design-offline-install.md` §4). The Invitation Desk needs no tailnet offline: its
+LAN router (`join-desk-ingress.yaml`) admits the private ranges, so the
+Operator opens `https://join.<domain>/desk` on the node or another LAN
+device and signs in as `operator` (`credentials.txt`). An invitation goes
+over as a QR code or printed card; the member should create the passkey on
+the device itself (or a security key), because a passkey made with a phone
+for another device goes through a relay on the internet. Members restored
+from an export keep their accounts and passkeys and need no invitation.
+
+**Pods trust the Cluster CA.** Applications call each other by their public
+names (OIDC discovery and token exchange, Euro-Office's callbacks to
+Nextcloud), and no image trusts the Cluster CA. The bootstrap writes
+`/var/lib/smallworlds-offline/trust` (the root, and the node's system bundle
+with the root appended) before K3s starts, and a second
+`MutatingAdmissionPolicy` mounts it into every container of every Pod outside
+`kube-system`: over `/etc/ssl/certs/ca-certificates.crt`, and named by
+`SSL_CERT_FILE`, `REQUESTS_CA_BUNDLE`, `CURL_CA_BUNDLE`, `NODE_EXTRA_CA_CERTS`
+and `DENO_CERT`. Go, Python, Node, Deno, curl and PHP's curl verify with it.
+Nextcloud's own HTTP client reads only its own bundle, so its OIDC job imports
+the root (`occ security:certificates:import`) when the file is mounted. Java
+(Keycloak) is not covered and calls no other application. Stalwart, built in
+Rust, is not proven yet.
+
+**Restoring an export.** `--export <dir>` restores it during the install;
+`--restore-only --export <dir>` restores it into a community this machine
+already runs, without the bundle (the install keeps what it needs in
+`/var/lib/smallworlds-offline/install.json` and `tools/age`). The export must
+be of the same domain, and taken with a quiet period unless
+`--accept-inconsistent`. `age` decrypts the secrets (a passphrase, or
+`--age-identity`). Keycloak is restored first, so members keep their accounts
+and passkeys; the Keycloak administrator passwords become the exported ones
+(also in `secrets.env` and K3s's `smallworlds-secrets.yaml`).
+
+A third `MutatingAdmissionPolicy`, the **restore gate**
+(`offline_restore.py`), holds the restored applications: every Pod a
+ReplicaSet or StatefulSet owns in those namespaces mounts the ConfigMap
+`restore-complete`, which does not exist yet, so it waits in
+`ContainerCreating`. A volume that is declared but not mounted does not hold
+a Pod; it must be mounted. CNPG's instance Pods, Jobs and the helper Pods run.
+Per namespace, the restore then puts back the OIDC client secret, each
+database (`pg_restore --clean --if-exists` as the superuser, keeping owners,
+because extensions need one), each bucket (an `rclone` Pod), each volume (a
+helper Pod unpacks the tar with numeric owners; Nextcloud's `config.php` gets
+the new database password), and finally creates `restore-complete`. When every
+namespace is released, the gate is removed. In `--restore-only`, the running
+Pods are deleted first and come back gated, applications without data in the
+export get the exported client secret and are restarted, and one the export's
+Keycloak has no client for is named, with how to register it again. The gate
+leaves Jobs alone (Garage's and CNPG's init Jobs must run), so the restore
+suspends the held namespaces' CronJobs until their release; Argo CD leaves
+`suspend` alone, because no manifest sets it. Progress
+is kept in `/var/lib/smallworlds-offline/restore/`; a rerun continues, and
+another export starts over.
+
+**USB sticks.** For a machine (a laptop will do) that should get the
+community from a stick by one command:
+
+```bash
+./admin-tools/make-offline-stick.sh /run/media/$USER/STICK --ref <verified commit> \
+    --domain example.org --apps nextcloud,immich,jitsi,euro-office
+./admin-tools/make-data-stick.sh /run/media/$USER/DATA --kubeconfig <file>     # later, or the same stick
+```
+
+On the machine: `sudo bash <stick>/install-smallworlds`, then
+`sudo bash <data stick>/restore-smallworlds`. The software stick holds the
+bundle (about 11 GB: a 16 GB stick, 32 GB to leave room for the next one) on
+exFAT, ext4, btrfs or xfs. Before it says "ready", the script reads every file
+back from the stick, past the page cache, rewrites once what comes back
+different, and refuses a stick that still does: a 16 GB card reader once
+returned one wrong byte in a 490 MB image, on two machines, while the copy had
+reported nothing. Its launcher clones the installer from the bundle's
+own git bundle into `/var/lib/smallworlds-offline/tool`, so stick and tool
+always match. Without `--backup-dir` it passes `--backup-on-same-disk`, which
+lets the bootstrap put the Recovery Points on the data's disk
+(`ALLOW_SHARED_BACKUP_DISK=1`, refused otherwise). It then adds the hosts
+line to the machine's `/etc/hosts` and the Cluster CA to its system trust.
+The data stick must have a Linux filesystem, because Nextcloud's object names
+contain `:`. It must be LUKS-encrypted unless `--allow-unencrypted`, since it
+holds everybody's files in the clear. `make-data-stick.sh` measures first and
+stops if the export does not fit. The machine needs Python 3.11, git, curl,
+openssl and iproute from its own installation, and dnsmasq for the names on
+the LAN; the sticks carry no OS packages.
+
+Drilled on a VM with no route out (2026-12-03): `install-smallworlds` from
+the stick with no options, 23 minutes to 21 Applications Synced and Healthy;
+then `restore-smallworlds` with a 1.2 GB export, 7 minutes. A seeded member
+then signed in to Gallery with her passkey, and every file, photo, album,
+share, calendar entry and contact read back unchanged. The node used about
+10 GB of memory and 38 GB of disk.

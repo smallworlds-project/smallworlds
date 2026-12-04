@@ -90,6 +90,33 @@
 #                     SW_SKIP_FIREWALL_CHECK=1 on the installer)
 #   SECRETS_MANIFEST  optional path to a pre-generated secrets manifest that
 #                     is moved into the k3s auto-apply manifests dir
+#   ALLOW_SHARED_BACKUP_DISK "1" = accept BACKUP_DIR on the disk of DATA_DIR (a
+#                     laptop with one disk); warned about, never the default
+#   NODE_IP           this machine's LAN address; default: the source address
+#                     of the route to the internet, else the first address.
+#
+# Without internet (docs/adr/0069, plans-and-walkthroughs/design-offline-install.md;
+# normally set by smallworlds-offline-install, which verifies the bundle first):
+#   SMALLWORLDS_BUNDLE an Offline Bundle directory (admin-tools/make-offline-bundle.py).
+#                     Nothing is downloaded: K3s, its installer, its own images
+#                     and the Argo CD manifest come from the bundle's bootstrap/
+#                     and are checked against the same pins; every image in
+#                     images/images.tsv is imported into containerd and pinned
+#                     before Argo CD starts. A machine with no default route
+#                     gets a placeholder one, because K3s will not start
+#                     without it. ACME and MANAGE_DNS are refused.
+#   OFFLINE_REPOSITORY with SMALLWORLDS_BUNDLE: the directory holding the bare
+#                     repository the root app reads (default
+#                     /var/lib/smallworlds-offline/git). A pod running
+#                     `git daemon` serves it in the cluster as
+#                     git://offline-git.smallworlds-offline.svc.cluster.local/<name>.git
+#   CLUSTER_CA_DIR    the Cluster CA's issuing certificate instead of ACME or
+#                     self-signed: tls.crt, tls.key and the root as ca.crt.
+#                     They become the Secret cert-manager/cluster-ca behind a
+#                     CA issuer named letsencrypt-prod, so no Ingress changes.
+#                     Every Pod outside kube-system is given the root to trust
+#                     from CLUSTER_TRUST_DIR (default
+#                     /var/lib/smallworlds-offline/trust) by an admission policy.
 set -euo pipefail
 
 GREEN='\033[0;32m'; CYAN='\033[0;36m'; YELLOW='\033[1;33m'; RED='\033[0;31m'; NC='\033[0m'
@@ -115,6 +142,11 @@ if [ "${1:-}" = "--uninstall" ]; then
     [ -L /var/lib/rancher/k3s ] && rm -f /var/lib/rancher/k3s
     # The host firewall (HOST_FIREWALL) is part of the installation, so it goes
     # with it; a machine that never had one is unaffected.
+    if [ -f /etc/systemd/system/smallworlds-default-route.service ]; then
+        systemctl disable smallworlds-default-route.service >/dev/null 2>&1 || true
+        rm -f /etc/systemd/system/smallworlds-default-route.service
+        systemctl daemon-reload >/dev/null 2>&1 || true
+    fi
     if [ -f /etc/systemd/system/smallworlds-firewall.service ]; then
         systemctl disable --now smallworlds-firewall.service >/dev/null 2>&1 || true
         nft delete table inet smallworlds >/dev/null 2>&1 || true
@@ -160,6 +192,7 @@ MANAGE_DNS="${MANAGE_DNS:-}"
 DNS_SUBDOMAINS="${DNS_SUBDOMAINS:-}"
 DATA_DIR="${DATA_DIR:-/var/lib/smallworlds-data}"
 BACKUP_DIR="${BACKUP_DIR:-/var/lib/smallworlds-backup}"
+ALLOW_SHARED_BACKUP_DISK="${ALLOW_SHARED_BACKUP_DISK:-}"
 OBJECT_STORAGE="${OBJECT_STORAGE:-garage}"
 LIBRARY_DIR="${LIBRARY_DIR:-}"
 HOST_FIREWALL="${HOST_FIREWALL:-}"
@@ -170,6 +203,11 @@ NODE_NAME="${NODE_NAME:-smallworlds-local-node}"
 PROFILE_ID="${PROFILE_ID:?PROFILE_ID must be set in $CONFIG_FILE}"
 BOOTSTRAP_RUN_ID="${BOOTSTRAP_RUN_ID:?BOOTSTRAP_RUN_ID must be set in $CONFIG_FILE}"
 SECRETS_MANIFEST="${SECRETS_MANIFEST:-}"
+NODE_IP="${NODE_IP:-}"
+SMALLWORLDS_BUNDLE="${SMALLWORLDS_BUNDLE:-}"
+OFFLINE_REPOSITORY="${OFFLINE_REPOSITORY:-/var/lib/smallworlds-offline/git}"
+CLUSTER_CA_DIR="${CLUSTER_CA_DIR:-}"
+CLUSTER_TRUST_DIR="${CLUSTER_TRUST_DIR:-/var/lib/smallworlds-offline/trust}"
 
 # What gets installed is pinned, not "whatever upstream serves today": the K3s
 # version, the K3s install script and the Argo CD manifest come from
@@ -199,6 +237,41 @@ done
 if ! [[ "$K3S_VERSION" =~ ^[A-Za-z0-9][A-Za-z0-9._+~-]*$ ]]; then
     echo -e "${RED}$PINS_FILE has an invalid K3S_VERSION.${NC}" >&2
     exit 1
+fi
+
+# Without internet the same two pinned files are read from the bundle, through
+# the same check below: curl reads file:// as it reads https://, and a bundle
+# made for another pin fails on the digest exactly as a moved upstream would.
+if [ -n "$SMALLWORLDS_BUNDLE" ]; then
+    BUNDLE_BOOTSTRAP="$(cd "$SMALLWORLDS_BUNDLE" 2>/dev/null && pwd)/bootstrap"
+    for file in k3s-install.sh argocd-install.yaml k3s k3s-airgap-images-amd64.tar.zst sha256sum-amd64.txt; do
+        if [ ! -r "$BUNDLE_BOOTSTRAP/$file" ]; then
+            echo -e "${RED}$SMALLWORLDS_BUNDLE is not an Offline Bundle: bootstrap/$file is missing.${NC}" >&2
+            exit 1
+        fi
+    done
+    if [ ! -r "$SMALLWORLDS_BUNDLE/images/images.tsv" ]; then
+        echo -e "${RED}$SMALLWORLDS_BUNDLE has no images/images.tsv.${NC}" >&2
+        exit 1
+    fi
+    if [ -n "$ACME_EMAIL" ] || [ "$MANAGE_DNS" = "true" ]; then
+        echo -e "${RED}ACME_EMAIL and MANAGE_DNS need the internet; a bundle install uses CLUSTER_CA_DIR.${NC}" >&2
+        exit 1
+    fi
+    if [ -n "$ROOT_APP_GIT_URL" ] && [ ! -d "$OFFLINE_REPOSITORY" ]; then
+        echo -e "${RED}OFFLINE_REPOSITORY $OFFLINE_REPOSITORY does not exist; the root app would have nothing to read.${NC}" >&2
+        exit 1
+    fi
+    K3S_INSTALLER_URL="file://$BUNDLE_BOOTSTRAP/k3s-install.sh"
+    ARGOCD_MANIFEST_URL="file://$BUNDLE_BOOTSTRAP/argocd-install.yaml"
+fi
+if [ -n "$CLUSTER_CA_DIR" ]; then
+    for file in tls.crt tls.key ca.crt; do
+        if [ ! -r "$CLUSTER_CA_DIR/$file" ]; then
+            echo -e "${RED}CLUSTER_CA_DIR $CLUSTER_CA_DIR has no $file.${NC}" >&2
+            exit 1
+        fi
+    done
 fi
 
 # fetch_verified <url> <sha256> <destination>: download, and keep the file only
@@ -357,15 +430,68 @@ ARGOCD_MANIFEST="$FETCH_DIR/argocd-install.yaml"
 echo -e "${CYAN}Fetching the pinned K3s installer and Argo CD manifest...${NC}"
 fetch_verified "$K3S_INSTALLER_URL" "$K3S_INSTALLER_SHA256" "$K3S_INSTALLER"
 fetch_verified "$ARGOCD_MANIFEST_URL" "$ARGOCD_MANIFEST_SHA256" "$ARGOCD_MANIFEST"
+if [ -n "$SMALLWORLDS_BUNDLE" ]; then
+    # The binary and K3s's own images are not in the pins file: online the K3s
+    # installer checks them against the release's checksum file, and so does
+    # this, against the copy of that file the bundle carries.
+    echo -e "${CYAN}Checking K3s and its images against the release's checksums...${NC}"
+    if ! ( cd "$BUNDLE_BOOTSTRAP" \
+           && grep -E '  (k3s|k3s-airgap-images-amd64\.tar\.zst)$' sha256sum-amd64.txt | sha256sum -c --quiet - ); then
+        echo -e "${RED}K3s in $BUNDLE_BOOTSTRAP does not match its release checksums; nothing was installed.${NC}" >&2
+        exit 1
+    fi
+    if command -v getenforce >/dev/null 2>&1 && [ "$(getenforce 2>/dev/null)" = "Enforcing" ] \
+       && ! rpm -q k3s-selinux >/dev/null 2>&1; then
+        echo -e "${RED}SELinux is enforcing and k3s-selinux is not installed.${NC}" >&2
+        echo "Online, the K3s installer adds it; the bundle carries no OS packages. Install" >&2
+        echo "k3s-selinux from your distribution's media, then run this again." >&2
+        exit 1
+    fi
+fi
 
 # Primary LAN IP: the address this machine uses to reach the outside world.
-NODE_IP=$(ip route get 1.1.1.1 2>/dev/null | awk '{for(i=1;i<=NF;i++) if($i=="src") print $(i+1)}' | head -1)
+# Without a default route `ip route get` fails, and under pipefail that would
+# end the script right here, silently; the next line is the answer then.
+if [ -z "$NODE_IP" ]; then
+    NODE_IP=$(ip route get 1.1.1.1 2>/dev/null | awk '{for(i=1;i<=NF;i++) if($i=="src") print $(i+1)}' | head -1 || true)
+fi
 [ -z "$NODE_IP" ] && NODE_IP=$(hostname -I | awk '{print $1}')
 if [ -z "$NODE_IP" ]; then
     echo -e "${RED}Could not determine this machine's LAN IP address.${NC}" >&2
     exit 1
 fi
 echo -e "${CYAN}Bootstrapping SmallWorlds on this machine (node IP: ${NODE_IP}, data dir: ${DATA_DIR})...${NC}"
+
+# K3s will not start on a machine without a default route, even when there is
+# nothing to route to: it picks its addresses from that route. A LAN whose
+# router has no uplink usually still hands one out; a machine that has none
+# gets a placeholder on its LAN interface, with the worst metric so a real one
+# wins the moment it appears. A unit puts it back at every boot, before K3s.
+if [ -n "$SMALLWORLDS_BUNDLE" ] && [ -z "$(ip route show default 2>/dev/null)" ]; then
+    LAN_IF=$(ip -o -4 addr show 2>/dev/null | awk -v ip="$NODE_IP" '{split($4,a,"/"); if (a[1]==ip) print $2}' | head -1)
+    if [ -z "$LAN_IF" ]; then
+        echo -e "${RED}No interface carries $NODE_IP, so no placeholder default route can be set.${NC}" >&2
+        exit 1
+    fi
+    cat > /etc/systemd/system/smallworlds-default-route.service <<UNIT
+[Unit]
+Description=SmallWorlds placeholder default route (K3s needs one, even offline)
+Wants=network-online.target
+After=network-online.target
+Before=k3s.service
+
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+ExecStart=/bin/sh -c 'ip route show default | grep -q . || ip route add default dev $LAN_IF metric 4095'
+
+[Install]
+WantedBy=multi-user.target
+UNIT
+    systemctl daemon-reload
+    systemctl enable --now smallworlds-default-route.service >/dev/null 2>&1
+    echo -e "${CYAN}No default route: added a placeholder on $LAN_IF (smallworlds-default-route.service).${NC}"
+fi
 
 # ------------------------------------------------------------------
 # 0. Host firewall — only for a machine directly on the internet
@@ -648,7 +774,13 @@ else
     # until the disk it shares dies. Refuse rather than pretend.
     DATA_DEVICE=$(df --output=source "$DATA_DIR" 2>/dev/null | tail -1)
     BACKUP_DEVICE=$(df --output=source "$BACKUP_DIR" 2>/dev/null | tail -1)
-    if [ "$DATA_DEVICE" = "$BACKUP_DEVICE" ]; then
+    if [ "$DATA_DEVICE" = "$BACKUP_DEVICE" ] && [ "$ALLOW_SHARED_BACKUP_DISK" = "1" ]; then
+        # A laptop has one disk. The Operator was told what this costs; keep
+        # saying it, so nobody mistakes these Recovery Points for a backup.
+        echo -e "${YELLOW}DATA_DIR and BACKUP_DIR are both on $DATA_DEVICE (ALLOW_SHARED_BACKUP_DISK=1).${NC}" >&2
+        echo "The Recovery Points protect against mistakes, not against losing this disk:" >&2
+        echo "keep a data export (export-community-data.py) somewhere else." >&2
+    elif [ "$DATA_DEVICE" = "$BACKUP_DEVICE" ]; then
         echo -e "${RED}DATA_DIR and BACKUP_DIR are both on $DATA_DEVICE.${NC}" >&2
         echo "Backups must survive the loss of the operational disk, so they may not" >&2
         echo "share one. Point BACKUP_DIR at a second disk and re-run:" >&2
@@ -716,7 +848,20 @@ mkdir -p /var/lib/rancher/k3s/server/manifests
 # cannot apply until cert-manager's CRDs exist — which happens much later, once
 # Argo CD has synced. The result was a permanent apply-fail-retry loop writing
 # events into etcd every few seconds. It is applied once, after the CRD is there.
-if [ -n "$ACME_EMAIL" ] && [ "$ACME_CHALLENGE" = "http01" ]; then
+if [ -n "$CLUSTER_CA_DIR" ]; then
+    # The Cluster CA (docs/adr/0069): certificates members' devices trust once
+    # they have installed its root, issued and renewed with no network at all.
+    # The manifest only names the Secret; the key goes in at step 7.
+    cat > "$MARKER_DIR/letsencrypt-prod.yaml" <<'ISSUER'
+apiVersion: cert-manager.io/v1
+kind: ClusterIssuer
+metadata:
+  name: letsencrypt-prod
+spec:
+  ca:
+    secretName: cluster-ca
+ISSUER
+elif [ -n "$ACME_EMAIL" ] && [ "$ACME_CHALLENGE" = "http01" ]; then
     # Same issuer name, different proof: cert-manager answers the challenge
     # through a short-lived Ingress of its own. Traefik redirects port 80 to
     # 443 for every host, which Let's Encrypt follows without judging the
@@ -778,6 +923,18 @@ fi
 # entrypoint (Service traefik-members, apps/traefik.yaml), so callers in the
 # cluster see the full applications when the Member Network is on
 # (docs/adr/0066). Mirrored in the cloud-init template.
+#
+# Online, the remaining names (the operator interfaces and Headscale) come
+# from public DNS. Offline nothing answers for them, and the Private Gateway
+# could not reach Headscale at vpn.<domain> (VM drill, 2026-12-02), so a
+# bundle install lists them too, at this node.
+OFFLINE_HOSTS=""
+if [ -n "$SMALLWORLDS_BUNDLE" ]; then
+    OFFLINE_HOSTS="$NODE_IP"
+    for sub in deploy ops vpn network admin; do
+        OFFLINE_HOSTS="$OFFLINE_HOSTS ${sub}${ENV_EXT}.${DOMAIN}"
+    done
+fi
 cat > /var/lib/rancher/k3s/server/manifests/coredns-custom.yaml <<COREDNS
 apiVersion: v1
 kind: ConfigMap
@@ -790,6 +947,7 @@ data:
       hosts {
         $NODE_IP identity${ENV_EXT}.${DOMAIN} meet${ENV_EXT}.${DOMAIN} office${ENV_EXT}.${DOMAIN} monitoring${ENV_EXT}.${DOMAIN} join${ENV_EXT}.${DOMAIN}
         10.43.0.44 files${ENV_EXT}.${DOMAIN} photos${ENV_EXT}.${DOMAIN} git${ENV_EXT}.${DOMAIN} whiteboard${ENV_EXT}.${DOMAIN} dashboard${ENV_EXT}.${DOMAIN} pod${ENV_EXT}.${DOMAIN} mail${ENV_EXT}.${DOMAIN} webmail${ENV_EXT}.${DOMAIN}
+        ${OFFLINE_HOSTS}
         fallthrough
       }
       forward . /etc/resolv.conf
@@ -925,6 +1083,159 @@ spec:
 DDNSTAIL
 fi
 
+# Without internet no image can be pulled, so none may be asked for. Kubelet
+# asks the registry at every container start when the pull policy is Always —
+# set explicitly (Argo CD's own manifest does, 8 times) or by default for a
+# `latest` tag, even one followed by a digest — and that fails although the
+# image is on the node. One admission policy, served by Kubernetes since 1.36,
+# makes every container of every Pod IfNotPresent. It mutates Pods, not the
+# workloads Argo CD compares, so nothing shows as drift. Ignore on failure: a
+# policy error then shows as one ErrImagePull instead of stopping every Pod.
+if [ -n "$SMALLWORLDS_BUNDLE" ]; then
+    {
+        for list in containers initContainers; do
+            suffix=""; [ "$list" = initContainers ] && suffix="-init"
+            cat <<POLICY
+apiVersion: admissionregistration.k8s.io/v1
+kind: MutatingAdmissionPolicy
+metadata:
+  name: smallworlds-offline-pull-policy${suffix}
+spec:
+  matchConstraints:
+    resourceRules:
+      - apiGroups: [""]
+        apiVersions: ["v1"]
+        operations: ["CREATE"]
+        resources: ["pods"]
+  matchConditions:
+    - name: has-${list,,}
+      expression: has(object.spec.${list})
+  failurePolicy: Ignore
+  reinvocationPolicy: IfNeeded
+  mutations:
+    - patchType: ApplyConfiguration
+      applyConfiguration:
+        expression: >
+          Object{spec: Object.spec{${list}: object.spec.${list}.map(c,
+            Object.spec.${list}{name: c.name, imagePullPolicy: "IfNotPresent"})}}
+---
+apiVersion: admissionregistration.k8s.io/v1
+kind: MutatingAdmissionPolicyBinding
+metadata:
+  name: smallworlds-offline-pull-policy${suffix}
+spec:
+  policyName: smallworlds-offline-pull-policy${suffix}
+---
+POLICY
+        done
+    } > /var/lib/rancher/k3s/server/manifests/offline-pull-policy.yaml
+fi
+
+# write_cluster_trust <root certificate> <directory>: what every Pod is given
+# to trust — cluster-ca.crt (the root alone) and ca-certificates.crt (the
+# node's system bundle plus the root, so anything public still verifies when
+# the LAN has internet after all). Readable by every container user.
+write_cluster_trust() {
+    local root=$1 directory=$2 system
+    install -d -m 755 "$directory"
+    install -m 644 "$root" "$directory/cluster-ca.crt"
+    for system in /etc/ssl/certs/ca-certificates.crt /etc/pki/tls/certs/ca-bundle.crt; do
+        [ -r "$system" ] && break
+        system=""
+    done
+    cat ${system:+"$system"} "$root" > "$directory/ca-certificates.crt.new"
+    chmod 644 "$directory/ca-certificates.crt.new"
+    mv "$directory/ca-certificates.crt.new" "$directory/ca-certificates.crt"
+    if command -v selinuxenabled >/dev/null 2>&1 && selinuxenabled; then
+        chcon -R -t container_file_t "$directory"
+    fi
+}
+
+# cluster_trust_policy <directory>: an admission policy giving every container
+# of every Pod outside kube-system the Cluster CA, at the places runtimes look:
+# the directory itself at /etc/smallworlds/trust, the bundle over the system
+# bundle path of Debian, Ubuntu and Alpine images (Go, OpenSSL, curl, PHP's
+# curl), SSL_CERT_FILE (Go, OpenSSL, Python), REQUESTS_CA_BUNDLE and
+# CURL_CA_BUNDLE, NODE_EXTRA_CA_CERTS (Node keeps its own store otherwise) and
+# DENO_CERT (Deno likewise: Jitsi's OIDC adapter). One node, so a hostPath
+# reaches every namespace; a ConfigMap would have to be copied into each, and
+# ClusterTrustBundle is not served by K3s 1.36. Like the pull policy it
+# mutates Pods, not what Argo CD compares, and covers Pods operators and
+# Helm hooks create. A container that already mounts either path is left alone.
+cluster_trust_policy() {
+    local directory=$1 list suffix
+    for list in containers initContainers; do
+        suffix=""; [ "$list" = initContainers ] && suffix="-init"
+        cat <<POLICY
+apiVersion: admissionregistration.k8s.io/v1
+kind: MutatingAdmissionPolicy
+metadata:
+  name: smallworlds-cluster-ca-trust${suffix}
+spec:
+  matchConstraints:
+    namespaceSelector:
+      matchExpressions:
+        - key: kubernetes.io/metadata.name
+          operator: NotIn
+          values: [kube-system]
+    resourceRules:
+      - apiGroups: [""]
+        apiVersions: ["v1"]
+        operations: ["CREATE"]
+        resources: ["pods"]
+  matchConditions:
+    - name: has-${list,,}
+      expression: has(object.spec.${list})
+  variables:
+    - name: bundle
+      expression: '"/etc/smallworlds/trust/ca-certificates.crt"'
+    - name: root
+      expression: '"/etc/smallworlds/trust/cluster-ca.crt"'
+  failurePolicy: Ignore
+  reinvocationPolicy: IfNeeded
+  mutations:
+    - patchType: ApplyConfiguration
+      applyConfiguration:
+        expression: >
+          Object{spec: Object.spec{
+            volumes: [Object.spec.volumes{name: "smallworlds-trust",
+              hostPath: Object.spec.volumes.hostPath{path: "${directory}", type: "Directory"}}],
+            ${list}: object.spec.${list}.filter(c, !c.?volumeMounts.orValue([]).exists(m,
+                m.mountPath == "/etc/smallworlds/trust" || m.mountPath == "/etc/ssl/certs/ca-certificates.crt")).map(c,
+              Object.spec.${list}{name: c.name,
+                volumeMounts: [
+                  Object.spec.${list}.volumeMounts{name: "smallworlds-trust",
+                    mountPath: "/etc/smallworlds/trust", readOnly: true},
+                  Object.spec.${list}.volumeMounts{name: "smallworlds-trust",
+                    mountPath: "/etc/ssl/certs/ca-certificates.crt", subPath: "ca-certificates.crt", readOnly: true}],
+                env: [
+                  Object.spec.${list}.env{name: "SSL_CERT_FILE", value: variables.bundle},
+                  Object.spec.${list}.env{name: "REQUESTS_CA_BUNDLE", value: variables.bundle},
+                  Object.spec.${list}.env{name: "CURL_CA_BUNDLE", value: variables.bundle},
+                  Object.spec.${list}.env{name: "NODE_EXTRA_CA_CERTS", value: variables.root},
+                  Object.spec.${list}.env{name: "DENO_CERT", value: variables.root}]})}}
+---
+apiVersion: admissionregistration.k8s.io/v1
+kind: MutatingAdmissionPolicyBinding
+metadata:
+  name: smallworlds-cluster-ca-trust${suffix}
+spec:
+  policyName: smallworlds-cluster-ca-trust${suffix}
+---
+POLICY
+    done
+}
+
+# Pods call the applications by their public names (OIDC discovery and token
+# exchange, Euro-Office's callbacks), and those certificates come from the
+# Cluster CA, which no image trusts. Written before K3s starts, so no Pod
+# starts without it. Nextcloud's own HTTP client keeps its own bundle: its OIDC
+# job imports /etc/smallworlds/trust/cluster-ca.crt when the file is there.
+if [ -n "$CLUSTER_CA_DIR" ]; then
+    write_cluster_trust "$CLUSTER_CA_DIR/ca.crt" "$CLUSTER_TRUST_DIR"
+    cluster_trust_policy "$CLUSTER_TRUST_DIR" > /var/lib/rancher/k3s/server/manifests/cluster-ca-trust.yaml
+fi
+
 # Operator-provided secrets (generated by smallworlds-init.sh)
 if [ -n "$SECRETS_MANIFEST" ] && [ -f "$SECRETS_MANIFEST" ]; then
     mv "$SECRETS_MANIFEST" /var/lib/rancher/k3s/server/manifests/smallworlds-secrets.yaml
@@ -938,6 +1249,17 @@ fi
 # ------------------------------------------------------------------
 echo -e "${CYAN}Installing k3s...${NC}"
 if [ ! -f "$MARKER_DIR/k3s-ready" ]; then
+    if [ -n "$SMALLWORLDS_BUNDLE" ]; then
+        # Where the installer would have downloaded it to. K3s's own images
+        # (pause, CoreDNS, ...) are imported at 4b, not from agent/images.
+        install -m 755 "$BUNDLE_BOOTSTRAP/k3s" /usr/local/bin/k3s
+        if ! /usr/local/bin/k3s --version 2>/dev/null | grep -qF "$K3S_VERSION"; then
+            echo -e "${RED}The bundle's K3s is not $K3S_VERSION, the version pinned for this base.${NC}" >&2
+            exit 1
+        fi
+        command -v restorecon >/dev/null 2>&1 && restorecon /usr/local/bin/k3s 2>/dev/null || true
+        export INSTALL_K3S_SKIP_DOWNLOAD=true
+    fi
     INSTALL_K3S_VERSION="$K3S_VERSION" sh "$K3S_INSTALLER" server --cluster-init --node-ip="$NODE_IP" --node-name="$NODE_NAME" --disable traefik --kubelet-arg=registry-qps=50 --kubelet-arg=registry-burst=100
 fi
 
@@ -953,6 +1275,154 @@ cp /etc/rancher/k3s/k3s.yaml "$EXPORT_KUBECONFIG"
 sed -i "s/127.0.0.1/$NODE_IP/g" "$EXPORT_KUBECONFIG"
 chmod 600 "$EXPORT_KUBECONFIG"
 if [ -n "${SUDO_USER:-}" ]; then chown "$SUDO_USER" "$EXPORT_KUBECONFIG"; fi
+
+# image_names <reference>: "<name> <repository>" — the name an Offline Bundle
+# archive imports as (make-offline-bundle.py's image_name: the reference
+# without its digest, or the digest reference when it has no tag) and the
+# repository, to which the archive's digest is added as a second name.
+image_names() {
+    local reference="$1" name repository last
+    name="${reference%%@*}"
+    last="${name##*/}"
+    case "$last" in
+        *:*) repository="${name%:*}" ;;
+        *)   repository="$name"; name="$reference" ;;
+    esac
+    printf '%s %s\n' "$name" "$repository"
+}
+
+# ------------------------------------------------------------------
+# 4b. Without internet: every image, and the server Argo CD reads from
+# ------------------------------------------------------------------
+if [ -n "$SMALLWORLDS_BUNDLE" ]; then
+    # Imported with ctr, not by dropping the archives into agent/images: K3s's
+    # own import silently leaves out layers while logging "Imported" — a 499 MB
+    # one of Collabora, and one of Traefik from K3s's own airgap archive
+    # (2026-12-02) — imports everything again at every start, and unpins an
+    # image once its archive is gone (docs/adr/0069). Each image gets its tag
+    # and its digest as names, so every way a manifest writes it resolves, and
+    # everything is pinned, so that image garbage collection never removes
+    # what cannot be pulled again.
+    IMAGES_TSV="$SMALLWORLDS_BUNDLE/images/images.tsv"
+    CTR="k3s ctr -n k8s.io"
+    echo -e "${CYAN}Importing K3s's own images (pause, CoreDNS, ...)...${NC}"
+    $CTR images import --platform linux/amd64 "$BUNDLE_BOOTSTRAP/k3s-airgap-images-amd64.tar.zst" >/dev/null
+    # Only a complete image is skipped, so running this again repairs one that
+    # lost a layer instead of stopping at the check below.
+    present="$($CTR images check 2>/dev/null | awk 'NR > 1 && $4 == "complete" {print $1}')"
+    total=$(( $(wc -l < "$IMAGES_TSV") - 1 ))
+    echo -e "${CYAN}Importing $total images from the bundle (about five minutes; done ones are skipped)...${NC}"
+    count=0
+    while IFS=$'\t' read -r reference archive digest _; do
+        count=$((count + 1))
+        read -r name repository <<<"$(image_names "$reference")"
+        by_digest="$repository@$digest"
+        if ! grep -qxF "$by_digest" <<<"$present"; then
+            echo "  [$count/$total] $reference"
+            $CTR images import --platform linux/amd64 "$SMALLWORLDS_BUNDLE/images/$archive" >/dev/null
+            [ "$name" = "$by_digest" ] || $CTR images tag --force "$name" "$by_digest" >/dev/null
+        fi
+    done < <(tail -n +2 "$IMAGES_TSV")
+    # Every image on this machine came from the bundle.
+    for image in $($CTR images ls -q); do
+        $CTR images label "$image" io.cri-containerd.pinned=pinned >/dev/null
+    done
+    # Every layer of this machine's platform must be there: a missing one shows
+    # only when a pod starts, and offline it can never be pulled.
+    INCOMPLETE="$($CTR images check 2>/dev/null | awk 'NR > 1 && $4 != "complete" {print "    " $1 " " $4 " " $5}')"
+    if [ -n "$INCOMPLETE" ]; then
+        echo -e "${RED}These images are missing layers on this machine:${NC}" >&2
+        printf '%s\n' "$INCOMPLETE" >&2
+        exit 1
+    fi
+    touch "$MARKER_DIR/images-imported"
+
+    # The Offline Repository, served before Argo CD exists by `git daemon` in
+    # Argo CD's own image (it carries git, so the bundle needs nothing else).
+    # git:// because Argo CD resolves revisions with go-git, which reads
+    # smart protocols only — a directory behind a web server would not do.
+    ARGOCD_IMAGE="$(grep -m1 -oE 'quay\.io/argoproj/argocd:[^"[:space:]]+' "$ARGOCD_MANIFEST")"
+    # A container may read a host directory under SELinux only by its label;
+    # what the installer writes in it later inherits the label.
+    if command -v selinuxenabled >/dev/null 2>&1 && selinuxenabled; then
+        chcon -R -t container_file_t "$OFFLINE_REPOSITORY"
+    fi
+    cat > /var/lib/rancher/k3s/server/manifests/offline-git.yaml <<GITSERVER
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: smallworlds-offline
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: offline-git
+  namespace: smallworlds-offline
+spec:
+  replicas: 1
+  strategy:
+    type: Recreate
+  selector:
+    matchLabels:
+      app: offline-git
+  template:
+    metadata:
+      labels:
+        app: offline-git
+    spec:
+      automountServiceAccountToken: false
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 999
+        seccompProfile:
+          type: RuntimeDefault
+      containers:
+        - name: git
+          image: ${ARGOCD_IMAGE}
+          imagePullPolicy: IfNotPresent
+          command: [git, -c, "safe.directory=*", daemon, --reuseaddr, --export-all,
+                    --base-path=/srv/git, --port=9418]
+          ports:
+            - containerPort: 9418
+              name: git
+          readinessProbe:
+            tcpSocket:
+              port: git
+          securityContext:
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            capabilities:
+              drop: [ALL]
+          resources:
+            requests:
+              cpu: 10m
+              memory: 32Mi
+            limits:
+              memory: 256Mi
+          volumeMounts:
+            - name: repository
+              mountPath: /srv/git
+              readOnly: true
+      volumes:
+        - name: repository
+          hostPath:
+            path: ${OFFLINE_REPOSITORY}
+            type: Directory
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: offline-git
+  namespace: smallworlds-offline
+spec:
+  selector:
+    app: offline-git
+  ports:
+    - port: 9418
+      targetPort: git
+      name: git
+GITSERVER
+fi
 
 # ------------------------------------------------------------------
 # 5. Install ArgoCD (identical to the cloud-init template)
@@ -1066,11 +1536,25 @@ ROOTAPP
         # that gap almost every time — and then nothing ever issues a
         # certificate, because every Ingress annotates this issuer by name.
         # Retry until the deadline instead of assuming.
-        until kubectl apply -f "$MARKER_DIR/letsencrypt-prod.yaml" >/dev/null 2>&1; do
+        # With the Cluster CA, its Secret goes first: the issuing CA's key, never
+        # the root's, which stays on this machine only (design-offline-install
+        # §3.2). cert-manager reads a ClusterIssuer's Secret from its own
+        # namespace, which the Application that brings the CRD creates.
+        apply_issuer() {
+            if [ -n "$CLUSTER_CA_DIR" ]; then
+                kubectl -n cert-manager create secret generic cluster-ca \
+                    --from-file=tls.crt="$CLUSTER_CA_DIR/tls.crt" \
+                    --from-file=tls.key="$CLUSTER_CA_DIR/tls.key" \
+                    --from-file=ca.crt="$CLUSTER_CA_DIR/ca.crt" \
+                    --dry-run=client -o yaml | kubectl apply -f - || return 1
+            fi
+            kubectl apply -f "$MARKER_DIR/letsencrypt-prod.yaml"
+        }
+        until apply_issuer >/dev/null 2>&1; do
             if [ "$(date +%s)" -ge "$ISSUER_DEADLINE" ]; then
                 echo -e "${RED}The certificate issuer could not be created before the deadline.${NC}" >&2
                 # Run it once more unsilenced so the real reason is in the log.
-                kubectl apply -f "$MARKER_DIR/letsencrypt-prod.yaml" >&2 || true
+                apply_issuer >&2 || true
                 exit 1
             fi
             sleep 5

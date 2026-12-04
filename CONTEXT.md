@@ -223,8 +223,12 @@ A part of a member application that stays public when the Member Network is on, 
 _Avoid_: Public share, share route
 
 **Offline Bundle**:
-A future, versioned distribution containing the SmallWorlds release, managed tools, providers, packages, and container images needed to bootstrap without internet access.
+A directory an Operator makes while online that holds every file an install of any Community Application downloads (base repository, charts, K3s, Argo CD, one archive per image, app-store apps, models), so a Cluster Node can be installed without internet access (`docs/adr/0069`). It holds no Cluster Secrets and no Recovery Points.
 _Avoid_: Installer archive, air-gap mode
+
+**Offline Repository**:
+The one git repository an offline install writes on the Cluster Node — the GitOps Overlay with every remote reference rewritten to a path in it, beside the base tree and its charts — from which Argo CD reads without internet access.
+_Avoid_: Local git server, mirror
 
 **Existing Cluster Import**:
 A future Setup Journey that creates a trustworthy Cluster Profile for a cluster established by the legacy scripts without rebuilding that cluster.

@@ -86,8 +86,21 @@ spec:
               echo "Adding trusted domain..."
               kubectl exec -n nextcloud $POD_NAME -- su -s /bin/sh www-data -c "php occ config:system:set trusted_domains 3 --value='$FILES_DOMAIN'" || true
 
+              # Offline the certificates come from the Cluster CA, which every
+              # Pod is given at /etc/smallworlds/trust (docs/adr/0069). Nextcloud's
+              # own HTTP client reads only its own bundle, so OIDC discovery
+              # fails until the root is imported into it. Online the file is
+              # not there, and nothing changes.
+              if kubectl exec -n nextcloud $POD_NAME -- test -s /etc/smallworlds/trust/cluster-ca.crt; then
+                echo "Trusting the Cluster CA..."
+                kubectl exec -n nextcloud $POD_NAME -- su -s /bin/sh www-data -c "php occ security:certificates:import /etc/smallworlds/trust/cluster-ca.crt"
+              fi
+
               echo "Installing user_oidc app..."
               kubectl exec -n nextcloud $POD_NAME -- su -s /bin/sh www-data -c "php occ app:install user_oidc" || true
+              # Already there (offline: from the Offline Bundle) is "already
+              # installed" to app:install, and not yet enabled.
+              kubectl exec -n nextcloud $POD_NAME -- su -s /bin/sh www-data -c "php occ app:enable user_oidc"
               
               echo "Configuring OIDC provider..."
               kubectl exec -n nextcloud $POD_NAME -- su -s /bin/sh www-data -c "php occ user_oidc:provider smallworlds --clientid=nextcloud --clientsecret=$CLIENT_SECRET --discoveryuri=$IDENTITY_URL/.well-known/openid-configuration"
