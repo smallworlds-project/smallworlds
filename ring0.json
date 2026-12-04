@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-04T05:06:09Z",
+ "updated": "2026-12-04T05:16:18Z",
  "repository": "stephan271/smallworlds",
  "branch": "main",
  "head": {
@@ -36,7 +36,7 @@
    }
   ],
   "stuck": null,
-  "action": "merged #216",
+  "action": "merge queue failed: URLError: <urlopen error timed out>",
   "waiting": "no queued update is ready"
  },
  "applications": [
