@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-04T12:19:57Z",
+ "updated": "2026-12-04T12:24:14Z",
  "repository": "stephan271/smallworlds",
  "branch": "main",
  "head": {
@@ -1039,7 +1039,7 @@
   },
   {
    "number": 218,
-   "title": "Add the English overview video and the code that renders it",
+   "title": "Add the overview video and the four-episode operator series",
    "author": "stephan271",
    "created": "2026-12-04T10:18:13Z",
    "draft": false,
