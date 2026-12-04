@@ -1,5 +1,5 @@
 ---
-status: proposed
+status: accepted
 ---
 
 # A community can be installed and run without internet
