@@ -1,19 +1,25 @@
 {
  "schema": 1,
- "updated": "2026-12-04T13:25:08Z",
+ "updated": "2026-12-04T13:56:40Z",
  "repository": "stephan271/smallworlds",
  "branch": "main",
  "head": {
-  "commit": "026ec374c20180e77cd624491372f01f0091d04f",
-  "state": "success",
-  "description": "Ring 0: converged, load settled after 3 min, smoke 17 hosts, e2e 56 passed, 9 skipped; data 4/4 apps intact, storage: Garage v2.5.0, rclone\u2026",
-  "date": "2026-12-04T09:47:12Z"
+  "commit": "bc748e8b111bbf74b95b7e89be3731baa7b65ba0",
+  "state": null,
+  "description": null,
+  "date": null
  },
  "now": {
   "state": "updating",
-  "commit": "026ec374c20180e77cd624491372f01f0091d04f",
-  "pull": null,
-  "step": "merge",
+  "commit": "bc748e8b111bbf74b95b7e89be3731baa7b65ba0",
+  "pull": {
+   "number": 218,
+   "title": "Add the overview video and the four-episode operator series",
+   "cards": [
+    "repository"
+   ]
+  },
+  "step": "waiting",
   "step_since": null,
   "started": null,
   "queued": [
@@ -126,7 +132,7 @@
    "source": "base",
    "chart": null,
    "version": null,
-   "revision": "026ec374c20180e77cd624491372f01f0091d04f",
+   "revision": "bc748e8b111bbf74b95b7e89be3731baa7b65ba0",
    "images": [
     "ghcr.io/cloudnative-pg/plugin-barman-cloud:v0.14.0"
    ],
@@ -618,6 +624,94 @@
  ],
  "commits": [
   {
+   "commit": "bc748e8b111bbf74b95b7e89be3731baa7b65ba0",
+   "title": "Add the overview video and the four-episode operator series",
+   "author": "stephan271",
+   "date": "2026-12-04T13:54:55Z",
+   "pull": 218,
+   "cards": [
+    "repository"
+   ],
+   "verdict": null
+  },
+  {
+   "commit": "6b38c043bfc166357e3b273861c024ef4d1f9723",
+   "title": "Link the explainer videos on YouTube",
+   "author": "stephan271",
+   "date": "2026-12-04T13:42:47Z",
+   "pull": null,
+   "cards": [
+    "repository"
+   ],
+   "verdict": null
+  },
+  {
+   "commit": "f3dfe11e6fd38422fd1bf7deeb145b2c4c4a61a5",
+   "title": "Explainer videos: render the channel's logo, banner and thumbnails",
+   "author": "stephan271",
+   "date": "2026-12-04T12:39:00Z",
+   "pull": null,
+   "cards": [
+    "repository"
+   ],
+   "verdict": null
+  },
+  {
+   "commit": "d8f4e79db8be72748d6a59e7fd96b4e615579447",
+   "title": "Explainer videos: operator episode 4, a community without internet",
+   "author": "stephan271",
+   "date": "2026-12-04T12:22:58Z",
+   "pull": null,
+   "cards": [
+    "repository"
+   ],
+   "verdict": null
+  },
+  {
+   "commit": "6b9d38a18e44cadbbbcd0a045317414b8de352c8",
+   "title": "Explainer videos: operator episode 3, updates you decide on",
+   "author": "stephan271",
+   "date": "2026-12-04T12:14:37Z",
+   "pull": null,
+   "cards": [
+    "repository"
+   ],
+   "verdict": null
+  },
+  {
+   "commit": "2ad385aaece34d76440dd0323ab3165ddc473f56",
+   "title": "Add episode 2 of the operator series: members, data and safety",
+   "author": "stephan271",
+   "date": "2026-12-04T11:49:19Z",
+   "pull": null,
+   "cards": [
+    "repository"
+   ],
+   "verdict": null
+  },
+  {
+   "commit": "7c80b775cac54ad373d165a960948d121c07c4dc",
+   "title": "Add the operator series: episode 1 and the narration of all four",
+   "author": "stephan271",
+   "date": "2026-12-04T11:12:06Z",
+   "pull": null,
+   "cards": [
+    "repository"
+   ],
+   "verdict": null
+  },
+  {
+   "commit": "350edb22d9da3b64283243362db24bbf4a3fca88",
+   "title": "Add the English overview video and the code that renders it",
+   "author": "stephan271",
+   "date": "2026-12-04T10:17:58Z",
+   "pull": null,
+   "cards": [
+    "repository"
+   ],
+   "verdict": null
+  },
+  {
    "commit": "026ec374c20180e77cd624491372f01f0091d04f",
    "title": "Accept ADR 0069: the offline route is built",
    "author": "stephan271",
@@ -834,136 +928,6 @@
     "repository"
    ],
    "verdict": null
-  },
-  {
-   "commit": "b2b7649d36b9d58f3a207c9bf37ed19bd4a2d25b",
-   "title": "Make the Offline Bundle without a registry, for every application",
-   "author": "stephan271",
-   "date": "2026-12-02T11:43:23Z",
-   "pull": null,
-   "cards": [
-    "repository"
-   ],
-   "verdict": null
-  },
-  {
-   "commit": "9e707fb9ce6c3f6f041ad944e7635b49c8a8a2a3",
-   "title": "Add an offline bundle of everything an install downloads",
-   "author": "stephan271",
-   "date": "2026-12-02T09:02:14Z",
-   "pull": null,
-   "cards": [
-    "repository"
-   ],
-   "verdict": null
-  },
-  {
-   "commit": "0f818c22e9b175057297dc58aaa4819c17eb65b4",
-   "title": "Update Docker image ghcr.io/gethomepage/homepage to v2.9.0 (#208)",
-   "author": "renovate[bot]",
-   "date": "2026-12-02T05:28:11Z",
-   "pull": 208,
-   "cards": [
-    "dashboard"
-   ],
-   "verdict": {
-    "state": "success",
-    "description": "Ring 0: converged, load settled after 1 min, smoke 17 hosts, e2e 56 passed, 9 skipped; data 4/4 apps intact, storage: Garage v2.5.0, rclone\u2026",
-    "date": "2026-12-02T06:55:17Z"
-   }
-  },
-  {
-   "commit": "ab95690bc65e099b728bb547f91e9308de22564e",
-   "title": "Update Docker image docker.io/alpine/k8s to v1.37.3 (#207)",
-   "author": "renovate[bot]",
-   "date": "2026-12-02T05:01:57Z",
-   "pull": 207,
-   "cards": [
-    "bulwark",
-    "canary-follower",
-    "euro-office",
-    "forgejo",
-    "headscale",
-    "immich",
-    "jitsi",
-    "join",
-    "keycloak",
-    "member-network",
-    "nextcloud",
-    "smallworlds-root",
-    "stalwart"
-   ],
-   "verdict": {
-    "state": "success",
-    "description": "Ring 0: backup 5 databases, converged, load settled after 2 min, smoke 17 hosts, e2e 55 passed, 1 flaky, 9 skipped; data 4/4 apps intact, s\u2026",
-    "date": "2026-12-02T05:23:01Z"
-   }
-  },
-  {
-   "commit": "346ad959d2918f205e5fd7367f9be866f3adf6d6",
-   "title": "Update Helm chart kube-prometheus-stack to v94.2.1 (#206)",
-   "author": "renovate[bot]",
-   "date": "2026-12-02T02:10:24Z",
-   "pull": 206,
-   "cards": [
-    "kube-prometheus-stack"
-   ],
-   "verdict": {
-    "state": "success",
-    "description": "Ring 0: converged, load settled after 2 min, smoke 17 hosts, e2e 56 passed, 9 skipped; data 4/4 apps intact, storage: Garage v2.5.0, rclone\u2026",
-    "date": "2026-12-02T02:29:55Z"
-   }
-  },
-  {
-   "commit": "a5cee12363304afa92d221fff4cf2bc91cd15280",
-   "title": "Update Docker image mcr.microsoft.com/playwright to v1.65.2 (#205)",
-   "author": "renovate[bot]",
-   "date": "2026-12-01T23:52:07Z",
-   "pull": 205,
-   "cards": [
-    "canary-follower"
-   ],
-   "verdict": {
-    "state": "success",
-    "description": "Ring 0: converged, load settled after 3 min, smoke 17 hosts, e2e 56 passed, 9 skipped; data 4/4 apps intact, storage: Garage v2.5.0, rclone\u2026",
-    "date": "2026-12-02T00:13:55Z"
-   }
-  },
-  {
-   "commit": "cc10f97ff40349441a1314d314f0c7d70c83e923",
-   "title": "Turn doc/ into one technical handbook",
-   "author": "stephan271",
-   "date": "2026-12-01T16:36:44Z",
-   "pull": null,
-   "cards": [
-    "canary-follower",
-    "repository",
-    "smallworlds-root"
-   ],
-   "verdict": {
-    "state": "success",
-    "description": "Ring 0: converged, load settled after 2 min, smoke 17 hosts, e2e 56 passed, 9 skipped; data 4/4 apps intact, storage: Garage v2.5.0, rclone\u2026",
-    "date": "2026-12-01T16:55:39Z"
-   }
-  },
-  {
-   "commit": "5bed19f0758632575a95df7f5a89eb928a21212b",
-   "title": "Update Docker image python to 08a4c22 (#204)",
-   "author": "renovate[bot]",
-   "date": "2026-12-01T03:38:43Z",
-   "pull": 204,
-   "cards": [
-    "canary-follower",
-    "immich",
-    "join",
-    "operator-board",
-    "pod-gateway"
-   ],
-   "verdict": {
-    "state": "success",
-    "description": "Ring 0: backup 1 databases, converged, load settled after 2 min, smoke 17 hosts, e2e 56 passed, 9 skipped; data 4/4 apps intact, storage: G\u2026",
-    "date": "2026-12-01T03:54:55Z"
-   }
   }
  ],
  "pulls": [
@@ -1038,14 +1002,16 @@
    ]
   },
   {
-   "number": 218,
-   "title": "Add the overview video and the four-episode operator series",
-   "author": "stephan271",
-   "created": "2026-12-04T10:18:13Z",
+   "number": 219,
+   "title": "Update dependency sherpa-onnx-node to v2",
+   "author": "renovate[bot]",
+   "created": "2026-12-04T13:56:10Z",
    "draft": false,
    "queued": false,
    "rejected": false,
-   "labels": [],
+   "labels": [
+    "ring0-major"
+   ],
    "cards": [
     "repository"
    ]
