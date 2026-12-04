@@ -54,6 +54,10 @@ there), and the voice model `kokoro-en-v0_19` from the sherpa-onnx releases
   Episode 4 captures nothing: its tools are command-line scripts, drawn with the
   commands and drill figures of `doc/local-deployment.md`.
 
+- `thumbs/` — the channel's pictures: `node thumbs/render.js` writes the profile
+  picture (800×800), the banner (2560×1440) and a 1280×720 thumbnail per video
+  into `out/thumbs/` (not committed), from the videos' own logo, styles and screenshots.
+
 Decisions: voice `bm_george` at speed 1.0, synthesised sentence by sentence with
 pauses of 0.4 s after a fragment of up to three words, 0.6 s after a sentence and
 1.2 s between scenes; no music; the narration says what SmallWorlds gives rather
