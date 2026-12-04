@@ -1,27 +1,21 @@
 {
  "schema": 1,
- "updated": "2026-12-04T20:01:42Z",
+ "updated": "2026-12-04T20:08:01Z",
  "repository": "stephan271/smallworlds",
  "branch": "main",
  "head": {
   "commit": "3760e609e5607cf4d1f9001907e8e84ae38b732b",
-  "state": "pending",
-  "description": "Ring 0 is syncing and verifying this commit",
-  "date": "2026-12-04T19:48:19Z"
+  "state": "success",
+  "description": "Ring 0: converged, load settled after 2 min, smoke 17 hosts, e2e 56 passed, 9 skipped; data 4/4 apps intact, storage: Garage v2.5.0, rclone\u2026",
+  "date": "2026-12-04T20:06:35Z"
  },
  "now": {
   "state": "updating",
   "commit": "3760e609e5607cf4d1f9001907e8e84ae38b732b",
-  "pull": {
-   "number": 221,
-   "title": "Update dependency @playwright/test to v1.65.2 (#221)",
-   "cards": [
-    "canary-follower"
-   ]
-  },
-  "step": "quiet",
-  "step_since": "2026-12-04T20:01:35Z",
-  "started": "2026-12-04T19:48:18Z",
+  "pull": null,
+  "step": "merge",
+  "step_since": null,
+  "started": null,
   "queued": [
    {
     "number": 211,
@@ -51,7 +45,7 @@
   ],
   "stuck": null,
   "action": "merged #221",
-  "waiting": null
+  "waiting": "no queued update is ready"
  },
  "applications": [
   {
@@ -641,9 +635,9 @@
     "canary-follower"
    ],
    "verdict": {
-    "state": "pending",
-    "description": "Ring 0 is syncing and verifying this commit",
-    "date": "2026-12-04T19:48:19Z"
+    "state": "success",
+    "description": "Ring 0: converged, load settled after 2 min, smoke 17 hosts, e2e 56 passed, 9 skipped; data 4/4 apps intact, storage: Garage v2.5.0, rclone\u2026",
+    "date": "2026-12-04T20:06:35Z"
    }
   },
   {
