@@ -22,8 +22,12 @@ node render.js overview --stills 42,96.5   # single frames -> build/overview/sti
 ```
 
 Requirements: `ffmpeg`, Playwright with Chromium from `../e2e-tests` (`npm ci`
-there), and the voice model `kokoro-en-v0_19` from the sherpa-onnx releases
-("tts-models"), unpacked under `build/model/`.
+there), and from the sherpa-onnx releases ("tts-models") the voice model
+`kokoro-en-v0_19`, unpacked under `build/model/`, and the English lexicon
+`lexicon-en-us.txt` beside it (`build/model/lexicon-en-us.txt`). Since
+sherpa-onnx 2 the phonemes come from that lexicon, not from espeak-ng: a word it
+does not know may sound wrong, so listen to a new narration and spell such a word
+for the voice with `say`.
 
 - `videos/<video>/script.js` — the narration, one entry per spoken line. `scene`
   and `part` are what the animations sync to; `say` spells a line for the voice;
