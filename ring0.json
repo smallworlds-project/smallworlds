@@ -1,27 +1,21 @@
 {
  "schema": 1,
- "updated": "2026-12-04T14:09:33Z",
+ "updated": "2026-12-04T14:15:57Z",
  "repository": "stephan271/smallworlds",
  "branch": "main",
  "head": {
   "commit": "bc748e8b111bbf74b95b7e89be3731baa7b65ba0",
-  "state": "pending",
-  "description": "Ring 0 is syncing and verifying this commit",
-  "date": "2026-12-04T13:58:17Z"
+  "state": "success",
+  "description": "Ring 0: converged, load settled after 2 min, smoke 17 hosts, e2e 56 passed, 9 skipped; data 4/4 apps intact, storage: Garage v2.5.0, rclone\u2026",
+  "date": "2026-12-04T14:14:23Z"
  },
  "now": {
   "state": "updating",
   "commit": "bc748e8b111bbf74b95b7e89be3731baa7b65ba0",
-  "pull": {
-   "number": 218,
-   "title": "Add the overview video and the four-episode operator series",
-   "cards": [
-    "repository"
-   ]
-  },
-  "step": "quiet",
-  "step_since": "2026-12-04T14:09:22Z",
-  "started": "2026-12-04T13:58:17Z",
+  "pull": null,
+  "step": "merge",
+  "step_since": null,
+  "started": null,
   "queued": [
    {
     "number": 211,
@@ -633,9 +627,9 @@
     "repository"
    ],
    "verdict": {
-    "state": "pending",
-    "description": "Ring 0 is syncing and verifying this commit",
-    "date": "2026-12-04T13:58:17Z"
+    "state": "success",
+    "description": "Ring 0: converged, load settled after 2 min, smoke 17 hosts, e2e 56 passed, 9 skipped; data 4/4 apps intact, storage: Garage v2.5.0, rclone\u2026",
+    "date": "2026-12-04T14:14:23Z"
    }
   },
   {
@@ -1014,7 +1008,8 @@
    "queued": false,
    "rejected": false,
    "labels": [
-    "ring0-major"
+    "ring0-major",
+    "steward-prepare-71b2fa003b"
    ],
    "cards": [
     "repository"
