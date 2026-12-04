@@ -1,27 +1,21 @@
 {
  "schema": 1,
- "updated": "2026-12-04T09:42:35Z",
+ "updated": "2026-12-04T09:48:54Z",
  "repository": "stephan271/smallworlds",
  "branch": "main",
  "head": {
   "commit": "026ec374c20180e77cd624491372f01f0091d04f",
-  "state": "pending",
-  "description": "Ring 0 is syncing and verifying this commit",
-  "date": "2026-12-04T09:29:57Z"
+  "state": "success",
+  "description": "Ring 0: converged, load settled after 3 min, smoke 17 hosts, e2e 56 passed, 9 skipped; data 4/4 apps intact, storage: Garage v2.5.0, rclone\u2026",
+  "date": "2026-12-04T09:47:12Z"
  },
  "now": {
   "state": "updating",
   "commit": "026ec374c20180e77cd624491372f01f0091d04f",
-  "pull": {
-   "number": 217,
-   "title": "Accept ADR 0069: the offline route is built",
-   "cards": [
-    "repository"
-   ]
-  },
-  "step": "quiet",
-  "step_since": "2026-12-04T09:42:12Z",
-  "started": "2026-12-04T09:29:57Z",
+  "pull": null,
+  "step": "merge",
+  "step_since": null,
+  "started": null,
   "queued": [
    {
     "number": 211,
@@ -633,9 +627,9 @@
     "repository"
    ],
    "verdict": {
-    "state": "pending",
-    "description": "Ring 0 is syncing and verifying this commit",
-    "date": "2026-12-04T09:29:57Z"
+    "state": "success",
+    "description": "Ring 0: converged, load settled after 3 min, smoke 17 hosts, e2e 56 passed, 9 skipped; data 4/4 apps intact, storage: Garage v2.5.0, rclone\u2026",
+    "date": "2026-12-04T09:47:12Z"
    }
   },
   {
