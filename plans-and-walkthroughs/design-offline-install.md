@@ -1,6 +1,6 @@
 # Design: the offline install (offline route, tool 3 of 3)
 
-Status: **decided, not built**, 2026-12-02 (decisions in §7). Decision context: `docs/adr/0069`.
+Status: **built** as `admin-tools/offline_install.py` (`smallworlds-offline-install`) and the two USB sticks, 2026-12-03 (decisions in §7). Decision context: `docs/adr/0069`.
 Inputs: the Offline Bundle (tool 1, `admin-tools/make-offline-bundle.py`) and,
 optionally, a data export (tool 2, `design-offline-data-export.md`). Output: a
 community on a Cluster Node without internet access that its members use as
