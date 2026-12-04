@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-04T08:50:00Z",
+ "updated": "2026-12-04T09:13:01Z",
  "repository": "stephan271/smallworlds",
  "branch": "main",
  "head": {
@@ -1039,6 +1039,19 @@
    "cards": [
     "garage",
     "garage-backup"
+   ]
+  },
+  {
+   "number": 217,
+   "title": "Accept ADR 0069: the offline route is built",
+   "author": "stephan271",
+   "created": "2026-12-04T09:12:46Z",
+   "draft": false,
+   "queued": false,
+   "rejected": false,
+   "labels": [],
+   "cards": [
+    "repository"
    ]
   }
  ]
