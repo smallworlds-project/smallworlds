@@ -1,13 +1,13 @@
 {
  "schema": 1,
- "updated": "2026-12-04T13:56:40Z",
+ "updated": "2026-12-04T13:58:48Z",
  "repository": "stephan271/smallworlds",
  "branch": "main",
  "head": {
   "commit": "bc748e8b111bbf74b95b7e89be3731baa7b65ba0",
-  "state": null,
-  "description": null,
-  "date": null
+  "state": "pending",
+  "description": "Ring 0 is syncing and verifying this commit",
+  "date": "2026-12-04T13:58:17Z"
  },
  "now": {
   "state": "updating",
@@ -19,9 +19,9 @@
     "repository"
    ]
   },
-  "step": "waiting",
-  "step_since": null,
-  "started": null,
+  "step": "sync",
+  "step_since": "2026-12-04T13:58:18Z",
+  "started": "2026-12-04T13:58:17Z",
   "queued": [
    {
     "number": 211,
@@ -189,7 +189,7 @@
    "source": "base",
    "chart": null,
    "version": null,
-   "revision": "026ec374c20180e77cd624491372f01f0091d04f",
+   "revision": "bc748e8b111bbf74b95b7e89be3731baa7b65ba0",
    "images": [
     "rclone/rclone:1.76@sha256:7cbeec24a44f206067597c0368be4de90ae19a64d5113c7d1938bd737a81e466"
    ],
@@ -356,9 +356,9 @@
    "revision": "93bb6240dd36989e106ba149c253afc43581d720",
    "images": [],
    "operation": {
-    "phase": "Succeeded",
-    "finished": "2026-12-04T09:30:32Z",
-    "message": null
+    "phase": "Running",
+    "finished": null,
+    "message": "waiting for healthy state of /Namespace/bulwark and 27 more resources"
    },
    "wave": 0
   },
@@ -370,7 +370,7 @@
    "source": "base",
    "chart": null,
    "version": null,
-   "revision": "026ec374c20180e77cd624491372f01f0091d04f",
+   "revision": "bc748e8b111bbf74b95b7e89be3731baa7b65ba0",
    "images": [
     "docker.io/velero/velero:v1.18.2",
     "velero/velero-plugin-for-aws:v1.15.0@sha256:cb8fdbefc54e2d99b124f6611bc8cad31a1e546689dfb2a32c9307339c492750"
@@ -409,7 +409,7 @@
    "source": "base",
    "chart": null,
    "version": null,
-   "revision": "026ec374c20180e77cd624491372f01f0091d04f",
+   "revision": "bc748e8b111bbf74b95b7e89be3731baa7b65ba0",
    "images": [
     "python:3.15-slim@sha256:08a4c22c92b79ec821a7ad49768480039ee5b7accac3955228e75366e30abc8e"
    ],
@@ -632,7 +632,11 @@
    "cards": [
     "repository"
    ],
-   "verdict": null
+   "verdict": {
+    "state": "pending",
+    "description": "Ring 0 is syncing and verifying this commit",
+    "date": "2026-12-04T13:58:17Z"
+   }
   },
   {
    "commit": "6b38c043bfc166357e3b273861c024ef4d1f9723",
