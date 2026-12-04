@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-04T14:15:57Z",
+ "updated": "2026-12-04T14:18:07Z",
  "repository": "stephan271/smallworlds",
  "branch": "main",
  "head": {
@@ -33,6 +33,14 @@
      "garage-backup"
     ],
     "since": "2026-12-02T17:33:26Z"
+   },
+   {
+    "number": 220,
+    "title": "Update sherpa-onnx-node to v2 and give Kokoro a lexicon",
+    "cards": [
+     "repository"
+    ],
+    "since": "2026-12-04T14:16:39Z"
    }
   ],
   "stuck": null,
@@ -1010,6 +1018,22 @@
    "labels": [
     "ring0-major",
     "steward-prepare-71b2fa003b"
+   ],
+   "cards": [
+    "repository"
+   ]
+  },
+  {
+   "number": 220,
+   "title": "Update sherpa-onnx-node to v2 and give Kokoro a lexicon",
+   "author": "smallworlds-steward[bot]",
+   "created": "2026-12-04T14:16:39Z",
+   "draft": false,
+   "queued": true,
+   "rejected": false,
+   "labels": [
+    "ring0-queue",
+    "steward"
    ],
    "cards": [
     "repository"
