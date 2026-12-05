@@ -1,13 +1,13 @@
 {
  "schema": 1,
- "updated": "2026-12-05T15:32:18Z",
+ "updated": "2026-12-05T15:36:30Z",
  "repository": "stephan271/smallworlds",
  "branch": "main",
  "head": {
   "commit": "8bac3bf43d7320ff697272c1a4c2a105de8f112f",
-  "state": null,
-  "description": null,
-  "date": null
+  "state": "pending",
+  "description": "Ring 0 is syncing and verifying this commit",
+  "date": "2026-12-05T15:35:53Z"
  },
  "now": {
   "state": "updating",
@@ -19,9 +19,9 @@
     "dashboard"
    ]
   },
-  "step": "waiting",
-  "step_since": null,
-  "started": null,
+  "step": "sync",
+  "step_since": "2026-12-05T15:35:53Z",
+  "started": "2026-12-05T15:35:52Z",
   "queued": [
    {
     "number": 212,
@@ -181,7 +181,7 @@
    "source": "base",
    "chart": null,
    "version": null,
-   "revision": "506ee65f01f2ab41945f83cbb02904e5d738afb8",
+   "revision": "8bac3bf43d7320ff697272c1a4c2a105de8f112f",
    "images": [
     "rclone/rclone:1.76@sha256:7cbeec24a44f206067597c0368be4de90ae19a64d5113c7d1938bd737a81e466"
    ],
@@ -349,7 +349,7 @@
    "images": [],
    "operation": {
     "phase": "Succeeded",
-    "finished": "2026-12-05T13:57:59Z",
+    "finished": "2026-12-05T15:36:30Z",
     "message": null
    },
    "wave": 0
@@ -401,7 +401,7 @@
    "source": "base",
    "chart": null,
    "version": null,
-   "revision": "506ee65f01f2ab41945f83cbb02904e5d738afb8",
+   "revision": "8bac3bf43d7320ff697272c1a4c2a105de8f112f",
    "images": [
     "python:3.15-slim@sha256:08a4c22c92b79ec821a7ad49768480039ee5b7accac3955228e75366e30abc8e"
    ],
@@ -624,7 +624,11 @@
    "cards": [
     "dashboard"
    ],
-   "verdict": null
+   "verdict": {
+    "state": "pending",
+    "description": "Ring 0 is syncing and verifying this commit",
+    "date": "2026-12-05T15:35:53Z"
+   }
   },
   {
    "commit": "506ee65f01f2ab41945f83cbb02904e5d738afb8",
