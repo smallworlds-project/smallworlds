@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-05T12:25:35Z",
+ "updated": "2026-12-05T13:24:10Z",
  "repository": "stephan271/smallworlds",
  "branch": "main",
  "head": {
@@ -202,7 +202,7 @@
    "source": "overlay",
    "chart": null,
    "version": null,
-   "revision": "93bb6240dd36989e106ba149c253afc43581d720",
+   "revision": "63cee026440234ec5bf9105858bbd3ead050eb3b",
    "images": [
     "ghcr.io/gethomepage/homepage:v2.9.0@sha256:3602658d4223dae49366f804315de2144a363caa27b0493f92088d3fefdc0654"
    ],
@@ -221,7 +221,7 @@
    "source": "overlay",
    "chart": null,
    "version": null,
-   "revision": "93bb6240dd36989e106ba149c253afc43581d720",
+   "revision": "63cee026440234ec5bf9105858bbd3ead050eb3b",
    "images": [
     "ghcr.io/euro-office/documentserver:v9.3.4-hotfix.1@sha256:889e681923d2dcc8bdfb92fe128d10e185fcff880d302b6a0c0c7bf339499290"
    ],
@@ -240,7 +240,7 @@
    "source": "overlay",
    "chart": null,
    "version": null,
-   "revision": "93bb6240dd36989e106ba149c253afc43581d720",
+   "revision": "63cee026440234ec5bf9105858bbd3ead050eb3b",
    "images": [
     "docker.io/headscale/headscale:v0.29.8@sha256:f549a444481d7ab0ad8b506a7ee43cadb00001a20fbaec34b56f8ccb136735e0",
     "docker.io/tailscale/tailscale:v1.104.7@sha256:72c1e19e0aedca96b8533bbb0b4368564410ff20b17e53b804eb6c1f04a31be4"
@@ -260,7 +260,7 @@
    "source": "overlay",
    "chart": null,
    "version": null,
-   "revision": "93bb6240dd36989e106ba149c253afc43581d720",
+   "revision": "63cee026440234ec5bf9105858bbd3ead050eb3b",
    "images": [
     "ghcr.io/cloudnative-pg/cloudnative-pg:1.30.2",
     "ghcr.io/cloudnative-pg/plugin-barman-cloud-sidecar:v0.14.0",
@@ -278,13 +278,14 @@
    "name": "kube-prometheus-stack",
    "group": "platform",
    "health": "Healthy",
-   "sync": "Synced",
+   "sync": "OutOfSync",
    "source": "chart",
    "chart": "kube-prometheus-stack",
    "version": "94.4.0",
    "revision": null,
    "images": [
     "docker.io/grafana/grafana:13.3.2-distroless",
+    "ghcr.io/jkroepke/kube-webhook-certgen:1.11.1",
     "quay.io/kiwigrid/k8s-sidecar:2.14.3",
     "quay.io/prometheus-operator/prometheus-config-reloader:v0.95.2",
     "quay.io/prometheus-operator/prometheus-operator:v0.95.2",
@@ -294,9 +295,9 @@
     "registry.k8s.io/kube-state-metrics/kube-state-metrics:v2.20.0"
    ],
    "operation": {
-    "phase": "Succeeded",
-    "finished": "2026-12-05T11:11:03Z",
-    "message": null
+    "phase": "Running",
+    "finished": null,
+    "message": "waiting for completion of hook batch/Job/kube-prometheus-stack-admission-create"
    },
    "wave": 0
   },
@@ -328,7 +329,7 @@
    "source": "overlay",
    "chart": null,
    "version": null,
-   "revision": "93bb6240dd36989e106ba149c253afc43581d720",
+   "revision": "63cee026440234ec5bf9105858bbd3ead050eb3b",
    "images": [
     "python:3.15-slim@sha256:08a4c22c92b79ec821a7ad49768480039ee5b7accac3955228e75366e30abc8e"
    ],
@@ -347,11 +348,11 @@
    "source": "overlay",
    "chart": null,
    "version": null,
-   "revision": "93bb6240dd36989e106ba149c253afc43581d720",
+   "revision": "63cee026440234ec5bf9105858bbd3ead050eb3b",
    "images": [],
    "operation": {
     "phase": "Succeeded",
-    "finished": "2026-12-05T11:08:31Z",
+    "finished": "2026-12-05T13:23:51Z",
     "message": null
    },
    "wave": 0
@@ -422,7 +423,7 @@
    "source": "overlay",
    "chart": null,
    "version": null,
-   "revision": "93bb6240dd36989e106ba149c253afc43581d720",
+   "revision": "63cee026440234ec5bf9105858bbd3ead050eb3b",
    "images": [
     "excalidraw/excalidraw:latest@sha256:f7ee194addd607bf831d2af0f0a34463dd4225e426cf35199ef0b12a803398e9"
    ],
@@ -441,7 +442,7 @@
    "source": "overlay",
    "chart": null,
    "version": null,
-   "revision": "93bb6240dd36989e106ba149c253afc43581d720",
+   "revision": "63cee026440234ec5bf9105858bbd3ead050eb3b",
    "images": [
     "code.forgejo.org/forgejo/forgejo:15.0.12-rootless",
     "docker.io/redis:8.12-alpine@sha256:5af80107c1eeecb484a2269b80a26d12bfa6521787da4663bd9f19f60a163483",
@@ -490,7 +491,7 @@
    "source": "overlay",
    "chart": null,
    "version": null,
-   "revision": "93bb6240dd36989e106ba149c253afc43581d720",
+   "revision": "63cee026440234ec5bf9105858bbd3ead050eb3b",
    "images": [
     "ghcr.io/jitsi-contrib/jitsi-oidc-adapter:v20260328@sha256:c4a28b215f5ea4893e308cd3f15b1f1c6954231ab784cac6362f420e6648a745",
     "ghcr.io/jitsi/jicofo:stable-11509-1",
@@ -532,7 +533,7 @@
    "source": "overlay",
    "chart": null,
    "version": null,
-   "revision": "93bb6240dd36989e106ba149c253afc43581d720",
+   "revision": "63cee026440234ec5bf9105858bbd3ead050eb3b",
    "images": [
     "docker.io/alpine/k8s:1.37.3@sha256:13dc944ef9f90986517337e9145e0f25457a825ff2b5c285e06252542326e5aa",
     "docker.io/headscale/headscale:v0.29.8@sha256:f549a444481d7ab0ad8b506a7ee43cadb00001a20fbaec34b56f8ccb136735e0",
@@ -553,7 +554,7 @@
    "source": "overlay",
    "chart": null,
    "version": null,
-   "revision": "93bb6240dd36989e106ba149c253afc43581d720",
+   "revision": "63cee026440234ec5bf9105858bbd3ead050eb3b",
    "images": [
     "docker.io/alpine/k8s:1.37.3@sha256:13dc944ef9f90986517337e9145e0f25457a825ff2b5c285e06252542326e5aa",
     "docker.io/library/nextcloud:35.0.3-apache",
@@ -578,7 +579,7 @@
    "source": "overlay",
    "chart": null,
    "version": null,
-   "revision": "93bb6240dd36989e106ba149c253afc43581d720",
+   "revision": "63cee026440234ec5bf9105858bbd3ead050eb3b",
    "images": [
     "python:3.15-slim@sha256:08a4c22c92b79ec821a7ad49768480039ee5b7accac3955228e75366e30abc8e"
    ],
