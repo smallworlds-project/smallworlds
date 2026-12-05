@@ -1,27 +1,21 @@
 {
  "schema": 1,
- "updated": "2026-12-05T19:14:21Z",
+ "updated": "2026-12-05T19:20:37Z",
  "repository": "stephan271/smallworlds",
  "branch": "main",
  "head": {
   "commit": "7ee1b8175b19cf9ccf7c9b7d53541e2c970bf0a3",
-  "state": "pending",
-  "description": "Ring 0 is syncing and verifying this commit",
-  "date": "2026-12-05T19:04:12Z"
+  "state": "success",
+  "description": "Ring 0: converged, load settled after 2 min, smoke 17 hosts, e2e 56 passed, 9 skipped; data 4/4 apps intact, storage: Garage v2.6.0, rclone\u2026",
+  "date": "2026-12-05T19:19:09Z"
  },
  "now": {
   "state": "updating",
   "commit": "7ee1b8175b19cf9ccf7c9b7d53541e2c970bf0a3",
-  "pull": {
-   "number": 227,
-   "title": "Say that the PR checks render with Helm 4",
-   "cards": [
-    "repository"
-   ]
-  },
-  "step": "quiet",
-  "step_since": "2026-12-05T19:14:09Z",
-  "started": "2026-12-05T19:04:12Z",
+  "pull": null,
+  "step": "merge",
+  "step_since": null,
+  "started": null,
   "queued": [
    {
     "number": 202,
@@ -624,9 +618,9 @@
     "repository"
    ],
    "verdict": {
-    "state": "pending",
-    "description": "Ring 0 is syncing and verifying this commit",
-    "date": "2026-12-05T19:04:12Z"
+    "state": "success",
+    "description": "Ring 0: converged, load settled after 2 min, smoke 17 hosts, e2e 56 passed, 9 skipped; data 4/4 apps intact, storage: Garage v2.6.0, rclone\u2026",
+    "date": "2026-12-05T19:19:09Z"
    }
   },
   {
