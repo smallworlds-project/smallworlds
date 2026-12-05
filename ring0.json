@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-05T13:26:17Z",
+ "updated": "2026-12-05T13:49:23Z",
  "repository": "stephan271/smallworlds",
  "branch": "main",
  "head": {
@@ -1045,6 +1045,19 @@
    "cards": [
     "garage",
     "garage-backup"
+   ]
+  },
+  {
+   "number": 225,
+   "title": "Update Desk: roll out a change of your own from the page",
+   "author": "stephan271",
+   "created": "2026-12-05T13:48:39Z",
+   "draft": false,
+   "queued": false,
+   "rejected": false,
+   "labels": [],
+   "cards": [
+    "repository"
    ]
   }
  ]
