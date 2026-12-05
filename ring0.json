@@ -1,45 +1,21 @@
 {
  "schema": 1,
- "updated": "2026-12-05T10:53:04Z",
+ "updated": "2026-12-05T10:59:24Z",
  "repository": "stephan271/smallworlds",
  "branch": "main",
  "head": {
   "commit": "73a746f62b0679d341fb341c2df965c0c1e3381e",
-  "state": "pending",
-  "description": "Ring 0 is syncing and verifying this commit",
-  "date": "2026-12-05T10:41:27Z"
+  "state": "success",
+  "description": "Ring 0: backup 5 databases, converged, load settled after 2 min, smoke 17 hosts, e2e 56 passed, 9 skipped; data 4/4 apps intact, storage: G\u2026",
+  "date": "2026-12-05T10:57:39Z"
  },
  "now": {
   "state": "updating",
   "commit": "73a746f62b0679d341fb341c2df965c0c1e3381e",
-  "pull": {
-   "number": 223,
-   "title": "Issue every certificate with an ECDSA key",
-   "cards": [
-    "bulwark",
-    "collabora",
-    "dashboard",
-    "euro-office",
-    "excalidraw",
-    "forgejo",
-    "headscale",
-    "immich",
-    "jitsi",
-    "join",
-    "keycloak",
-    "kube-prometheus-stack",
-    "member-network",
-    "nextcloud",
-    "operator-board",
-    "pod-gateway",
-    "repository",
-    "smallworlds-root",
-    "stalwart"
-   ]
-  },
-  "step": "quiet",
-  "step_since": "2026-12-05T10:52:39Z",
-  "started": "2026-12-05T10:41:27Z",
+  "pull": null,
+  "step": "merge",
+  "step_since": null,
+  "started": null,
   "queued": [
    {
     "number": 211,
@@ -677,9 +653,9 @@
     "stalwart"
    ],
    "verdict": {
-    "state": "pending",
-    "description": "Ring 0 is syncing and verifying this commit",
-    "date": "2026-12-05T10:41:27Z"
+    "state": "success",
+    "description": "Ring 0: backup 5 databases, converged, load settled after 2 min, smoke 17 hosts, e2e 56 passed, 9 skipped; data 4/4 apps intact, storage: G\u2026",
+    "date": "2026-12-05T10:57:39Z"
    }
   },
   {
