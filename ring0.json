@@ -1,19 +1,25 @@
 {
  "schema": 1,
- "updated": "2026-12-05T18:19:37Z",
+ "updated": "2026-12-05T18:32:12Z",
  "repository": "stephan271/smallworlds",
  "branch": "main",
  "head": {
-  "commit": "349e87b6866717bf1789fafdabea14686527107b",
-  "state": "success",
-  "description": "Ring 0: converged, load settled after 2 min, smoke 17 hosts, e2e 56 passed, 9 skipped; data 4/4 apps intact, storage: Garage v2.6.0, rclone\u2026",
-  "date": "2026-12-05T16:17:49Z"
+  "commit": "ce691f0cc1d4a2a65f4abf963a60432222fe23c6",
+  "state": null,
+  "description": null,
+  "date": null
  },
  "now": {
-  "state": "up-to-date",
-  "commit": "349e87b6866717bf1789fafdabea14686527107b",
-  "pull": null,
-  "step": null,
+  "state": "updating",
+  "commit": "ce691f0cc1d4a2a65f4abf963a60432222fe23c6",
+  "pull": {
+   "number": 95,
+   "title": "Update github actions (major)",
+   "cards": [
+    "repository"
+   ]
+  },
+  "step": "waiting",
   "step_since": null,
   "started": null,
   "queued": [],
@@ -108,7 +114,7 @@
    "source": "base",
    "chart": null,
    "version": null,
-   "revision": "349e87b6866717bf1789fafdabea14686527107b",
+   "revision": "ce691f0cc1d4a2a65f4abf963a60432222fe23c6",
    "images": [
     "ghcr.io/cloudnative-pg/plugin-barman-cloud:v0.14.0"
    ],
@@ -165,7 +171,7 @@
    "source": "base",
    "chart": null,
    "version": null,
-   "revision": "349e87b6866717bf1789fafdabea14686527107b",
+   "revision": "ce691f0cc1d4a2a65f4abf963a60432222fe23c6",
    "images": [
     "rclone/rclone:1.76@sha256:7cbeec24a44f206067597c0368be4de90ae19a64d5113c7d1938bd737a81e466"
    ],
@@ -385,7 +391,7 @@
    "source": "base",
    "chart": null,
    "version": null,
-   "revision": "349e87b6866717bf1789fafdabea14686527107b",
+   "revision": "ce691f0cc1d4a2a65f4abf963a60432222fe23c6",
    "images": [
     "python:3.15-slim@sha256:08a4c22c92b79ec821a7ad49768480039ee5b7accac3955228e75366e30abc8e"
    ],
@@ -600,6 +606,17 @@
  ],
  "commits": [
   {
+   "commit": "ce691f0cc1d4a2a65f4abf963a60432222fe23c6",
+   "title": "Update github actions (major)",
+   "author": "stephan271",
+   "date": "2026-12-05T18:30:07Z",
+   "pull": 95,
+   "cards": [
+    "repository"
+   ],
+   "verdict": null
+  },
+  {
    "commit": "349e87b6866717bf1789fafdabea14686527107b",
    "title": "Update Helm chart garage to v1.1.0 (#212)",
    "author": "renovate[bot]",
@@ -629,6 +646,17 @@
     "description": "Ring 0: converged, load settled after 2 min, smoke 17 hosts, e2e 56 passed, 9 skipped; data 4/4 apps intact, storage: Garage v2.5.0, rclone\u2026",
     "date": "2026-12-05T15:51:49Z"
    }
+  },
+  {
+   "commit": "91d2a1d2e0b71b68fe71dc7a23c7677b6b6fe7b4",
+   "title": "Update github actions",
+   "author": "renovate[bot]",
+   "date": "2026-12-05T15:27:51Z",
+   "pull": null,
+   "cards": [
+    "repository"
+   ],
+   "verdict": null
   },
   {
    "commit": "506ee65f01f2ab41945f83cbb02904e5d738afb8",
@@ -937,32 +965,6 @@
     "repository"
    ],
    "verdict": null
-  },
-  {
-   "commit": "a63c55a1f4b5222408c9ec81d113ed7b6dc69fb8",
-   "title": "Offline stick: read every file back before calling the stick ready",
-   "author": "stephan271",
-   "date": "2026-12-03T14:02:40Z",
-   "pull": null,
-   "cards": [
-    "repository"
-   ],
-   "verdict": null
-  },
-  {
-   "commit": "fc2e62f0a425e1b1c7cf4b44ac926a934ab1d8a0",
-   "title": "Update Docker image stalwartlabs/stalwart to v1.2.2 (#215)",
-   "author": "renovate[bot]",
-   "date": "2026-12-03T11:33:47Z",
-   "pull": 215,
-   "cards": [
-    "stalwart"
-   ],
-   "verdict": {
-    "state": "success",
-    "description": "Ring 0: backup 1 databases, converged, load settled after 2 min, smoke 17 hosts, e2e 56 passed, 9 skipped; data 4/4 apps intact, storage: G\u2026",
-    "date": "2026-12-03T11:53:54Z"
-   }
   }
  ],
  "pulls": [
@@ -977,19 +979,6 @@
    "labels": [],
    "cards": [
     "collabora"
-   ]
-  },
-  {
-   "number": 95,
-   "title": "Update github actions (major)",
-   "author": "renovate[bot]",
-   "created": "2026-11-15T16:30:01Z",
-   "draft": false,
-   "queued": false,
-   "rejected": false,
-   "labels": [],
-   "cards": [
-    "repository"
    ]
   },
   {
