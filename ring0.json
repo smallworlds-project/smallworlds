@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-05T18:32:12Z",
+ "updated": "2026-12-05T18:34:19Z",
  "repository": "stephan271/smallworlds",
  "branch": "main",
  "head": {
@@ -352,7 +352,7 @@
    "source": "base",
    "chart": null,
    "version": null,
-   "revision": "349e87b6866717bf1789fafdabea14686527107b",
+   "revision": "ce691f0cc1d4a2a65f4abf963a60432222fe23c6",
    "images": [
     "docker.io/velero/velero:v1.18.2",
     "velero/velero-plugin-for-aws:v1.15.0@sha256:cb8fdbefc54e2d99b124f6611bc8cad31a1e546689dfb2a32c9307339c492750"
@@ -969,19 +969,6 @@
  ],
  "pulls": [
   {
-   "number": 85,
-   "title": "Update Docker image collabora/code to v26",
-   "author": "renovate[bot]",
-   "created": "2026-11-15T10:10:05Z",
-   "draft": false,
-   "queued": false,
-   "rejected": false,
-   "labels": [],
-   "cards": [
-    "collabora"
-   ]
-  },
-  {
    "number": 202,
    "title": "Lock file maintenance",
    "author": "renovate[bot]",
@@ -992,6 +979,19 @@
    "labels": [],
    "cards": [
     "canary-follower"
+   ]
+  },
+  {
+   "number": 226,
+   "title": "Put the weekly lock file refresh into Ring 0's merge queue",
+   "author": "stephan271",
+   "created": "2026-12-05T18:34:03Z",
+   "draft": false,
+   "queued": false,
+   "rejected": false,
+   "labels": [],
+   "cards": [
+    "repository"
    ]
   }
  ]
