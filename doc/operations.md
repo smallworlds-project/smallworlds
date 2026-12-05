@@ -68,6 +68,11 @@ kubectl -n argocd get application smallworlds-root \
 Moving back is the same command with the previous commit. The root is not
 managed by Argo CD itself, so the patch persists.
 
+The Update Desk (`./smallworlds-update`) does all of this from a page: a change
+made in the overlay checkout appears under *Changes of your own*, where it is
+rendered, committed, pushed and rolled out, one button each
+([chapter 12](updates-and-releases.md), §5).
+
 Two Argo CD behaviours decide whether a change actually arrives
 ([chapter 4](gitops.md), §6):
 

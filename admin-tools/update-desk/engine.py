@@ -12,11 +12,17 @@ hand in a terminal shows up as done.
     pushed     pushed; the root Application still points at an older overlay commit
     rolling    Argo CD is bringing the cluster to the new commit
     done       every Application is Synced and Healthy at the new commit
+
+A change of the Operator's own (any uncommitted edit that leaves the base ref
+alone) is not a stage: it is listed beside them, and committing it from the page
+leads into `committed` like a step does.
 """
 from __future__ import annotations
 
 import os
 import re
+import shutil
+import subprocess
 import threading
 import time
 from datetime import datetime, timezone
@@ -28,7 +34,7 @@ import pins
 import units as units_module
 import versions
 from basegit import BaseRepo, GitError
-from overlaygit import OverlayError, OverlayRepo, TRAILER_FROM, TRAILER_PIN
+from overlaygit import OverlayError, OverlayRepo, TRAILER_FROM, TRAILER_PIN, renders
 from verdicts import Verdicts
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -57,6 +63,7 @@ class Desk:
         self.path: dict | None = None
         self.path_key: tuple | None = None
         self.path_error: str | None = None
+        self.path_note: str | None = None
         self.context: path_module.Context | None = None
         self.log: list[dict] = []
         self.fetch_error: str | None = None
@@ -98,6 +105,8 @@ class Desk:
 
     def expected_base(self, ref: str) -> str | None:
         """The commit Argo CD reports for a base Application pinned to `ref`."""
+        if ref == "HEAD":  # the base repository's HEAD, which is main, not this checkout's
+            return self.base.head()
         return ref if pins.SHA.match(ref) else self.base.resolve(ref)
 
     # -- the path --------------------------------------------------------------
@@ -116,6 +125,15 @@ class Desk:
             if overlay.ref is None:
                 raise DeskError("the overlay names several base refs at once: " +
                                 ", ".join(f"{ref} ({', '.join(files)})" for ref, files in overlay.refs.items()))
+            if overlay.ref == "HEAD":
+                # Ring 0's way: Argo CD reads every new commit of main by itself.
+                self.path, self.path_key, self.path_error, self.context = None, None, None, None
+                self.path_note = ("This overlay follows main (its base refs say HEAD), as Ring 0's does: "
+                                  "every verified commit reaches the cluster without a step, so there is no "
+                                  "path to take. The Desk can still commit, push and roll out a change of "
+                                  "your own.")
+                return
+            self.path_note = None
             head = self.base.head()
             key = (overlay.ref, head, tuple(sorted(overlay.routed.items())))
             if key == self.path_key and self.path is not None:
@@ -153,6 +171,10 @@ class Desk:
         dirty_pin_files = [f for f in status["dirty"] if f in pin_files]
         other_dirty = [f for f in status["dirty"] if f not in pin_files]
         result["dirty_other"] = other_dirty
+        # A step moves the base ref; anything else uncommitted is the Operator's own.
+        written = working.ref != at_head.ref if at_head else bool(dirty_pin_files)
+        result["own_changes"] = [] if written else self.overlay.changes()
+        result["own_diff"] = self.overlay.change_diff(result["own_changes"]) if result["own_changes"] else ""
 
         # What the cluster runs: the base ref in the overlay commit the root
         # Application points at (or origin/main's, for a root that follows it).
@@ -166,7 +188,7 @@ class Desk:
         elif root:
             result["running_ref"] = result["origin_ref"]
 
-        if dirty_pin_files or (at_head and working.ref != at_head.ref):
+        if written:
             result["stage"] = "written"
             result["files"] = dirty_pin_files
             return result
@@ -384,9 +406,104 @@ class Desk:
                      if f in set().union(*working.refs.values())]
             if not dirty:
                 raise DeskError("nothing to commit")
-            sha = self.overlay.commit(dirty, self.planned["message"])
-            self._record("commit", True, f"git commit -- {' '.join(dirty)}", sha)
-            return {"commit": sha}
+            return {"commit": self._commit(dirty, self.planned["message"])}
+
+    def commit_own(self, message: str, paths: list[str]) -> dict:
+        """Commit a change of the Operator's own: exactly the files chosen, with
+        their message, once the kustomizations they are in still render."""
+        with self.lock:
+            message = (message or "").strip()
+            if not message:
+                raise DeskError("write a commit message: it is what the overlay's history will say")
+            status = self.overlay.status()
+            if status["branch"] != "main":
+                raise DeskError(f"the overlay checkout is on {status['branch']!r}; switch to main")
+            if status["behind"]:
+                raise DeskError(f"origin/main has {status['behind']} commit(s) this checkout does not: "
+                                "bring them in first")
+            at_head = self.overlay.pin_at("HEAD")
+            if not at_head or pins.read(self.overlay.path).ref != at_head.ref:
+                raise DeskError("the overlay's files name another base commit than its last commit: "
+                                "that is an update step, not a change of your own")
+            changes = {c["path"]: c for c in self.overlay.changes()}
+            chosen = list(dict.fromkeys(str(p) for p in paths or []))
+            if not chosen:
+                raise DeskError("choose at least one file to commit")
+            unknown = [p for p in chosen if p not in changes]
+            if unknown:
+                raise DeskError("not changed in the overlay: " + ", ".join(unknown[:5]))
+            self._render_check([changes[p] for p in chosen])
+            pathspec = chosen + [changes[p]["from"] for p in chosen if changes[p].get("from")]
+            return {"commit": self._commit(pathspec, message)}
+
+    def _commit(self, paths: list[str], message: str) -> str:
+        command = "git commit -- " + " ".join(paths)
+        try:
+            sha = self.overlay.commit(paths, message)
+        except OverlayError as error:  # e.g. git knows no name and email for the Operator
+            self._record("commit", False, command, str(error))
+            raise DeskError(str(error)) from error
+        self._record("commit", True, command, sha)
+        return sha
+
+    def _render_check(self, changes: list[dict]) -> None:
+        """Render every kustomization a change is in, as Argo CD will."""
+        directories = set()
+        for change in changes:
+            for path in (change["path"], change.get("from")):
+                if path and renders(path):
+                    directories.add(self._kustomization_of(path))
+        for directory in sorted(d for d in directories if d is not None):
+            full = os.path.join(self.overlay.path, directory) if directory else self.overlay.path
+            name = directory or "the overlay"
+            try:
+                with open(os.path.join(full, "kustomization.yaml")) as handle:
+                    helm = bool(re.search(r"^helmCharts:", handle.read(), re.M))
+            except OSError:
+                helm = False
+            if helm and not shutil.which("helm"):
+                self._record("render", True, f"kubectl kustomize --enable-helm {name}",
+                             "not rendered: helm is not installed here")
+                continue
+            try:
+                pins.render(full, helm=helm)
+            except (pins.PinError, OSError, subprocess.TimeoutExpired) as error:
+                self._record("render", False, f"kubectl kustomize {name}", str(error))
+                raise DeskError(f"{name} does not render with this change, so nothing was committed: "
+                                f"{error}") from error
+            self._record("render", True, f"kubectl kustomize {name}", "renders")
+
+    def _kustomization_of(self, path: str) -> str | None:
+        """The nearest directory above `path` with a kustomization.yaml ('' for
+        the overlay's root), or None when no kustomization reads it."""
+        directory = os.path.dirname(path)
+        while True:
+            if os.path.isfile(os.path.join(self.overlay.path, directory, "kustomization.yaml")):
+                return directory
+            if not directory:
+                return None
+            directory = os.path.dirname(directory)
+
+    def fast_forward(self) -> dict:
+        """Bring origin/main into the checkout, only when that needs no merge."""
+        with self.lock:
+            self.fetch_error = self.overlay.fetch()
+            status = self.overlay.status()
+            if status["branch"] != "main":
+                raise DeskError(f"the overlay checkout is on {status['branch']!r}; switch to main")
+            if not status["behind"]:
+                raise DeskError("origin/main has nothing this checkout does not")
+            if status["ahead"]:
+                raise DeskError(f"this checkout and origin/main have each moved ({status['ahead']} and "
+                                f"{status['behind']} commit(s)). The Desk does not merge: settle it in git.")
+            try:
+                sha = self.overlay.fast_forward()
+            except OverlayError as error:
+                self._record("bring in origin/main", False, "git merge --ff-only origin/main", str(error))
+                raise DeskError(str(error)) from error
+            self._record("bring in origin/main", True, "git merge --ff-only origin/main", sha or "")
+            self.path_key = None
+            return {"head": sha}
 
     def push(self) -> dict:
         with self.lock:
@@ -442,7 +559,13 @@ class Desk:
         what the Operator still has to do by hand after it."""
         trailers = self.overlay.trailers("HEAD")
         to_ref, from_ref = trailers.get(TRAILER_PIN), trailers.get(TRAILER_FROM)
-        if not to_ref or not from_ref or not self.context:
+        date = self.overlay.git("log", "-1", "--format=%cI", "HEAD").strip()
+        recent = (datetime.now(timezone.utc) - datetime.fromisoformat(date)).days < 3
+        if not to_ref or not from_ref:
+            # A change of the Operator's own: nothing to do after it, no Undo.
+            return {"subject": self.overlay.message("HEAD"), "from": None, "to": None,
+                    "after": [], "recent": recent, "own": True}
+        if not self.context:
             return None
         try:
             start, end = self.start_of(from_ref), self.start_of(to_ref)
@@ -453,10 +576,8 @@ class Desk:
         after = [{"title": e.get("title", ""), "detail": e.get("detail", "")}
                  for e in self.context.operator_steps
                  if e.get("commit") in commits and e.get("when") == "after" and self.context.applies(e)]
-        date = self.overlay.git("log", "-1", "--format=%cI", "HEAD").strip()
-        age = datetime.now(timezone.utc) - datetime.fromisoformat(date)
         return {"subject": self.overlay.message("HEAD"), "from": from_ref, "to": to_ref,
-                "after": after, "recent": age.days < 3}
+                "after": after, "recent": recent, "own": False}
 
     # -- everything the page shows ---------------------------------------------
     def state(self) -> dict:
@@ -473,6 +594,7 @@ class Desk:
             return {
                 "path": path,
                 "path_error": self.path_error,
+                "path_note": self.path_note,
                 "progress": progress,
                 "ring0": self.verdicts.now(),
                 "verdict_error": self.verdicts.lookup_error,

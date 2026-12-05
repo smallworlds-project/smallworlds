@@ -65,6 +65,27 @@ Where an update stands is read from the overlay checkout and the cluster every
 time, never stored. The Desk can stop and restart in the middle of an update,
 and a step done by hand in a terminal shows up as done.
 
+## A change of your own
+
+Edit the overlay checkout in your editor (a patch, a value, a new file) and open
+the Desk. **Changes of your own** lists every uncommitted file that is not a
+Desk step: tick what belongs in the commit (new files start unticked, so nothing
+lands in git by accident), write the message and **Commit**. The Desk first
+renders each kustomization a chosen file is in (`kubectl kustomize`, with
+`--enable-helm` where it has `helmCharts`, skipped with a note when `helm` is not
+installed) and commits nothing that fails. From there it is a step like any
+other: **Push**, **Move the root pin**, the rollout. There is no **Undo** for it:
+revert it in the overlay and roll that out. While such changes are uncommitted,
+the Plan buttons wait.
+
+An overlay that follows main (`?ref=HEAD`, as Ring 0's does) has no path to
+take; the Desk says so and offers only this.
+
+When `origin/main` has overlay commits this checkout lacks (a merged Renovate
+PR, a push from another machine), **Bring in origin/main** fast-forwards
+(`git merge --ff-only`); uncommitted changes stay. A checkout that has diverged
+from `origin/main` is left to git: the Desk never merges or rebases.
+
 ## Moving off a release tag
 
 An overlay on a tag (`?ref=v1.3.0`) starts its path at the `main` commit that tag

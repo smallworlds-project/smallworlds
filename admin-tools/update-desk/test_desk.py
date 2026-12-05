@@ -454,12 +454,15 @@ class Path(unittest.TestCase):
         self.assertEqual(overview[units.PLATFORM]["migrates"], [2])
 
 
-class Flow(unittest.TestCase):
-    """One step from plan to rolled out, against tests/fake_kubectl.py."""
+class FlowBase(unittest.TestCase):
+    """An overlay and a fake cluster (tests/fake_kubectl.py) at the overlay's base ref."""
+
+    REF = None  # the overlay's base ref; None is the fixture's first commit
 
     def setUp(self):
         self.fx = Fixture()
-        self.overlay = self.fx.overlay(self.fx.start)
+        ref = self.REF or self.fx.start
+        self.overlay = self.fx.overlay(ref)
         bin_dir = os.path.join(self.fx.tmp.name, "bin")
         os.makedirs(bin_dir)
         shim = os.path.join(bin_dir, "kubectl")
@@ -467,16 +470,19 @@ class Flow(unittest.TestCase):
             handle.write(f"#!/bin/sh\nexec {sys.executable} {os.path.join(HERE, 'tests', 'fake_kubectl.py')} \"$@\"\n")
         os.chmod(shim, 0o755)
         overlay_sha = git(self.overlay, "rev-parse", "HEAD")
+        # Argo CD reports the commit a moving ref stands for, never the ref.
+        main = git(self.fx.base, "rev-parse", "origin/main")
+        tags = {"HEAD": main}
         apps = [{"name": "smallworlds-root", "repoURL": "https://github.com/someone/my-overlay.git",
                  "targetRevision": overlay_sha, "revision": overlay_sha, "namespace": "argocd"},
                 {"name": "keycloak", "repoURL": "https://github.com/someone/my-overlay.git",
                  "targetRevision": "HEAD", "revision": overlay_sha},
-                {"name": "jitsi", "repoURL": B, "targetRevision": self.fx.start, "revision": self.fx.start}]
+                {"name": "jitsi", "repoURL": B, "targetRevision": ref, "revision": tags.get(ref, ref)}]
         for app in apps:
             app.update(sync="Synced", health="Healthy")
         self.state = os.path.join(self.fx.tmp.name, "kube.json")
         with open(self.state, "w") as handle:
-            json.dump({"applications": apps, "tags": {}, "databases": [{"namespace": "keycloak", "name": "keycloak-db"}]}, handle)
+            json.dump({"applications": apps, "tags": tags, "databases": [{"namespace": "keycloak", "name": "keycloak-db"}]}, handle)
         git(self.overlay, "remote", "set-url", "origin", os.path.join(self.fx.tmp.name, "overlay.git"))
         self.env = {"PATH": bin_dir + os.pathsep + os.environ["PATH"], "FAKE_KUBE_STATE": self.state,
                     "FAKE_KUBE_OVERLAY": self.overlay}
@@ -487,9 +493,14 @@ class Flow(unittest.TestCase):
         # The overlay names github.com, which a test cannot fetch: rendering is
         # replaced by what Argo CD would see for the routed and pinned Applications.
         self.rendered = None
+        self.render_error = None
+        self.renders = []
 
-        def render(overlay_path, timeout=180):
-            ref = pins.read(overlay_path).ref
+        def render(overlay_path, timeout=180, helm=False):
+            self.renders.append((os.path.relpath(overlay_path, self.overlay), helm))
+            if self.render_error:
+                raise pins.PinError(self.render_error)
+            ref = pins.read(self.overlay).ref
             return (f"kind: Application\nmetadata:\n  name: jitsi\nspec:\n  source:\n"
                     f"    repoURL: {B}\n    targetRevision: {self.rendered or ref}\n")
         self._render = pins.render
@@ -506,6 +517,27 @@ class Flow(unittest.TestCase):
 
     def stage(self):
         return self.desk.state()["progress"]["stage"]
+
+    def own_edit(self, name="kustomization.yaml"):
+        """A change of the Operator's own, like Ring 0's Grafana values."""
+        with open(os.path.join(self.overlay, name), "a") as handle:
+            handle.write("commonAnnotations:\n  example.org/mine: \"yes\"\n")
+
+    def push_elsewhere(self, name, text):
+        """A commit on origin/main made from another checkout."""
+        other = os.path.join(self.fx.tmp.name, "other")
+        if not os.path.isdir(other):
+            git(self.fx.tmp.name, "clone", "-q", os.path.join(self.fx.tmp.name, "overlay.git"), other)
+        git(other, "pull", "-q", "--ff-only")
+        write(other, {name: text})
+        git(other, "add", "-A")
+        git(other, "commit", "-q", "-m", f"Change {name} elsewhere")
+        git(other, "push", "-q", "origin", "HEAD:main")
+        self.desk.overlay.fetch()
+
+
+class Flow(FlowBase):
+    """One step from plan to rolled out."""
 
     def test_one_step_from_plan_to_done_and_back(self):
         self.desk.refresh(fetch=False)
@@ -595,6 +627,126 @@ class Flow(unittest.TestCase):
             self.desk.write(steps[0]["sha"])
         self.assertEqual(pins.read(self.overlay).ref, self.fx.start)
         self.assertEqual(self.desk.overlay.status()["dirty"], [])
+
+
+class OwnChange(FlowBase):
+    """A change the Operator made in the overlay, rolled out from the page."""
+
+    def test_from_edit_to_rolled_out(self):
+        self.desk.refresh(fetch=False)
+        self.own_edit()
+        with open(os.path.join(self.overlay, "notes.txt"), "w") as handle:
+            handle.write("not for git\n")
+        progress = self.desk.state()["progress"]
+        self.assertEqual(progress["stage"], "done", "a change of your own is not a Desk step")
+        own = {c["path"]: c["state"] for c in progress["own_changes"]}
+        self.assertEqual(own, {"kustomization.yaml": "modified", "notes.txt": "new"})
+        self.assertIn('+  example.org/mine: "yes"', progress["own_diff"])
+        self.assertIn("+not for git", progress["own_diff"])
+        for message, files in (("  ", ["kustomization.yaml"]), ("Mine", []), ("Mine", ["../elsewhere"]),
+                               ("Mine", ["keycloak/kustomization.yaml"])):
+            with self.assertRaises(engine.DeskError, msg=(message, files)):
+                self.desk.commit_own(message, files)
+        self.assertEqual(self.renders, [], "nothing rendered for a refused commit")
+
+        self.desk.commit_own("Annotate everything\n\nWhy, at length.", ["kustomization.yaml"])
+        self.assertEqual(self.desk.overlay.message("HEAD"), "Annotate everything")
+        self.assertEqual(self.renders, [(".", False)], "the overlay was rendered before the commit")
+        progress = self.desk.state()["progress"]
+        self.assertEqual(progress["stage"], "committed")
+        self.assertEqual([c["path"] for c in progress["own_changes"]], ["notes.txt"], "only what was chosen")
+        self.desk.push()
+        progress = self.desk.state()["progress"]
+        self.assertEqual(progress["stage"], "pushed", "a file left behind does not hold the rollout up")
+        self.assertEqual(progress["pending"]["applied"], ["kustomization.yaml"])
+        self.assertEqual(progress["running_ref"], progress["origin_ref"], "the base stays where it is")
+        self.desk.move_pin()
+        self.assertEqual(self.stage(), "rolling")
+        self.assertEqual(self.stage(), "done")
+        last = self.desk.state()["last_update"]
+        self.assertEqual((last["subject"], last["own"], last["after"]), ("Annotate everything", True, []))
+        with self.assertRaises(engine.DeskError):
+            self.desk.undo_plan()
+
+    def test_a_change_that_does_not_render_is_not_committed(self):
+        self.desk.refresh(fetch=False)
+        self.own_edit()
+        head = git(self.overlay, "rev-parse", "HEAD")
+        self.render_error = "accumulating resources: boom"
+        with self.assertRaises(engine.DeskError) as caught:
+            self.desk.commit_own("Mine", ["kustomization.yaml"])
+        self.assertIn("boom", str(caught.exception))
+        self.assertEqual(git(self.overlay, "rev-parse", "HEAD"), head)
+        self.assertEqual([c["path"] for c in self.desk.state()["progress"]["own_changes"]],
+                         ["kustomization.yaml"], "the edit stays for the Operator to fix")
+
+    def test_renders_the_kustomization_the_change_is_in(self):
+        self.desk.refresh(fetch=False)
+        which = engine.shutil.which
+        try:
+            engine.shutil.which = lambda name: f"/usr/bin/{name}"
+            write(self.overlay, {"keycloak/kustomization.yaml": "helmCharts: []\nresources: []\n",
+                                 "keycloak/README.md": "notes\n"})
+            self.desk.commit_own("Keycloak: mine", ["keycloak/kustomization.yaml", "keycloak/README.md"])
+            self.assertEqual(self.renders, [("keycloak", True)], "a tenant directory, with its Helm charts")
+            self.assertEqual(self.desk.overlay.status()["dirty"], [])
+            # Without helm the chart cannot be rendered here; Argo CD still will.
+            engine.shutil.which = lambda name: None
+            write(self.overlay, {"keycloak/kustomization.yaml": "helmCharts: []\nresources: [] # again\n"})
+            self.desk.commit_own("Keycloak: again", ["keycloak/kustomization.yaml"])
+            self.assertEqual(len(self.renders), 1)
+            self.assertIn("helm is not installed", self.desk.log[-2]["output"])
+        finally:
+            engine.shutil.which = which
+
+    def test_a_desk_step_is_not_a_change_of_your_own(self):
+        self.desk.refresh(fetch=False)
+        steps = self.desk.state()["path"]["steps"]
+        self.desk.plan(steps[0]["sha"])
+        self.desk.write(steps[0]["sha"])
+        progress = self.desk.state()["progress"]
+        self.assertEqual((progress["stage"], progress["own_changes"]), ("written", []))
+        with self.assertRaises(engine.DeskError):
+            self.desk.commit_own("Mine", ["kustomization.yaml"])
+
+    def test_brings_in_origin_main(self):
+        self.desk.refresh(fetch=False)
+        self.push_elsewhere("README.md", "elsewhere\n")
+        self.own_edit()
+        self.assertEqual(self.desk.overlay.status()["behind"], 1)
+        with self.assertRaises(engine.DeskError, msg="a commit behind origin/main could not be pushed"):
+            self.desk.commit_own("Mine", ["kustomization.yaml"])
+        self.desk.fast_forward()
+        status = self.desk.overlay.status()
+        self.assertEqual((status["behind"], status["ahead"]), (0, 0))
+        self.assertEqual(status["dirty"], ["kustomization.yaml"], "the change of your own is kept")
+        self.desk.commit_own("Mine", ["kustomization.yaml"])
+        self.push_elsewhere("README.md", "and again\n")
+        with self.assertRaises(engine.DeskError, msg="diverged: never merged or rebased"):
+            self.desk.fast_forward()
+        with self.assertRaises(engine.DeskError, msg="nor pushed over"):
+            self.desk.push()
+
+
+class FollowsMain(FlowBase):
+    """Ring 0's overlay names ?ref=HEAD: no path to take, but its own changes roll out."""
+
+    REF = "HEAD"
+
+    def test_rolls_out_a_change_of_your_own(self):
+        self.desk.refresh(fetch=False)
+        state = self.desk.state()
+        self.assertIsNone(state["path"])
+        self.assertIsNone(state["path_error"], "following main is not an error here")
+        self.assertIn("follows main", state["path_note"])
+        self.assertEqual(state["progress"]["stage"], "done")
+        self.own_edit()
+        self.desk.commit_own("Mine", ["kustomization.yaml"])
+        self.desk.push()
+        self.desk.move_pin()
+        self.assertEqual(self.stage(), "rolling")
+        self.assertEqual(self.stage(), "done", "Applications at main's commit count as rolled out")
+        self.assertTrue(self.desk.state()["last_update"]["own"])
 
 
 if __name__ == "__main__":

@@ -1,10 +1,13 @@
 """The Operator's checkout of their GitOps Overlay.
 
-The Desk changes only the files that name the base commit, commits only those
-paths, and pushes only `main` to `origin`. It never rebases, resets or forces.
+The Desk changes only the files that name the base commit. It commits those
+paths for a step, and for a change of the Operator's own exactly the paths the
+Operator chose. It pushes only `main` to `origin`, and brings `origin/main` in
+only by fast-forward. It never merges, rebases, resets or forces.
 """
 from __future__ import annotations
 
+import os
 import re
 import subprocess
 
@@ -77,6 +80,51 @@ class OverlayRepo:
         return {"files": files, "applied": [f for f in files if renders(f)], "commits": commits}
 
 
+    def changes(self) -> list[dict]:
+        """Every uncommitted change, as {path, state, tracked[, from]}: state is
+        modified, new, deleted or renamed; `from` is a renamed file's old path."""
+        entries = self.git("status", "--porcelain=v1", "-z", "--untracked-files=all").split("\0")
+        found, index = [], 0
+        while index < len(entries):
+            entry = entries[index]
+            index += 1
+            if len(entry) < 4:
+                continue
+            code, path = entry[:2], entry[3:]
+            change = {"path": path, "state": "modified", "tracked": code != "??"}
+            if code == "??" or "A" in code:
+                change["state"] = "new"
+            elif "D" in code:
+                change["state"] = "deleted"
+            elif code[0] in "RC":
+                change["state"] = "renamed"
+                change["from"] = entries[index]
+                index += 1
+            found.append(change)
+        return found
+
+    def change_diff(self, changes: list[dict], limit: int = 60_000) -> str:
+        """What the changes are: git's diff for tracked files, and the text of
+        new ones, which git diff does not show."""
+        tracked = [p for c in changes if c["tracked"] for p in (c["path"], c.get("from")) if p]
+        parts = [self.git("diff", "HEAD", "--", *tracked)] if tracked else []
+        for change in changes:
+            if change["tracked"]:
+                continue
+            full = os.path.join(self.path, change["path"])
+            try:
+                with open(full, "rb") as handle:
+                    data = handle.read(20_001)
+                text = data.decode("utf-8") if len(data) <= 20_000 else None
+            except (OSError, UnicodeDecodeError):
+                text = None
+            if text is None:
+                parts.append(f"new file {change['path']} (not shown: large or not text)\n")
+            else:
+                parts.append(f"new file {change['path']}\n" + "".join(f"+{line}\n" for line in text.splitlines()))
+        diff = "".join(parts)
+        return diff if len(diff) <= limit else diff[:limit] + "\n… (cut)\n"
+
     def discard(self, paths: list[str]) -> None:
         self.git("checkout", "--", *paths)
 
@@ -89,6 +137,10 @@ class OverlayRepo:
         self.git("push", "--quiet", "origin", "HEAD:main", timeout=120)
         self.fetch()
         return self.sha("origin/main")
+
+    def fast_forward(self) -> str:
+        self.git("merge", "--ff-only", "--quiet", "origin/main")
+        return self.sha("HEAD")
 
     def trailers(self, revision: str = "HEAD") -> dict[str, str]:
         message = self.git("log", "-1", "--format=%B", revision, check=False)

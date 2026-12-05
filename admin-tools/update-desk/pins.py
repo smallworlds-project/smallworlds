@@ -202,9 +202,10 @@ def write(overlay: str, changed: dict[str, str]) -> None:
 
 # --- Checking the rendered result ----------------------------------------------
 
-def render(overlay: str, timeout: int = 180) -> str:
-    result = subprocess.run(["kubectl", "kustomize", overlay], capture_output=True, text=True,
-                            timeout=timeout)
+def render(overlay: str, timeout: int = 180, helm: bool = False) -> str:
+    """`kubectl kustomize` of a directory; `helm` for one with helmCharts."""
+    command = ["kubectl", "kustomize", *(["--enable-helm"] if helm else []), overlay]
+    result = subprocess.run(command, capture_output=True, text=True, timeout=timeout)
     if result.returncode != 0:
         raise PinError("the overlay does not render: " + result.stderr.strip()[-600:])
     return result.stdout
