@@ -19,8 +19,8 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
       - uses: azure/setup-helm@2f5e7bc67f1f9972ab16657bb795f36d8f04de0e # v5
         with:
-          # kubectl's built-in kustomize runs `helm version -c`, which Helm 4
-          # no longer accepts. Keep this on Helm 3 until kubectl catches up.
+          # Helm 4: kubectl's built-in kustomize renders every tenant with it
+          # (checked on #95). It once ran `helm version -c`, which Helm 4 refuses.
           version: v4.3.2
       - uses: azure/setup-kubectl@bda439f5f36b99b262ebdcd3613869bddb064c8e # v5
       - name: kubectl kustomize --enable-helm
@@ -104,8 +104,8 @@ jobs:
           python-version: "3.15"
       - uses: azure/setup-helm@2f5e7bc67f1f9972ab16657bb795f36d8f04de0e # v5
         with:
-          # kubectl's built-in kustomize runs `helm version -c`, which Helm 4
-          # no longer accepts. Keep this on Helm 3 until kubectl catches up.
+          # Helm 4: kubectl's built-in kustomize renders every tenant with it
+          # (checked on #95). It once ran `helm version -c`, which Helm 4 refuses.
           version: v4.3.2
       - uses: azure/setup-kubectl@bda439f5f36b99b262ebdcd3613869bddb064c8e # v5
       - name: ${{ matrix.test }}
