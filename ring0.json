@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-05T13:24:10Z",
+ "updated": "2026-12-05T13:26:17Z",
  "repository": "stephan271/smallworlds",
  "branch": "main",
  "head": {
@@ -278,14 +278,13 @@
    "name": "kube-prometheus-stack",
    "group": "platform",
    "health": "Healthy",
-   "sync": "OutOfSync",
+   "sync": "Synced",
    "source": "chart",
    "chart": "kube-prometheus-stack",
    "version": "94.4.0",
    "revision": null,
    "images": [
     "docker.io/grafana/grafana:13.3.2-distroless",
-    "ghcr.io/jkroepke/kube-webhook-certgen:1.11.1",
     "quay.io/kiwigrid/k8s-sidecar:2.14.3",
     "quay.io/prometheus-operator/prometheus-config-reloader:v0.95.2",
     "quay.io/prometheus-operator/prometheus-operator:v0.95.2",
@@ -295,9 +294,9 @@
     "registry.k8s.io/kube-state-metrics/kube-state-metrics:v2.20.0"
    ],
    "operation": {
-    "phase": "Running",
-    "finished": null,
-    "message": "waiting for completion of hook batch/Job/kube-prometheus-stack-admission-create"
+    "phase": "Succeeded",
+    "finished": "2026-12-05T13:24:28Z",
+    "message": null
    },
    "wave": 0
   },
@@ -385,7 +384,7 @@
    "source": "overlay",
    "chart": null,
    "version": null,
-   "revision": "93bb6240dd36989e106ba149c253afc43581d720",
+   "revision": "63cee026440234ec5bf9105858bbd3ead050eb3b",
    "images": [
     "ghcr.io/bulwarkmail/webmail:1.22.2@sha256:707097284fdb66163c6fc4a6349fb0b82029054097063eb257b017eee2832e83"
    ],
@@ -466,7 +465,7 @@
    "source": "overlay",
    "chart": null,
    "version": null,
-   "revision": "93bb6240dd36989e106ba149c253afc43581d720",
+   "revision": "63cee026440234ec5bf9105858bbd3ead050eb3b",
    "images": [
     "docker.io/redis:8.10-alpine@sha256:7958cfbb9d152f87dadfbc89f1b0b15938f0b81ff8982feb327476f4911935c3",
     "ghcr.io/cloudnative-pg/cloudnative-pg:1.30.2",
@@ -514,7 +513,7 @@
    "source": "overlay",
    "chart": null,
    "version": null,
-   "revision": "93bb6240dd36989e106ba149c253afc43581d720",
+   "revision": "63cee026440234ec5bf9105858bbd3ead050eb3b",
    "images": [
     "python:3.15-slim@sha256:08a4c22c92b79ec821a7ad49768480039ee5b7accac3955228e75366e30abc8e"
    ],
@@ -598,7 +597,7 @@
    "source": "overlay",
    "chart": null,
    "version": null,
-   "revision": "93bb6240dd36989e106ba149c253afc43581d720",
+   "revision": "63cee026440234ec5bf9105858bbd3ead050eb3b",
    "images": [
     "docker.io/alpine/k8s:1.37.3@sha256:13dc944ef9f90986517337e9145e0f25457a825ff2b5c285e06252542326e5aa",
     "ghcr.io/cloudnative-pg/cloudnative-pg:1.30.2",
