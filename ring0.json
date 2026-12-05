@@ -1,13 +1,13 @@
 {
  "schema": 1,
- "updated": "2026-12-05T18:49:06Z",
+ "updated": "2026-12-05T18:51:13Z",
  "repository": "stephan271/smallworlds",
  "branch": "main",
  "head": {
-  "commit": "cc7add872b875652bf29623d7d3f04c4a848facc",
-  "state": "pending",
-  "description": "Ring 0 is syncing and verifying this commit",
-  "date": "2026-12-05T18:43:20Z"
+  "commit": "7ee1b8175b19cf9ccf7c9b7d53541e2c970bf0a3",
+  "state": null,
+  "description": null,
+  "date": null
  },
  "now": {
   "state": "updating",
@@ -19,8 +19,8 @@
     "repository"
    ]
   },
-  "step": "smoke",
-  "step_since": "2026-12-05T18:49:06Z",
+  "step": "checks",
+  "step_since": "2026-12-05T18:49:08Z",
   "started": "2026-12-05T18:43:19Z",
   "queued": [
    {
@@ -615,6 +615,28 @@
  ],
  "commits": [
   {
+   "commit": "7ee1b8175b19cf9ccf7c9b7d53541e2c970bf0a3",
+   "title": "Say that the PR checks render with Helm 4",
+   "author": "stephan271",
+   "date": "2026-12-05T18:50:25Z",
+   "pull": 227,
+   "cards": [
+    "repository"
+   ],
+   "verdict": null
+  },
+  {
+   "commit": "6bd8e085a1a1104e498c682e38bc5ad1921f73af",
+   "title": "Say that the PR checks render with Helm 4",
+   "author": "stephan271",
+   "date": "2026-12-05T18:48:38Z",
+   "pull": null,
+   "cards": [
+    "repository"
+   ],
+   "verdict": null
+  },
+  {
    "commit": "cc7add872b875652bf29623d7d3f04c4a848facc",
    "title": "Put the weekly lock file refresh into Ring 0's merge queue",
    "author": "stephan271",
@@ -951,33 +973,6 @@
     "description": "Ring 0: converged, load settled after 3 min, smoke 17 hosts, e2e 56 passed, 9 skipped; data 4/4 apps intact, storage: Garage v2.5.0, rclone\u2026",
     "date": "2026-12-04T09:47:12Z"
    }
-  },
-  {
-   "commit": "6289a769d50e7546c323f64b9cfe9ecd3aba35b1",
-   "title": "Accept ADR 0069: the offline route is built",
-   "author": "stephan271",
-   "date": "2026-12-04T09:12:38Z",
-   "pull": null,
-   "cards": [
-    "repository"
-   ],
-   "verdict": null
-  },
-  {
-   "commit": "31f8eecd583e06cc576d2ff85b8d579830ca6f29",
-   "title": "Offline route: Offline Bundle and data export (ADR 0069)",
-   "author": "stephan271",
-   "date": "2026-12-04T08:29:27Z",
-   "pull": 209,
-   "cards": [
-    "nextcloud",
-    "repository"
-   ],
-   "verdict": {
-    "state": "success",
-    "description": "Ring 0: backup 1 databases, converged, load settled after 3 min, smoke 17 hosts, e2e 56 passed, 9 skipped; data 4/4 apps intact, storage: G\u2026",
-    "date": "2026-12-04T08:48:52Z"
-   }
   }
  ],
  "pulls": [
@@ -994,19 +989,6 @@
    ],
    "cards": [
     "canary-follower"
-   ]
-  },
-  {
-   "number": 227,
-   "title": "Say that the PR checks render with Helm 4",
-   "author": "stephan271",
-   "created": "2026-12-05T18:48:42Z",
-   "draft": false,
-   "queued": false,
-   "rejected": false,
-   "labels": [],
-   "cards": [
-    "repository"
    ]
   }
  ]
