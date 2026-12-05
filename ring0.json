@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-05T09:47:44Z",
+ "updated": "2026-12-05T10:40:23Z",
  "repository": "stephan271/smallworlds",
  "branch": "main",
  "head": {
@@ -33,6 +33,14 @@
      "garage-backup"
     ],
     "since": "2026-12-02T17:33:26Z"
+   },
+   {
+    "number": 224,
+    "title": "Update Terraform hcloud to v1.71.0",
+    "cards": [
+     "repository"
+    ],
+    "since": "2026-12-05T10:39:41Z"
    }
   ],
   "stuck": null,
@@ -1005,6 +1013,52 @@
    "cards": [
     "garage",
     "garage-backup"
+   ]
+  },
+  {
+   "number": 223,
+   "title": "Issue every certificate with an ECDSA key",
+   "author": "stephan271",
+   "created": "2026-12-05T10:38:49Z",
+   "draft": false,
+   "queued": false,
+   "rejected": false,
+   "labels": [],
+   "cards": [
+    "bulwark",
+    "collabora",
+    "dashboard",
+    "euro-office",
+    "excalidraw",
+    "forgejo",
+    "headscale",
+    "immich",
+    "jitsi",
+    "join",
+    "keycloak",
+    "kube-prometheus-stack",
+    "member-network",
+    "nextcloud",
+    "operator-board",
+    "pod-gateway",
+    "repository",
+    "smallworlds-root",
+    "stalwart"
+   ]
+  },
+  {
+   "number": 224,
+   "title": "Update Terraform hcloud to v1.71.0",
+   "author": "renovate[bot]",
+   "created": "2026-12-05T10:39:41Z",
+   "draft": false,
+   "queued": true,
+   "rejected": false,
+   "labels": [
+    "ring0-queue"
+   ],
+   "cards": [
+    "repository"
    ]
   }
  ]
