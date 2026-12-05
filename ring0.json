@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-05T16:08:09Z",
+ "updated": "2026-12-05T16:12:22Z",
  "repository": "stephan271/smallworlds",
  "branch": "main",
  "head": {
@@ -20,8 +20,8 @@
     "garage-backup"
    ]
   },
-  "step": "checks",
-  "step_since": "2026-12-05T16:07:48Z",
+  "step": "storage",
+  "step_since": "2026-12-05T16:11:49Z",
   "started": "2026-12-05T16:02:05Z",
   "queued": [],
   "stuck": null,
