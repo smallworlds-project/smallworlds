@@ -1,19 +1,25 @@
 {
  "schema": 1,
- "updated": "2026-12-05T13:49:23Z",
+ "updated": "2026-12-05T13:55:41Z",
  "repository": "stephan271/smallworlds",
  "branch": "main",
  "head": {
-  "commit": "2a7592308a9c639f6f9d12dffa3898319c60edb5",
-  "state": "success",
-  "description": "Ring 0: converged, load settled after 2 min, smoke 17 hosts, e2e 56 passed, 9 skipped; data 4/4 apps intact, storage: Garage v2.5.0, rclone\u2026",
-  "date": "2026-12-05T11:24:14Z"
+  "commit": "506ee65f01f2ab41945f83cbb02904e5d738afb8",
+  "state": null,
+  "description": null,
+  "date": null
  },
  "now": {
   "state": "updating",
-  "commit": "2a7592308a9c639f6f9d12dffa3898319c60edb5",
-  "pull": null,
-  "step": "merge",
+  "commit": "506ee65f01f2ab41945f83cbb02904e5d738afb8",
+  "pull": {
+   "number": 225,
+   "title": "Update Desk: roll out a change of your own from the page",
+   "cards": [
+    "repository"
+   ]
+  },
+  "step": "waiting",
   "step_since": null,
   "started": null,
   "queued": [
@@ -618,6 +624,28 @@
  ],
  "commits": [
   {
+   "commit": "506ee65f01f2ab41945f83cbb02904e5d738afb8",
+   "title": "Update Desk: roll out a change of your own from the page",
+   "author": "stephan271",
+   "date": "2026-12-05T13:53:49Z",
+   "pull": 225,
+   "cards": [
+    "repository"
+   ],
+   "verdict": null
+  },
+  {
+   "commit": "7062236301f3f3f3f28dc1c07982424e18fc83a6",
+   "title": "Update Desk: roll out a change of your own from the page",
+   "author": "stephan271",
+   "date": "2026-12-05T13:48:17Z",
+   "pull": null,
+   "cards": [
+    "repository"
+   ],
+   "verdict": null
+  },
+  {
    "commit": "2a7592308a9c639f6f9d12dffa3898319c60edb5",
    "title": "Update Terraform hcloud to v1.71.0 (#224)",
    "author": "renovate[bot]",
@@ -947,33 +975,6 @@
     "repository"
    ],
    "verdict": null
-  },
-  {
-   "commit": "7e6042fc7a927e14b0f96e93db3e5889192a9de6",
-   "title": "Offline: every Pod trusts the Cluster CA (tool 3, part 3)",
-   "author": "stephan271",
-   "date": "2026-12-03T08:08:56Z",
-   "pull": null,
-   "cards": [
-    "nextcloud",
-    "repository"
-   ],
-   "verdict": null
-  },
-  {
-   "commit": "60320a6f5de336d0a666bdfb42ed8dc7ccac7d6d",
-   "title": "Update Docker image stalwartlabs/stalwart-migrate to v1.0.9 (#214)",
-   "author": "renovate[bot]",
-   "date": "2026-12-03T01:46:20Z",
-   "pull": 214,
-   "cards": [
-    "stalwart"
-   ],
-   "verdict": {
-    "state": "success",
-    "description": "Ring 0: backup 1 databases, converged, load settled after 2 min, smoke 17 hosts, e2e 56 passed, 9 skipped; data 4/4 apps intact, storage: G\u2026",
-    "date": "2026-12-03T02:05:01Z"
-   }
   }
  ],
  "pulls": [
@@ -1045,19 +1046,6 @@
    "cards": [
     "garage",
     "garage-backup"
-   ]
-  },
-  {
-   "number": 225,
-   "title": "Update Desk: roll out a change of your own from the page",
-   "author": "stephan271",
-   "created": "2026-12-05T13:48:39Z",
-   "draft": false,
-   "queued": false,
-   "rejected": false,
-   "labels": [],
-   "cards": [
-    "repository"
    ]
   }
  ]
