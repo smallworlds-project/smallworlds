@@ -1,19 +1,25 @@
 {
  "schema": 1,
- "updated": "2026-12-05T10:59:24Z",
+ "updated": "2026-12-05T11:03:38Z",
  "repository": "stephan271/smallworlds",
  "branch": "main",
  "head": {
-  "commit": "73a746f62b0679d341fb341c2df965c0c1e3381e",
-  "state": "success",
-  "description": "Ring 0: backup 5 databases, converged, load settled after 2 min, smoke 17 hosts, e2e 56 passed, 9 skipped; data 4/4 apps intact, storage: G\u2026",
-  "date": "2026-12-05T10:57:39Z"
+  "commit": "2a7592308a9c639f6f9d12dffa3898319c60edb5",
+  "state": null,
+  "description": null,
+  "date": null
  },
  "now": {
   "state": "updating",
-  "commit": "73a746f62b0679d341fb341c2df965c0c1e3381e",
-  "pull": null,
-  "step": "merge",
+  "commit": "2a7592308a9c639f6f9d12dffa3898319c60edb5",
+  "pull": {
+   "number": 224,
+   "title": "Update Terraform hcloud to v1.71.0 (#224)",
+   "cards": [
+    "repository"
+   ]
+  },
+  "step": "waiting",
   "step_since": null,
   "started": null,
   "queued": [
@@ -33,19 +39,11 @@
      "garage-backup"
     ],
     "since": "2026-12-02T17:33:26Z"
-   },
-   {
-    "number": 224,
-    "title": "Update Terraform hcloud to v1.71.0",
-    "cards": [
-     "repository"
-    ],
-    "since": "2026-12-05T10:39:41Z"
    }
   ],
   "stuck": null,
-  "action": "merged #222",
-  "waiting": "no queued update is ready"
+  "action": "merged #224",
+  "waiting": null
  },
  "applications": [
   {
@@ -626,6 +624,17 @@
  ],
  "commits": [
   {
+   "commit": "2a7592308a9c639f6f9d12dffa3898319c60edb5",
+   "title": "Update Terraform hcloud to v1.71.0 (#224)",
+   "author": "renovate[bot]",
+   "date": "2026-12-05T11:02:54Z",
+   "pull": 224,
+   "cards": [
+    "repository"
+   ],
+   "verdict": null
+  },
+  {
    "commit": "73a746f62b0679d341fb341c2df965c0c1e3381e",
    "title": "Issue every certificate with an ECDSA key",
    "author": "stephan271",
@@ -967,21 +976,6 @@
     "description": "Ring 0: backup 1 databases, converged, load settled after 2 min, smoke 17 hosts, e2e 56 passed, 9 skipped; data 4/4 apps intact, storage: G\u2026",
     "date": "2026-12-03T02:05:01Z"
    }
-  },
-  {
-   "commit": "531e26dcf74d879930a6ddb71c57ee5ae86f023c",
-   "title": "Update Docker image ghcr.io/bulwarkmail/webmail to v1.22.2 (#213)",
-   "author": "renovate[bot]",
-   "date": "2026-12-03T01:21:09Z",
-   "pull": 213,
-   "cards": [
-    "bulwark"
-   ],
-   "verdict": {
-    "state": "success",
-    "description": "Ring 0: converged, load settled after 2 min, smoke 17 hosts, e2e 56 passed, 9 skipped; data 4/4 apps intact, storage: Garage v2.5.0, rclone\u2026",
-    "date": "2026-12-03T01:41:04Z"
-   }
   }
  ],
  "pulls": [
@@ -1053,21 +1047,6 @@
    "cards": [
     "garage",
     "garage-backup"
-   ]
-  },
-  {
-   "number": 224,
-   "title": "Update Terraform hcloud to v1.71.0",
-   "author": "renovate[bot]",
-   "created": "2026-12-05T10:39:41Z",
-   "draft": false,
-   "queued": true,
-   "rejected": false,
-   "labels": [
-    "ring0-queue"
-   ],
-   "cards": [
-    "repository"
    ]
   }
  ]
