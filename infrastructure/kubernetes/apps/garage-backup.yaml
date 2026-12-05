@@ -26,7 +26,7 @@ spec:
     # below 1.0.0 (it would run v2.4 on v2.5 metadata). Fix forward instead.
     # v2.5 also lets only bucket *owners* manage lifecycle rules; every key the
     # init jobs create is already an owner, and nothing here sets lifecycle rules.
-    targetRevision: 1.0.0
+    targetRevision: 1.1.0
     chart: garage
     helm:
       values: |
