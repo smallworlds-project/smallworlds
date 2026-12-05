@@ -658,6 +658,7 @@ def generate_patches(app_name, domain, ext):
                       ingressClassName: traefik
                       annotations:
                         cert-manager.io/cluster-issuer: letsencrypt-prod
+                        cert-manager.io/private-key-algorithm: ECDSA
                         # Both as in apps/kube-prometheus-stack.yaml: without
                         # them Grafana's login page is public (Ring 0, 2026-11-17).
                         traefik.ingress.kubernetes.io/router.middlewares: monitoring-monitoring-private@kubernetescrd

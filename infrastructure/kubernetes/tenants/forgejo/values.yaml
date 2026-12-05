@@ -160,6 +160,7 @@ ingress:
   enabled: true
   annotations:
     cert-manager.io/cluster-issuer: letsencrypt-prod
+    cert-manager.io/private-key-algorithm: ECDSA
     # Rate limit + baseline security headers (bases/edge-protection).
     traefik.ingress.kubernetes.io/router.middlewares: forgejo-edge-ratelimit@kubernetescrd,forgejo-edge-headers@kubernetescrd
     gethomepage.dev/enabled: "true"

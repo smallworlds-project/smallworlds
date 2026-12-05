@@ -5,6 +5,7 @@ metadata:
   namespace: headscale
   annotations:
     cert-manager.io/cluster-issuer: letsencrypt-prod
+    cert-manager.io/private-key-algorithm: ECDSA
     # No dashboard tile: the dashboard is open to everyone, and this is the
     # Operator tailnet's control server: Tailscale clients use it, a browser
     # gets nothing.

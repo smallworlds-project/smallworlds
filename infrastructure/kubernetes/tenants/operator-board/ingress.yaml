@@ -35,6 +35,7 @@ metadata:
   namespace: operator-board
   annotations:
     cert-manager.io/cluster-issuer: letsencrypt-prod
+    cert-manager.io/private-key-algorithm: ECDSA
     # Public entrypoint only: without the annotation this router would attach
     # to `operators` as well, and its LAN allow-list would refuse the gateway.
     traefik.ingress.kubernetes.io/router.entrypoints: websecure

@@ -73,6 +73,7 @@ jobs:
           - test-bootstrap-pins.sh
           - test-bump-overlay-release.sh
           - test-bump-version.sh
+          - test-certificate-keys.py
           - test-gitops-bootstrap-ordering.sh
           - test-hetzner-placement.sh
           - test-join.sh

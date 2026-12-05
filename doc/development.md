@@ -102,7 +102,7 @@ in a GitHub Actions workflow and acts on Ring 0 only (ADR 0063, 0064).
 
 | Step | Where |
 |---|---|
-| Tenant directory with pinned images, an Ingress with `cert-manager.io/cluster-issuer: letsencrypt-prod` and a `tls` block | `tenants/<name>/` |
+| Tenant directory with pinned images, an Ingress with `cert-manager.io/cluster-issuer: letsencrypt-prod`, `cert-manager.io/private-key-algorithm: ECDSA` and a `tls` block | `tenants/<name>/` |
 | Homepage annotations (`gethomepage.dev/enabled: "true"`, group, icon) for something members open; `"false"` for a backend reached through another application or a client | the Ingress |
 | `edge-protection` middlewares on public routers | `bases/edge-protection` |
 | OIDC: `bases/keycloak-client-job` with `REDIRECT_URIS`, reading `keycloak-secret` | the tenant's kustomization |

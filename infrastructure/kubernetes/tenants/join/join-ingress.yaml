@@ -7,6 +7,7 @@ metadata:
   name: join
   annotations:
     cert-manager.io/cluster-issuer: letsencrypt-prod
+    cert-manager.io/private-key-algorithm: ECDSA
     # Rate limit + baseline security headers (bases/edge-protection).
     traefik.ingress.kubernetes.io/router.middlewares: join-edge-ratelimit@kubernetescrd,join-edge-headers@kubernetescrd
     # Members never need to come back here.
