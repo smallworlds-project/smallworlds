@@ -1,30 +1,28 @@
 {
  "schema": 1,
- "updated": "2026-12-05T15:15:29Z",
+ "updated": "2026-12-05T15:32:18Z",
  "repository": "stephan271/smallworlds",
  "branch": "main",
  "head": {
-  "commit": "506ee65f01f2ab41945f83cbb02904e5d738afb8",
-  "state": "success",
-  "description": "Ring 0: converged, load settled after 2 min, smoke 17 hosts, e2e 56 passed, 9 skipped; data 4/4 apps intact, storage: Garage v2.5.0, rclone\u2026",
-  "date": "2026-12-05T14:13:59Z"
+  "commit": "8bac3bf43d7320ff697272c1a4c2a105de8f112f",
+  "state": null,
+  "description": null,
+  "date": null
  },
  "now": {
   "state": "updating",
-  "commit": "506ee65f01f2ab41945f83cbb02904e5d738afb8",
-  "pull": null,
-  "step": "merge",
+  "commit": "8bac3bf43d7320ff697272c1a4c2a105de8f112f",
+  "pull": {
+   "number": 211,
+   "title": "Update Docker image ghcr.io/gethomepage/homepage to v2.9.1 (#211)",
+   "cards": [
+    "dashboard"
+   ]
+  },
+  "step": "waiting",
   "step_since": null,
   "started": null,
   "queued": [
-   {
-    "number": 211,
-    "title": "Update Docker image ghcr.io/gethomepage/homepage to v2.9.1",
-    "cards": [
-     "dashboard"
-    ],
-    "since": "2026-12-02T17:33:15Z"
-   },
    {
     "number": 212,
     "title": "Update Helm chart garage to v1.1.0",
@@ -36,8 +34,8 @@
    }
   ],
   "stuck": null,
-  "action": "merged #224",
-  "waiting": "no queued update is ready"
+  "action": "merged #211",
+  "waiting": null
  },
  "applications": [
   {
@@ -618,6 +616,17 @@
  ],
  "commits": [
   {
+   "commit": "8bac3bf43d7320ff697272c1a4c2a105de8f112f",
+   "title": "Update Docker image ghcr.io/gethomepage/homepage to v2.9.1 (#211)",
+   "author": "renovate[bot]",
+   "date": "2026-12-05T15:30:48Z",
+   "pull": 211,
+   "cards": [
+    "dashboard"
+   ],
+   "verdict": null
+  },
+  {
    "commit": "506ee65f01f2ab41945f83cbb02904e5d738afb8",
    "title": "Update Desk: roll out a change of your own from the page",
    "author": "stephan271",
@@ -961,18 +970,6 @@
     "repository"
    ],
    "verdict": null
-  },
-  {
-   "commit": "9365c3d1b8f2dcf7c03ae4db246c8e957b803ebd",
-   "title": "Offline: Nextcloud's apps and Gallery's models come from the bundle (tool 3, part 4)",
-   "author": "stephan271",
-   "date": "2026-12-03T08:24:01Z",
-   "pull": null,
-   "cards": [
-    "nextcloud",
-    "repository"
-   ],
-   "verdict": null
   }
  ],
  "pulls": [
@@ -1013,21 +1010,6 @@
    "labels": [],
    "cards": [
     "canary-follower"
-   ]
-  },
-  {
-   "number": 211,
-   "title": "Update Docker image ghcr.io/gethomepage/homepage to v2.9.1",
-   "author": "renovate[bot]",
-   "created": "2026-12-02T17:33:15Z",
-   "draft": false,
-   "queued": true,
-   "rejected": false,
-   "labels": [
-    "ring0-queue"
-   ],
-   "cards": [
-    "dashboard"
    ]
   },
   {
