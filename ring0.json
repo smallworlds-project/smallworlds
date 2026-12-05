@@ -1,32 +1,25 @@
 {
  "schema": 1,
- "updated": "2026-12-05T16:14:28Z",
+ "updated": "2026-12-05T16:18:39Z",
  "repository": "stephan271/smallworlds",
  "branch": "main",
  "head": {
   "commit": "349e87b6866717bf1789fafdabea14686527107b",
-  "state": "pending",
-  "description": "Ring 0 is syncing and verifying this commit",
-  "date": "2026-12-05T16:02:05Z"
+  "state": "success",
+  "description": "Ring 0: converged, load settled after 2 min, smoke 17 hosts, e2e 56 passed, 9 skipped; data 4/4 apps intact, storage: Garage v2.6.0, rclone\u2026",
+  "date": "2026-12-05T16:17:49Z"
  },
  "now": {
-  "state": "updating",
+  "state": "up-to-date",
   "commit": "349e87b6866717bf1789fafdabea14686527107b",
-  "pull": {
-   "number": 212,
-   "title": "Update Helm chart garage to v1.1.0 (#212)",
-   "cards": [
-    "garage",
-    "garage-backup"
-   ]
-  },
-  "step": "quiet",
-  "step_since": "2026-12-05T16:12:49Z",
-  "started": "2026-12-05T16:02:05Z",
+  "pull": null,
+  "step": null,
+  "step_since": null,
+  "started": null,
   "queued": [],
   "stuck": null,
   "action": "merged #212",
-  "waiting": null
+  "waiting": "no queued update is ready"
  },
  "applications": [
   {
@@ -617,9 +610,9 @@
     "garage-backup"
    ],
    "verdict": {
-    "state": "pending",
-    "description": "Ring 0 is syncing and verifying this commit",
-    "date": "2026-12-05T16:02:05Z"
+    "state": "success",
+    "description": "Ring 0: converged, load settled after 2 min, smoke 17 hosts, e2e 56 passed, 9 skipped; data 4/4 apps intact, storage: Garage v2.6.0, rclone\u2026",
+    "date": "2026-12-05T16:17:49Z"
    }
   },
   {
