@@ -67,13 +67,14 @@
       }
     },
     {
-      "description": "Ring 0's merge queue (tenants/canary-follower/src/mergequeue.py): the Canary Follower squash-merges PRs with this label one at a time while main is green on Ring 0, and reverts one Ring 0 rejects. Never majors, and never what Ring 0 does not run (it could not verify it): those stay for a person to merge. Garage and the replicator are in the queue: Ring 0 keeps them running, unused, and its storage checks write to and read back from them (checks/storage-checks.sh, design-update-strategy §3.2).",
+      "description": "Ring 0's merge queue (tenants/canary-follower/src/mergequeue.py): the Canary Follower squash-merges PRs with this label one at a time while main is green on Ring 0, and reverts one Ring 0 rejects. Never majors, and never what Ring 0 does not run (it could not verify it): those stay for a person to merge. Garage and the replicator are in the queue: Ring 0 keeps them running, unused, and its storage checks write to and read back from them (checks/storage-checks.sh, design-update-strategy §3.2). The weekly lock file refresh is in the queue too: Ring 0 runs e2e-tests/ on every commit, so a refresh that breaks the suite is rejected and reverted like any update.",
       "matchUpdateTypes": [
         "minor",
         "patch",
         "digest",
         "pin",
-        "pinDigest"
+        "pinDigest",
+        "lockFileMaintenance"
       ],
       "matchFileNames": [
         "!infrastructure/terraform/**",
