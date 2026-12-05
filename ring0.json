@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-05T15:59:42Z",
+ "updated": "2026-12-05T16:01:49Z",
  "repository": "stephan271/smallworlds",
  "branch": "main",
  "head": {
@@ -392,7 +392,7 @@
    "source": "base",
    "chart": null,
    "version": null,
-   "revision": "8bac3bf43d7320ff697272c1a4c2a105de8f112f",
+   "revision": "349e87b6866717bf1789fafdabea14686527107b",
    "images": [
     "python:3.15-slim@sha256:08a4c22c92b79ec821a7ad49768480039ee5b7accac3955228e75366e30abc8e"
    ],
