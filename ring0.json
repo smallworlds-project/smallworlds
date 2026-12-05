@@ -1,21 +1,45 @@
 {
  "schema": 1,
- "updated": "2026-12-05T10:40:23Z",
+ "updated": "2026-12-05T10:42:30Z",
  "repository": "stephan271/smallworlds",
  "branch": "main",
  "head": {
-  "commit": "dcd0084db2902f863dd02412d65933bd6d739da3",
-  "state": "success",
-  "description": "Ring 0: converged, load settled after 2 min, smoke 17 hosts, e2e 56 passed, 9 skipped; data 4/4 apps intact, storage: Garage v2.5.0, rclone\u2026",
-  "date": "2026-12-04T20:33:35Z"
+  "commit": "73a746f62b0679d341fb341c2df965c0c1e3381e",
+  "state": "pending",
+  "description": "Ring 0 is syncing and verifying this commit",
+  "date": "2026-12-05T10:41:27Z"
  },
  "now": {
   "state": "updating",
-  "commit": "dcd0084db2902f863dd02412d65933bd6d739da3",
-  "pull": null,
-  "step": "merge",
-  "step_since": null,
-  "started": null,
+  "commit": "73a746f62b0679d341fb341c2df965c0c1e3381e",
+  "pull": {
+   "number": 223,
+   "title": "Issue every certificate with an ECDSA key",
+   "cards": [
+    "bulwark",
+    "collabora",
+    "dashboard",
+    "euro-office",
+    "excalidraw",
+    "forgejo",
+    "headscale",
+    "immich",
+    "jitsi",
+    "join",
+    "keycloak",
+    "kube-prometheus-stack",
+    "member-network",
+    "nextcloud",
+    "operator-board",
+    "pod-gateway",
+    "repository",
+    "smallworlds-root",
+    "stalwart"
+   ]
+  },
+  "step": "sync",
+  "step_since": "2026-12-05T10:41:58Z",
+  "started": "2026-12-05T10:41:27Z",
   "queued": [
    {
     "number": 211,
@@ -359,7 +383,7 @@
    "images": [],
    "operation": {
     "phase": "Succeeded",
-    "finished": "2026-12-04T20:17:38Z",
+    "finished": "2026-12-05T10:42:30Z",
     "message": null
    },
    "wave": 0
@@ -625,6 +649,68 @@
   }
  ],
  "commits": [
+  {
+   "commit": "73a746f62b0679d341fb341c2df965c0c1e3381e",
+   "title": "Issue every certificate with an ECDSA key",
+   "author": "stephan271",
+   "date": "2026-12-05T10:41:05Z",
+   "pull": 223,
+   "cards": [
+    "bulwark",
+    "collabora",
+    "dashboard",
+    "euro-office",
+    "excalidraw",
+    "forgejo",
+    "headscale",
+    "immich",
+    "jitsi",
+    "join",
+    "keycloak",
+    "kube-prometheus-stack",
+    "member-network",
+    "nextcloud",
+    "operator-board",
+    "pod-gateway",
+    "repository",
+    "smallworlds-root",
+    "stalwart"
+   ],
+   "verdict": {
+    "state": "pending",
+    "description": "Ring 0 is syncing and verifying this commit",
+    "date": "2026-12-05T10:41:27Z"
+   }
+  },
+  {
+   "commit": "eb09a1f34d4ea2bb284e50a74d1dcb41f1a2b72c",
+   "title": "Issue every certificate with an ECDSA key",
+   "author": "stephan271",
+   "date": "2026-12-05T10:38:36Z",
+   "pull": null,
+   "cards": [
+    "bulwark",
+    "collabora",
+    "dashboard",
+    "euro-office",
+    "excalidraw",
+    "forgejo",
+    "headscale",
+    "immich",
+    "jitsi",
+    "join",
+    "keycloak",
+    "kube-prometheus-stack",
+    "member-network",
+    "nextcloud",
+    "operator-board",
+    "pod-gateway",
+    "repository",
+    "smallworlds-root",
+    "stalwart"
+   ],
+   "verdict": null
+  },
   {
    "commit": "dcd0084db2902f863dd02412d65933bd6d739da3",
    "title": "Update Helm chart kube-prometheus-stack to v94.4.0 (#222)",
@@ -920,28 +1006,6 @@
     "description": "Ring 0: converged, load settled after 2 min, smoke 17 hosts, e2e 56 passed, 9 skipped; data 4/4 apps intact, storage: Garage v2.5.0, rclone\u2026",
     "date": "2026-12-03T01:41:04Z"
    }
-  },
-  {
-   "commit": "dfd08c165ca0b8b803651dc728f0e4db0fe9c4e8",
-   "title": "Install a community offline: bootstrap bundle mode and the installer (tool 3, part 2)",
-   "author": "stephan271",
-   "date": "2026-12-02T19:25:02Z",
-   "pull": null,
-   "cards": [
-    "repository"
-   ],
-   "verdict": null
-  },
-  {
-   "commit": "4f84e7ae3b03a20a3ce4b5168a46aae5f2ffd2c9",
-   "title": "Generate the Offline Repository Argo CD reads offline (tool 3, part 1)",
-   "author": "stephan271",
-   "date": "2026-12-02T17:32:14Z",
-   "pull": null,
-   "cards": [
-    "repository"
-   ],
-   "verdict": null
   }
  ],
  "pulls": [
@@ -1013,37 +1077,6 @@
    "cards": [
     "garage",
     "garage-backup"
-   ]
-  },
-  {
-   "number": 223,
-   "title": "Issue every certificate with an ECDSA key",
-   "author": "stephan271",
-   "created": "2026-12-05T10:38:49Z",
-   "draft": false,
-   "queued": false,
-   "rejected": false,
-   "labels": [],
-   "cards": [
-    "bulwark",
-    "collabora",
-    "dashboard",
-    "euro-office",
-    "excalidraw",
-    "forgejo",
-    "headscale",
-    "immich",
-    "jitsi",
-    "join",
-    "keycloak",
-    "kube-prometheus-stack",
-    "member-network",
-    "nextcloud",
-    "operator-board",
-    "pod-gateway",
-    "repository",
-    "smallworlds-root",
-    "stalwart"
    ]
   },
   {
