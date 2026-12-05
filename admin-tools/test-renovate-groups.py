@@ -47,13 +47,14 @@ def main() -> int:
 
     rules = config.get("packageRules", [])
     # Ring 0's merge queue (design §3.6): the label goes on minor, patch and
-    # digest updates only, and the paths it leaves out must exist.
+    # digest updates and the weekly lock file refresh only, and the paths it
+    # leaves out must exist.
     queued = [r for r in rules if "ring0-queue" in r.get("addLabels", []) + r.get("labels", [])]
     if len(queued) != 1:
         problems.append(f"expected one rule labelling ring0-queue, found {len(queued)}")
     for rule in queued:
         kinds = set(rule.get("matchUpdateTypes", []))
-        if not kinds or "major" in kinds or not kinds <= {"minor", "patch", "digest", "pin", "pinDigest"}:
+        if not kinds or "major" in kinds or not kinds <= {"minor", "patch", "digest", "pin", "pinDigest", "lockFileMaintenance"}:
             problems.append(f"ring0-queue must never carry majors: matchUpdateTypes {sorted(kinds)}")
         for pattern in rule.get("matchFileNames", []):
             base = pattern.lstrip("!").split("*", 1)[0].rstrip("/")

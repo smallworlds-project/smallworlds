@@ -47,7 +47,7 @@ member data, reverts by itself.
 
 | Part | Runs on | Does | Credentials |
 |---|---|---|---|
-| **Renovate** | GitHub App (Mend's servers) | one PR per upstream release, at least three days after it was published; labels minor, patch and digest updates of what Ring 0 runs `ring0-queue` and majors `ring0-major` (`renovate.json`). It never merges | the App's installation on the base repository |
+| **Renovate** | GitHub App (Mend's servers) | one PR per upstream release, at least three days after it was published; labels minor, patch and digest updates of what Ring 0 runs, and the weekly lock file refresh, `ring0-queue`, and majors `ring0-major` (`renovate.json`). It never merges | the App's installation on the base repository |
 | **Canary Follower** | Ring 0, namespace `canary-follower` | reads `main` every 5 minutes; verifies each new commit; posts `ring0/verified`; merges one queued PR per green commit; reverts; opens incidents; publishes `ring0.json` | a fine-grained token on the base repository and on Ring 0's overlay; Ring 0 only |
 | **Checks Jobs** | Ring 0, cut from suspended CronJobs | the e2e suite with full OIDC sign-ins, `seed.py check` (the example members' data read back), storage checks | the Secret `canary-checks` |
 | **Ring 0 Steward** | Ring 0's server, **beside** K3s: a GitHub Actions runner as the Linux user `steward`, running Claude Code | diagnoses an incident, acts on Ring 0, opens fix PRs, prepares majors | ServiceAccount `ring0-steward` (no Secrets, no exec); its own GitHub App; a Claude token in the overlay's secrets |

@@ -238,7 +238,7 @@ pre-update CNPG backup for migrating tenants, sync, smoke, an in-cluster Job run
 e2e suite with full OIDC plus `admin-tools/canary/seed.py check`, a quiet period; the
 verdict is the commit status `ring0/verified`. While the head is green, the follower
 **squash-merges the next Renovate PR labelled `ring0-queue`** (minor/patch/digest of what
-Ring 0 runs; `renovate.json`), one per verified commit, and reverts a rejected one unless
+Ring 0 runs and the weekly lock file refresh; `renovate.json`), one per verified commit, and reverts a rejected one unless
 it touches a migrating tenant. So `main` moves without a person: pull before working, and
 never turn on Renovate's own `automerge` (`admin-tools/test-renovate-groups.py` fails) —
 it would land several updates between two verifications. Ring 0 also keeps Garage and the
