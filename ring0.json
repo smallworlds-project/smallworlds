@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-05T18:55:27Z",
+ "updated": "2026-12-05T18:59:39Z",
  "repository": "stephan271/smallworlds",
  "branch": "main",
  "head": {
@@ -11,17 +11,17 @@
  },
  "now": {
   "state": "updating",
-  "commit": "cc7add872b875652bf29623d7d3f04c4a848facc",
+  "commit": "7ee1b8175b19cf9ccf7c9b7d53541e2c970bf0a3",
   "pull": {
-   "number": 226,
-   "title": "Put the weekly lock file refresh into Ring 0's merge queue",
+   "number": 227,
+   "title": "Say that the PR checks render with Helm 4",
    "cards": [
     "repository"
    ]
   },
-  "step": "quiet",
-  "step_since": "2026-12-05T18:54:09Z",
-  "started": "2026-12-05T18:43:19Z",
+  "step": "waiting",
+  "step_since": null,
+  "started": null,
   "queued": [
    {
     "number": 202,
@@ -646,9 +646,9 @@
     "repository"
    ],
    "verdict": {
-    "state": "pending",
-    "description": "Ring 0 is syncing and verifying this commit",
-    "date": "2026-12-05T18:43:20Z"
+    "state": "success",
+    "description": "Ring 0: converged, load settled after 2 min, smoke 17 hosts, e2e 56 passed, 9 skipped; data 4/4 apps intact, storage: Garage v2.6.0, rclone\u2026",
+    "date": "2026-12-05T18:59:09Z"
    }
   },
   {
