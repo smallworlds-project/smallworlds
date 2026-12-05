@@ -1,27 +1,21 @@
 {
  "schema": 1,
- "updated": "2026-12-05T14:10:30Z",
+ "updated": "2026-12-05T14:14:44Z",
  "repository": "stephan271/smallworlds",
  "branch": "main",
  "head": {
   "commit": "506ee65f01f2ab41945f83cbb02904e5d738afb8",
-  "state": "pending",
-  "description": "Ring 0 is syncing and verifying this commit",
-  "date": "2026-12-05T13:57:27Z"
+  "state": "success",
+  "description": "Ring 0: converged, load settled after 2 min, smoke 17 hosts, e2e 56 passed, 9 skipped; data 4/4 apps intact, storage: Garage v2.5.0, rclone\u2026",
+  "date": "2026-12-05T14:13:59Z"
  },
  "now": {
   "state": "updating",
   "commit": "506ee65f01f2ab41945f83cbb02904e5d738afb8",
-  "pull": {
-   "number": 225,
-   "title": "Update Desk: roll out a change of your own from the page",
-   "cards": [
-    "repository"
-   ]
-  },
-  "step": "quiet",
-  "step_since": "2026-12-05T14:08:59Z",
-  "started": "2026-12-05T13:57:27Z",
+  "pull": null,
+  "step": "merge",
+  "step_since": null,
+  "started": null,
   "queued": [
    {
     "number": 211,
@@ -633,9 +627,9 @@
     "repository"
    ],
    "verdict": {
-    "state": "pending",
-    "description": "Ring 0 is syncing and verifying this commit",
-    "date": "2026-12-05T13:57:27Z"
+    "state": "success",
+    "description": "Ring 0: converged, load settled after 2 min, smoke 17 hosts, e2e 56 passed, 9 skipped; data 4/4 apps intact, storage: Garage v2.5.0, rclone\u2026",
+    "date": "2026-12-05T14:13:59Z"
    }
   },
   {
