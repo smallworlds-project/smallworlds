@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-05T18:46:59Z",
+ "updated": "2026-12-05T18:49:06Z",
  "repository": "stephan271/smallworlds",
  "branch": "main",
  "head": {
@@ -19,8 +19,8 @@
     "repository"
    ]
   },
-  "step": "converge",
-  "step_since": "2026-12-05T18:44:22Z",
+  "step": "smoke",
+  "step_since": "2026-12-05T18:49:06Z",
   "started": "2026-12-05T18:43:19Z",
   "queued": [
    {
@@ -994,6 +994,19 @@
    ],
    "cards": [
     "canary-follower"
+   ]
+  },
+  {
+   "number": 227,
+   "title": "Say that the PR checks render with Helm 4",
+   "author": "stephan271",
+   "created": "2026-12-05T18:48:42Z",
+   "draft": false,
+   "queued": false,
+   "rejected": false,
+   "labels": [],
+   "cards": [
+    "repository"
    ]
   }
  ]
