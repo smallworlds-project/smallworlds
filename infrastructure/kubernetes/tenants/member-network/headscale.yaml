@@ -264,6 +264,7 @@ metadata:
   name: member-headscale
   annotations:
     cert-manager.io/cluster-issuer: letsencrypt-prod
+    cert-manager.io/private-key-algorithm: ECDSA
 spec:
   ingressClassName: traefik
   tls:

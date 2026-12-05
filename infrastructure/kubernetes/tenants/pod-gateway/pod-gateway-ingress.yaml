@@ -5,6 +5,7 @@ metadata:
   namespace: pod-gateway
   annotations:
     cert-manager.io/cluster-issuer: letsencrypt-prod
+    cert-manager.io/private-key-algorithm: ECDSA
     # Deliberately no buffering middleware: objects are whole photos and videos,
     # and Traefik streams them through by default. Buffering would spool every
     # asset to the Traefik pod's disk on the way past.

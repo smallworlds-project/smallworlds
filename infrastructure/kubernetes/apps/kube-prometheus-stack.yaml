@@ -41,6 +41,7 @@ spec:
             ingressClassName: traefik
             annotations:
               cert-manager.io/cluster-issuer: letsencrypt-prod
+              cert-manager.io/private-key-algorithm: ECDSA
               # Operator interface (ADR 0038): dashboards expose the shape of
               # the whole cluster and Grafana holds its own admin credential.
               # Middleware lives in apps/monitoring-private-middleware.yaml —

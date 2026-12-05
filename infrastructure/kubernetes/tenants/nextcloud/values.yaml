@@ -104,6 +104,7 @@ ingress:
   enabled: true
   annotations:
     cert-manager.io/cluster-issuer: letsencrypt-prod
+    cert-manager.io/private-key-algorithm: ECDSA
     # Rate limit + baseline security headers (bases/edge-protection). Nextcloud
     # is publicly reachable because share links must reach non-members.
     traefik.ingress.kubernetes.io/router.middlewares: nextcloud-edge-ratelimit@kubernetescrd,nextcloud-edge-headers@kubernetescrd

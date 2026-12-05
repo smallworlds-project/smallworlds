@@ -5,6 +5,7 @@ metadata:
   namespace: stalwart
   annotations:
     cert-manager.io/cluster-issuer: letsencrypt-prod
+    cert-manager.io/private-key-algorithm: ECDSA
     traefik.ingress.kubernetes.io/router.middlewares: stalwart-stalwart-cors@kubernetescrd
 spec:
   rules:

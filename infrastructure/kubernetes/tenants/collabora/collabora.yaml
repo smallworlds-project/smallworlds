@@ -61,6 +61,7 @@ metadata:
   namespace: nextcloud
   annotations:
     cert-manager.io/cluster-issuer: letsencrypt-prod
+    cert-manager.io/private-key-algorithm: ECDSA
     # Collabora inherits Nextcloud's exposure: a non-member opening a shared
     # document loads the editor from here. It reuses the nextcloud namespace's
     # edge-protection middlewares rather than declaring its own, since both

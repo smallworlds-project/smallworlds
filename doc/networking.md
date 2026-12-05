@@ -61,6 +61,16 @@ annotated Ingress for the same host would race the first for its Secret
 (the second Ingress of a router pair, and both of Keycloak's admin Ingresses,
 name the TLS Secret without the annotation).
 
+That Ingress also carries `cert-manager.io/private-key-algorithm: ECDSA`, so
+every certificate has a P-256 key; without it cert-manager makes RSA 2048.
+Let's Encrypt signs ECDSA keys from its ECDSA intermediates, whose default
+chain still ends at ISRG Root X1, as the RSA chain does. The ACME account key
+stays RSA; no client ever sees it. A change of the annotation makes
+cert-manager issue a new certificate at once, and the old one is served until
+the new one is stored. `admin-tools/test-certificate-keys.py` keeps every
+annotated Ingress, and the Grafana values `generate_domain_patches.py` writes
+into overlays, on ECDSA.
+
 Self-signed certificates break single sign-on outright: every application
 validates Keycloak's certificate without an override, and browsers refuse
 WebAuthn on a page with a certificate error. [Chapter 3](local-deployment.md)

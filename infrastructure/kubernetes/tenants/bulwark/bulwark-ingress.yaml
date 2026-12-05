@@ -5,6 +5,7 @@ metadata:
   namespace: bulwark
   annotations:
     cert-manager.io/cluster-issuer: letsencrypt-prod
+    cert-manager.io/private-key-algorithm: ECDSA
     # Rate limit + baseline security headers (bases/edge-protection).
     traefik.ingress.kubernetes.io/router.middlewares: bulwark-edge-ratelimit@kubernetescrd,bulwark-edge-headers@kubernetescrd
     gethomepage.dev/enabled: "true"

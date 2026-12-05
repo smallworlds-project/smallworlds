@@ -284,7 +284,7 @@ Other env vars: `DOMAIN`, `KC_ADMIN_PASS`, `HEADED=1`, `SLOWMO=<ms>`, `SKIP_PROV
 
 ## Adding a new tenant application
 
-Follow the checklist in `doc/development.md` §4 — it covers: pinned images, the Ingress with `cert-manager.io/cluster-issuer` + `tls`, Homepage annotations, the shared bases (OIDC client, Garage init, CNPG backups, pre-update backup, NetworkPolicy, edge protection), `OPTIONAL_APPS` in `admin-tools/prepare-community-repo.sh`, the four subdomain maps, `update-units.yaml`, an e2e spec, Ring 0's overlay, and the README app table.
+Follow the checklist in `doc/development.md` §4 — it covers: pinned images, the Ingress with `cert-manager.io/cluster-issuer` + `private-key-algorithm: ECDSA` + `tls`, Homepage annotations, the shared bases (OIDC client, Garage init, CNPG backups, pre-update backup, NetworkPolicy, edge protection), `OPTIONAL_APPS` in `admin-tools/prepare-community-repo.sh`, the four subdomain maps, `update-units.yaml`, an e2e spec, Ring 0's overlay, and the README app table.
 
 ## Validating manifest changes
 

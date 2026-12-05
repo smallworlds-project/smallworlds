@@ -78,6 +78,7 @@ ingress:
   enabled: true
   annotations:
     cert-manager.io/cluster-issuer: letsencrypt-prod
+    cert-manager.io/private-key-algorithm: ECDSA
     # Rate limit first so floods are rejected before anything else runs. The
     # login endpoints are the most attacked surface in the cluster and must stay
     # public: members authenticate from arbitrary networks.
