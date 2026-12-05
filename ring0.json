@@ -1,27 +1,21 @@
 {
  "schema": 1,
- "updated": "2026-12-05T15:47:06Z",
+ "updated": "2026-12-05T15:53:24Z",
  "repository": "stephan271/smallworlds",
  "branch": "main",
  "head": {
   "commit": "8bac3bf43d7320ff697272c1a4c2a105de8f112f",
-  "state": "pending",
-  "description": "Ring 0 is syncing and verifying this commit",
-  "date": "2026-12-05T15:35:53Z"
+  "state": "success",
+  "description": "Ring 0: converged, load settled after 2 min, smoke 17 hosts, e2e 56 passed, 9 skipped; data 4/4 apps intact, storage: Garage v2.5.0, rclone\u2026",
+  "date": "2026-12-05T15:51:49Z"
  },
  "now": {
   "state": "updating",
   "commit": "8bac3bf43d7320ff697272c1a4c2a105de8f112f",
-  "pull": {
-   "number": 211,
-   "title": "Update Docker image ghcr.io/gethomepage/homepage to v2.9.1 (#211)",
-   "cards": [
-    "dashboard"
-   ]
-  },
-  "step": "quiet",
-  "step_since": "2026-12-05T15:46:49Z",
-  "started": "2026-12-05T15:35:52Z",
+  "pull": null,
+  "step": "merge",
+  "step_since": null,
+  "started": null,
   "queued": [
    {
     "number": 212,
@@ -35,7 +29,7 @@
   ],
   "stuck": null,
   "action": "merged #211",
-  "waiting": null
+  "waiting": "no queued update is ready"
  },
  "applications": [
   {
@@ -625,9 +619,9 @@
     "dashboard"
    ],
    "verdict": {
-    "state": "pending",
-    "description": "Ring 0 is syncing and verifying this commit",
-    "date": "2026-12-05T15:35:53Z"
+    "state": "success",
+    "description": "Ring 0: converged, load settled after 2 min, smoke 17 hosts, e2e 56 passed, 9 skipped; data 4/4 apps intact, storage: Garage v2.5.0, rclone\u2026",
+    "date": "2026-12-05T15:51:49Z"
    }
   },
   {
