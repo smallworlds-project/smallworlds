@@ -1,35 +1,32 @@
 {
  "schema": 1,
- "updated": "2026-12-05T15:53:24Z",
+ "updated": "2026-12-05T15:57:36Z",
  "repository": "stephan271/smallworlds",
  "branch": "main",
  "head": {
-  "commit": "8bac3bf43d7320ff697272c1a4c2a105de8f112f",
-  "state": "success",
-  "description": "Ring 0: converged, load settled after 2 min, smoke 17 hosts, e2e 56 passed, 9 skipped; data 4/4 apps intact, storage: Garage v2.5.0, rclone\u2026",
-  "date": "2026-12-05T15:51:49Z"
+  "commit": "349e87b6866717bf1789fafdabea14686527107b",
+  "state": null,
+  "description": null,
+  "date": null
  },
  "now": {
   "state": "updating",
-  "commit": "8bac3bf43d7320ff697272c1a4c2a105de8f112f",
-  "pull": null,
-  "step": "merge",
+  "commit": "349e87b6866717bf1789fafdabea14686527107b",
+  "pull": {
+   "number": 212,
+   "title": "Update Helm chart garage to v1.1.0 (#212)",
+   "cards": [
+    "garage",
+    "garage-backup"
+   ]
+  },
+  "step": "waiting",
   "step_since": null,
   "started": null,
-  "queued": [
-   {
-    "number": 212,
-    "title": "Update Helm chart garage to v1.1.0",
-    "cards": [
-     "garage",
-     "garage-backup"
-    ],
-    "since": "2026-12-02T17:33:26Z"
-   }
-  ],
+  "queued": [],
   "stuck": null,
-  "action": "merged #211",
-  "waiting": "no queued update is ready"
+  "action": "merged #212",
+  "waiting": null
  },
  "applications": [
   {
@@ -610,6 +607,18 @@
  ],
  "commits": [
   {
+   "commit": "349e87b6866717bf1789fafdabea14686527107b",
+   "title": "Update Helm chart garage to v1.1.0 (#212)",
+   "author": "renovate[bot]",
+   "date": "2026-12-05T15:57:00Z",
+   "pull": 212,
+   "cards": [
+    "garage",
+    "garage-backup"
+   ],
+   "verdict": null
+  },
+  {
    "commit": "8bac3bf43d7320ff697272c1a4c2a105de8f112f",
    "title": "Update Docker image ghcr.io/gethomepage/homepage to v2.9.1 (#211)",
    "author": "renovate[bot]",
@@ -957,17 +966,6 @@
     "description": "Ring 0: backup 1 databases, converged, load settled after 2 min, smoke 17 hosts, e2e 56 passed, 9 skipped; data 4/4 apps intact, storage: G\u2026",
     "date": "2026-12-03T11:53:54Z"
    }
-  },
-  {
-   "commit": "703d5897e44ead34db37cd393e63f626830d0fd9",
-   "title": "Offline: restore a data export, and two USB sticks (tool 3, part 5)",
-   "author": "stephan271",
-   "date": "2026-12-03T11:31:11Z",
-   "pull": null,
-   "cards": [
-    "repository"
-   ],
-   "verdict": null
   }
  ],
  "pulls": [
@@ -1008,22 +1006,6 @@
    "labels": [],
    "cards": [
     "canary-follower"
-   ]
-  },
-  {
-   "number": 212,
-   "title": "Update Helm chart garage to v1.1.0",
-   "author": "renovate[bot]",
-   "created": "2026-12-02T17:33:26Z",
-   "draft": false,
-   "queued": true,
-   "rejected": false,
-   "labels": [
-    "ring0-queue"
-   ],
-   "cards": [
-    "garage",
-    "garage-backup"
    ]
   }
  ]
