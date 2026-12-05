@@ -130,6 +130,11 @@ class Handler(http.server.BaseHTTPRequestHandler):
             "/api/write": lambda: DESK.write(str(body.get("to") or "")),
             "/api/discard": DESK.discard,
             "/api/commit": DESK.commit,
+            "/api/commit-own": lambda: DESK.commit_own(
+                str(body.get("message") or ""),
+                [f for f in (body.get("files") if isinstance(body.get("files"), list) else [])
+                 if isinstance(f, str)]),
+            "/api/fast-forward": DESK.fast_forward,
             "/api/push": DESK.push,
             "/api/pin": DESK.move_pin,
             "/api/refresh-apps": DESK.refresh_applications,

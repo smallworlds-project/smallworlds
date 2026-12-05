@@ -189,11 +189,19 @@ Each action is its own button, and each shows the command it ran:
    migrated a database (then it is a restore, [chapter 9](storage-and-backup.md),
    "Rolling an update back").
 
+**A change of your own** (a patch or value edited in the overlay checkout) goes
+the same way without a terminal: the Desk lists it under *Changes of your own*,
+commits the files the Operator ticks with their message once the kustomizations
+they are in render, and then offers **Push** and **Move the root pin**. It has no
+Undo; reverting it is another change. **Bring in origin/main** fast-forwards a
+checkout that is behind; the Desk never merges or rebases.
+
 It needs the base checkout the community was installed from, the overlay
 checkout with push access, `kubectl` access (once the admin ports are closed,
 over the Private Network) and any GitHub token for reading Ring 0's older
-verdicts (`gh auth login` or `GH_TOKEN`). An overlay that follows `HEAD` must
-first be pinned to the commit it runs; an overlay on a release tag starts its
+verdicts (`gh auth login` or `GH_TOKEN`). An overlay that follows `HEAD` (Ring
+0's) has no path: the Desk only rolls out its own changes, and taking steps needs
+the overlay pinned to the commit it runs first; an overlay on a release tag starts its
 path at that tag and names commits afterwards, at which point its Renovate
 Follow Policy goes quiet. Nothing announces waiting steps yet; the Operator
 Board lists the Desk under *Updates* with this command.

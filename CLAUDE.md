@@ -89,6 +89,10 @@ whole overlay moves there. It rewrites every base ref and adds the generated
 that say `HEAD` (never-`HEAD`, checked by rendering). It commits, pushes, moves
 the root pin and follows the rollout, one button each. It stores no state:
 where an update stands is read from the overlay checkout and the cluster.
+Uncommitted edits that leave the base ref alone are a *change of your own*: the
+page commits the files the Operator ticks (after rendering their kustomizations),
+then pushes and moves the pin as for a step; it only ever fast-forwards
+`origin/main`, never merges.
 Three data files beside the manifests feed it, and no cluster applies them:
 `update-units.yaml` (which tenant/Application is which application; the rest
 is Platform), `operator-steps.yaml` (manual steps keyed by first-parent commit;

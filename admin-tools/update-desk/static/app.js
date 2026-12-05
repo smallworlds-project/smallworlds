@@ -7,6 +7,10 @@ const opened = new Set();
 let state = null;
 let lastDiff = null;
 let busy = false;
+// A change of the Operator's own: what they typed and ticked survives redraws.
+let ownKey = null;
+let ownMessage = "";
+const ownChosen = new Map();
 let grouping = "careful";
 try { grouping = localStorage.getItem("desk.grouping") || "careful"; } catch (e) { /* private window */ }
 
@@ -82,12 +86,18 @@ function drawAlerts() {
   if (state) {
     if (state.fatal) items.push(`<div class="alert bad">The Desk failed: ${esc(state.fatal)}</div>`);
     if (state.path_error) items.push(`<div class="alert bad">${esc(state.path_error)}</div>`);
+    if (state.path_note) items.push(`<div class="alert info">${esc(state.path_note)}</div>`);
     if (state.verdict_error) items.push(`<div class="alert warn">${esc(state.verdict_error)}</div>`);
     if (state.fetch_error) items.push(`<div class="alert warn">Could not fetch the overlay: ${esc(state.fetch_error)}</div>`);
     const p = state.progress || {};
     if (p.cluster_error) items.push(`<div class="alert warn">The cluster does not answer, so the Desk cannot tell where an update stands or move the root pin.
       <pre>${esc(p.cluster_error)}</pre>Is this device on the community's tailnet, and is the kubeconfig the right one?</div>`);
-    if (p.dirty_other && p.dirty_other.length) items.push(`<div class="alert warn">The overlay has other uncommitted changes (${esc(p.dirty_other.join(", "))}). The Desk does not touch them, but it will not write a step until they are committed or removed.</div>`);
+    const overlay = p.overlay || {};
+    if (overlay.behind && !overlay.ahead) items.push(`<div class="alert warn">origin/main has ${esc(overlay.behind)} overlay commit${overlay.behind === 1 ? "" : "s"} this checkout does not, so the Desk cannot write, commit or push until they are here.
+      <div class="action-row"><button class="small" data-act="fast-forward">Bring in origin/main</button>
+      <span class="muted">Fast-forward only (git merge --ff-only): your uncommitted changes stay.</span></div></div>`);
+    if (overlay.behind && overlay.ahead) items.push(`<div class="alert bad">This checkout and origin/main have each moved (${esc(overlay.ahead)} and ${esc(overlay.behind)} commits). The Desk does not merge or rebase: settle it in git, then refresh.</div>`);
+    if (p.stage === "written" && p.dirty_other && p.dirty_other.length) items.push(`<div class="alert warn">The overlay has other uncommitted changes (${esc(p.dirty_other.join(", "))}). The Desk does not touch them, but it will not write a step until they are committed or removed.</div>`);
     const ring0 = state.ring0 || {};
     if (ring0.error) items.push(`<div class="alert warn">${esc(ring0.error)}</div>`);
   }
@@ -119,6 +129,7 @@ function drawHeader() {
 
 function drawSummary() {
   const path = state.path;
+  $("summary").hidden = !path;
   if (!path) { $("summary").innerHTML = ""; return; }
   const steps = path.steps;
   const migrations = steps.filter((s) => s.migrations.length).length;
@@ -203,7 +214,8 @@ function drawPath() {
   if (!path.steps.length) {
     $("path").innerHTML = `<div class="card"><strong>Nothing to do.</strong> Your community runs what Ring 0 verified last.</div>`;
   } else {
-    const inFlight = !["done", "cluster-unknown"].includes(state.progress.stage);
+    const own = (state.progress.own_changes || []).length > 0;
+    const inFlight = own || !["done", "cluster-unknown"].includes(state.progress.stage);
     const byNumber = Object.fromEntries(path.steps.map((s) => [s.number, s]));
     $("path").innerHTML = path.batches[grouping].map((batch, index) => {
       const steps = [];
@@ -214,7 +226,7 @@ function drawPath() {
         ? pill("simple: undo by revert", "ok")
         : pill(steps.some((s) => s.migrations.length) ? "migrates a database" : "needs you", "warn");
       const label = index === 0 ? `Plan ${range.toLowerCase()}` : `Plan up to step ${batch.last}`;
-      const button = `<button class="${index === 0 ? "" : "ghost small"}" data-plan="${esc(last.sha)}" ${inFlight ? "disabled title='Finish the update in progress first'" : ""}>${esc(label)}</button>`;
+      const button = `<button class="${index === 0 ? "" : "ghost small"}" data-plan="${esc(last.sha)}" ${inFlight ? `disabled title='${own ? "Commit or remove your own changes first" : "Finish the update in progress first"}'` : ""}>${esc(label)}</button>`;
       const rows = steps.map((step) => {
         const isOpen = opened.has(step.sha) ? "open" : "";
         const titles = step.titles.slice(0, 3).map((t) => `<div class="line">${esc(t)}</div>`).join("");
@@ -259,7 +271,7 @@ function pendingHtml(p) {
     ${esc(pending.applied.join(", "))}. ${base}${commits}</div>`;
 }
 
-const STAGES = [["written", "Overlay written"], ["committed", "Committed"], ["pushed", "Pushed"],
+const STAGES = [["written", "Overlay changed"], ["committed", "Committed"], ["pushed", "Pushed"],
                 ["rolling", "Root pin moved"], ["done", "Rolled out"]];
 
 function drawProgress() {
@@ -328,9 +340,46 @@ function drawProgress() {
     for (const m of last.after || []) {
       parts.push(`<div class="box warn"><strong>Now do this by hand: ${esc(m.title)}</strong><pre>${esc(m.detail)}</pre></div>`);
     }
-    parts.push(`<div class="action-row"><button class="ghost" data-act="undo-plan">Undo this update …</button></div>`);
+    if (last.own) {
+      parts.push(`<p class="muted">A change of your own: to take it back, revert it in the overlay and roll that out the same way.</p>`);
+    } else {
+      parts.push(`<div class="action-row"><button class="ghost" data-act="undo-plan">Undo this update …</button></div>`);
+    }
   }
   $("progress").innerHTML = parts.join("");
+}
+
+// Uncommitted changes that are not a Desk step: choose files, say why, commit.
+// Redrawn only when the changes do, so typing is never interrupted.
+function drawOwn() {
+  const p = state.progress || {};
+  const changes = p.own_changes || [];
+  const section = $("own-section");
+  if (!changes.length) {
+    section.hidden = true;
+    ownKey = null;
+    return;
+  }
+  section.hidden = false;
+  const key = JSON.stringify([changes, p.own_diff]);
+  if (key === ownKey) return;
+  ownKey = key;
+  for (const path of [...ownChosen.keys()]) if (!changes.some((c) => c.path === path)) ownChosen.delete(path);
+  const files = changes.map((c) => {
+    const checked = ownChosen.has(c.path) ? ownChosen.get(c.path) : c.state !== "new";
+    const label = c.state === "renamed" ? `renamed from ${c.from}` : c.state;
+    return `<li><label><input type="checkbox" class="own-file" value="${esc(c.path)}" ${checked ? "checked" : ""}>
+      <code>${esc(c.path)}</code> <span class="muted">${esc(label)}</span></label></li>`;
+  }).join("");
+  $("own").innerHTML = `<p>The overlay has changes that are not a Desk step. Choose what belongs in the commit and say what it
+      does; then push and move the root pin as for any step. New files start unticked, so nothing lands in git by accident.</p>
+    <ul class="own-files">${files}</ul>
+    <details><summary>Show the change</summary><pre>${esc(p.own_diff)}</pre></details>
+    <label for="own-message"><strong>Commit message</strong></label>
+    <textarea id="own-message" rows="3" placeholder="What this change does, e.g. Grafana: ask for an ECDSA key">${esc(ownMessage)}</textarea>
+    <div class="action-row"><button data-act="commit-own">Commit</button>
+      <span class="muted">The Desk renders the kustomizations first and commits nothing that does not render.
+      To drop a change, undo it in your editor.</span></div>`;
 }
 
 function drawLog() {
@@ -346,6 +395,9 @@ function draw() {
   drawHeader();
   drawSummary();
   drawProgress();
+  drawOwn();
+  // No path (an overlay that follows main, or one the Desk cannot read): no steps to show.
+  $("units-section").hidden = $("path-section").hidden = !state.path;
   drawUnits();
   drawPath();
   drawLog();
@@ -445,12 +497,26 @@ document.addEventListener("click", (event) => {
   if (action === "undo-plan") return void openPlan(() => api("/api/undo-plan", {}));
   if (action === "commit") return void act("Commit", "/api/commit");
   if (action === "discard") return void act("Discard", "/api/discard", {}, () => { lastDiff = null; });
+  if (action === "commit-own") {
+    const files = [...document.querySelectorAll(".own-file:checked")].map((input) => input.value);
+    return void act("Commit", "/api/commit-own", { message: $("own-message").value, files }, () => {
+      ownMessage = "";
+      ownChosen.clear();
+      ownKey = null;
+    });
+  }
+  if (action === "fast-forward") return void act("Bring in origin/main", "/api/fast-forward");
   if (action === "push") return void act("Push", "/api/push");
   if (action === "pin") return void act("Move the root pin", "/api/pin");
   if (action === "refresh-apps") return void act("Hard refresh", "/api/refresh-apps");
 });
 
+document.addEventListener("input", (event) => {
+  if (event.target.id === "own-message") ownMessage = event.target.value;
+});
+
 document.addEventListener("change", (event) => {
+  if (event.target.classList && event.target.classList.contains("own-file")) ownChosen.set(event.target.value, event.target.checked);
   if (event.target.id === "plan-ok") $("plan-write").disabled = !event.target.checked;
   if (event.target.name === "grouping") {
     grouping = event.target.value;
