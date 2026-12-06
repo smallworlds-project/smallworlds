@@ -1,13 +1,13 @@
 {
  "schema": 1,
- "updated": "2026-12-06T14:26:03Z",
+ "updated": "2026-12-06T14:28:10Z",
  "repository": "stephan271/smallworlds",
  "branch": "main",
  "head": {
   "commit": "c03b63f8dcce139c651c012d9ef3b36c5f46446c",
-  "state": null,
-  "description": null,
-  "date": null
+  "state": "pending",
+  "description": "Ring 0 is syncing and verifying this commit",
+  "date": "2026-12-06T14:26:40Z"
  },
  "now": {
   "state": "updating",
@@ -23,9 +23,9 @@
     "smallworlds-root"
    ]
   },
-  "step": "waiting",
-  "step_since": null,
-  "started": null,
+  "step": "sync",
+  "step_since": "2026-12-06T14:26:40Z",
+  "started": "2026-12-06T14:26:40Z",
   "queued": [],
   "stuck": null,
   "action": null,
@@ -118,7 +118,7 @@
    "source": "base",
    "chart": null,
    "version": null,
-   "revision": "9e5b76f7376988653a16c36e1ff1d9dcdadb4d5c",
+   "revision": "c03b63f8dcce139c651c012d9ef3b36c5f46446c",
    "images": [
     "ghcr.io/cloudnative-pg/plugin-barman-cloud:v0.14.0"
    ],
@@ -293,21 +293,21 @@
    "wave": 0
   },
   {
-   "name": "loki-stack",
+   "name": "logging",
    "group": "platform",
-   "health": "Healthy",
+   "health": "Progressing",
    "sync": "Synced",
-   "source": "chart",
-   "chart": "loki-stack",
-   "version": "2.10.3",
-   "revision": null,
+   "source": "base",
+   "chart": null,
+   "version": null,
+   "revision": "c03b63f8dcce139c651c012d9ef3b36c5f46446c",
    "images": [
-    "docker.io/grafana/promtail:3.5.1",
-    "grafana/loki:2.6.1"
+    "docker.io/grafana/alloy:v1.22.0@sha256:9acc2529bc1edb7f5b2bd801dd8334ebc80c158e3a9e5526ecd7c9a273d43189",
+    "docker.io/grafana/loki:3.7.11@sha256:4c86f2ad5003304c8da84d29da2279b04eb999d716f8089c88e4fa4a44b0781e"
    ],
    "operation": {
     "phase": "Succeeded",
-    "finished": "2026-12-06T01:53:10Z",
+    "finished": "2026-12-06T14:26:54Z",
     "message": null
    },
    "wave": 0
@@ -334,7 +334,7 @@
   {
    "name": "smallworlds-root",
    "group": "machinery",
-   "health": "Healthy",
+   "health": "Progressing",
    "sync": "Synced",
    "source": "overlay",
    "chart": null,
@@ -342,9 +342,9 @@
    "revision": "63cee026440234ec5bf9105858bbd3ead050eb3b",
    "images": [],
    "operation": {
-    "phase": "Succeeded",
-    "finished": "2026-12-06T01:52:24Z",
-    "message": null
+    "phase": "Running",
+    "finished": null,
+    "message": "waiting for healthy state of argoproj.io/Application/logging"
    },
    "wave": 0
   },
@@ -395,7 +395,7 @@
    "source": "base",
    "chart": null,
    "version": null,
-   "revision": "9e5b76f7376988653a16c36e1ff1d9dcdadb4d5c",
+   "revision": "c03b63f8dcce139c651c012d9ef3b36c5f46446c",
    "images": [
     "python:3.15-slim@sha256:08a4c22c92b79ec821a7ad49768480039ee5b7accac3955228e75366e30abc8e"
    ],
@@ -622,7 +622,11 @@
     "repository",
     "smallworlds-root"
    ],
-   "verdict": null
+   "verdict": {
+    "state": "pending",
+    "description": "Ring 0 is syncing and verifying this commit",
+    "date": "2026-12-06T14:26:40Z"
+   }
   },
   {
    "commit": "3b0bd93439bcb3b0453dd976fb21d985c92c70de",
