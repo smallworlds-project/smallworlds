@@ -307,6 +307,17 @@
       "commitMessageTopic": "Docker image {{depName}}"
     },
     {
+      "description": "A chart that a kustomization pulls from an OCI registry (helmCharts: with repo oci://, Forgejo and Immich) is looked up as a Docker image, so config:best-practices pins its digest. helmCharts has no field for a digest: Renovate cannot write the pin, the branch fails with 'update failure', and so does every other update in that application's group (2026-12-06). The version pin is enough; title it as the chart it is.",
+      "matchManagers": [
+        "kustomize"
+      ],
+      "matchDepTypes": [
+        "HelmChart"
+      ],
+      "pinDigests": false,
+      "commitMessageTopic": "Helm chart {{depName}}"
+    },
+    {
       "description": "Provided-scope Jakarta APIs must match the Keycloak runtime (EE 10 / ws.rs 3.1 for Keycloak 25); bump manually together with Keycloak",
       "matchPackageNames": [
         "jakarta.ws.rs:jakarta.ws.rs-api"
