@@ -1,13 +1,13 @@
 {
  "schema": 1,
- "updated": "2026-12-06T14:30:15Z",
+ "updated": "2026-12-06T14:32:20Z",
  "repository": "stephan271/smallworlds",
  "branch": "main",
  "head": {
   "commit": "c03b63f8dcce139c651c012d9ef3b36c5f46446c",
-  "state": "pending",
-  "description": "Ring 0 is syncing and verifying this commit",
-  "date": "2026-12-06T14:26:40Z"
+  "state": "error",
+  "description": "Follower error: TimeoutError: smallworlds-root did not finish syncing",
+  "date": "2026-12-06T14:31:45Z"
  },
  "now": {
   "state": "updating",
@@ -23,9 +23,9 @@
     "smallworlds-root"
    ]
   },
-  "step": "sync",
-  "step_since": "2026-12-06T14:26:40Z",
-  "started": "2026-12-06T14:26:40Z",
+  "step": "retry",
+  "step_since": null,
+  "started": null,
   "queued": [],
   "stuck": null,
   "action": null,
@@ -623,9 +623,9 @@
     "smallworlds-root"
    ],
    "verdict": {
-    "state": "pending",
-    "description": "Ring 0 is syncing and verifying this commit",
-    "date": "2026-12-06T14:26:40Z"
+    "state": "error",
+    "description": "Follower error: TimeoutError: smallworlds-root did not finish syncing",
+    "date": "2026-12-06T14:31:45Z"
    }
   },
   {
