@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-06T12:25:40Z",
+ "updated": "2026-12-06T12:27:46Z",
  "repository": "stephan271/smallworlds",
  "branch": "main",
  "head": {
@@ -324,7 +324,7 @@
   {
    "name": "smallworlds-root",
    "group": "machinery",
-   "health": "Progressing",
+   "health": "Healthy",
    "sync": "Synced",
    "source": "overlay",
    "chart": null,
@@ -380,7 +380,7 @@
   {
    "name": "canary-follower",
    "group": "machinery",
-   "health": "Progressing",
+   "health": "Healthy",
    "sync": "Synced",
    "source": "base",
    "chart": null,
