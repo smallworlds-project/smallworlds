@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-06T01:48:57Z",
+ "updated": "2026-12-06T01:51:03Z",
  "repository": "stephan271/smallworlds",
  "branch": "main",
  "head": {
@@ -353,7 +353,7 @@
    "source": "base",
    "chart": null,
    "version": null,
-   "revision": "6952bf8374ecd22375de785983b6385adcf24d51",
+   "revision": "9e5b76f7376988653a16c36e1ff1d9dcdadb4d5c",
    "images": [
     "docker.io/velero/velero:v1.18.2",
     "velero/velero-plugin-for-aws:v1.15.0@sha256:cb8fdbefc54e2d99b124f6611bc8cad31a1e546689dfb2a32c9307339c492750"
@@ -392,7 +392,7 @@
    "source": "base",
    "chart": null,
    "version": null,
-   "revision": "6952bf8374ecd22375de785983b6385adcf24d51",
+   "revision": "9e5b76f7376988653a16c36e1ff1d9dcdadb4d5c",
    "images": [
     "python:3.15-slim@sha256:08a4c22c92b79ec821a7ad49768480039ee5b7accac3955228e75366e30abc8e"
    ],
