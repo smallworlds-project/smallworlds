@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-06T12:08:59Z",
+ "updated": "2026-12-06T12:25:40Z",
  "repository": "stephan271/smallworlds",
  "branch": "main",
  "head": {
@@ -18,7 +18,7 @@
   "started": null,
   "queued": [],
   "stuck": null,
-  "action": "merged #229",
+  "action": null,
   "waiting": "no queued update is ready"
  },
  "applications": [
@@ -324,7 +324,7 @@
   {
    "name": "smallworlds-root",
    "group": "machinery",
-   "health": "Healthy",
+   "health": "Progressing",
    "sync": "Synced",
    "source": "overlay",
    "chart": null,
@@ -380,7 +380,7 @@
   {
    "name": "canary-follower",
    "group": "machinery",
-   "health": "Healthy",
+   "health": "Progressing",
    "sync": "Synced",
    "source": "base",
    "chart": null,
