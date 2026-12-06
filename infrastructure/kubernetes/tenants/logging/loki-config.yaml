@@ -21,8 +21,17 @@ common:
 schema_config:
   configs:
     # The first and only period. A schema change adds a period with a later
-    # `from`; never edit this one, or Loki cannot read what it already wrote.
-    - from: "2026-12-01"
+    # `from`; never edit this one's schema, or Loki cannot read what it already
+    # wrote.
+    #
+    # `from` must lie before any line Loki accepts (reject_old_samples_max_age,
+    # 7 days). Alloy's first start sends every log still on the node, and a
+    # line older than the first period has no schema: Loki answers 500, which
+    # fails the whole batch, and Alloy retries it for minutes before dropping
+    # it, with every newer line queued behind. That stopped all logs on Ring 1
+    # on 2026-12-06, when this said 2026-12-01. Moving it earlier is safe: the
+    # schema is the same and index tables are named by absolute day.
+    - from: "2024-01-01"
       store: tsdb
       object_store: filesystem
       schema: v13

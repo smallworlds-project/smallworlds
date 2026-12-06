@@ -29,7 +29,10 @@ Promtail set before it (`namespace`, `pod`, `container`, `app`, `instance`,
 `component`, `job`, `node_name`), so older queries still work. The compactor
 deletes logs after 30 days; nothing else bounds the claim. A change to
 `schema_config` adds a period with a later `from` and never edits the existing
-one, or Loki can no longer read what it wrote. Until December 2026 this was the
+one, or Loki can no longer read what it wrote. The first period's `from` must lie
+before the oldest line Loki accepts (7 days back): Alloy's first start sends every
+log still on the node, and a line with no schema fails its whole batch with a 500,
+which held up all of Ring 1's logs for its first hour. Until December 2026 this was the
 `loki-stack` chart: abandoned upstream, still on Loki 2.6.1 and with no
 retention at all. Grafana's own `grafana/loki` chart has served only its
 Enterprise product since March 2026.
