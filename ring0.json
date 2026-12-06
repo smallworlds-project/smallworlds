@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-06T01:53:08Z",
+ "updated": "2026-12-06T01:55:14Z",
  "repository": "stephan271/smallworlds",
  "branch": "main",
  "head": {
@@ -44,9 +44,9 @@
     "quay.io/jetstack/cert-manager-webhook:v1.21.3"
    ],
    "operation": {
-    "phase": "Running",
-    "finished": null,
-    "message": "waiting for healthy state of /ServiceAccount/cert-manager and 43 more resources"
+    "phase": "Succeeded",
+    "finished": "2026-12-06T01:53:31Z",
+    "message": null
    },
    "wave": -10
   },
@@ -82,8 +82,8 @@
     "docker.io/traefik:v3.8.0"
    ],
    "operation": {
-    "phase": "Running",
-    "finished": null,
+    "phase": "Succeeded",
+    "finished": "2026-12-06T01:53:12Z",
     "message": null
    },
    "wave": -10
@@ -215,9 +215,9 @@
     "ghcr.io/euro-office/documentserver:v9.3.4-hotfix.1@sha256:889e681923d2dcc8bdfb92fe128d10e185fcff880d302b6a0c0c7bf339499290"
    ],
    "operation": {
-    "phase": "Running",
-    "finished": null,
-    "message": "waiting for healthy state of /ServiceAccount/euro-office-secret-init and 2 more resources"
+    "phase": "Succeeded",
+    "finished": "2026-12-06T01:53:23Z",
+    "message": null
    },
    "wave": 0
   },
@@ -235,9 +235,9 @@
     "docker.io/tailscale/tailscale:v1.106.3@sha256:c5566a976f36ba480daa74c8cb059eba6004e902c9998c08ab876a643ce050b4"
    ],
    "operation": {
-    "phase": "Running",
-    "finished": null,
-    "message": "waiting for healthy state of /ServiceAccount/private-gateway and 12 more resources"
+    "phase": "Succeeded",
+    "finished": "2026-12-06T01:53:23Z",
+    "message": null
    },
    "wave": 0
   },
@@ -257,9 +257,9 @@
     "quay.io/keycloak/keycloak@sha256:7e66a96e4739239070aeaf72e4c5decf0f7f682cfc725b9f7ea2b336eaba38b3"
    ],
    "operation": {
-    "phase": "Running",
-    "finished": null,
-    "message": "waiting for deletion of hook /ServiceAccount/pre-update-backup and 2 more hooks"
+    "phase": "Succeeded",
+    "finished": "2026-12-06T01:54:59Z",
+    "message": null
    },
    "wave": 0
   },
@@ -283,8 +283,8 @@
     "registry.k8s.io/kube-state-metrics/kube-state-metrics:v2.20.0"
    ],
    "operation": {
-    "phase": "Running",
-    "finished": null,
+    "phase": "Succeeded",
+    "finished": "2026-12-06T01:54:23Z",
     "message": null
    },
    "wave": 0
@@ -303,8 +303,8 @@
     "grafana/loki:2.6.1"
    ],
    "operation": {
-    "phase": "Running",
-    "finished": null,
+    "phase": "Succeeded",
+    "finished": "2026-12-06T01:53:10Z",
     "message": null
    },
    "wave": 0
@@ -322,8 +322,8 @@
     "python:3.15-slim@sha256:08a4c22c92b79ec821a7ad49768480039ee5b7accac3955228e75366e30abc8e"
    ],
    "operation": {
-    "phase": "Running",
-    "finished": null,
+    "phase": "Succeeded",
+    "finished": "2026-12-06T01:53:12Z",
     "message": null
    },
    "wave": 0
@@ -360,7 +360,7 @@
    ],
    "operation": {
     "phase": "Succeeded",
-    "finished": "2026-12-06T01:28:34Z",
+    "finished": "2026-12-06T01:53:54Z",
     "message": null
    },
    "wave": 0
@@ -378,9 +378,9 @@
     "ghcr.io/bulwarkmail/webmail:1.22.2@sha256:707097284fdb66163c6fc4a6349fb0b82029054097063eb257b017eee2832e83"
    ],
    "operation": {
-    "phase": "Running",
-    "finished": null,
-    "message": "waiting for healthy state of /ServiceAccount/setup-sa and 1 more resources"
+    "phase": "Succeeded",
+    "finished": "2026-12-06T01:53:48Z",
+    "message": null
    },
    "wave": 1
   },
@@ -440,9 +440,9 @@
     "rclone/rclone:1.76@sha256:7cbeec24a44f206067597c0368be4de90ae19a64d5113c7d1938bd737a81e466"
    ],
    "operation": {
-    "phase": "Running",
-    "finished": null,
-    "message": "waiting for deletion of hook /ServiceAccount/pre-update-backup and 2 more hooks"
+    "phase": "Succeeded",
+    "finished": "2026-12-06T01:55:08Z",
+    "message": null
    },
    "wave": 1
   },
@@ -465,8 +465,8 @@
     "rclone/rclone:1.76@sha256:7cbeec24a44f206067597c0368be4de90ae19a64d5113c7d1938bd737a81e466"
    ],
    "operation": {
-    "phase": "Running",
-    "finished": null,
+    "phase": "Succeeded",
+    "finished": "2026-12-06T01:55:07Z",
     "message": null
    },
    "wave": 1
@@ -488,9 +488,9 @@
     "ghcr.io/jitsi/web:stable-11509-1"
    ],
    "operation": {
-    "phase": "Running",
-    "finished": null,
-    "message": "waiting for healthy state of /ServiceAccount/setup-sa and 1 more resources"
+    "phase": "Succeeded",
+    "finished": "2026-12-06T01:53:56Z",
+    "message": null
    },
    "wave": 1
   },
@@ -507,9 +507,9 @@
     "python:3.15-slim@sha256:08a4c22c92b79ec821a7ad49768480039ee5b7accac3955228e75366e30abc8e"
    ],
    "operation": {
-    "phase": "Running",
-    "finished": null,
-    "message": "waiting for healthy state of /ServiceAccount/setup-sa and 1 more resources"
+    "phase": "Succeeded",
+    "finished": "2026-12-06T01:54:56Z",
+    "message": null
    },
    "wave": 1
   },
@@ -528,8 +528,8 @@
     "docker.io/tailscale/tailscale:v1.106.3@sha256:c5566a976f36ba480daa74c8cb059eba6004e902c9998c08ab876a643ce050b4"
    ],
    "operation": {
-    "phase": "Running",
-    "finished": null,
+    "phase": "Succeeded",
+    "finished": "2026-12-06T01:54:59Z",
     "message": null
    },
    "wave": 1
@@ -553,8 +553,8 @@
     "rclone/rclone:1.76@sha256:7cbeec24a44f206067597c0368be4de90ae19a64d5113c7d1938bd737a81e466"
    ],
    "operation": {
-    "phase": "Running",
-    "finished": null,
+    "phase": "Succeeded",
+    "finished": "2026-12-06T01:55:11Z",
     "message": null
    },
    "wave": 1
@@ -572,8 +572,8 @@
     "python:3.15-slim@sha256:08a4c22c92b79ec821a7ad49768480039ee5b7accac3955228e75366e30abc8e"
    ],
    "operation": {
-    "phase": "Running",
-    "finished": null,
+    "phase": "Succeeded",
+    "finished": "2026-12-06T01:53:40Z",
     "message": null
    },
    "wave": 1
@@ -598,8 +598,8 @@
     "stalwartlabs/stalwart:v1.2.2@sha256:41d2390f89619bd2debcbcaf3156555727b9d4bdbdd1938c9ecc64c159d3ee92"
    ],
    "operation": {
-    "phase": "Running",
-    "finished": null,
+    "phase": "Succeeded",
+    "finished": "2026-12-06T01:54:38Z",
     "message": null
    },
    "wave": 1
