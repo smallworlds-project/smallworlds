@@ -1,28 +1,21 @@
 {
  "schema": 1,
- "updated": "2026-12-06T16:20:12Z",
+ "updated": "2026-12-06T16:26:24Z",
  "repository": "stephan271/smallworlds",
  "branch": "main",
  "head": {
   "commit": "fade76d689305e83d92a4e7f254bdf2cc6defe78",
-  "state": "pending",
-  "description": "Ring 0 is syncing and verifying this commit",
-  "date": "2026-12-06T16:08:21Z"
+  "state": "success",
+  "description": "Ring 0: converged, load settled after 2 min, smoke 17 hosts, e2e 56 passed, 9 skipped; data 4/4 apps intact, storage: Garage v2.6.0, rclone\u2026",
+  "date": "2026-12-06T16:24:38Z"
  },
  "now": {
-  "state": "updating",
+  "state": "up-to-date",
   "commit": "fade76d689305e83d92a4e7f254bdf2cc6defe78",
-  "pull": {
-   "number": 232,
-   "title": "Loki: start the schema in 2024, so a first start's older lines fit",
-   "cards": [
-    "logging",
-    "repository"
-   ]
-  },
-  "step": "quiet",
-  "step_since": "2026-12-06T16:19:38Z",
-  "started": "2026-12-06T16:08:21Z",
+  "pull": null,
+  "step": null,
+  "step_since": null,
+  "started": null,
   "queued": [],
   "stuck": null,
   "action": null,
@@ -617,9 +610,9 @@
     "repository"
    ],
    "verdict": {
-    "state": "pending",
-    "description": "Ring 0 is syncing and verifying this commit",
-    "date": "2026-12-06T16:08:21Z"
+    "state": "success",
+    "description": "Ring 0: converged, load settled after 2 min, smoke 17 hosts, e2e 56 passed, 9 skipped; data 4/4 apps intact, storage: Garage v2.6.0, rclone\u2026",
+    "date": "2026-12-06T16:24:38Z"
    }
   },
   {
