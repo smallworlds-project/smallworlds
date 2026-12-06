@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-06T13:27:54Z",
+ "updated": "2026-12-06T14:23:56Z",
  "repository": "stephan271/smallworlds",
  "branch": "main",
  "head": {
@@ -973,5 +973,23 @@
    "verdict": null
   }
  ],
- "pulls": []
+ "pulls": [
+  {
+   "number": 230,
+   "title": "Replace the abandoned loki-stack chart with Loki 3 and Alloy",
+   "author": "stephan271",
+   "created": "2026-12-06T14:23:42Z",
+   "draft": false,
+   "queued": false,
+   "rejected": false,
+   "labels": [],
+   "cards": [
+    "logging",
+    "loki-stack",
+    "operator-board",
+    "repository",
+    "smallworlds-root"
+   ]
+  }
+ ]
 }
