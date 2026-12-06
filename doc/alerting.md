@@ -14,13 +14,25 @@ Board). Alert configuration: `apps/alertmanager-config.yaml`; rules:
 | Component | From | Notes |
 |---|---|---|
 | Prometheus, Alertmanager, Grafana, node-exporter, kube-state-metrics | `apps/kube-prometheus-stack.yaml` (wave 0, namespace `monitoring`) | Prometheus 20 Gi, Alertmanager 2 Gi. Selects every `ServiceMonitor`/`PodMonitor` in the cluster, not only the chart's own. Grafana at `monitoring.<domain>`, private ([chapter 6](hardening.md), §1); its admin password is `grafana-admin-creds` |
-| Loki and Promtail | `apps/loki-stack.yaml` (wave 0) | logs from every pod, 20 Gi; Grafana reads it as a data source. The chart's own Grafana and Prometheus are off |
+| Loki and Alloy | `apps/logging.yaml` → `tenants/logging` (wave 0, namespace `monitoring`) | logs from every pod, kept 30 days, 20 Gi; Grafana reads them as the data source "Loki" (Explore). Only the `monitoring` namespace may reach Loki |
 | `smallworlds-monitoring` PriorityClass | `apps/priorityclasses.yaml` (wave `-20`) | monitoring is the last thing to be evicted when the node runs short, so it can still report the shortage |
 
 Every CNPG cluster sets `enablePodMonitor: true`, which is why the database
 NetworkPolicies admit `monitoring` ([chapter 6](hardening.md), §4). Argo CD's own
 metrics are scraped by `apps/update-alerts.yaml` (nothing collected them before
 2026-11-12).
+
+**Logs.** `tenants/logging` is our own manifests, not a chart: one Loki process
+(`-target=all`, filesystem storage, `loki-config.yaml`) and an Alloy DaemonSet
+that reads `/var/log/pods` on each node (`config.alloy`). Alloy sets the labels
+Promtail set before it (`namespace`, `pod`, `container`, `app`, `instance`,
+`component`, `job`, `node_name`), so older queries still work. The compactor
+deletes logs after 30 days; nothing else bounds the claim. A change to
+`schema_config` adds a period with a later `from` and never edits the existing
+one, or Loki can no longer read what it wrote. Until December 2026 this was the
+`loki-stack` chart: abandoned upstream, still on Loki 2.6.1 and with no
+retention at all. Grafana's own `grafana/loki` chart has served only its
+Enterprise product since March 2026.
 
 ## 2. Alert rules
 

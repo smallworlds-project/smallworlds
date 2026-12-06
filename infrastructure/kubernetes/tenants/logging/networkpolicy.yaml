@@ -1,0 +1,21 @@
+# In: the monitoring namespace only, where Alloy pushes and Grafana queries.
+# Loki has no authentication (auth_enabled: false), so before this any pod in
+# the cluster could read every log line or write its own. The kubelet's probes
+# come from the node itself, which kube-router always admits.
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: loki
+  namespace: monitoring
+spec:
+  podSelector:
+    matchLabels:
+      app.kubernetes.io/name: loki
+  policyTypes:
+    - Ingress
+  ingress:
+    - from:
+        - podSelector: {}
+      ports:
+        - port: 3100
+          protocol: TCP

@@ -1,0 +1,38 @@
+# Logs (doc/alerting.md, §1): Loki and Alloy from tenants/logging, into the
+# monitoring namespace beside Grafana. Every cluster, Ring 0 included. Wave 0:
+# it needs nothing but storage and the monitoring namespace's Grafana to read it.
+#
+# It replaced the Application loki-stack (grafana/loki-stack chart, abandoned).
+# A cluster that adopts this commit prunes loki-stack and everything it made,
+# except the claim storage-loki-stack-0, which a StatefulSet never deletes
+# (operator-steps.yaml says how to remove it).
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  annotations:
+    argocd.argoproj.io/sync-wave: "0"
+  name: logging
+  namespace: argocd
+  finalizers:
+    - resources-finalizer.argocd.argoproj.io
+spec:
+  project: default
+  source:
+    repoURL: 'https://github.com/stephan271/smallworlds.git'
+    targetRevision: HEAD
+    path: infrastructure/kubernetes/tenants/logging
+  destination:
+    server: 'https://kubernetes.default.svc'
+    namespace: monitoring
+  syncPolicy:
+    retry:
+      limit: 15
+      backoff:
+        duration: 15s
+        factor: 2
+        maxDuration: 5m
+    automated:
+      prune: true
+      selfHeal: true
+    syncOptions:
+      - CreateNamespace=true
