@@ -1,40 +1,31 @@
 {
  "schema": 1,
- "updated": "2026-12-06T20:38:27Z",
+ "updated": "2026-12-06T20:44:43Z",
  "repository": "stephan271/smallworlds",
  "branch": "main",
  "head": {
-  "commit": "f16df7fa38e3064926f949a1dbbd224943654b62",
-  "state": "pending",
-  "description": "Ring 0 is syncing and verifying this commit",
-  "date": "2026-12-06T20:27:14Z"
+  "commit": "82ccebd7780f913b73e874ca06712fac71308b6d",
+  "state": null,
+  "description": null,
+  "date": null
  },
  "now": {
   "state": "updating",
-  "commit": "f16df7fa38e3064926f949a1dbbd224943654b62",
+  "commit": "82ccebd7780f913b73e874ca06712fac71308b6d",
   "pull": {
-   "number": 233,
-   "title": "Renovate: no digest pin for OCI charts in helmCharts",
+   "number": 234,
+   "title": "Update Docker image docker.io/postgres to cac45fb (#234)",
    "cards": [
-    "repository"
+    "immich"
    ]
   },
-  "step": "quiet",
-  "step_since": "2026-12-06T20:37:59Z",
-  "started": "2026-12-06T20:27:14Z",
-  "queued": [
-   {
-    "number": 234,
-    "title": "Update Docker image docker.io/postgres to cac45fb",
-    "cards": [
-     "immich"
-    ],
-    "since": "2026-12-06T20:24:42Z"
-   }
-  ],
+  "step": "waiting",
+  "step_since": null,
+  "started": null,
+  "queued": [],
   "stuck": null,
-  "action": null,
-  "waiting": "no queued update is ready"
+  "action": "merged #234",
+  "waiting": null
  },
  "applications": [
   {
@@ -400,7 +391,7 @@
    "source": "base",
    "chart": null,
    "version": null,
-   "revision": "f16df7fa38e3064926f949a1dbbd224943654b62",
+   "revision": "82ccebd7780f913b73e874ca06712fac71308b6d",
    "images": [
     "python:3.15-slim@sha256:08a4c22c92b79ec821a7ad49768480039ee5b7accac3955228e75366e30abc8e"
    ],
@@ -615,6 +606,17 @@
  ],
  "commits": [
   {
+   "commit": "82ccebd7780f913b73e874ca06712fac71308b6d",
+   "title": "Update Docker image docker.io/postgres to cac45fb (#234)",
+   "author": "renovate[bot]",
+   "date": "2026-12-06T20:43:04Z",
+   "pull": 234,
+   "cards": [
+    "immich"
+   ],
+   "verdict": null
+  },
+  {
    "commit": "f16df7fa38e3064926f949a1dbbd224943654b62",
    "title": "Renovate: no digest pin for OCI charts in helmCharts",
    "author": "stephan271",
@@ -624,9 +626,9 @@
     "repository"
    ],
    "verdict": {
-    "state": "pending",
-    "description": "Ring 0 is syncing and verifying this commit",
-    "date": "2026-12-06T20:27:14Z"
+    "state": "success",
+    "description": "Ring 0: converged, load settled after 2 min, smoke 17 hosts, e2e 56 passed, 9 skipped; data 4/4 apps intact, storage: Garage v2.6.0, rclone\u2026",
+    "date": "2026-12-06T20:42:59Z"
    }
   },
   {
@@ -987,38 +989,7 @@
     "stalwart"
    ],
    "verdict": null
-  },
-  {
-   "commit": "dcd0084db2902f863dd02412d65933bd6d739da3",
-   "title": "Update Helm chart kube-prometheus-stack to v94.4.0 (#222)",
-   "author": "renovate[bot]",
-   "date": "2026-12-04T20:11:49Z",
-   "pull": 222,
-   "cards": [
-    "kube-prometheus-stack"
-   ],
-   "verdict": {
-    "state": "success",
-    "description": "Ring 0: converged, load settled after 2 min, smoke 17 hosts, e2e 56 passed, 9 skipped; data 4/4 apps intact, storage: Garage v2.5.0, rclone\u2026",
-    "date": "2026-12-04T20:33:35Z"
-   }
   }
  ],
- "pulls": [
-  {
-   "number": 234,
-   "title": "Update Docker image docker.io/postgres to cac45fb",
-   "author": "renovate[bot]",
-   "created": "2026-12-06T20:24:42Z",
-   "draft": false,
-   "queued": true,
-   "rejected": false,
-   "labels": [
-    "ring0-queue"
-   ],
-   "cards": [
-    "immich"
-   ]
-  }
- ]
+ "pulls": []
 }
