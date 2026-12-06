@@ -1,29 +1,26 @@
 {
  "schema": 1,
- "updated": "2026-12-06T14:51:02Z",
+ "updated": "2026-12-06T15:07:38Z",
  "repository": "stephan271/smallworlds",
  "branch": "main",
  "head": {
-  "commit": "c03b63f8dcce139c651c012d9ef3b36c5f46446c",
-  "state": "error",
-  "description": "Follower error: TimeoutError: smallworlds-root did not finish syncing",
-  "date": "2026-12-06T14:31:45Z"
+  "commit": "6ab70f576e8b535c2bb4f330ea30839da3755b23",
+  "state": null,
+  "description": null,
+  "date": null
  },
  "now": {
   "state": "updating",
-  "commit": "c03b63f8dcce139c651c012d9ef3b36c5f46446c",
+  "commit": "6ab70f576e8b535c2bb4f330ea30839da3755b23",
   "pull": {
-   "number": 230,
-   "title": "Replace the abandoned loki-stack chart with Loki 3 and Alloy",
+   "number": 231,
+   "title": "Alloy: mount its state over /var/lib/alloy, so it can start",
    "cards": [
     "logging",
-    "loki-stack",
-    "operator-board",
-    "repository",
     "smallworlds-root"
    ]
   },
-  "step": "retry",
+  "step": "waiting",
   "step_since": null,
   "started": null,
   "queued": [],
@@ -610,6 +607,30 @@
  ],
  "commits": [
   {
+   "commit": "6ab70f576e8b535c2bb4f330ea30839da3755b23",
+   "title": "Alloy: mount its state over /var/lib/alloy, so it can start",
+   "author": "stephan271",
+   "date": "2026-12-06T15:07:10Z",
+   "pull": 231,
+   "cards": [
+    "logging",
+    "smallworlds-root"
+   ],
+   "verdict": null
+  },
+  {
+   "commit": "4c37b86a652a9184c9f5d14ad10f2a1b5ca6fd76",
+   "title": "Alloy: mount its state over /var/lib/alloy, so it can start",
+   "author": "stephan271",
+   "date": "2026-12-06T14:47:52Z",
+   "pull": null,
+   "cards": [
+    "logging",
+    "smallworlds-root"
+   ],
+   "verdict": null
+  },
+  {
    "commit": "c03b63f8dcce139c651c012d9ef3b36c5f46446c",
    "title": "Replace the abandoned loki-stack chart with Loki 3 and Alloy",
    "author": "stephan271",
@@ -971,44 +992,7 @@
     "repository"
    ],
    "verdict": null
-  },
-  {
-   "commit": "f3dfe11e6fd38422fd1bf7deeb145b2c4c4a61a5",
-   "title": "Explainer videos: render the channel's logo, banner and thumbnails",
-   "author": "stephan271",
-   "date": "2026-12-04T12:39:00Z",
-   "pull": null,
-   "cards": [
-    "repository"
-   ],
-   "verdict": null
-  },
-  {
-   "commit": "d8f4e79db8be72748d6a59e7fd96b4e615579447",
-   "title": "Explainer videos: operator episode 4, a community without internet",
-   "author": "stephan271",
-   "date": "2026-12-04T12:22:58Z",
-   "pull": null,
-   "cards": [
-    "repository"
-   ],
-   "verdict": null
   }
  ],
- "pulls": [
-  {
-   "number": 231,
-   "title": "Alloy: mount its state over /var/lib/alloy, so it can start",
-   "author": "stephan271",
-   "created": "2026-12-06T14:48:06Z",
-   "draft": false,
-   "queued": false,
-   "rejected": false,
-   "labels": [],
-   "cards": [
-    "logging",
-    "smallworlds-root"
-   ]
-  }
- ]
+ "pulls": []
 }
