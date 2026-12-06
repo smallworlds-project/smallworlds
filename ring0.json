@@ -1,31 +1,25 @@
 {
  "schema": 1,
- "updated": "2026-12-06T21:01:27Z",
+ "updated": "2026-12-06T21:05:38Z",
  "repository": "stephan271/smallworlds",
  "branch": "main",
  "head": {
   "commit": "82ccebd7780f913b73e874ca06712fac71308b6d",
-  "state": "pending",
-  "description": "Ring 0 is syncing and verifying this commit",
-  "date": "2026-12-06T20:48:09Z"
+  "state": "success",
+  "description": "Ring 0: backup 1 databases, converged, load settled after 2 min, smoke 17 hosts, e2e 56 passed, 9 skipped; data 4/4 apps intact, storage: G\u2026",
+  "date": "2026-12-06T21:04:50Z"
  },
  "now": {
-  "state": "updating",
+  "state": "up-to-date",
   "commit": "82ccebd7780f913b73e874ca06712fac71308b6d",
-  "pull": {
-   "number": 234,
-   "title": "Update Docker image docker.io/postgres to cac45fb (#234)",
-   "cards": [
-    "immich"
-   ]
-  },
-  "step": "quiet",
-  "step_since": "2026-12-06T20:59:49Z",
-  "started": "2026-12-06T20:48:08Z",
+  "pull": null,
+  "step": null,
+  "step_since": null,
+  "started": null,
   "queued": [],
   "stuck": null,
   "action": "merged #234",
-  "waiting": null
+  "waiting": "no queued update is ready"
  },
  "applications": [
   {
@@ -615,9 +609,9 @@
     "immich"
    ],
    "verdict": {
-    "state": "pending",
-    "description": "Ring 0 is syncing and verifying this commit",
-    "date": "2026-12-06T20:48:09Z"
+    "state": "success",
+    "description": "Ring 0: backup 1 databases, converged, load settled after 2 min, smoke 17 hosts, e2e 56 passed, 9 skipped; data 4/4 apps intact, storage: G\u2026",
+    "date": "2026-12-06T21:04:50Z"
    }
   },
   {
