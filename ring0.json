@@ -1,13 +1,13 @@
 {
  "schema": 1,
- "updated": "2026-12-06T20:46:48Z",
+ "updated": "2026-12-06T20:48:53Z",
  "repository": "stephan271/smallworlds",
  "branch": "main",
  "head": {
   "commit": "82ccebd7780f913b73e874ca06712fac71308b6d",
-  "state": null,
-  "description": null,
-  "date": null
+  "state": "pending",
+  "description": "Ring 0 is syncing and verifying this commit",
+  "date": "2026-12-06T20:48:09Z"
  },
  "now": {
   "state": "updating",
@@ -19,9 +19,9 @@
     "immich"
    ]
   },
-  "step": "waiting",
-  "step_since": null,
-  "started": null,
+  "step": "sync",
+  "step_since": "2026-12-06T20:48:40Z",
+  "started": "2026-12-06T20:48:08Z",
   "queued": [],
   "stuck": null,
   "action": "merged #234",
@@ -296,7 +296,7 @@
    "source": "base",
    "chart": null,
    "version": null,
-   "revision": "f16df7fa38e3064926f949a1dbbd224943654b62",
+   "revision": "82ccebd7780f913b73e874ca06712fac71308b6d",
    "images": [
     "docker.io/grafana/alloy:v1.22.0@sha256:9acc2529bc1edb7f5b2bd801dd8334ebc80c158e3a9e5526ecd7c9a273d43189",
     "docker.io/grafana/loki:3.7.11@sha256:4c86f2ad5003304c8da84d29da2279b04eb999d716f8089c88e4fa4a44b0781e"
@@ -338,8 +338,8 @@
    "revision": "63cee026440234ec5bf9105858bbd3ead050eb3b",
    "images": [],
    "operation": {
-    "phase": "Succeeded",
-    "finished": "2026-12-06T20:27:47Z",
+    "phase": "Running",
+    "finished": null,
     "message": null
    },
    "wave": 0
@@ -614,7 +614,11 @@
    "cards": [
     "immich"
    ],
-   "verdict": null
+   "verdict": {
+    "state": "pending",
+    "description": "Ring 0 is syncing and verifying this commit",
+    "date": "2026-12-06T20:48:09Z"
+   }
   },
   {
    "commit": "f16df7fa38e3064926f949a1dbbd224943654b62",
