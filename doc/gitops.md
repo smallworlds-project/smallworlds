@@ -39,7 +39,7 @@ namespaces and the Applications every cluster gets.
 |---|---|
 | Routing, certificates | `traefik`, `cert-manager`, `cert-manager-webhook-hetzner`, `argocd-ingress` |
 | Databases, storage | `cloudnative-pg`, `cnpg-barman-plugin`, `persistent-storage`, `garage`, `garage-backup` |
-| Monitoring | `kube-prometheus-stack`, `loki-stack`, `monitoring-private-middleware`, `priorityclasses` |
+| Monitoring | `kube-prometheus-stack`, `logging`, `monitoring-private-middleware`, `priorityclasses` |
 | Alert rules | `alertmanager-config`, `backup-alerts`, `update-alerts`, `node-disk-alerts`, `pod-archive-alerts` |
 | Backup | `velero`, `backup-replicator` |
 | Platform services | `keycloak`, `join`, `dashboard`, `headscale`, `operator-board` |
@@ -52,8 +52,8 @@ overlay adds the ones it selected. Stalwart is optional too: mail is opt-in
 Every Application has one of two shapes:
 
 - **Upstream chart:** `repoURL` is a Helm repository and the values sit inline
-  in the Application (Traefik, cert-manager, CloudNativePG, Garage, the
-  monitoring stacks).
+  in the Application (Traefik, cert-manager, CloudNativePG, Garage,
+  kube-prometheus-stack).
 - **Tenant directory:** `repoURL` is this repository and `path` is
   `infrastructure/kubernetes/tenants/<name>`, rendered with Kustomize, often
   with a Helm chart inside (`--enable-helm`). On `main` these say

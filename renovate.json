@@ -246,7 +246,7 @@
     {
       "matchFileNames": [
         "infrastructure/kubernetes/apps/kube-prometheus-stack.yaml",
-        "infrastructure/kubernetes/apps/loki-stack.yaml"
+        "infrastructure/kubernetes/tenants/logging/**"
       ],
       "groupName": "monitoring"
     },

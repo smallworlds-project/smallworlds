@@ -15,7 +15,7 @@ const ROLES = {
   stalwart: "Mail server", "cert-manager": "TLS certificates", "cert-manager-webhook-hetzner": "DNS challenges",
   "cloudnative-pg": "PostgreSQL operator", "cnpg-barman-plugin": "Database backups to S3", traefik: "Edge router",
   keycloak: "Single sign-on", headscale: "Operator VPN", "member-network": "Member VPN",
-  "kube-prometheus-stack": "Metrics & alerts", "loki-stack": "Logs", velero: "Cluster backups",
+  "kube-prometheus-stack": "Metrics & alerts", logging: "Logs", velero: "Cluster backups",
   garage: "S3 storage", "garage-backup": "S3 backup", "backup-replicator": "Offsite copies",
   "canary-follower": "Follows main, verifies, merges updates", "smallworlds-root": "App of apps, shared bases, alert rules",
   "operator-board": "This page",
