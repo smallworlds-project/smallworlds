@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-06T00:50:29Z",
+ "updated": "2026-12-06T01:17:34Z",
  "repository": "stephan271/smallworlds",
  "branch": "main",
  "head": {
@@ -10,13 +10,31 @@
   "date": "2026-12-05T19:47:22Z"
  },
  "now": {
-  "state": "up-to-date",
+  "state": "updating",
   "commit": "a07234e1b6ce64bf0258c5fc390aaa5a576d2297",
   "pull": null,
-  "step": null,
+  "step": "merge",
   "step_since": null,
   "started": null,
-  "queued": [],
+  "queued": [
+   {
+    "number": 228,
+    "title": "Update Helm chart kube-prometheus-stack to v94.4.1",
+    "cards": [
+     "kube-prometheus-stack"
+    ],
+    "since": "2026-12-06T01:15:49Z"
+   },
+   {
+    "number": 229,
+    "title": "Update Docker image docker.io/tailscale/tailscale to v1.106.3",
+    "cards": [
+     "headscale",
+     "member-network"
+    ],
+    "since": "2026-12-06T01:15:58Z"
+   }
+  ],
   "stuck": null,
   "action": "merged #202",
   "waiting": "no queued update is ready"
@@ -964,5 +982,37 @@
    "verdict": null
   }
  ],
- "pulls": []
+ "pulls": [
+  {
+   "number": 228,
+   "title": "Update Helm chart kube-prometheus-stack to v94.4.1",
+   "author": "renovate[bot]",
+   "created": "2026-12-06T01:15:49Z",
+   "draft": false,
+   "queued": true,
+   "rejected": false,
+   "labels": [
+    "ring0-queue"
+   ],
+   "cards": [
+    "kube-prometheus-stack"
+   ]
+  },
+  {
+   "number": 229,
+   "title": "Update Docker image docker.io/tailscale/tailscale to v1.106.3",
+   "author": "renovate[bot]",
+   "created": "2026-12-06T01:15:58Z",
+   "draft": false,
+   "queued": true,
+   "rejected": false,
+   "labels": [
+    "ring0-queue"
+   ],
+   "cards": [
+    "headscale",
+    "member-network"
+   ]
+  }
+ ]
 }
