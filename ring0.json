@@ -1,28 +1,21 @@
 {
  "schema": 1,
- "updated": "2026-12-06T15:24:20Z",
+ "updated": "2026-12-06T15:28:29Z",
  "repository": "stephan271/smallworlds",
  "branch": "main",
  "head": {
   "commit": "6ab70f576e8b535c2bb4f330ea30839da3755b23",
-  "state": "pending",
-  "description": "Ring 0 is syncing and verifying this commit",
-  "date": "2026-12-06T15:12:00Z"
+  "state": "success",
+  "description": "Ring 0: converged, load settled after 2 min, smoke 17 hosts, e2e 56 passed, 9 skipped; data 4/4 apps intact, storage: Garage v2.6.0, rclone\u2026",
+  "date": "2026-12-06T15:27:54Z"
  },
  "now": {
-  "state": "updating",
+  "state": "up-to-date",
   "commit": "6ab70f576e8b535c2bb4f330ea30839da3755b23",
-  "pull": {
-   "number": 231,
-   "title": "Alloy: mount its state over /var/lib/alloy, so it can start",
-   "cards": [
-    "logging",
-    "smallworlds-root"
-   ]
-  },
-  "step": "quiet",
-  "step_since": "2026-12-06T15:22:54Z",
-  "started": "2026-12-06T15:12:00Z",
+  "pull": null,
+  "step": null,
+  "step_since": null,
+  "started": null,
   "queued": [],
   "stuck": null,
   "action": null,
@@ -617,9 +610,9 @@
     "smallworlds-root"
    ],
    "verdict": {
-    "state": "pending",
-    "description": "Ring 0 is syncing and verifying this commit",
-    "date": "2026-12-06T15:12:00Z"
+    "state": "success",
+    "description": "Ring 0: converged, load settled after 2 min, smoke 17 hosts, e2e 56 passed, 9 skipped; data 4/4 apps intact, storage: Garage v2.6.0, rclone\u2026",
+    "date": "2026-12-06T15:27:54Z"
    }
   },
   {
