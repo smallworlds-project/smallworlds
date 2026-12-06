@@ -131,3 +131,15 @@ steps:
       To check once this step is Healthy: on a member's phone on mobile data,
       tailscale status (or the app's peer list) shows the gateway as direct
       <public address>:41642, not relay.
+
+  - commit: c03b63f8dcce139c651c012d9ef3b36c5f46446c
+    when: after
+    title: Delete the old Loki claim storage-loki-stack-0
+    detail: |
+      Logs now come from the Application logging (Loki 3 and Alloy), and the
+      old Application loki-stack is gone. Its claim stays behind, because a
+      StatefulSet never deletes its claims: up to 20 Gi of logs that nothing
+      reads any more. Once this step is Healthy and Grafana Explore shows
+      logs from the data source Loki, delete it:
+        kubectl -n monitoring delete pvc storage-loki-stack-0
+      The new Loki starts empty and keeps logs for 30 days.

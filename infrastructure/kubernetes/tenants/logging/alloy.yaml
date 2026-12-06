@@ -5,6 +5,11 @@
 # root with mode 0640. Every capability is dropped and the host paths are
 # read-only, except Alloy's own state directory, which keeps how far each file
 # has been read across restarts.
+#
+# The state directory is mounted over /var/lib/alloy, not /var/lib/alloy/data:
+# the image's /var/lib/alloy belongs to uid 473 with mode 0770, and root
+# without CAP_DAC_OVERRIDE cannot enter it, so Alloy failed at start with
+# "mkdir /var/lib/alloy/data: permission denied" (Ring 0, 2026-12-06).
 apiVersion: v1
 kind: ServiceAccount
 metadata:
@@ -105,7 +110,7 @@ spec:
               mountPath: /var/log/pods
               readOnly: true
             - name: state
-              mountPath: /var/lib/alloy/data
+              mountPath: /var/lib/alloy
             - name: tmp
               mountPath: /tmp
       volumes:
