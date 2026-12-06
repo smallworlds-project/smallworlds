@@ -1,19 +1,26 @@
 {
  "schema": 1,
- "updated": "2026-12-06T16:05:38Z",
+ "updated": "2026-12-06T16:07:44Z",
  "repository": "stephan271/smallworlds",
  "branch": "main",
  "head": {
-  "commit": "6ab70f576e8b535c2bb4f330ea30839da3755b23",
-  "state": "success",
-  "description": "Ring 0: converged, load settled after 2 min, smoke 17 hosts, e2e 56 passed, 9 skipped; data 4/4 apps intact, storage: Garage v2.6.0, rclone\u2026",
-  "date": "2026-12-06T15:27:54Z"
+  "commit": "fade76d689305e83d92a4e7f254bdf2cc6defe78",
+  "state": null,
+  "description": null,
+  "date": null
  },
  "now": {
-  "state": "up-to-date",
-  "commit": "6ab70f576e8b535c2bb4f330ea30839da3755b23",
-  "pull": null,
-  "step": null,
+  "state": "updating",
+  "commit": "fade76d689305e83d92a4e7f254bdf2cc6defe78",
+  "pull": {
+   "number": 232,
+   "title": "Loki: start the schema in 2024, so a first start's older lines fit",
+   "cards": [
+    "logging",
+    "repository"
+   ]
+  },
+  "step": "waiting",
   "step_since": null,
   "started": null,
   "queued": [],
@@ -108,7 +115,7 @@
    "source": "base",
    "chart": null,
    "version": null,
-   "revision": "6ab70f576e8b535c2bb4f330ea30839da3755b23",
+   "revision": "fade76d689305e83d92a4e7f254bdf2cc6defe78",
    "images": [
     "ghcr.io/cloudnative-pg/plugin-barman-cloud:v0.14.0"
    ],
@@ -165,7 +172,7 @@
    "source": "base",
    "chart": null,
    "version": null,
-   "revision": "6ab70f576e8b535c2bb4f330ea30839da3755b23",
+   "revision": "fade76d689305e83d92a4e7f254bdf2cc6defe78",
    "images": [
     "rclone/rclone:1.76@sha256:7cbeec24a44f206067597c0368be4de90ae19a64d5113c7d1938bd737a81e466"
    ],
@@ -285,19 +292,19 @@
   {
    "name": "logging",
    "group": "platform",
-   "health": "Healthy",
+   "health": "Progressing",
    "sync": "Synced",
    "source": "base",
    "chart": null,
    "version": null,
-   "revision": "6ab70f576e8b535c2bb4f330ea30839da3755b23",
+   "revision": "fade76d689305e83d92a4e7f254bdf2cc6defe78",
    "images": [
     "docker.io/grafana/alloy:v1.22.0@sha256:9acc2529bc1edb7f5b2bd801dd8334ebc80c158e3a9e5526ecd7c9a273d43189",
     "docker.io/grafana/loki:3.7.11@sha256:4c86f2ad5003304c8da84d29da2279b04eb999d716f8089c88e4fa4a44b0781e"
    ],
    "operation": {
     "phase": "Succeeded",
-    "finished": "2026-12-06T15:13:25Z",
+    "finished": "2026-12-06T16:06:59Z",
     "message": null
    },
    "wave": 0
@@ -324,7 +331,7 @@
   {
    "name": "smallworlds-root",
    "group": "machinery",
-   "health": "Healthy",
+   "health": "Progressing",
    "sync": "Synced",
    "source": "overlay",
    "chart": null,
@@ -346,7 +353,7 @@
    "source": "base",
    "chart": null,
    "version": null,
-   "revision": "6ab70f576e8b535c2bb4f330ea30839da3755b23",
+   "revision": "fade76d689305e83d92a4e7f254bdf2cc6defe78",
    "images": [
     "docker.io/velero/velero:v1.18.2",
     "velero/velero-plugin-for-aws:v1.15.0@sha256:cb8fdbefc54e2d99b124f6611bc8cad31a1e546689dfb2a32c9307339c492750"
@@ -599,6 +606,30 @@
   }
  ],
  "commits": [
+  {
+   "commit": "fade76d689305e83d92a4e7f254bdf2cc6defe78",
+   "title": "Loki: start the schema in 2024, so a first start's older lines fit",
+   "author": "stephan271",
+   "date": "2026-12-06T16:05:47Z",
+   "pull": 232,
+   "cards": [
+    "logging",
+    "repository"
+   ],
+   "verdict": null
+  },
+  {
+   "commit": "8a1fb9b8cf06ba5146f73a179a70f340190ab59e",
+   "title": "Loki: start the schema in 2024, so a first start's older lines fit",
+   "author": "stephan271",
+   "date": "2026-12-06T16:03:32Z",
+   "pull": null,
+   "cards": [
+    "logging",
+    "repository"
+   ],
+   "verdict": null
+  },
   {
    "commit": "6ab70f576e8b535c2bb4f330ea30839da3755b23",
    "title": "Alloy: mount its state over /var/lib/alloy, so it can start",
@@ -963,48 +994,7 @@
     "description": "Ring 0: converged, load settled after 2 min, smoke 17 hosts, e2e 56 passed, 9 skipped; data 4/4 apps intact, storage: Garage v2.5.0, rclone\u2026",
     "date": "2026-12-04T14:40:50Z"
    }
-  },
-  {
-   "commit": "bc748e8b111bbf74b95b7e89be3731baa7b65ba0",
-   "title": "Add the overview video and the four-episode operator series",
-   "author": "stephan271",
-   "date": "2026-12-04T13:54:55Z",
-   "pull": 218,
-   "cards": [
-    "repository"
-   ],
-   "verdict": {
-    "state": "success",
-    "description": "Ring 0: converged, load settled after 2 min, smoke 17 hosts, e2e 56 passed, 9 skipped; data 4/4 apps intact, storage: Garage v2.5.0, rclone\u2026",
-    "date": "2026-12-04T14:14:23Z"
-   }
-  },
-  {
-   "commit": "6b38c043bfc166357e3b273861c024ef4d1f9723",
-   "title": "Link the explainer videos on YouTube",
-   "author": "stephan271",
-   "date": "2026-12-04T13:42:47Z",
-   "pull": null,
-   "cards": [
-    "repository"
-   ],
-   "verdict": null
   }
  ],
- "pulls": [
-  {
-   "number": 232,
-   "title": "Loki: start the schema in 2024, so a first start's older lines fit",
-   "author": "stephan271",
-   "created": "2026-12-06T16:03:37Z",
-   "draft": false,
-   "queued": false,
-   "rejected": false,
-   "labels": [],
-   "cards": [
-    "logging",
-    "repository"
-   ]
-  }
- ]
+ "pulls": []
 }
