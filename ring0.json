@@ -1,35 +1,32 @@
 {
  "schema": 1,
- "updated": "2026-12-06T01:42:42Z",
+ "updated": "2026-12-06T01:46:52Z",
  "repository": "stephan271/smallworlds",
  "branch": "main",
  "head": {
-  "commit": "6952bf8374ecd22375de785983b6385adcf24d51",
-  "state": "success",
-  "description": "Ring 0: converged, load settled after 2 min, smoke 17 hosts, e2e 56 passed, 9 skipped; data 4/4 apps intact, storage: Garage v2.6.0, rclone\u2026",
-  "date": "2026-12-06T01:41:38Z"
+  "commit": "9e5b76f7376988653a16c36e1ff1d9dcdadb4d5c",
+  "state": null,
+  "description": null,
+  "date": null
  },
  "now": {
   "state": "updating",
-  "commit": "6952bf8374ecd22375de785983b6385adcf24d51",
-  "pull": null,
-  "step": "merge",
+  "commit": "9e5b76f7376988653a16c36e1ff1d9dcdadb4d5c",
+  "pull": {
+   "number": 229,
+   "title": "Update Docker image docker.io/tailscale/tailscale to v1.106.3 (#229)",
+   "cards": [
+    "headscale",
+    "member-network"
+   ]
+  },
+  "step": "waiting",
   "step_since": null,
   "started": null,
-  "queued": [
-   {
-    "number": 229,
-    "title": "Update Docker image docker.io/tailscale/tailscale to v1.106.3",
-    "cards": [
-     "headscale",
-     "member-network"
-    ],
-    "since": "2026-12-06T01:15:58Z"
-   }
-  ],
+  "queued": [],
   "stuck": null,
-  "action": "merged #228",
-  "waiting": "no queued update is ready"
+  "action": "merged #229",
+  "waiting": null
  },
  "applications": [
   {
@@ -610,6 +607,18 @@
  ],
  "commits": [
   {
+   "commit": "9e5b76f7376988653a16c36e1ff1d9dcdadb4d5c",
+   "title": "Update Docker image docker.io/tailscale/tailscale to v1.106.3 (#229)",
+   "author": "renovate[bot]",
+   "date": "2026-12-06T01:46:47Z",
+   "pull": 229,
+   "cards": [
+    "headscale",
+    "member-network"
+   ],
+   "verdict": null
+  },
+  {
    "commit": "6952bf8374ecd22375de785983b6385adcf24d51",
    "title": "Update Helm chart kube-prometheus-stack to v94.4.1 (#228)",
    "author": "renovate[bot]",
@@ -965,35 +974,7 @@
     "repository"
    ],
    "verdict": null
-  },
-  {
-   "commit": "7c80b775cac54ad373d165a960948d121c07c4dc",
-   "title": "Add the operator series: episode 1 and the narration of all four",
-   "author": "stephan271",
-   "date": "2026-12-04T11:12:06Z",
-   "pull": null,
-   "cards": [
-    "repository"
-   ],
-   "verdict": null
   }
  ],
- "pulls": [
-  {
-   "number": 229,
-   "title": "Update Docker image docker.io/tailscale/tailscale to v1.106.3",
-   "author": "renovate[bot]",
-   "created": "2026-12-06T01:15:58Z",
-   "draft": false,
-   "queued": true,
-   "rejected": false,
-   "labels": [
-    "ring0-queue"
-   ],
-   "cards": [
-    "headscale",
-    "member-network"
-   ]
-  }
- ]
+ "pulls": []
 }
