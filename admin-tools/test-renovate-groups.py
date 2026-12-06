@@ -75,6 +75,18 @@ def main() -> int:
         if queued and sorted(rule.get("matchFileNames", [])) != sorted(queued[0].get("matchFileNames", []) + ["!.github/**"]):
             problems.append("ring0-major must cover the paths of ring0-queue, less .github/")
 
+    # A chart in a kustomization's helmCharts: has nowhere to keep a digest.
+    # Pulled from an OCI registry it is looked up as a Docker image, and
+    # config:best-practices would pin one: the update fails, and its whole
+    # group with it (Forgejo and Immich, 2026-12-06).
+    if not any(
+        r.get("pinDigests") is False
+        and r.get("matchManagers") == ["kustomize"]
+        and r.get("matchDepTypes") == ["HelmChart"]
+        for r in rules
+    ):
+        problems.append("helmCharts from OCI registries must have pinDigests: false (kustomize, depType HelmChart)")
+
     if any(r.get("automerge") for r in rules) or config.get("automerge"):
         # Renovate must not merge on its own: Ring 0's queue merges one update
         # at a time, and only while main is green (design §3.6).
