@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-06T14:32:20Z",
+ "updated": "2026-12-06T14:51:02Z",
  "repository": "stephan271/smallworlds",
  "branch": "main",
  "head": {
@@ -995,5 +995,20 @@
    "verdict": null
   }
  ],
- "pulls": []
+ "pulls": [
+  {
+   "number": 231,
+   "title": "Alloy: mount its state over /var/lib/alloy, so it can start",
+   "author": "stephan271",
+   "created": "2026-12-06T14:48:06Z",
+   "draft": false,
+   "queued": false,
+   "rejected": false,
+   "labels": [],
+   "cards": [
+    "logging",
+    "smallworlds-root"
+   ]
+  }
+ ]
 }
