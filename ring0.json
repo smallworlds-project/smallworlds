@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-06T19:32:06Z",
+ "updated": "2026-12-06T20:23:44Z",
  "repository": "stephan271/smallworlds",
  "branch": "main",
  "head": {
@@ -993,5 +993,19 @@
    }
   }
  ],
- "pulls": []
+ "pulls": [
+  {
+   "number": 233,
+   "title": "Renovate: no digest pin for OCI charts in helmCharts",
+   "author": "stephan271",
+   "created": "2026-12-06T20:22:57Z",
+   "draft": false,
+   "queued": false,
+   "rejected": false,
+   "labels": [],
+   "cards": [
+    "repository"
+   ]
+  }
+ ]
 }
