@@ -1,30 +1,28 @@
 {
  "schema": 1,
- "updated": "2026-12-06T01:17:34Z",
+ "updated": "2026-12-06T01:21:45Z",
  "repository": "stephan271/smallworlds",
  "branch": "main",
  "head": {
-  "commit": "a07234e1b6ce64bf0258c5fc390aaa5a576d2297",
-  "state": "success",
-  "description": "Ring 0: converged, load settled after 2 min, smoke 17 hosts, e2e 56 passed, 9 skipped; data 4/4 apps intact, storage: Garage v2.6.0, rclone\u2026",
-  "date": "2026-12-05T19:47:22Z"
+  "commit": "6952bf8374ecd22375de785983b6385adcf24d51",
+  "state": null,
+  "description": null,
+  "date": null
  },
  "now": {
   "state": "updating",
-  "commit": "a07234e1b6ce64bf0258c5fc390aaa5a576d2297",
-  "pull": null,
-  "step": "merge",
+  "commit": "6952bf8374ecd22375de785983b6385adcf24d51",
+  "pull": {
+   "number": 228,
+   "title": "Update Helm chart kube-prometheus-stack to v94.4.1 (#228)",
+   "cards": [
+    "kube-prometheus-stack"
+   ]
+  },
+  "step": "waiting",
   "step_since": null,
   "started": null,
   "queued": [
-   {
-    "number": 228,
-    "title": "Update Helm chart kube-prometheus-stack to v94.4.1",
-    "cards": [
-     "kube-prometheus-stack"
-    ],
-    "since": "2026-12-06T01:15:49Z"
-   },
    {
     "number": 229,
     "title": "Update Docker image docker.io/tailscale/tailscale to v1.106.3",
@@ -36,8 +34,8 @@
    }
   ],
   "stuck": null,
-  "action": "merged #202",
-  "waiting": "no queued update is ready"
+  "action": "merged #228",
+  "waiting": null
  },
  "applications": [
   {
@@ -618,6 +616,17 @@
  ],
  "commits": [
   {
+   "commit": "6952bf8374ecd22375de785983b6385adcf24d51",
+   "title": "Update Helm chart kube-prometheus-stack to v94.4.1 (#228)",
+   "author": "renovate[bot]",
+   "date": "2026-12-06T01:21:05Z",
+   "pull": 228,
+   "cards": [
+    "kube-prometheus-stack"
+   ],
+   "verdict": null
+  },
+  {
    "commit": "a07234e1b6ce64bf0258c5fc390aaa5a576d2297",
    "title": "Lock file maintenance (#202)",
    "author": "renovate[bot]",
@@ -969,35 +978,9 @@
     "repository"
    ],
    "verdict": null
-  },
-  {
-   "commit": "350edb22d9da3b64283243362db24bbf4a3fca88",
-   "title": "Add the English overview video and the code that renders it",
-   "author": "stephan271",
-   "date": "2026-12-04T10:17:58Z",
-   "pull": null,
-   "cards": [
-    "repository"
-   ],
-   "verdict": null
   }
  ],
  "pulls": [
-  {
-   "number": 228,
-   "title": "Update Helm chart kube-prometheus-stack to v94.4.1",
-   "author": "renovate[bot]",
-   "created": "2026-12-06T01:15:49Z",
-   "draft": false,
-   "queued": true,
-   "rejected": false,
-   "labels": [
-    "ring0-queue"
-   ],
-   "cards": [
-    "kube-prometheus-stack"
-   ]
-  },
   {
    "number": 229,
    "title": "Update Docker image docker.io/tailscale/tailscale to v1.106.3",
