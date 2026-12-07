@@ -1,30 +1,28 @@
 {
  "schema": 1,
- "updated": "2026-12-07T20:35:36Z",
+ "updated": "2026-12-07T20:41:52Z",
  "repository": "smallworlds-project/smallworlds",
  "branch": "main",
  "head": {
-  "commit": "00565e8a705217e1e33ade7a4134f1a48105f134",
-  "state": "success",
-  "description": "Ring 0: backup 5 databases, converged, load settled after 3 min, smoke 17 hosts, e2e 55 passed, 1 flaky, 9 skipped; data 4/4 apps intact, s\u2026",
-  "date": "2026-12-07T20:35:28Z"
+  "commit": "57b0a0aa36ef992c5276f1a447d49f4076033dd8",
+  "state": null,
+  "description": null,
+  "date": null
  },
  "now": {
   "state": "updating",
-  "commit": "00565e8a705217e1e33ade7a4134f1a48105f134",
-  "pull": null,
-  "step": "merge",
+  "commit": "57b0a0aa36ef992c5276f1a447d49f4076033dd8",
+  "pull": {
+   "number": 241,
+   "title": "Update Helm chart jitsi-meet to v3.15.0 (#241)",
+   "cards": [
+    "jitsi"
+   ]
+  },
+  "step": "waiting",
   "step_since": null,
   "started": null,
   "queued": [
-   {
-    "number": 241,
-    "title": "Update Helm chart jitsi-meet to v3.15.0",
-    "cards": [
-     "jitsi"
-    ],
-    "since": "2026-12-07T17:15:05Z"
-   },
    {
     "number": 242,
     "title": "Update Helm chart kube-prometheus-stack to v94.5.0",
@@ -43,8 +41,8 @@
    }
   ],
   "stuck": null,
-  "action": "merged #240",
-  "waiting": "no queued update is ready"
+  "action": "merged #241",
+  "waiting": null
  },
  "applications": [
   {
@@ -625,6 +623,17 @@
  ],
  "commits": [
   {
+   "commit": "57b0a0aa36ef992c5276f1a447d49f4076033dd8",
+   "title": "Update Helm chart jitsi-meet to v3.15.0 (#241)",
+   "author": "renovate[bot]",
+   "date": "2026-12-07T20:40:42Z",
+   "pull": 241,
+   "cards": [
+    "jitsi"
+   ],
+   "verdict": null
+  },
+  {
    "commit": "00565e8a705217e1e33ade7a4134f1a48105f134",
    "title": "Write the base's new address everywhere",
    "author": "stephan271",
@@ -1017,35 +1026,9 @@
     "description": "Ring 0: converged, load settled after 2 min, smoke 17 hosts, e2e 56 passed, 9 skipped; data 4/4 apps intact, storage: Garage v2.6.0, rclone\u2026",
     "date": "2026-12-05T19:19:09Z"
    }
-  },
-  {
-   "commit": "6bd8e085a1a1104e498c682e38bc5ad1921f73af",
-   "title": "Say that the PR checks render with Helm 4",
-   "author": "stephan271",
-   "date": "2026-12-05T18:48:38Z",
-   "pull": null,
-   "cards": [
-    "repository"
-   ],
-   "verdict": null
   }
  ],
  "pulls": [
-  {
-   "number": 241,
-   "title": "Update Helm chart jitsi-meet to v3.15.0",
-   "author": "renovate[bot]",
-   "created": "2026-12-07T17:15:05Z",
-   "draft": false,
-   "queued": true,
-   "rejected": false,
-   "labels": [
-    "ring0-queue"
-   ],
-   "cards": [
-    "jitsi"
-   ]
-  },
   {
    "number": 242,
    "title": "Update Helm chart kube-prometheus-stack to v94.5.0",
