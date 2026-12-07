@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-07T20:58:39Z",
+ "updated": "2026-12-07T21:00:45Z",
  "repository": "smallworlds-project/smallworlds",
  "branch": "main",
  "head": {
@@ -348,15 +348,15 @@
    "name": "smallworlds-root",
    "group": "machinery",
    "health": "Healthy",
-   "sync": "Synced",
+   "sync": "OutOfSync",
    "source": "overlay",
    "chart": null,
    "version": null,
-   "revision": "63cee026440234ec5bf9105858bbd3ead050eb3b",
+   "revision": "38f53eef95651004a5f6567598f211462d81ec16",
    "images": [],
    "operation": {
-    "phase": "Succeeded",
-    "finished": "2026-12-07T20:46:25Z",
+    "phase": "Running",
+    "finished": null,
     "message": null
    },
    "wave": 0
