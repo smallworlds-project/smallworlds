@@ -1,27 +1,21 @@
 {
  "schema": 1,
- "updated": "2026-12-07T21:02:52Z",
+ "updated": "2026-12-07T21:04:58Z",
  "repository": "smallworlds-project/smallworlds",
  "branch": "main",
  "head": {
   "commit": "57b0a0aa36ef992c5276f1a447d49f4076033dd8",
-  "state": "pending",
-  "description": "Ring 0 is syncing and verifying this commit",
-  "date": "2026-12-07T20:45:47Z"
+  "state": "success",
+  "description": "Ring 0: converged, load settled after 3 min, smoke 17 hosts, e2e 56 passed, 9 skipped; data 4/4 apps intact, storage: Garage v2.6.0, rclone\u2026",
+  "date": "2026-12-07T21:03:34Z"
  },
  "now": {
   "state": "updating",
   "commit": "57b0a0aa36ef992c5276f1a447d49f4076033dd8",
-  "pull": {
-   "number": 241,
-   "title": "Update Helm chart jitsi-meet to v3.15.0 (#241)",
-   "cards": [
-    "jitsi"
-   ]
-  },
-  "step": "quiet",
-  "step_since": "2026-12-07T20:58:34Z",
-  "started": "2026-12-07T20:45:47Z",
+  "pull": null,
+  "step": "merge",
+  "step_since": null,
+  "started": null,
   "queued": [
    {
     "number": 242,
@@ -42,7 +36,7 @@
   ],
   "stuck": null,
   "action": "merged #241",
-  "waiting": null
+  "waiting": "no queued update is ready"
  },
  "applications": [
   {
@@ -632,9 +626,9 @@
     "jitsi"
    ],
    "verdict": {
-    "state": "pending",
-    "description": "Ring 0 is syncing and verifying this commit",
-    "date": "2026-12-07T20:45:47Z"
+    "state": "success",
+    "description": "Ring 0: converged, load settled after 3 min, smoke 17 hosts, e2e 56 passed, 9 skipped; data 4/4 apps intact, storage: Garage v2.6.0, rclone\u2026",
+    "date": "2026-12-07T21:03:34Z"
    }
   },
   {
