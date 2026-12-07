@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-07T17:07:58Z",
+ "updated": "2026-12-07T17:12:11Z",
  "repository": "stephan271/smallworlds",
  "branch": "main",
  "head": {
@@ -957,5 +957,19 @@
    }
   }
  ],
- "pulls": []
+ "pulls": [
+  {
+   "number": 237,
+   "title": "Recognise the base repository by its old and its new address",
+   "author": "stephan271",
+   "created": "2026-12-07T17:11:19Z",
+   "draft": false,
+   "queued": false,
+   "rejected": false,
+   "labels": [],
+   "cards": [
+    "repository"
+   ]
+  }
+ ]
 }
