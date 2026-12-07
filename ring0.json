@@ -1,22 +1,22 @@
 {
  "schema": 1,
- "updated": "2026-12-07T21:42:41Z",
+ "updated": "2026-12-07T21:44:49Z",
  "repository": "smallworlds-project/smallworlds",
  "branch": "main",
  "head": {
-  "commit": "a7628d79fa24ca6502872c338afbc4053e1ac79c",
+  "commit": "d06576dfb19da584eb49f12e7f04f5c5c7b637ff",
   "state": null,
   "description": null,
   "date": null
  },
  "now": {
   "state": "updating",
-  "commit": "a7628d79fa24ca6502872c338afbc4053e1ac79c",
+  "commit": "d06576dfb19da584eb49f12e7f04f5c5c7b637ff",
   "pull": {
-   "number": 243,
-   "title": "Update stalwart (#243)",
+   "number": 246,
+   "title": "Talk and video sources: the base's new address",
    "cards": [
-    "stalwart"
+    "repository"
    ]
   },
   "step": "waiting",
@@ -114,7 +114,7 @@
    "source": "base",
    "chart": null,
    "version": null,
-   "revision": "a7628d79fa24ca6502872c338afbc4053e1ac79c",
+   "revision": "d06576dfb19da584eb49f12e7f04f5c5c7b637ff",
    "images": [
     "ghcr.io/cloudnative-pg/plugin-barman-cloud:v0.14.0"
    ],
@@ -296,7 +296,7 @@
    "source": "base",
    "chart": null,
    "version": null,
-   "revision": "6bcc5bf9a001f96f48dd015571221b4d45e3ff22",
+   "revision": "a7628d79fa24ca6502872c338afbc4053e1ac79c",
    "images": [
     "docker.io/grafana/alloy:v1.22.0@sha256:9acc2529bc1edb7f5b2bd801dd8334ebc80c158e3a9e5526ecd7c9a273d43189",
     "docker.io/grafana/loki:3.7.11@sha256:4c86f2ad5003304c8da84d29da2279b04eb999d716f8089c88e4fa4a44b0781e"
@@ -606,6 +606,17 @@
  ],
  "commits": [
   {
+   "commit": "d06576dfb19da584eb49f12e7f04f5c5c7b637ff",
+   "title": "Talk and video sources: the base's new address",
+   "author": "stephan271",
+   "date": "2026-12-07T21:43:33Z",
+   "pull": 246,
+   "cards": [
+    "repository"
+   ],
+   "verdict": null
+  },
+  {
    "commit": "a7628d79fa24ca6502872c338afbc4053e1ac79c",
    "title": "Update stalwart (#243)",
    "author": "renovate[bot]",
@@ -613,6 +624,28 @@
    "pull": 243,
    "cards": [
     "stalwart"
+   ],
+   "verdict": null
+  },
+  {
+   "commit": "891aa2412975aa55aa24d6d48cdb28e1e2d0aa36",
+   "title": "README: pin the talk at ddfb5de",
+   "author": "stephan271",
+   "date": "2026-12-07T21:39:32Z",
+   "pull": null,
+   "cards": [
+    "repository"
+   ],
+   "verdict": null
+  },
+  {
+   "commit": "ddfb5ded877e18f2c395b62720c7dea4c140bd8e",
+   "title": "Talk and video sources: the base's new address",
+   "author": "stephan271",
+   "date": "2026-12-07T21:39:29Z",
+   "pull": null,
+   "cards": [
+    "repository"
    ],
    "verdict": null
   },
@@ -963,67 +996,7 @@
     "description": "Follower error: TimeoutError: smallworlds-root did not finish syncing",
     "date": "2026-12-06T14:31:45Z"
    }
-  },
-  {
-   "commit": "3b0bd93439bcb3b0453dd976fb21d985c92c70de",
-   "title": "Replace the abandoned loki-stack chart with Loki 3 and Alloy",
-   "author": "stephan271",
-   "date": "2026-12-06T14:23:15Z",
-   "pull": null,
-   "cards": [
-    "logging",
-    "loki-stack",
-    "operator-board",
-    "repository",
-    "smallworlds-root"
-   ],
-   "verdict": null
-  },
-  {
-   "commit": "9e5b76f7376988653a16c36e1ff1d9dcdadb4d5c",
-   "title": "Update Docker image docker.io/tailscale/tailscale to v1.106.3 (#229)",
-   "author": "renovate[bot]",
-   "date": "2026-12-06T01:46:47Z",
-   "pull": 229,
-   "cards": [
-    "headscale",
-    "member-network"
-   ],
-   "verdict": {
-    "state": "success",
-    "description": "Ring 0: converged, load settled after 2 min, smoke 17 hosts, e2e 56 passed, 9 skipped; data 4/4 apps intact, storage: Garage v2.6.0, rclone\u2026",
-    "date": "2026-12-06T02:06:18Z"
-   }
-  },
-  {
-   "commit": "6952bf8374ecd22375de785983b6385adcf24d51",
-   "title": "Update Helm chart kube-prometheus-stack to v94.4.1 (#228)",
-   "author": "renovate[bot]",
-   "date": "2026-12-06T01:21:05Z",
-   "pull": 228,
-   "cards": [
-    "kube-prometheus-stack"
-   ],
-   "verdict": {
-    "state": "success",
-    "description": "Ring 0: converged, load settled after 2 min, smoke 17 hosts, e2e 56 passed, 9 skipped; data 4/4 apps intact, storage: Garage v2.6.0, rclone\u2026",
-    "date": "2026-12-06T01:41:38Z"
-   }
   }
  ],
- "pulls": [
-  {
-   "number": 246,
-   "title": "Talk and video sources: the base's new address",
-   "author": "stephan271",
-   "created": "2026-12-07T21:39:48Z",
-   "draft": false,
-   "queued": false,
-   "rejected": false,
-   "labels": [],
-   "cards": [
-    "repository"
-   ]
-  }
- ]
+ "pulls": []
 }
