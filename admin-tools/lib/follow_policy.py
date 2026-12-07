@@ -3,7 +3,7 @@
 
 docs/adr/0060, design-update-strategy.md §5.1. The Operator's second decision
 beside which applications run. It becomes one rule in the GitOps Overlay's
-renovate.json, on the base dependency (`stephan271/smallworlds`), and every
+renovate.json, on the base dependency (by every name it has had, base_repo.py), and every
 policy only proposes: Renovate opens a pull request, the Operator merges it, and
 the merge is what Argo CD deploys.
 
@@ -18,10 +18,19 @@ security fixes, a minor one features and migrations, a major one a step every
 Operator must take. Majors always come as their own pull request (Renovate's
 separateMajorMinor), so a routine merge never brings one by accident.
 """
+import importlib.util
 import json
+import os
 import sys
 
-DEP = "stephan271/smallworlds"
+_spec = importlib.util.spec_from_file_location(
+    "base_repo", os.path.join(os.path.dirname(os.path.abspath(__file__)), "base_repo.py"))
+base_repo = importlib.util.module_from_spec(_spec)
+_spec.loader.exec_module(base_repo)
+
+# Renovate's depName for the base: an overlay's renovate.json may carry the old
+# one or the new one (the base moves to smallworlds-project), so a rule names both.
+DEPS = list(dict.fromkeys((base_repo.SLUG, *base_repo.SLUGS)))
 MARKER = "smallworlds:follow-policy"
 DEFAULT = "two-weeks"
 
@@ -54,7 +63,7 @@ def rules(policy: str) -> list[dict]:
     out = []
     for i, body in enumerate(bodies):
         description = f"{MARKER} {policy}: {summary}" if i == 0 else f"{MARKER} {policy} (fixes)"
-        out.append({"description": description, "matchDepNames": [DEP], **body})
+        out.append({"description": description, "matchDepNames": DEPS, **body})
     return out
 
 

@@ -34,6 +34,7 @@ from __future__ import annotations
 
 import argparse
 import hashlib
+import importlib.util
 import json
 import os
 import re
@@ -46,8 +47,18 @@ from dataclasses import asdict, dataclass, field
 from datetime import datetime, timezone
 from pathlib import Path
 
+
+def _load_base_repo():
+    """admin-tools/lib/base_repo.py: every address the base repository has had."""
+    spec = importlib.util.spec_from_file_location("base_repo", Path(__file__).resolve().parent / "lib" / "base_repo.py")
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    return module
+
+
+base_repo = _load_base_repo()
+
 REPO_ROOT = Path(__file__).resolve().parent.parent
-BASE_REPO = "github.com/stephan271/smallworlds"
 FORMAT = 1
 
 # Namespaces whose volumes are not community data: platform state the offline
@@ -296,7 +307,7 @@ def facts_in(applications: list[dict], ingresses: list[dict], pods: list[dict]) 
 
     root = next((a for a in applications if a["metadata"]["name"] == "smallworlds-root"), None)
     base_revisions = {source(a).get("targetRevision") for a in applications
-                      if BASE_REPO in source(a).get("repoURL", "").lower()}
+                      if base_repo.is_base(source(a).get("repoURL"))}
     base_commits = sorted(r for r in base_revisions if r and re.fullmatch(r"[0-9a-f]{40}", r))
     hosts = [rule.get("host", "") for ing in ingresses for rule in (ing.get("spec") or {}).get("rules") or []]
     # Keycloak answers at identity.<domain> (tenants/keycloak/values.yaml).

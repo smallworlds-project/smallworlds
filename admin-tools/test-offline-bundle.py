@@ -270,6 +270,15 @@ class Tables(unittest.TestCase):
                     "https://github.com/Stephan271/smallworlds.git/", "ssh://git@github.com/stephan271/smallworlds.git"):
             self.assertEqual(bundle.normalize_repo_url(url), "github.com/stephan271/smallworlds", url)
 
+    def test_the_base_is_known_by_either_address(self):
+        """The base moves to the organisation smallworlds-project (lib/base_repo.py)."""
+        for url in ("https://github.com/stephan271/smallworlds.git",
+                    "https://github.com/smallworlds-project/smallworlds.git",
+                    "git@github.com:SmallWorlds-Project/smallworlds.git"):
+            self.assertIn(bundle.normalize_repo_url(url), bundle.BASE_REPO_KEYS, url)
+        self.assertNotIn(bundle.normalize_repo_url("https://github.com/someone/smallworlds.git"),
+                         bundle.BASE_REPO_KEYS)
+
 
 if __name__ == "__main__":
     unittest.main()

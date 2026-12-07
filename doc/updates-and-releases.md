@@ -182,7 +182,9 @@ Each action is its own button, and each shows the command it ran:
    to do by hand, how to undo.
 2. **Write the overlay change:** rewrites every base ref and adds the generated
    `smallworlds:base-pin` block that pins base Applications saying `HEAD`; renders
-   the overlay and refuses if any would still read something else.
+   the overlay and refuses if any would still read something else. A base ref
+   under any of the base's addresses is recognised, and is written with the
+   current one (`admin-tools/lib/base_repo.py`).
 3. **Commit** with `Base-Pin:` / `Base-Pin-From:` trailers, **Push**, **Move the
    root pin**, then it **follows the rollout** until every Application is Synced
    and Healthy. **Undo** reverts to `Base-Pin-From`, refused when the step

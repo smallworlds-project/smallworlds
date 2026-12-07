@@ -43,6 +43,19 @@ class Rewriting(unittest.TestCase):
         self.assertEqual(repo.rewrite_references(component, "immich"),
                          "  - ../base/infrastructure/kubernetes/components/member-network/gallery\n")
 
+    def test_the_base_is_recognised_by_either_address(self):
+        """The base moves to the organisation smallworlds-project (lib/base_repo.py)."""
+        text = ("resources:\n"
+                "  - https://github.com/smallworlds-project/smallworlds.git/infrastructure/kubernetes?ref=0f818c2\n"
+                "  - https://raw.githubusercontent.com/smallworlds-project/smallworlds/0f818c2/infrastructure/kubernetes/apps/immich.yaml\n"
+                "  - https://github.com/stephan271/smallworlds.git/infrastructure/kubernetes/apps?ref=0f818c2\n")
+        self.assertEqual(repo.rewrite_references(text, ""),
+                         "resources:\n  - base/infrastructure/kubernetes\n"
+                         "  - base/infrastructure/kubernetes/apps/immich.yaml\n"
+                         "  - base/infrastructure/kubernetes/apps\n")
+        other = "  - https://github.com/stephan271/smallworlds-fork.git/infrastructure/kubernetes?ref=v1.0.0\n"
+        self.assertEqual(repo.rewrite_references(other, ""), other, "a lookalike is not the base")
+
     def test_other_urls_are_left_for_the_remaining_check(self):
         text = "  - https://github.com/cloudnative-pg/plugin-barman-cloud/releases/download/v0.14.0/manifest.yaml\n"
         self.assertEqual(repo.rewrite_references(text, ""), text)
@@ -151,6 +164,14 @@ class Applications(unittest.TestCase):
                       patches["traefik"])
         for ops in patches.values():
             self.assertIn({"op": "replace", "path": "/spec/source/repoURL", "value": GIT}, ops)
+
+    def test_an_application_on_the_new_address_is_the_base_too(self):
+        apps = [{**app, "sources": [{**source, "repoURL": source["repoURL"].replace(
+                    "stephan271/smallworlds", "smallworlds-project/smallworlds")} for source in app["sources"]]}
+                for app in self.APPS]
+        patches = {p["name"]: p["ops"] for p in repo.application_patches(apps, {"nextcloud"}, GIT)}
+        self.assertIn({"op": "replace", "path": "/spec/source/path",
+                       "value": "base/infrastructure/kubernetes/tenants/velero"}, patches["velero"])
 
     def test_the_block_is_added_once_and_replaced_after(self):
         block = repo.patch_block(repo.application_patches(self.APPS, set(), GIT))

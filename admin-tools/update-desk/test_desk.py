@@ -402,6 +402,45 @@ class Pins(unittest.TestCase):
             """)
         self.assertEqual(pins.never_head(rendered, self.SHA), ["join reads HEAD"])
         self.assertEqual(pins.never_head(rendered.replace("HEAD", self.SHA), self.SHA), [])
+        moved = rendered.replace(B, "https://github.com/smallworlds-project/smallworlds.git")
+        self.assertEqual(pins.never_head(moved, self.SHA), ["join reads HEAD"], "the new address is the base too")
+
+    # The base moves to the organisation smallworlds-project (base_repo.py): an
+    # overlay may name it by either address, even both at once.
+    OLD, NEW = "stephan271/smallworlds", "smallworlds-project/smallworlds"
+
+    def test_reads_the_base_by_either_address(self):
+        mixed = dict(self.texts())
+        mixed["jitsi/kustomization.yaml"] = mixed["jitsi/kustomization.yaml"].replace(self.OLD, self.NEW)
+        for texts in (mixed, {k: v.replace(self.OLD, self.NEW) for k, v in self.texts().items()}):
+            overlay = pins.read("/x", texts=texts)
+            self.assertEqual(overlay.ref, "v1.3.0")
+            self.assertEqual(overlay.routed, {"jitsi": "jitsi"})
+            self.assertEqual(overlay.folder_tenants["jitsi"], ["jitsi"])
+        lookalike = dict(self.texts(), **{"kustomization.yaml": self.ROOT.replace(
+            "https://github.com/someone/overlay.git", "https://github.com/stephan271/smallworlds-overlay.git")})
+        self.assertEqual(pins.read("/x", texts=lookalike).routed, {"jitsi": "jitsi"},
+                         "an overlay repository named like the base is still the overlay")
+
+    def test_a_step_writes_the_current_address(self):
+        newer = {k: v.replace(self.OLD, self.NEW) for k, v in self.texts().items()}
+        changed = pins.rewrite(newer, self.SHA, ["join"], pins.read("/x", texts=newer))
+        written = "".join(changed.values())
+        self.assertNotIn(self.NEW, written, "a step writes BASE_REPO")
+        self.assertIn(f"https://github.com/{pins.BASE_REPO}.git/infrastructure/kubernetes?ref={self.SHA}", written)
+        self.assertIn(f"https://raw.githubusercontent.com/{pins.BASE_REPO}/{self.SHA}/", written)
+        # Once the new address is the current one, a step moves an old overlay to it.
+        current = (self.NEW, self.OLD)
+        changed = pins.rewrite(self.texts(), "v1.4.0", [], pins.read("/x", texts=self.texts(), repos=current),
+                               repos=current)
+        self.assertEqual(changed["kustomization.yaml"],
+                         self.ROOT.replace("v1.3.0", "v1.4.0").replace(self.OLD, self.NEW))
+        self.assertNotIn(self.OLD, changed["jitsi/kustomization.yaml"])
+
+    def test_head_tracking_by_either_address(self):
+        app = "kind: Application\nspec:\n  source:\n    repoURL: https://github.com/{}.git\n    targetRevision: HEAD\n"
+        self.assertEqual(pins.head_tracking({"join": app.format(self.OLD), "forgejo": app.format(self.NEW),
+                                             "other": app.format("someone/else")}), ["forgejo", "join"])
 
 
 class Path(unittest.TestCase):

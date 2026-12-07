@@ -130,6 +130,14 @@ class Facts(unittest.TestCase):
                app("b", "b", "https://github.com/stephan271/smallworlds.git", "2" * 40)]
         self.assertEqual(export.facts_in(two, [], [])["base_commit"], "")
 
+    def test_the_base_by_either_address(self):
+        """The base moves to the organisation smallworlds-project (lib/base_repo.py):
+        a cluster in the middle of the move names it both ways, still one commit."""
+        both = [app("a", "a", "https://github.com/stephan271/smallworlds.git", self.SHA),
+                app("b", "b", "https://github.com/smallworlds-project/smallworlds.git", self.SHA),
+                app("c", "c", "https://github.com/stephan271/smallworlds-fork.git", "3" * 40)]
+        self.assertEqual(export.facts_in(both, [], [])["base_commit"], self.SHA)
+
     def test_the_root_is_paused_first_with_every_application_of_a_stopped_namespace(self):
         applications = [app("nextcloud", "nextcloud"), app("velero", "velero"), app("smallworlds-root", "argocd"),
                         app("join", "join", automated=False)]

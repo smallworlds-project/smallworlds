@@ -615,6 +615,8 @@ apply_member_network_patches root "$ABS_REPO_PATH/kustomization.yaml"
 
 # Create renovate.json (PRs that bump the pinned smallworlds base tag).
 # Written literally (quoted heredoc) so the JSON regex/backslashes are preserved.
+# The base has two addresses (admin-tools/lib/base_repo.py): the patterns and the
+# rule match both, depNameTemplate names the one new URLs are written with.
 if [ ! -f "renovate.json" ]; then
     echo -e "${YELLOW}Creating renovate.json (base-tag update PRs)...${NC}"
     cat <<'EOF' > renovate.json
@@ -628,7 +630,7 @@ if [ ! -f "renovate.json" ]; then
       "managerFilePatterns": ["/kustomization\\.yaml$/"],
       "matchStrings": [
         "smallworlds\\.git/[^\\s?]*\\?ref=(?<currentValue>v[0-9][0-9.]*)",
-        "raw\\.githubusercontent\\.com/stephan271/smallworlds/(?<currentValue>v[0-9][0-9.]*)/"
+        "raw\\.githubusercontent\\.com/(?:stephan271|smallworlds-project)/smallworlds/(?<currentValue>v[0-9][0-9.]*)/"
       ],
       "depNameTemplate": "stephan271/smallworlds",
       "datasourceTemplate": "github-tags",
@@ -637,7 +639,7 @@ if [ ! -f "renovate.json" ]; then
   ],
   "packageRules": [
     {
-      "matchDepNames": ["stephan271/smallworlds"],
+      "matchDepNames": ["stephan271/smallworlds", "smallworlds-project/smallworlds"],
       "groupName": "SmallWorlds base",
       "schedule": ["before 6am on monday"],
       "allowedVersions": "/^v\\d+\\.\\d+\\.\\d+$/",

@@ -38,14 +38,25 @@ import sys
 import tempfile
 from pathlib import Path
 
+
+def _load_base_repo():
+    """admin-tools/lib/base_repo.py: every address the base repository has had."""
+    spec = importlib.util.spec_from_file_location("base_repo", Path(__file__).resolve().parent / "lib" / "base_repo.py")
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    return module
+
+
+base_repo = _load_base_repo()
+
 HERE = Path(__file__).resolve().parent
 GIT_URL = "git://offline-git.smallworlds-offline.svc.cluster.local/repo.git"
-BASE_REPO = "github.com/stephan271/smallworlds"
 # The optional applications prepare-community-repo.sh asks about (its OPTIONAL_APPS).
 OPTIONAL_APPS = ["forgejo", "immich", "nextcloud", "stalwart", "bulwark", "excalidraw", "jitsi", "collabora",
                  "euro-office", "pod-gateway"]
-GITHUB_DIR = re.compile(r"https://github\.com/stephan271/smallworlds(?:\.git)?/([^?\s]*?)/?\?ref=\S+")
-GITHUB_FILE = re.compile(r"https://raw\.githubusercontent\.com/stephan271/smallworlds/[^/\s]+/(\S+)")
+# A reference to the base by any of its addresses (base_repo.py).
+GITHUB_DIR = re.compile(r"https://github\.com/" + base_repo.PATTERN + r"(?:\.git)?/([^?\s]*?)/?\?ref=\S+")
+GITHUB_FILE = re.compile(r"https://raw\.githubusercontent\.com/" + base_repo.PATTERN + r"/[^/\s]+/(\S+)")
 MARK_BEGIN, MARK_END = "  # >>> smallworlds:offline", "  # <<< smallworlds:offline"
 
 
@@ -306,7 +317,7 @@ def application_patches(applications: list[dict], routed: set[str], git_url: str
         if source.get("chart"):
             ops += [{"op": "remove", "path": "/spec/source/chart"},
                     {"op": "add", "path": "/spec/source/path", "value": chart_dir(source)}]
-        elif BASE_REPO in source.get("repoURL", "").lower():
+        elif base_repo.is_base(source.get("repoURL")):
             ops += [{"op": "replace", "path": "/spec/source/path", "value": f"base/{source['path']}"}]
         else:
             continue

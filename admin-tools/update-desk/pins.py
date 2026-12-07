@@ -13,15 +13,25 @@ a commit pin the root kustomization gets a generated block that sets
 `targetRevision` of every base Application tracking HEAD to the same commit.
 Applications the overlay routes to its own repository are left out: they follow
 the overlay's own HEAD, and their folder's remote reference carries the pin.
+
+The base has more than one address (admin-tools/lib/base_repo.py): every one of
+them is read, and a rewrite writes BASE_REPO, so a step also moves an overlay
+from an old address to the current one.
 """
 from __future__ import annotations
 
 import os
 import re
 import subprocess
+import sys
 from dataclasses import dataclass, field
 
-BASE_REPO = os.environ.get("SMALLWORLDS_BASE_REPO", "stephan271/smallworlds")
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "lib"))
+import base_repo  # noqa: E402
+
+BASE_REPO = os.environ.get("SMALLWORLDS_BASE_REPO", base_repo.SLUG)
+# Every address an overlay or a cluster may name the base by; BASE_REPO first.
+BASE_REPOS = tuple(dict.fromkeys((BASE_REPO, *base_repo.SLUGS)))
 
 BLOCK_START = "  # >>> smallworlds:base-pin — written by the Update Desk, do not edit"
 BLOCK_END = "  # <<< smallworlds:base-pin"
@@ -31,12 +41,18 @@ SHA = re.compile(r"^[0-9a-f]{40}$")
 TAG = re.compile(r"^v\d+\.\d+\.\d+$")
 
 
-def _git_ref(repo: str) -> re.Pattern:
-    return re.compile(r"(https://github\.com/" + re.escape(repo) + r"\.git/[^\s?]*\?ref=)([^\s&#'\"]+)")
+def _any(repos: tuple[str, ...]) -> str:
+    return "(?P<slug>" + "|".join(re.escape(repo) for repo in repos) + ")"
 
 
-def _raw_ref(repo: str) -> re.Pattern:
-    return re.compile(r"(https://raw\.githubusercontent\.com/" + re.escape(repo) + r"/)([^/\s]+)(/)")
+def _git_ref(repos: tuple[str, ...]) -> re.Pattern:
+    return re.compile(r"(?P<pre>https://github\.com/)" + _any(repos)
+                      + r"(?P<mid>\.git/[^\s?]*\?ref=)(?P<ref>[^\s&#'\"]+)(?P<post>)")
+
+
+def _raw_ref(repos: tuple[str, ...]) -> re.Pattern:
+    return re.compile(r"(?P<pre>https://raw\.githubusercontent\.com/)" + _any(repos)
+                      + r"(?P<mid>/)(?P<ref>[^/\s]+)(?P<post>/)")
 
 
 _RELEASE = re.compile(r"(smallworldsRelease:\s*)(\S+)")
@@ -80,7 +96,7 @@ def kustomization_files(overlay: str) -> list[str]:
     return sorted(found)
 
 
-def read(overlay: str, repo: str = BASE_REPO, texts: dict[str, str] | None = None) -> Overlay:
+def read(overlay: str, repos: tuple[str, ...] = BASE_REPOS, texts: dict[str, str] | None = None) -> Overlay:
     """What the overlay says. `texts` ({relative path: content}) reads another
     revision of it instead of the working tree."""
     if texts is None:
@@ -89,9 +105,9 @@ def read(overlay: str, repo: str = BASE_REPO, texts: dict[str, str] | None = Non
             with open(path) as handle:
                 texts[os.path.relpath(path, overlay)] = handle.read()
     result = Overlay(path=overlay)
-    git_ref, raw_ref = _git_ref(repo), _raw_ref(repo)
+    git_ref, raw_ref = _git_ref(repos), _raw_ref(repos)
     for relative, text in sorted(texts.items()):
-        refs = {m.group(2) for m in git_ref.finditer(text)} | {m.group(2) for m in raw_ref.finditer(text)}
+        refs = {m.group("ref") for m in git_ref.finditer(text)} | {m.group("ref") for m in raw_ref.finditer(text)}
         if relative.endswith("overlay-config.yaml"):
             refs |= {m.group(2) for m in _RELEASE.finditer(text)}
         for ref in refs:
@@ -116,18 +132,18 @@ def read(overlay: str, repo: str = BASE_REPO, texts: dict[str, str] | None = Non
         if "$patch: delete" in body:
             result.deleted.add(name.group(1))
         repo_url = _ROUTED_REPO.search(body)
-        if repo_url and repo not in repo_url.group(1):
+        if repo_url and base_repo.key(repo_url.group(1)) not in {repo.lower() for repo in repos}:
             folder = _ROUTED_PATH.search(body)
             result.routed[name.group(1)] = folder.group(1) if folder else name.group(1)
     return result
 
 
-def head_tracking(applications: dict[str, str], repo: str = BASE_REPO) -> list[str]:
+def head_tracking(applications: dict[str, str], repos: tuple[str, ...] = BASE_REPOS) -> list[str]:
     """Names of the base Applications ({file stem: text}) that say
     `targetRevision: HEAD` for the base repository."""
     names = []
     for stem, text in sorted(applications.items()):
-        if "kind: Application" not in text or repo not in text:
+        if "kind: Application" not in text or not any(repo in text for repo in repos):
             continue
         if not re.search(r"^\s*targetRevision:\s*['\"]?HEAD['\"]?\s*$", text, re.M):
             continue
@@ -172,15 +188,19 @@ def _place_block(root: str, block: str) -> str:
 
 
 def rewrite(texts: dict[str, str], new_ref: str, tracking: list[str], overlay: Overlay,
-            repo: str = BASE_REPO) -> dict[str, str]:
-    """New contents of every file that changes ({relative path: text})."""
+            repos: tuple[str, ...] = BASE_REPOS) -> dict[str, str]:
+    """New contents of every file that changes ({relative path: text}). Every
+    base reference names `new_ref` and the first of `repos` afterwards."""
     if not (SHA.match(new_ref) or TAG.match(new_ref)):
         raise PinError(f"not a full commit hash or release tag: {new_ref}")
-    git_ref, raw_ref = _git_ref(repo), _raw_ref(repo)
+    git_ref, raw_ref = _git_ref(repos), _raw_ref(repos)
+
+    def moved(m: re.Match) -> str:
+        return m.group("pre") + repos[0] + m.group("mid") + new_ref + m.group("post")
+
     changed = {}
     for relative, text in texts.items():
-        new = git_ref.sub(lambda m: m.group(1) + new_ref, text)
-        new = raw_ref.sub(lambda m: m.group(1) + new_ref + m.group(3), new)
+        new = raw_ref.sub(moved, git_ref.sub(moved, text))
         if relative.endswith("overlay-config.yaml"):
             new = _RELEASE.sub(lambda m: m.group(1) + new_ref, new)
         if relative == "kustomization.yaml":
@@ -225,9 +245,9 @@ def applications_in(rendered: str) -> list[dict]:
     return found
 
 
-def never_head(rendered: str, ref: str, repo: str = BASE_REPO) -> list[str]:
+def never_head(rendered: str, ref: str, repos: tuple[str, ...] = BASE_REPOS) -> list[str]:
     """Base Applications in a rendered overlay that do not read `ref` (§7.3)."""
     return [f"{a['name']} reads {a['targetRevision'] or 'nothing'}"
             for a in applications_in(rendered)
-            if repo + ".git" in a["repoURL"] or a["repoURL"].rstrip("/").endswith(repo)
+            if base_repo.key(a["repoURL"]) in {repo.lower() for repo in repos}
             if a["targetRevision"] != ref]
