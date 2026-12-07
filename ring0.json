@@ -1,25 +1,33 @@
 {
  "schema": 1,
- "updated": "2026-12-07T18:25:48Z",
- "repository": "stephan271/smallworlds",
+ "updated": "2026-12-07T19:07:35Z",
+ "repository": "smallworlds-project/smallworlds",
  "branch": "main",
  "head": {
-  "commit": "c4c94c6a6bc9bae588105a33ba8bed97226faeea",
-  "state": "success",
-  "description": "Ring 0: converged, load settled after 5 min, smoke 17 hosts, e2e 56 passed, 9 skipped; data 4/4 apps intact, storage: Garage v2.6.0, rclone\u2026",
-  "date": "2026-12-07T18:25:38Z"
+  "commit": "27b6ad1e06cb3bba1c468ecc1d55baa953b4244d",
+  "state": null,
+  "description": null,
+  "date": null
  },
  "now": {
-  "state": "up-to-date",
-  "commit": "c4c94c6a6bc9bae588105a33ba8bed97226faeea",
-  "pull": null,
-  "step": null,
-  "step_since": null,
-  "started": null,
+  "state": "updating",
+  "commit": "27b6ad1e06cb3bba1c468ecc1d55baa953b4244d",
+  "pull": {
+   "number": 244,
+   "title": "Point Ring 0's machinery at the base's new address (merge only after the transfer)",
+   "cards": [
+    "canary-follower",
+    "operator-board",
+    "repository"
+   ]
+  },
+  "step": "sync",
+  "step_since": "2026-12-07T19:07:12Z",
+  "started": "2026-12-07T19:07:11Z",
   "queued": [],
   "stuck": null,
-  "action": "merged #239",
-  "waiting": "no queued update is ready"
+  "action": null,
+  "waiting": null
  },
  "applications": [
   {
@@ -108,7 +116,7 @@
    "source": "base",
    "chart": null,
    "version": null,
-   "revision": "c4c94c6a6bc9bae588105a33ba8bed97226faeea",
+   "revision": "27b6ad1e06cb3bba1c468ecc1d55baa953b4244d",
    "images": [
     "ghcr.io/cloudnative-pg/plugin-barman-cloud:v0.14.0"
    ],
@@ -165,7 +173,7 @@
    "source": "base",
    "chart": null,
    "version": null,
-   "revision": "c4c94c6a6bc9bae588105a33ba8bed97226faeea",
+   "revision": "27b6ad1e06cb3bba1c468ecc1d55baa953b4244d",
    "images": [
     "rclone/rclone:1.76@sha256:7cbeec24a44f206067597c0368be4de90ae19a64d5113c7d1938bd737a81e466"
    ],
@@ -203,7 +211,7 @@
    "source": "overlay",
    "chart": null,
    "version": null,
-   "revision": "63cee026440234ec5bf9105858bbd3ead050eb3b",
+   "revision": "c63ed54974a11ba885cfc3fa65defec7cc7f14a6",
    "images": [
     "ghcr.io/euro-office/documentserver:v9.3.4-hotfix.1@sha256:889e681923d2dcc8bdfb92fe128d10e185fcff880d302b6a0c0c7bf339499290"
    ],
@@ -222,7 +230,7 @@
    "source": "overlay",
    "chart": null,
    "version": null,
-   "revision": "63cee026440234ec5bf9105858bbd3ead050eb3b",
+   "revision": "c63ed54974a11ba885cfc3fa65defec7cc7f14a6",
    "images": [
     "docker.io/headscale/headscale:v0.29.8@sha256:f549a444481d7ab0ad8b506a7ee43cadb00001a20fbaec34b56f8ccb136735e0",
     "docker.io/tailscale/tailscale:v1.106.4@sha256:f35eb2bb8142b452a8f3bd04b163406200c3a28cb11437b539efdec9bad23a9c"
@@ -242,7 +250,7 @@
    "source": "overlay",
    "chart": null,
    "version": null,
-   "revision": "63cee026440234ec5bf9105858bbd3ead050eb3b",
+   "revision": "c63ed54974a11ba885cfc3fa65defec7cc7f14a6",
    "images": [
     "ghcr.io/cloudnative-pg/cloudnative-pg:1.30.2",
     "ghcr.io/cloudnative-pg/plugin-barman-cloud-sidecar:v0.14.0",
@@ -290,7 +298,7 @@
    "source": "base",
    "chart": null,
    "version": null,
-   "revision": "c4c94c6a6bc9bae588105a33ba8bed97226faeea",
+   "revision": "27b6ad1e06cb3bba1c468ecc1d55baa953b4244d",
    "images": [
     "docker.io/grafana/alloy:v1.22.0@sha256:9acc2529bc1edb7f5b2bd801dd8334ebc80c158e3a9e5526ecd7c9a273d43189",
     "docker.io/grafana/loki:3.7.11@sha256:4c86f2ad5003304c8da84d29da2279b04eb999d716f8089c88e4fa4a44b0781e"
@@ -310,13 +318,13 @@
    "source": "overlay",
    "chart": null,
    "version": null,
-   "revision": "63cee026440234ec5bf9105858bbd3ead050eb3b",
+   "revision": "c63ed54974a11ba885cfc3fa65defec7cc7f14a6",
    "images": [
     "python:3.15-slim@sha256:08a4c22c92b79ec821a7ad49768480039ee5b7accac3955228e75366e30abc8e"
    ],
    "operation": {
     "phase": "Succeeded",
-    "finished": "2026-12-07T18:06:03Z",
+    "finished": "2026-12-07T19:06:58Z",
     "message": null
    },
    "wave": 0
@@ -324,7 +332,7 @@
   {
    "name": "smallworlds-root",
    "group": "machinery",
-   "health": "Healthy",
+   "health": "Progressing",
    "sync": "Synced",
    "source": "overlay",
    "chart": null,
@@ -346,7 +354,7 @@
    "source": "base",
    "chart": null,
    "version": null,
-   "revision": "c4c94c6a6bc9bae588105a33ba8bed97226faeea",
+   "revision": "27b6ad1e06cb3bba1c468ecc1d55baa953b4244d",
    "images": [
     "docker.io/velero/velero:v1.18.2",
     "velero/velero-plugin-for-aws:v1.15.0@sha256:cb8fdbefc54e2d99b124f6611bc8cad31a1e546689dfb2a32c9307339c492750"
@@ -366,7 +374,7 @@
    "source": "overlay",
    "chart": null,
    "version": null,
-   "revision": "63cee026440234ec5bf9105858bbd3ead050eb3b",
+   "revision": "c63ed54974a11ba885cfc3fa65defec7cc7f14a6",
    "images": [
     "ghcr.io/bulwarkmail/webmail:1.22.2@sha256:707097284fdb66163c6fc4a6349fb0b82029054097063eb257b017eee2832e83"
    ],
@@ -380,18 +388,18 @@
   {
    "name": "canary-follower",
    "group": "machinery",
-   "health": "Healthy",
+   "health": "Progressing",
    "sync": "Synced",
    "source": "base",
    "chart": null,
    "version": null,
-   "revision": "c4c94c6a6bc9bae588105a33ba8bed97226faeea",
+   "revision": "27b6ad1e06cb3bba1c468ecc1d55baa953b4244d",
    "images": [
     "python:3.15-slim@sha256:08a4c22c92b79ec821a7ad49768480039ee5b7accac3955228e75366e30abc8e"
    ],
    "operation": {
     "phase": "Succeeded",
-    "finished": "2026-12-07T18:05:45Z",
+    "finished": "2026-12-07T19:06:36Z",
     "message": null
    },
    "wave": 1
@@ -404,7 +412,7 @@
    "source": "overlay",
    "chart": null,
    "version": null,
-   "revision": "63cee026440234ec5bf9105858bbd3ead050eb3b",
+   "revision": "c63ed54974a11ba885cfc3fa65defec7cc7f14a6",
    "images": [
     "excalidraw/excalidraw:latest@sha256:f7ee194addd607bf831d2af0f0a34463dd4225e426cf35199ef0b12a803398e9"
    ],
@@ -423,7 +431,7 @@
    "source": "overlay",
    "chart": null,
    "version": null,
-   "revision": "63cee026440234ec5bf9105858bbd3ead050eb3b",
+   "revision": "c63ed54974a11ba885cfc3fa65defec7cc7f14a6",
    "images": [
     "code.forgejo.org/forgejo/forgejo:15.0.12-rootless",
     "docker.io/redis:8.12-alpine@sha256:5af80107c1eeecb484a2269b80a26d12bfa6521787da4663bd9f19f60a163483",
@@ -447,7 +455,7 @@
    "source": "overlay",
    "chart": null,
    "version": null,
-   "revision": "63cee026440234ec5bf9105858bbd3ead050eb3b",
+   "revision": "c63ed54974a11ba885cfc3fa65defec7cc7f14a6",
    "images": [
     "docker.io/redis:8.10-alpine@sha256:7958cfbb9d152f87dadfbc89f1b0b15938f0b81ff8982feb327476f4911935c3",
     "ghcr.io/cloudnative-pg/cloudnative-pg:1.30.2",
@@ -472,7 +480,7 @@
    "source": "overlay",
    "chart": null,
    "version": null,
-   "revision": "63cee026440234ec5bf9105858bbd3ead050eb3b",
+   "revision": "c63ed54974a11ba885cfc3fa65defec7cc7f14a6",
    "images": [
     "ghcr.io/jitsi-contrib/jitsi-oidc-adapter:v20260328@sha256:c4a28b215f5ea4893e308cd3f15b1f1c6954231ab784cac6362f420e6648a745",
     "ghcr.io/jitsi/jicofo:stable-11509-1",
@@ -495,7 +503,7 @@
    "source": "overlay",
    "chart": null,
    "version": null,
-   "revision": "63cee026440234ec5bf9105858bbd3ead050eb3b",
+   "revision": "c63ed54974a11ba885cfc3fa65defec7cc7f14a6",
    "images": [
     "python:3.15-slim@sha256:08a4c22c92b79ec821a7ad49768480039ee5b7accac3955228e75366e30abc8e"
    ],
@@ -514,7 +522,7 @@
    "source": "overlay",
    "chart": null,
    "version": null,
-   "revision": "63cee026440234ec5bf9105858bbd3ead050eb3b",
+   "revision": "c63ed54974a11ba885cfc3fa65defec7cc7f14a6",
    "images": [
     "docker.io/alpine/k8s:1.37.3@sha256:13dc944ef9f90986517337e9145e0f25457a825ff2b5c285e06252542326e5aa",
     "docker.io/headscale/headscale:v0.29.8@sha256:f549a444481d7ab0ad8b506a7ee43cadb00001a20fbaec34b56f8ccb136735e0",
@@ -560,7 +568,7 @@
    "source": "overlay",
    "chart": null,
    "version": null,
-   "revision": "63cee026440234ec5bf9105858bbd3ead050eb3b",
+   "revision": "c63ed54974a11ba885cfc3fa65defec7cc7f14a6",
    "images": [
     "python:3.15-slim@sha256:08a4c22c92b79ec821a7ad49768480039ee5b7accac3955228e75366e30abc8e"
    ],
@@ -579,7 +587,7 @@
    "source": "overlay",
    "chart": null,
    "version": null,
-   "revision": "63cee026440234ec5bf9105858bbd3ead050eb3b",
+   "revision": "c63ed54974a11ba885cfc3fa65defec7cc7f14a6",
    "images": [
     "docker.io/alpine/k8s:1.37.3@sha256:13dc944ef9f90986517337e9145e0f25457a825ff2b5c285e06252542326e5aa",
     "ghcr.io/cloudnative-pg/cloudnative-pg:1.30.2",
@@ -599,6 +607,32 @@
   }
  ],
  "commits": [
+  {
+   "commit": "27b6ad1e06cb3bba1c468ecc1d55baa953b4244d",
+   "title": "Point Ring 0's machinery at the base's new address (merge only after the transfer)",
+   "author": "stephan271",
+   "date": "2026-12-07T19:01:34Z",
+   "pull": 244,
+   "cards": [
+    "canary-follower",
+    "operator-board",
+    "repository"
+   ],
+   "verdict": null
+  },
+  {
+   "commit": "4fa7ee7256cabd6078e53b8b8643cb5e81f1add4",
+   "title": "Point Ring 0's machinery at the base's new address",
+   "author": "stephan271",
+   "date": "2026-12-07T18:06:36Z",
+   "pull": null,
+   "cards": [
+    "canary-follower",
+    "operator-board",
+    "repository"
+   ],
+   "verdict": null
+  },
   {
    "commit": "c4c94c6a6bc9bae588105a33ba8bed97226faeea",
    "title": "Update Docker image docker.io/tailscale/tailscale to v1.106.4 (#239)",
@@ -929,37 +963,6 @@
     "description": "Superseded before verified: velero@cc7add872b87",
     "date": "2026-12-05T18:38:17Z"
    }
-  },
-  {
-   "commit": "349e87b6866717bf1789fafdabea14686527107b",
-   "title": "Update Helm chart garage to v1.1.0 (#212)",
-   "author": "renovate[bot]",
-   "date": "2026-12-05T15:57:00Z",
-   "pull": 212,
-   "cards": [
-    "garage",
-    "garage-backup"
-   ],
-   "verdict": {
-    "state": "success",
-    "description": "Ring 0: converged, load settled after 2 min, smoke 17 hosts, e2e 56 passed, 9 skipped; data 4/4 apps intact, storage: Garage v2.6.0, rclone\u2026",
-    "date": "2026-12-05T16:17:49Z"
-   }
-  },
-  {
-   "commit": "8bac3bf43d7320ff697272c1a4c2a105de8f112f",
-   "title": "Update Docker image ghcr.io/gethomepage/homepage to v2.9.1 (#211)",
-   "author": "renovate[bot]",
-   "date": "2026-12-05T15:30:48Z",
-   "pull": 211,
-   "cards": [
-    "dashboard"
-   ],
-   "verdict": {
-    "state": "success",
-    "description": "Ring 0: converged, load settled after 2 min, smoke 17 hosts, e2e 56 passed, 9 skipped; data 4/4 apps intact, storage: Garage v2.5.0, rclone\u2026",
-    "date": "2026-12-05T15:51:49Z"
-   }
   }
  ],
  "pulls": [
@@ -1013,21 +1016,6 @@
    "labels": [],
    "cards": [
     "stalwart"
-   ]
-  },
-  {
-   "number": 244,
-   "title": "Point Ring 0's machinery at the base's new address (merge only after the transfer)",
-   "author": "stephan271",
-   "created": "2026-12-07T18:06:53Z",
-   "draft": true,
-   "queued": false,
-   "rejected": false,
-   "labels": [],
-   "cards": [
-    "canary-follower",
-    "operator-board",
-    "repository"
    ]
   }
  ]
