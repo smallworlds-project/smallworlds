@@ -45,6 +45,7 @@ from __future__ import annotations
 import argparse
 import base64
 import hashlib
+import importlib.util
 import json
 import os
 import re
@@ -65,7 +66,11 @@ except ImportError:  # checked in main(); the tests need no PyYAML
     yaml = None
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
-BASE_REPO_URL = "https://github.com/stephan271/smallworlds.git"
+_spec = importlib.util.spec_from_file_location("base_repo", Path(__file__).resolve().parent / "lib" / "base_repo.py")
+base_repo = importlib.util.module_from_spec(_spec)
+_spec.loader.exec_module(base_repo)
+# The base by every address it has had (lib/base_repo.py), as normalize_repo_url spells it.
+BASE_REPO_KEYS = {f"github.com/{slug}" for slug in base_repo.SLUGS}
 K3S_RELEASES = "https://github.com/k3s-io/k3s/releases/download"
 NEXTCLOUD_APPS_API = "https://apps.nextcloud.com/api/v1/platform/{version}/apps.json"
 ARCH = "amd64"
@@ -1048,7 +1053,6 @@ def build(args, base: Path, work: Path) -> int:
     found: set[str] = set()
     images_in(others, found)
     need(found, "apps")
-    base_key = normalize_repo_url(BASE_REPO_URL)
     for app in applications:
         name = app["metadata"]["name"]
         namespace = ((app.get("spec") or {}).get("destination") or {}).get("namespace", "")
@@ -1056,7 +1060,7 @@ def build(args, base: Path, work: Path) -> int:
         for source in sources_of(app):
             if source.get("chart"):
                 texts.append(renderer.helm(name, namespace, source))
-            elif normalize_repo_url(source.get("repoURL", "")) == base_key:
+            elif normalize_repo_url(source.get("repoURL", "")) in BASE_REPO_KEYS:
                 texts.append(renderer.kustomize(tree / source.get("path", ""),
                                                 bool((source.get("directory") or {}).get("recurse"))))
             else:

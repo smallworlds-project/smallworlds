@@ -211,6 +211,7 @@ class Desk:
         ref = result["origin_ref"] or working.ref
         base_sha = self.expected_base(ref) if ref else None
         overlay_key = _repo_key(status["remote"])
+        base_keys = {repo.lower() for repo in pins.BASE_REPOS}
         for app in applications:
             reason = None
             repo = _repo_key(app["repoURL"])
@@ -220,7 +221,7 @@ class Desk:
                 reason = app["health"] or "unknown health"
             elif app["operation"]["phase"] in ("Running", "Terminating"):
                 reason = "syncing"
-            elif repo == pins.BASE_REPO.lower() and base_sha and app["revision"] != base_sha:
+            elif repo in base_keys and base_sha and app["revision"] != base_sha:
                 reason = f"at {str(app['revision'])[:7]}, not {base_sha[:7]}"
             elif repo == overlay_key and origin and app["revision"] != origin:
                 reason = f"at overlay {str(app['revision'])[:7]}, not {origin[:7]}"
