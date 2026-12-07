@@ -1,21 +1,49 @@
 {
  "schema": 1,
- "updated": "2026-12-07T20:10:27Z",
+ "updated": "2026-12-07T20:16:44Z",
  "repository": "smallworlds-project/smallworlds",
  "branch": "main",
  "head": {
-  "commit": "a641d4206671b74f24649ff34edf8fdd39001ddf",
-  "state": "success",
-  "description": "Ring 0: converged, load settled after 2 min, smoke 17 hosts, e2e 56 passed, 9 skipped; data 4/4 apps intact, storage: Garage v2.6.0, rclone\u2026",
-  "date": "2026-12-07T20:10:04Z"
+  "commit": "00565e8a705217e1e33ade7a4134f1a48105f134",
+  "state": "pending",
+  "description": "Ring 0 is syncing and verifying this commit",
+  "date": "2026-12-07T20:15:14Z"
  },
  "now": {
   "state": "updating",
-  "commit": "a641d4206671b74f24649ff34edf8fdd39001ddf",
-  "pull": null,
-  "step": "merge",
-  "step_since": null,
-  "started": null,
+  "commit": "00565e8a705217e1e33ade7a4134f1a48105f134",
+  "pull": {
+   "number": 245,
+   "title": "Write the base's new address everywhere",
+   "cards": [
+    "backup-replicator",
+    "bulwark",
+    "canary-follower",
+    "cnpg-barman-plugin",
+    "collabora",
+    "dashboard",
+    "euro-office",
+    "excalidraw",
+    "forgejo",
+    "headscale",
+    "immich",
+    "jitsi",
+    "join",
+    "keycloak",
+    "logging",
+    "member-network",
+    "nextcloud",
+    "operator-board",
+    "pod-gateway",
+    "repository",
+    "smallworlds-root",
+    "stalwart",
+    "velero"
+   ]
+  },
+  "step": "sync",
+  "step_since": "2026-12-07T20:16:02Z",
+  "started": "2026-12-07T20:15:14Z",
   "queued": [
    {
     "number": 241,
@@ -133,7 +161,7 @@
    "source": "base",
    "chart": null,
    "version": null,
-   "revision": "a641d4206671b74f24649ff34edf8fdd39001ddf",
+   "revision": "00565e8a705217e1e33ade7a4134f1a48105f134",
    "images": [
     "ghcr.io/cloudnative-pg/plugin-barman-cloud:v0.14.0"
    ],
@@ -190,7 +218,7 @@
    "source": "base",
    "chart": null,
    "version": null,
-   "revision": "a641d4206671b74f24649ff34edf8fdd39001ddf",
+   "revision": "00565e8a705217e1e33ade7a4134f1a48105f134",
    "images": [
     "rclone/rclone:1.76@sha256:7cbeec24a44f206067597c0368be4de90ae19a64d5113c7d1938bd737a81e466"
    ],
@@ -315,7 +343,7 @@
    "source": "base",
    "chart": null,
    "version": null,
-   "revision": "a641d4206671b74f24649ff34edf8fdd39001ddf",
+   "revision": "00565e8a705217e1e33ade7a4134f1a48105f134",
    "images": [
     "docker.io/grafana/alloy:v1.22.0@sha256:9acc2529bc1edb7f5b2bd801dd8334ebc80c158e3a9e5526ecd7c9a273d43189",
     "docker.io/grafana/loki:3.7.11@sha256:4c86f2ad5003304c8da84d29da2279b04eb999d716f8089c88e4fa4a44b0781e"
@@ -357,9 +385,9 @@
    "revision": "63cee026440234ec5bf9105858bbd3ead050eb3b",
    "images": [],
    "operation": {
-    "phase": "Succeeded",
-    "finished": "2026-12-07T19:53:01Z",
-    "message": null
+    "phase": "Running",
+    "finished": null,
+    "message": "waiting for healthy state of argoproj.io/Application/garage and 1 more resources"
    },
    "wave": 0
   },
@@ -371,7 +399,7 @@
    "source": "base",
    "chart": null,
    "version": null,
-   "revision": "a641d4206671b74f24649ff34edf8fdd39001ddf",
+   "revision": "00565e8a705217e1e33ade7a4134f1a48105f134",
    "images": [
     "docker.io/velero/velero:v1.18.2",
     "velero/velero-plugin-for-aws:v1.15.0@sha256:cb8fdbefc54e2d99b124f6611bc8cad31a1e546689dfb2a32c9307339c492750"
@@ -410,7 +438,7 @@
    "source": "base",
    "chart": null,
    "version": null,
-   "revision": "a641d4206671b74f24649ff34edf8fdd39001ddf",
+   "revision": "00565e8a705217e1e33ade7a4134f1a48105f134",
    "images": [
     "python:3.15-slim@sha256:08a4c22c92b79ec821a7ad49768480039ee5b7accac3955228e75366e30abc8e"
    ],
@@ -624,6 +652,76 @@
   }
  ],
  "commits": [
+  {
+   "commit": "00565e8a705217e1e33ade7a4134f1a48105f134",
+   "title": "Write the base's new address everywhere",
+   "author": "stephan271",
+   "date": "2026-12-07T20:14:59Z",
+   "pull": 245,
+   "cards": [
+    "backup-replicator",
+    "bulwark",
+    "canary-follower",
+    "cnpg-barman-plugin",
+    "collabora",
+    "dashboard",
+    "euro-office",
+    "excalidraw",
+    "forgejo",
+    "headscale",
+    "immich",
+    "jitsi",
+    "join",
+    "keycloak",
+    "logging",
+    "member-network",
+    "nextcloud",
+    "operator-board",
+    "pod-gateway",
+    "repository",
+    "smallworlds-root",
+    "stalwart",
+    "velero"
+   ],
+   "verdict": {
+    "state": "pending",
+    "description": "Ring 0 is syncing and verifying this commit",
+    "date": "2026-12-07T20:15:14Z"
+   }
+  },
+  {
+   "commit": "ae2b79024213fb336a968dda490ba5f61609cb2f",
+   "title": "Write the base's new address everywhere",
+   "author": "stephan271",
+   "date": "2026-12-07T19:55:11Z",
+   "pull": null,
+   "cards": [
+    "backup-replicator",
+    "bulwark",
+    "canary-follower",
+    "cnpg-barman-plugin",
+    "collabora",
+    "dashboard",
+    "euro-office",
+    "excalidraw",
+    "forgejo",
+    "headscale",
+    "immich",
+    "jitsi",
+    "join",
+    "keycloak",
+    "logging",
+    "member-network",
+    "nextcloud",
+    "operator-board",
+    "pod-gateway",
+    "repository",
+    "smallworlds-root",
+    "stalwart",
+    "velero"
+   ],
+   "verdict": null
+  },
   {
    "commit": "a641d4206671b74f24649ff34edf8fdd39001ddf",
    "title": "Update Helm chart traefik to v43.0.1 (#240)",
@@ -958,32 +1056,6 @@
     "repository"
    ],
    "verdict": null
-  },
-  {
-   "commit": "cc7add872b875652bf29623d7d3f04c4a848facc",
-   "title": "Put the weekly lock file refresh into Ring 0's merge queue",
-   "author": "stephan271",
-   "date": "2026-12-05T18:36:14Z",
-   "pull": 226,
-   "cards": [
-    "repository"
-   ],
-   "verdict": {
-    "state": "success",
-    "description": "Ring 0: converged, load settled after 2 min, smoke 17 hosts, e2e 56 passed, 9 skipped; data 4/4 apps intact, storage: Garage v2.6.0, rclone\u2026",
-    "date": "2026-12-05T18:59:09Z"
-   }
-  },
-  {
-   "commit": "43b1c8b03765eb72e3fbaa8e5afd7e25f5314fbb",
-   "title": "Put the weekly lock file refresh into Ring 0's merge queue",
-   "author": "stephan271",
-   "date": "2026-12-05T18:33:53Z",
-   "pull": null,
-   "cards": [
-    "repository"
-   ],
-   "verdict": null
   }
  ],
  "pulls": [
@@ -1030,41 +1102,6 @@
    ],
    "cards": [
     "stalwart"
-   ]
-  },
-  {
-   "number": 245,
-   "title": "Write the base's new address everywhere",
-   "author": "stephan271",
-   "created": "2026-12-07T19:55:26Z",
-   "draft": false,
-   "queued": false,
-   "rejected": false,
-   "labels": [],
-   "cards": [
-    "backup-replicator",
-    "bulwark",
-    "canary-follower",
-    "cnpg-barman-plugin",
-    "collabora",
-    "dashboard",
-    "euro-office",
-    "excalidraw",
-    "forgejo",
-    "headscale",
-    "immich",
-    "jitsi",
-    "join",
-    "keycloak",
-    "logging",
-    "member-network",
-    "nextcloud",
-    "operator-board",
-    "pod-gateway",
-    "repository",
-    "smallworlds-root",
-    "stalwart",
-    "velero"
    ]
   }
  ]
