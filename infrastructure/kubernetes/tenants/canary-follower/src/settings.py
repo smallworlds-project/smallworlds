@@ -6,7 +6,10 @@ from dataclasses import dataclass
 @dataclass(frozen=True)
 class Settings:
     github_api: str = "https://api.github.com"
-    github_repo: str = "stephan271/smallworlds"
+    github_repo: str = "smallworlds-project/smallworlds"
+    # Earlier addresses of the base, comma-separated. Release tags and Applications
+    # not yet moved still name them, and they are the base all the same.
+    former_repos: str = "stephan271/smallworlds"
     branch: str = "main"
     github_token: str = ""
     status_context: str = "ring0/verified"
@@ -73,7 +76,7 @@ class Settings:
     # are issues in the private Ring 0 overlay repository; the follower's token
     # needs Issues (read and write) there. STEWARD off: incidents are still
     # opened and closed, the Steward is never asked.
-    overlay_repo: str = "stephan271/my-canary-installation"
+    overlay_repo: str = "smallworlds-project/my-canary-installation"
     incidents: str = "false"
     steward: str = "false"
     steward_login: str = "smallworlds-steward[bot]"
@@ -113,8 +116,10 @@ class Settings:
         return tuple(p.strip() for p in self.protected_paths.split(",") if p.strip())
 
     @property
-    def base_repo_url(self) -> str:
-        return f"https://github.com/{self.github_repo}.git"
+    def base_repo_urls(self) -> frozenset[str]:
+        """The repoURL of an Application sourced from the base, at any of its addresses."""
+        repos = [self.github_repo, *(r.strip() for r in self.former_repos.split(",") if r.strip())]
+        return frozenset(f"https://github.com/{r}.git" for r in repos)
 
 
 def from_environment(env=os.environ) -> Settings:

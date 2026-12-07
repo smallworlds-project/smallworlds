@@ -3,7 +3,7 @@
 The Steward is the AI that takes over when Ring 0 cannot move on by itself
 (`plans-and-walkthroughs/design-per-app-updates.md` §5, `docs/adr/0064`). The
 Canary Follower decides when it is needed and opens an **incident**, an issue in
-the private `stephan271/my-canary-installation`. This folder holds the Steward
+the private `smallworlds-project/my-canary-installation`. This folder holds the Steward
 itself:
 
 | File | What |
@@ -34,19 +34,21 @@ ones. Steps 1–2 give you incidents with evidence and no AI at all.
    ```bash
    for l in ring0-stuck:b60205 ring0-rejected-update:d93f0b steward-requested:1d76db \
             steward-working:0e8a16 ring0-needs-person:e11d21 ring0-major-update:fbca04; do
-     gh label create "${l%%:*}" --color "${l##*:}" -R stephan271/my-canary-installation --force
+     gh label create "${l%%:*}" --color "${l##*:}" -R smallworlds-project/my-canary-installation --force
    done
-   gh label create steward --color 5319e7 -R stephan271/smallworlds --force \
+   gh label create steward --color 5319e7 -R smallworlds-project/smallworlds --force \
      --description "Opened by the Ring 0 Steward"
-   gh label create ring0-major --color fbca04 -R stephan271/smallworlds --force \
+   gh label create ring0-major --color fbca04 -R smallworlds-project/smallworlds --force \
      --description "A major update; the Ring 0 Steward prepares it (renovate.json)"
    ```
 
    `steward-prepare-<fingerprint>` and `ring0-rejected-<fingerprint>` are made by
    the follower as it uses them.
 
-3. **The Steward's GitHub App.** GitHub → Settings → Developer settings → GitHub
-   Apps → New GitHub App:
+3. **The Steward's GitHub App.** In the organisation that owns both repositories:
+   its Settings → Developer settings → GitHub Apps → New GitHub App. A private App
+   can only be installed on the account that owns it, so it belongs to the same
+   owner as the repositories (`smallworlds-project` since 2026-12):
    - name `smallworlds-steward` (if taken, another name, then set
      `STEWARD_LOGIN: "<slug>[bot]"` in `config.yaml`);
    - no webhook (untick *Active*);
@@ -63,7 +65,7 @@ ones. Steps 1–2 give you incidents with evidence and no AI at all.
    update `main`:
 
    ```bash
-   gh api -X POST repos/stephan271/smallworlds/rulesets --input - <<'EOF'
+   gh api -X POST repos/smallworlds-project/smallworlds/rulesets --input - <<'EOF'
    {"name": "main: admins only", "target": "branch", "enforcement": "active",
     "conditions": {"ref_name": {"include": ["~DEFAULT_BRANCH"], "exclude": []}},
     "rules": [{"type": "update"}, {"type": "deletion"}, {"type": "non_fast_forward"}],
@@ -111,12 +113,12 @@ ones. Steps 1–2 give you incidents with evidence and no AI at all.
 Open an incident by hand to see one run without breaking Ring 0, for instance:
 
 ```bash
-gh issue create -R stephan271/my-canary-installation --label ring0-rejected-update \
+gh issue create -R smallworlds-project/my-canary-installation --label ring0-rejected-update \
   --title "Steward test: explain the last rejected update" --body-file - <<'EOF'
 <!-- ring0-incident key=R:manual-test kind=pr phase=new since=0 attempts=0 missed=0 -->
 ## Test
 
-Find the most recent PR on stephan271/smallworlds labelled `ring0-rejected-*`, explain
+Find the most recent PR on smallworlds-project/smallworlds labelled `ring0-rejected-*`, explain
 why Ring 0 rejected it, and answer `needs-person` with your diagnosis. Change nothing.
 EOF
 ```

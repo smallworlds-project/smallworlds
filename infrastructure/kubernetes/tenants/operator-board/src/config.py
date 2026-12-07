@@ -4,7 +4,13 @@ import os
 ARGOCD_NAMESPACE = os.getenv("ARGOCD_NAMESPACE", "argocd")
 ROOT_APP = os.getenv("ROOT_APP", "smallworlds-root")
 # Applications sourced from here run the base; the docs links follow their commit.
-BASE_REPO_URL = os.getenv("BASE_REPO_URL", "https://github.com/stephan271/smallworlds.git").rstrip("/")
+BASE_REPO_URL = os.getenv("BASE_REPO_URL", "https://github.com/smallworlds-project/smallworlds.git").rstrip("/")
+# The base's earlier addresses, comma-separated: Applications still naming one
+# run the base too (release tags name the old address for good).
+FORMER_BASE_REPO_URLS = tuple(
+    url.strip().rstrip("/") for url in
+    os.getenv("FORMER_BASE_REPO_URLS", "https://github.com/stephan271/smallworlds.git").split(",") if url.strip())
+BASE_REPO_URLS = frozenset({BASE_REPO_URL, *FORMER_BASE_REPO_URLS})
 # The only source that can make the Board red (docs/adr/0068).
 ALERTMANAGER_URL = os.getenv("ALERTMANAGER_URL",
                              "http://kube-prometheus-stack-alertmanager.monitoring.svc:9093").rstrip("/")
@@ -15,12 +21,12 @@ BACKUP_STALE_HOURS = int(os.getenv("BACKUP_STALE_HOURS", "26"))
 # Ring 0's Ring State and GitHub's compare API (design §4.6). An empty
 # RING_STATE_URL turns both off; the Updates tile then says "unknown".
 RING_STATE_URL = os.getenv(
-    "RING_STATE_URL", "https://raw.githubusercontent.com/stephan271/smallworlds/ring-state/ring0.json")
+    "RING_STATE_URL", "https://raw.githubusercontent.com/smallworlds-project/smallworlds/ring-state/ring0.json")
 GITHUB_API_URL = os.getenv("GITHUB_API_URL", "https://api.github.com").rstrip("/")
 # Unauthenticated, GitHub allows 60 calls an hour: one compare per pair of
 # commits per this many seconds.
 COMPARE_SECONDS = int(os.getenv("COMPARE_SECONDS", "3600"))
-RING0_BOARD_URL = os.getenv("RING0_BOARD_URL", "https://stephan271.github.io/smallworlds/")
+RING0_BOARD_URL = os.getenv("RING0_BOARD_URL", "https://smallworlds-project.github.io/smallworlds/")
 
 # Every source is read again this often. The page calls the Board stale when
 # its document is older than three of these (design §5).

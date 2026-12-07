@@ -3,7 +3,7 @@
 // text, never as HTML: PR titles and commit messages are anyone's words.
 "use strict";
 
-const DEFAULT_DATA = "https://raw.githubusercontent.com/stephan271/smallworlds/ring-state/ring0.json";
+const DEFAULT_DATA = "https://raw.githubusercontent.com/smallworlds-project/smallworlds/ring-state/ring0.json";
 const REFRESH_MS = 60_000;
 // The follower writes on every change and at least hourly; older than this
 // means it stopped reporting, and the board says so instead of looking calm.

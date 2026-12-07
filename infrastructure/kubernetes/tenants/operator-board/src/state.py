@@ -662,13 +662,14 @@ def application(app: dict, now: float, argocd_url: str | None, slow_minutes: int
     }
 
 
-def base_revision(apps: list[dict], base_repo_url: str) -> tuple[str | None, list[str]]:
+def base_revision(apps: list[dict], base_repo_urls: frozenset[str]) -> tuple[str | None, list[str]]:
     """The base commit this cluster runs, and the Applications that run another
-    one. After the Update Desk's base-pin block they all name the same commit."""
+    one. After the Update Desk's base-pin block they all name the same commit.
+    `base_repo_urls`: every address of the base (config.BASE_REPO_URLS)."""
     by_app = {}
     for app in apps:
         for source, revision in zip(argo._sources(app), argo._revisions(app)):
-            if source.get("repoURL", "").rstrip("/") == base_repo_url and revision:
+            if source.get("repoURL", "").rstrip("/") in base_repo_urls and revision:
                 by_app[app["metadata"]["name"]] = revision
     if not by_app:
         return None, []
@@ -757,7 +758,8 @@ SOURCE_NAMES = {"alerts": "Alertmanager", "applications": "The Kubernetes API (A
 
 
 def build(readings: dict, now: float, *, base_repo_url: str, root_app: str, ring0_board_url: str,
-          refresh_seconds: int, slow_minutes: int, stale_hours: int = 26) -> dict:
+          refresh_seconds: int, slow_minutes: int, stale_hours: int = 26,
+          former_base_repo_urls: tuple[str, ...] = ()) -> dict:
     readings = {key: readings.get(key) or Reading() for key in SOURCE_NAMES}
     applications, ingresses, alerts = readings["applications"], readings["ingresses"], readings["alerts"]
     apps = (applications.data or {}).get("items", []) if isinstance(applications.data, dict) else []
@@ -777,7 +779,7 @@ def build(readings: dict, now: float, *, base_repo_url: str, root_app: str, ring
 
     cards = [application(a, now, tool("argocd"), slow_minutes, firing) for a in apps]
     cards.sort(key=lambda c: (RANK[c["colour"]], c["wave"], c["name"]))
-    revision, mixed = base_revision(apps, base_repo_url)
+    revision, mixed = base_revision(apps, frozenset({base_repo_url, *former_base_repo_urls}))
 
     reasons = [{"colour": RED, "text": _alert_text(a), "link": a["link"], "tile": a["tile"]}
                for a in sorted(firing, key=lambda a: (a["severity"] != "critical", a["name"]))]
