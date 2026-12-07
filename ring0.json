@@ -1,33 +1,25 @@
 {
  "schema": 1,
- "updated": "2026-12-07T19:22:20Z",
+ "updated": "2026-12-07T19:28:35Z",
  "repository": "smallworlds-project/smallworlds",
  "branch": "main",
  "head": {
   "commit": "27b6ad1e06cb3bba1c468ecc1d55baa953b4244d",
-  "state": "pending",
-  "description": "Ring 0 is syncing and verifying this commit",
-  "date": "2026-12-07T19:07:11Z"
+  "state": "success",
+  "description": "Ring 0: converged, load settled after 3 min, smoke 17 hosts, e2e 56 passed, 9 skipped; data 4/4 apps intact, storage: Garage v2.6.0, rclone\u2026",
+  "date": "2026-12-07T19:26:40Z"
  },
  "now": {
-  "state": "updating",
+  "state": "up-to-date",
   "commit": "27b6ad1e06cb3bba1c468ecc1d55baa953b4244d",
-  "pull": {
-   "number": 244,
-   "title": "Point Ring 0's machinery at the base's new address (merge only after the transfer)",
-   "cards": [
-    "canary-follower",
-    "operator-board",
-    "repository"
-   ]
-  },
-  "step": "quiet",
-  "step_since": "2026-12-07T19:21:40Z",
-  "started": "2026-12-07T19:07:11Z",
+  "pull": null,
+  "step": null,
+  "step_since": null,
+  "started": null,
   "queued": [],
   "stuck": null,
   "action": null,
-  "waiting": null
+  "waiting": "no queued update is ready"
  },
  "applications": [
   {
@@ -619,9 +611,9 @@
     "repository"
    ],
    "verdict": {
-    "state": "pending",
-    "description": "Ring 0 is syncing and verifying this commit",
-    "date": "2026-12-07T19:07:11Z"
+    "state": "success",
+    "description": "Ring 0: converged, load settled after 3 min, smoke 17 hosts, e2e 56 passed, 9 skipped; data 4/4 apps intact, storage: Garage v2.6.0, rclone\u2026",
+    "date": "2026-12-07T19:26:40Z"
    }
   },
   {
