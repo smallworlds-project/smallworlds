@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-07T04:16:14Z",
+ "updated": "2026-12-07T04:18:20Z",
  "repository": "stephan271/smallworlds",
  "branch": "main",
  "head": {
@@ -52,8 +52,8 @@
     "quay.io/jetstack/cert-manager-webhook:v1.21.3"
    ],
    "operation": {
-    "phase": "Running",
-    "finished": null,
+    "phase": "Succeeded",
+    "finished": "2026-12-07T04:17:02Z",
     "message": null
    },
    "wave": -10
@@ -71,8 +71,8 @@
     "ghcr.io/cloudnative-pg/cloudnative-pg:1.30.2"
    ],
    "operation": {
-    "phase": "Running",
-    "finished": null,
+    "phase": "Succeeded",
+    "finished": "2026-12-07T04:16:19Z",
     "message": null
    },
    "wave": -10
@@ -91,7 +91,7 @@
    ],
    "operation": {
     "phase": "Succeeded",
-    "finished": "2026-12-06T20:50:07Z",
+    "finished": "2026-12-07T04:16:41Z",
     "message": null
    },
    "wave": -10
@@ -109,8 +109,8 @@
     "docker.io/hetzner/cert-manager-webhook-hetzner:v0.9.1"
    ],
    "operation": {
-    "phase": "Running",
-    "finished": null,
+    "phase": "Succeeded",
+    "finished": "2026-12-07T04:16:19Z",
     "message": null
    },
    "wave": -9
@@ -128,8 +128,8 @@
     "ghcr.io/cloudnative-pg/plugin-barman-cloud:v0.14.0"
    ],
    "operation": {
-    "phase": "Running",
-    "finished": null,
+    "phase": "Succeeded",
+    "finished": "2026-12-07T04:16:19Z",
     "message": null
    },
    "wave": -9
@@ -148,7 +148,7 @@
    ],
    "operation": {
     "phase": "Succeeded",
-    "finished": "2026-12-06T20:49:53Z",
+    "finished": "2026-12-07T04:16:24Z",
     "message": null
    },
    "wave": -5
@@ -167,7 +167,7 @@
    ],
    "operation": {
     "phase": "Succeeded",
-    "finished": "2026-12-06T20:49:55Z",
+    "finished": "2026-12-07T04:16:23Z",
     "message": null
    },
    "wave": -5
@@ -204,8 +204,8 @@
     "ghcr.io/gethomepage/homepage:v2.9.1@sha256:62d91aa40aaa6ce04facb0d378d683f0b1e1b55c5d529153ecf589d87e5fd35e"
    ],
    "operation": {
-    "phase": "Running",
-    "finished": null,
+    "phase": "Succeeded",
+    "finished": "2026-12-07T04:16:18Z",
     "message": null
    },
    "wave": 0
@@ -223,8 +223,8 @@
     "ghcr.io/euro-office/documentserver:v9.3.4-hotfix.1@sha256:889e681923d2dcc8bdfb92fe128d10e185fcff880d302b6a0c0c7bf339499290"
    ],
    "operation": {
-    "phase": "Running",
-    "finished": null,
+    "phase": "Succeeded",
+    "finished": "2026-12-07T04:16:54Z",
     "message": null
    },
    "wave": 0
@@ -244,7 +244,7 @@
    ],
    "operation": {
     "phase": "Succeeded",
-    "finished": "2026-12-06T20:50:22Z",
+    "finished": "2026-12-07T04:16:50Z",
     "message": null
    },
    "wave": 0
@@ -259,15 +259,17 @@
    "version": null,
    "revision": "63cee026440234ec5bf9105858bbd3ead050eb3b",
    "images": [
+    "docker.io/alpine/k8s:1.37.3@sha256:13dc944ef9f90986517337e9145e0f25457a825ff2b5c285e06252542326e5aa",
     "ghcr.io/cloudnative-pg/cloudnative-pg:1.30.2",
     "ghcr.io/cloudnative-pg/plugin-barman-cloud-sidecar:v0.14.0",
     "ghcr.io/tensorchord/cloudnative-pgvecto.rs:16.4-v0.3.0",
+    "quay.io/keycloak/keycloak:26.8.2@sha256:7e66a96e4739239070aeaf72e4c5decf0f7f682cfc725b9f7ea2b336eaba38b3",
     "quay.io/keycloak/keycloak@sha256:7e66a96e4739239070aeaf72e4c5decf0f7f682cfc725b9f7ea2b336eaba38b3"
    ],
    "operation": {
-    "phase": "Succeeded",
-    "finished": "2026-12-06T20:52:24Z",
-    "message": null
+    "phase": "Running",
+    "finished": null,
+    "message": "waiting for completion of hook batch/Job/keycloak-realm-config"
    },
    "wave": 0
   },
@@ -282,6 +284,7 @@
    "revision": null,
    "images": [
     "docker.io/grafana/grafana:13.3.2-distroless",
+    "ghcr.io/jkroepke/kube-webhook-certgen:1.11.1",
     "quay.io/kiwigrid/k8s-sidecar:2.14.3",
     "quay.io/prometheus-operator/prometheus-config-reloader:v0.95.2",
     "quay.io/prometheus-operator/prometheus-operator:v0.95.2",
@@ -291,9 +294,9 @@
     "registry.k8s.io/kube-state-metrics/kube-state-metrics:v2.20.0"
    ],
    "operation": {
-    "phase": "Succeeded",
-    "finished": "2026-12-06T20:51:44Z",
-    "message": null
+    "phase": "Running",
+    "finished": null,
+    "message": "waiting for completion of hook batch/Job/kube-prometheus-stack-admission-patch"
    },
    "wave": 0
   },
@@ -312,7 +315,7 @@
    ],
    "operation": {
     "phase": "Succeeded",
-    "finished": "2026-12-06T20:50:00Z",
+    "finished": "2026-12-07T04:16:35Z",
     "message": null
    },
    "wave": 0
@@ -331,7 +334,7 @@
    ],
    "operation": {
     "phase": "Succeeded",
-    "finished": "2026-12-06T20:50:09Z",
+    "finished": "2026-12-07T04:16:38Z",
     "message": null
    },
    "wave": 0
@@ -339,7 +342,7 @@
   {
    "name": "smallworlds-root",
    "group": "machinery",
-   "health": "Progressing",
+   "health": "Healthy",
    "sync": "Synced",
    "source": "overlay",
    "chart": null,
@@ -368,7 +371,7 @@
    ],
    "operation": {
     "phase": "Succeeded",
-    "finished": "2026-12-06T20:51:06Z",
+    "finished": "2026-12-07T04:17:50Z",
     "message": null
    },
    "wave": 0
@@ -386,8 +389,8 @@
     "ghcr.io/bulwarkmail/webmail:1.22.2@sha256:707097284fdb66163c6fc4a6349fb0b82029054097063eb257b017eee2832e83"
    ],
    "operation": {
-    "phase": "Running",
-    "finished": null,
+    "phase": "Succeeded",
+    "finished": "2026-12-07T04:17:47Z",
     "message": null
    },
    "wave": 1
@@ -405,8 +408,8 @@
     "python:3.15-slim@sha256:08a4c22c92b79ec821a7ad49768480039ee5b7accac3955228e75366e30abc8e"
    ],
    "operation": {
-    "phase": "Running",
-    "finished": null,
+    "phase": "Succeeded",
+    "finished": "2026-12-07T04:16:27Z",
     "message": null
    },
    "wave": 1
@@ -441,6 +444,7 @@
    "revision": "63cee026440234ec5bf9105858bbd3ead050eb3b",
    "images": [
     "code.forgejo.org/forgejo/forgejo:15.0.12-rootless",
+    "docker.io/alpine/k8s:1.37.3@sha256:13dc944ef9f90986517337e9145e0f25457a825ff2b5c285e06252542326e5aa",
     "docker.io/redis:8.12-alpine@sha256:5af80107c1eeecb484a2269b80a26d12bfa6521787da4663bd9f19f60a163483",
     "ghcr.io/cloudnative-pg/cloudnative-pg:1.30.2",
     "ghcr.io/cloudnative-pg/plugin-barman-cloud-sidecar:v0.14.0",
@@ -450,7 +454,7 @@
    "operation": {
     "phase": "Running",
     "finished": null,
-    "message": null
+    "message": "waiting for completion of hook batch/Job/keycloak-client-init"
    },
    "wave": 1
   },
@@ -464,6 +468,7 @@
    "version": null,
    "revision": "63cee026440234ec5bf9105858bbd3ead050eb3b",
    "images": [
+    "docker.io/alpine/k8s:1.37.3@sha256:13dc944ef9f90986517337e9145e0f25457a825ff2b5c285e06252542326e5aa",
     "docker.io/redis:8.10-alpine@sha256:7958cfbb9d152f87dadfbc89f1b0b15938f0b81ff8982feb327476f4911935c3",
     "ghcr.io/cloudnative-pg/cloudnative-pg:1.30.2",
     "ghcr.io/cloudnative-pg/plugin-barman-cloud-sidecar:v0.14.0",
@@ -473,9 +478,9 @@
     "rclone/rclone:1.76@sha256:7cbeec24a44f206067597c0368be4de90ae19a64d5113c7d1938bd737a81e466"
    ],
    "operation": {
-    "phase": "Succeeded",
-    "finished": "2026-12-06T20:52:30Z",
-    "message": null
+    "phase": "Running",
+    "finished": null,
+    "message": "waiting for completion of hook batch/Job/keycloak-client-init"
    },
    "wave": 1
   },
@@ -497,7 +502,7 @@
    ],
    "operation": {
     "phase": "Succeeded",
-    "finished": "2026-12-06T20:51:01Z",
+    "finished": "2026-12-07T04:17:48Z",
     "message": null
    },
    "wave": 1
@@ -512,12 +517,13 @@
    "version": null,
    "revision": "63cee026440234ec5bf9105858bbd3ead050eb3b",
    "images": [
+    "docker.io/alpine/k8s:1.37.3@sha256:13dc944ef9f90986517337e9145e0f25457a825ff2b5c285e06252542326e5aa",
     "python:3.15-slim@sha256:08a4c22c92b79ec821a7ad49768480039ee5b7accac3955228e75366e30abc8e"
    ],
    "operation": {
-    "phase": "Succeeded",
-    "finished": "2026-12-06T20:52:22Z",
-    "message": null
+    "phase": "Running",
+    "finished": null,
+    "message": "waiting for completion of hook batch/Job/join-keycloak-setup"
    },
    "wave": 1
   },
@@ -536,9 +542,9 @@
     "docker.io/tailscale/tailscale:v1.106.3@sha256:c5566a976f36ba480daa74c8cb059eba6004e902c9998c08ab876a643ce050b4"
    ],
    "operation": {
-    "phase": "Succeeded",
-    "finished": "2026-12-06T20:52:25Z",
-    "message": null
+    "phase": "Running",
+    "finished": null,
+    "message": "waiting for completion of hook batch/Job/member-reconciler-keycloak"
    },
    "wave": 1
   },
@@ -561,9 +567,9 @@
     "rclone/rclone:1.76@sha256:7cbeec24a44f206067597c0368be4de90ae19a64d5113c7d1938bd737a81e466"
    ],
    "operation": {
-    "phase": "Succeeded",
-    "finished": "2026-12-06T20:52:37Z",
-    "message": null
+    "phase": "Running",
+    "finished": null,
+    "message": "waiting for completion of hook batch/Job/keycloak-client-init"
    },
    "wave": 1
   },
@@ -581,7 +587,7 @@
    ],
    "operation": {
     "phase": "Succeeded",
-    "finished": "2026-12-06T20:50:42Z",
+    "finished": "2026-12-07T04:17:29Z",
     "message": null
    },
    "wave": 1
@@ -589,13 +595,14 @@
   {
    "name": "stalwart",
    "group": "apps",
-   "health": "Progressing",
+   "health": "Healthy",
    "sync": "Synced",
    "source": "overlay",
    "chart": null,
    "version": null,
    "revision": "63cee026440234ec5bf9105858bbd3ead050eb3b",
    "images": [
+    "alpine:3.24@sha256:f59abe656b692d901e184be3445e084786602108599d2a51d229c0f5a48c71bf",
     "docker.io/alpine/k8s:1.37.3@sha256:13dc944ef9f90986517337e9145e0f25457a825ff2b5c285e06252542326e5aa",
     "ghcr.io/cloudnative-pg/cloudnative-pg:1.30.2",
     "ghcr.io/cloudnative-pg/plugin-barman-cloud-sidecar:v0.14.0",
@@ -608,7 +615,7 @@
    "operation": {
     "phase": "Running",
     "finished": null,
-    "message": null
+    "message": "waiting for completion of hook batch/Job/stalwart-init"
    },
    "wave": 1
   }
