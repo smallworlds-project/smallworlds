@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-07T19:28:35Z",
+ "updated": "2026-12-07T19:38:57Z",
  "repository": "smallworlds-project/smallworlds",
  "branch": "main",
  "head": {
@@ -10,13 +10,46 @@
   "date": "2026-12-07T19:26:40Z"
  },
  "now": {
-  "state": "up-to-date",
+  "state": "updating",
   "commit": "27b6ad1e06cb3bba1c468ecc1d55baa953b4244d",
   "pull": null,
-  "step": null,
+  "step": "merge",
   "step_since": null,
   "started": null,
-  "queued": [],
+  "queued": [
+   {
+    "number": 240,
+    "title": "Update Helm chart traefik to v43.0.1",
+    "cards": [
+     "traefik"
+    ],
+    "since": "2026-12-07T17:14:54Z"
+   },
+   {
+    "number": 241,
+    "title": "Update Helm chart jitsi-meet to v3.15.0",
+    "cards": [
+     "jitsi"
+    ],
+    "since": "2026-12-07T17:15:05Z"
+   },
+   {
+    "number": 242,
+    "title": "Update Helm chart kube-prometheus-stack to v94.5.0",
+    "cards": [
+     "kube-prometheus-stack"
+    ],
+    "since": "2026-12-07T17:15:17Z"
+   },
+   {
+    "number": 243,
+    "title": "Update stalwart",
+    "cards": [
+     "stalwart"
+    ],
+    "since": "2026-12-07T17:15:32Z"
+   }
+  ],
   "stuck": null,
   "action": null,
   "waiting": "no queued update is ready"
@@ -968,9 +1001,11 @@
    "author": "renovate[bot]",
    "created": "2026-12-07T17:14:54Z",
    "draft": false,
-   "queued": false,
+   "queued": true,
    "rejected": false,
-   "labels": [],
+   "labels": [
+    "ring0-queue"
+   ],
    "cards": [
     "traefik"
    ]
@@ -981,9 +1016,11 @@
    "author": "renovate[bot]",
    "created": "2026-12-07T17:15:05Z",
    "draft": false,
-   "queued": false,
+   "queued": true,
    "rejected": false,
-   "labels": [],
+   "labels": [
+    "ring0-queue"
+   ],
    "cards": [
     "jitsi"
    ]
@@ -994,9 +1031,11 @@
    "author": "renovate[bot]",
    "created": "2026-12-07T17:15:17Z",
    "draft": false,
-   "queued": false,
+   "queued": true,
    "rejected": false,
-   "labels": [],
+   "labels": [
+    "ring0-queue"
+   ],
    "cards": [
     "kube-prometheus-stack"
    ]
@@ -1007,9 +1046,11 @@
    "author": "renovate[bot]",
    "created": "2026-12-07T17:15:32Z",
    "draft": false,
-   "queued": false,
+   "queued": true,
    "rejected": false,
-   "labels": [],
+   "labels": [
+    "ring0-queue"
+   ],
    "cards": [
     "stalwart"
    ]
