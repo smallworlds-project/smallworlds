@@ -1,13 +1,13 @@
 {
  "schema": 1,
- "updated": "2026-12-07T17:37:29Z",
+ "updated": "2026-12-07T17:39:36Z",
  "repository": "stephan271/smallworlds",
  "branch": "main",
  "head": {
   "commit": "47aa7a2a88c29df429e80778dccb4aef653c56c5",
-  "state": null,
-  "description": null,
-  "date": null
+  "state": "pending",
+  "description": "Ring 0 is syncing and verifying this commit",
+  "date": "2026-12-07T17:38:59Z"
  },
  "now": {
   "state": "updating",
@@ -19,9 +19,9 @@
     "keycloak"
    ]
   },
-  "step": "waiting",
-  "step_since": null,
-  "started": null,
+  "step": "sync",
+  "step_since": "2026-12-07T17:39:30Z",
+  "started": "2026-12-07T17:38:58Z",
   "queued": [
    {
     "number": 239,
@@ -213,7 +213,7 @@
    "source": "base",
    "chart": null,
    "version": null,
-   "revision": "74b2bb322e0f4c9b33b2d2e1fce2b94fe2698d5b",
+   "revision": "47aa7a2a88c29df429e80778dccb4aef653c56c5",
    "images": [
     "rclone/rclone:1.76@sha256:7cbeec24a44f206067597c0368be4de90ae19a64d5113c7d1938bd737a81e466"
    ],
@@ -656,7 +656,11 @@
    "cards": [
     "keycloak"
    ],
-   "verdict": null
+   "verdict": {
+    "state": "pending",
+    "description": "Ring 0 is syncing and verifying this commit",
+    "date": "2026-12-07T17:38:59Z"
+   }
   },
   {
    "commit": "74b2bb322e0f4c9b33b2d2e1fce2b94fe2698d5b",
