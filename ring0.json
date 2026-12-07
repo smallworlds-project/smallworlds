@@ -1,34 +1,31 @@
 {
  "schema": 1,
- "updated": "2026-12-07T04:34:58Z",
+ "updated": "2026-12-07T04:39:09Z",
  "repository": "stephan271/smallworlds",
  "branch": "main",
  "head": {
-  "commit": "b712b75860119dd6f41b3c1a82dce563c433a9b6",
-  "state": "success",
-  "description": "Ring 0: backup 1 databases, converged, load settled after 3 min, smoke 17 hosts, e2e 56 passed, 9 skipped; data 4/4 apps intact, storage: G\u2026",
-  "date": "2026-12-07T04:33:29Z"
+  "commit": "ece3855031255de4e3f8cb2abda483083444fbd2",
+  "state": null,
+  "description": null,
+  "date": null
  },
  "now": {
   "state": "updating",
-  "commit": "b712b75860119dd6f41b3c1a82dce563c433a9b6",
-  "pull": null,
-  "step": "merge",
+  "commit": "ece3855031255de4e3f8cb2abda483083444fbd2",
+  "pull": {
+   "number": 236,
+   "title": "Update Helm chart kube-prometheus-stack to v94.4.2 (#236)",
+   "cards": [
+    "kube-prometheus-stack"
+   ]
+  },
+  "step": "waiting",
   "step_since": null,
   "started": null,
-  "queued": [
-   {
-    "number": 236,
-    "title": "Update Helm chart kube-prometheus-stack to v94.4.2",
-    "cards": [
-     "kube-prometheus-stack"
-    ],
-    "since": "2026-12-07T04:08:20Z"
-   }
-  ],
+  "queued": [],
   "stuck": null,
-  "action": "merged #235",
-  "waiting": "no queued update is ready"
+  "action": "merged #236",
+  "waiting": null
  },
  "applications": [
   {
@@ -609,6 +606,17 @@
  ],
  "commits": [
   {
+   "commit": "ece3855031255de4e3f8cb2abda483083444fbd2",
+   "title": "Update Helm chart kube-prometheus-stack to v94.4.2 (#236)",
+   "author": "renovate[bot]",
+   "date": "2026-12-07T04:38:38Z",
+   "pull": 236,
+   "cards": [
+    "kube-prometheus-stack"
+   ],
+   "verdict": null
+  },
+  {
    "commit": "b712b75860119dd6f41b3c1a82dce563c433a9b6",
    "title": "Update Docker image stalwartlabs/stalwart to v1.2.3 (#235)",
    "author": "renovate[bot]",
@@ -949,56 +957,7 @@
     "description": "Ring 0: converged, load settled after 2 min, smoke 17 hosts, e2e 56 passed, 9 skipped; data 4/4 apps intact, storage: Garage v2.5.0, rclone\u2026",
     "date": "2026-12-05T11:24:14Z"
    }
-  },
-  {
-   "commit": "73a746f62b0679d341fb341c2df965c0c1e3381e",
-   "title": "Issue every certificate with an ECDSA key",
-   "author": "stephan271",
-   "date": "2026-12-05T10:41:05Z",
-   "pull": 223,
-   "cards": [
-    "bulwark",
-    "collabora",
-    "dashboard",
-    "euro-office",
-    "excalidraw",
-    "forgejo",
-    "headscale",
-    "immich",
-    "jitsi",
-    "join",
-    "keycloak",
-    "kube-prometheus-stack",
-    "member-network",
-    "nextcloud",
-    "operator-board",
-    "pod-gateway",
-    "repository",
-    "smallworlds-root",
-    "stalwart"
-   ],
-   "verdict": {
-    "state": "success",
-    "description": "Ring 0: backup 5 databases, converged, load settled after 2 min, smoke 17 hosts, e2e 56 passed, 9 skipped; data 4/4 apps intact, storage: G\u2026",
-    "date": "2026-12-05T10:57:39Z"
-   }
   }
  ],
- "pulls": [
-  {
-   "number": 236,
-   "title": "Update Helm chart kube-prometheus-stack to v94.4.2",
-   "author": "renovate[bot]",
-   "created": "2026-12-07T04:08:20Z",
-   "draft": false,
-   "queued": true,
-   "rejected": false,
-   "labels": [
-    "ring0-queue"
-   ],
-   "cards": [
-    "kube-prometheus-stack"
-   ]
-  }
- ]
+ "pulls": []
 }
