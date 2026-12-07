@@ -20,7 +20,7 @@
 #   ./install-steward-runner.sh --kubeconfig-only   # after rotating the token Secret
 set -euo pipefail
 
-REPO_URL="${REPO_URL:-https://github.com/stephan271/my-canary-installation}"
+REPO_URL="${REPO_URL:-https://github.com/smallworlds-project/my-canary-installation}"
 RUNNER_NAME="${RUNNER_NAME:-ring0-steward}"
 RUNNER_LABELS="${RUNNER_LABELS:-ring0-steward}"
 USER_NAME=steward

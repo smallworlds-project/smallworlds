@@ -4,7 +4,10 @@ metadata:
   name: canary-follower-config
   namespace: canary-follower
 data:
-  GITHUB_REPO: "stephan271/smallworlds"
+  GITHUB_REPO: "smallworlds-project/smallworlds"
+  # Earlier addresses of the base (comma-separated): Applications still naming
+  # them are the base too. Release tags name the old one for good.
+  FORMER_REPOS: "stephan271/smallworlds"
   BRANCH: "main"
   STATUS_CONTEXT: "ring0/verified"
   ROOT_APP: "smallworlds-root"
@@ -47,7 +50,7 @@ data:
   # Issues there too); STEWARD also asks the Steward's workflow to act on them.
   # Its PRs arrive as STEWARD_LOGIN; on PROTECTED_PATHS they need OWNER_LOGIN's
   # approval before the queue merges them.
-  OVERLAY_REPO: "stephan271/my-canary-installation"
+  OVERLAY_REPO: "smallworlds-project/my-canary-installation"
   INCIDENTS: "true"
   STEWARD: "true"
   STEWARD_LOGIN: "smallworlds-steward[bot]"

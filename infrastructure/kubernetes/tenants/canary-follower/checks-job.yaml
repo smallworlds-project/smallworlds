@@ -54,7 +54,7 @@ spec:
               command: ["bash", "/scripts/run-checks.sh"]
               env:
                 - name: REPO
-                  value: stephan271/smallworlds
+                  value: smallworlds-project/smallworlds
                 - name: DOMAIN
                   value: canary.smallworlds.network
                 # e2e 11: operator pages refuse the public entrypoint from a

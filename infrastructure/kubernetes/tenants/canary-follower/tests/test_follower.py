@@ -18,8 +18,8 @@ from follower import NOT_YET, Follower, touched_tenants  # noqa: E402
 from main import metrics  # noqa: E402
 from github import GitHub  # noqa: E402
 
-BASE = "https://github.com/stephan271/smallworlds.git"
-OVERLAY = "https://github.com/stephan271/my-canary-installation.git"
+BASE = "https://github.com/smallworlds-project/smallworlds.git"
+OVERLAY = "https://github.com/smallworlds-project/my-canary-installation.git"
 APPS = "/apis/argoproj.io/v1alpha1/namespaces/argocd/applications"
 
 
@@ -160,6 +160,26 @@ def make(sha="a" * 40, smoke_result=(), quiet_result=(), statuses=None, paths=()
     follower = Follower(s, gh, ArgoCD(kube, "argocd", "smallworlds-root", clock, clock.sleep),
                         kube, smoke=smoke, quiet=quiet, settle=settle, archiving=archiving)
     return follower, gh, kube, seen
+
+
+class BaseAddressTest(unittest.TestCase):
+    """The base moved to smallworlds-project; Applications not yet moved name it
+    by its former address (FORMER_REPOS) and are the base all the same."""
+
+    def test_settings_know_every_address(self):
+        s = settings_module.Settings()
+        self.assertEqual(frozenset({BASE, "https://github.com/stephan271/smallworlds.git"}), s.base_repo_urls)
+        moved = settings_module.from_environment({"GITHUB_REPO": "a/b", "FORMER_REPOS": " c/d , e/f ,"})
+        self.assertEqual(frozenset({f"https://github.com/{r}.git" for r in ("a/b", "c/d", "e/f")}),
+                         moved.base_repo_urls)
+
+    def test_an_application_on_a_former_address_still_counts_as_the_base(self):
+        clock = Clock()
+        kube = FakeArgoKube("a" * 40)
+        kube.apps["keycloak"]["spec"]["source"]["repoURL"] = "https://github.com/stephan271/smallworlds.git"
+        argocd = ArgoCD(kube, "argocd", "smallworlds-root", clock, clock.sleep)
+        stale = argocd.not_at("b" * 40, settings_module.Settings().base_repo_urls)
+        self.assertEqual(["keycloak@old"], stale, "main moved on: caught on either address")
 
 
 class FollowerTest(unittest.TestCase):

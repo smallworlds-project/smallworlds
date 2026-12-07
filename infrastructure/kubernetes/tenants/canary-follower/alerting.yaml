@@ -76,5 +76,5 @@ spec:
             summary: "Ring 0 needs you: incident #{{ $labels.issue }} ({{ $labels.key }})"
             description: >-
               The Canary Follower handed incident #{{ $labels.issue }} in
-              stephan271/my-canary-installation to a person. Read the issue: it has the
+              smallworlds-project/my-canary-installation to a person. Read the issue: it has the
               evidence, each attempt of the Ring 0 Steward, and why it stopped.

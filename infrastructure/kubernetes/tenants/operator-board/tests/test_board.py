@@ -32,7 +32,8 @@ import web  # noqa: E402
 logging.disable(logging.WARNING)
 
 NOW = 1_800_000_000.0  # 2027-01-15T08:00:00Z
-BASE = "https://github.com/stephan271/smallworlds.git"
+BASE = "https://github.com/smallworlds-project/smallworlds.git"
+FORMER = "https://github.com/stephan271/smallworlds.git"
 SHA = "a" * 40
 OTHER = "b" * 40
 
@@ -136,7 +137,7 @@ def ring0_doc(commits=None, now_state="up-to-date", updated_hours=0.1, stuck=Non
         {"commit": SHA, "title": "Update Helm chart velero", "date": ago(2), "verdict": {"state": "success"}},
         {"commit": "c" * 40, "title": "a branch commit", "date": ago(3), "verdict": None},
         {"commit": OTHER, "title": "Update nextcloud", "date": ago(5), "verdict": {"state": "success"}}]
-    return {"schema": 1, "updated": ago(updated_hours), "repository": "stephan271/smallworlds",
+    return {"schema": 1, "updated": ago(updated_hours), "repository": "smallworlds-project/smallworlds",
             "head": {"commit": commits[0]["commit"] if commits else SHA, "state": "success", "date": ago(2)},
             "now": {"state": now_state, "commit": SHA, "step": "checks" if now_state == "updating" else None,
                     "pull": {"title": "Update immich"} if now_state == "updating" else None, "stuck": stuck},
@@ -174,8 +175,8 @@ def build(apps=(), ingresses=(ARGOCD_INGRESS, GRAFANA_INGRESS), applications=Non
          "rings": rings or reading({"ring0": ring0_doc(), "compare": None, "compare_error": None}),
          "receivers": receivers or reading(list(RECEIVERS))}, NOW,
         base_repo_url=BASE, root_app="smallworlds-root",
-        ring0_board_url="https://stephan271.github.io/smallworlds/", refresh_seconds=30,
-        slow_minutes=10)
+        ring0_board_url="https://smallworlds-project.github.io/smallworlds/", refresh_seconds=30,
+        slow_minutes=10, former_base_repo_urls=(FORMER,))
 
 
 def colours(document):
@@ -469,7 +470,7 @@ class Updates(unittest.TestCase):
         self.assertEqual(("amber", "2 verified commits behind"), (self.tile(document)["colour"], self.tile(document)["headline"]))
         reason = next(r for r in document["verdict"]["reasons"] if r["tile"] == "updates")
         self.assertTrue(reason["text"].startswith("Updates: 2 verified commits behind"))
-        self.assertEqual("https://stephan271.github.io/smallworlds/", reason["link"])
+        self.assertEqual("https://smallworlds-project.github.io/smallworlds/", reason["link"])
 
     def test_older_than_the_list_uses_the_compare(self):
         old = "0" * 40
@@ -543,7 +544,7 @@ class RingsCollector(unittest.TestCase):
         unlisted = self.collector([app("a", revision=old)], compare, lambda: now[0])
         unlisted.cycle()
         unlisted.cycle()
-        self.assertEqual([("stephan271/smallworlds", old, SHA)], calls)
+        self.assertEqual([("smallworlds-project/smallworlds", old, SHA)], calls)
         self.assertEqual("46 commits behind",
                          {t["id"]: t for t in unlisted.document()["tiles"]}["updates"]["headline"])
         now[0] += config.COMPARE_SECONDS
@@ -658,6 +659,15 @@ class Applications(unittest.TestCase):
         document = build([app("a"), app("b"), app("c", revision=OTHER)])
         self.assertEqual(SHA, document["base"]["revision"])
         self.assertEqual([f"c@{OTHER[:12]}"], document["base"]["mixed"])
+
+    def test_the_base_at_its_former_address_is_the_base(self):
+        """The base moved to smallworlds-project; not every Application has."""
+        former = app("b", revision=OTHER)
+        former["spec"]["source"]["repoURL"] = FORMER
+        document = build([app("a"), former])
+        self.assertEqual([f"b@{OTHER[:12]}"], document["base"]["mixed"], "counted as the base")
+        self.assertIn(FORMER, config.BASE_REPO_URLS)
+        self.assertIn(config.BASE_REPO_URL, config.BASE_REPO_URLS)
 
     def test_no_argo_cd_link_without_its_ingress(self):
         self.assertIsNone(build([app("a")], ingresses=())["applications"][0]["link"])

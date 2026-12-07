@@ -152,7 +152,7 @@ page locally, serve the folder and pass a file: `index.html?data=sample.json`.
 ## When Ring 0 is stuck: incidents and the Ring 0 Steward
 
 When Ring 0 cannot move on by itself, the follower opens an **incident**: an issue
-in the private `stephan271/my-canary-installation` (`OVERLAY_REPO`), never in the
+in the private `smallworlds-project/my-canary-installation` (`OVERLAY_REPO`), never in the
 public base, because its evidence holds Ring 0's logs (`src/incidents.py`,
 `src/evidence.py`; design-per-app-updates.md §5).
 
@@ -229,12 +229,20 @@ creates Jobs and CNPG Backups, and patches Applications to sync them. No
 The tenant is **not** in the base's root kustomization. The canary overlay adds
 `apps/canary-follower.yaml` to its root resources; no other overlay may.
 
-The token is a fine-grained GitHub token on `stephan271/smallworlds`, with
+The token is a fine-grained GitHub token with resource owner `smallworlds-project`,
+on `smallworlds-project/smallworlds`, with
 **Commit statuses**, **Contents**, **Pull requests**, **Issues** (labels) and
 **Workflows** (a Renovate PR that pins GitHub Actions changes `.github/workflows/`, and
 GitHub refuses to merge that without it): read and write; and on
-`stephan271/my-canary-installation` with **Issues**: read and write, for the
-incidents. It lives on Ring 0 only, which holds no member data.
+`smallworlds-project/my-canary-installation` with **Issues**: read and write, for the
+incidents. It lives on Ring 0 only, which holds no member data. A fine-grained
+token acts for one owner only, so the base and Ring 0's overlay must belong to
+the same one.
+
+`GITHUB_REPO` is where the follower reads and writes. `FORMER_REPOS` lists the
+base's earlier addresses (until 2026-12 it was `stephan271/smallworlds`): an
+Application whose `repoURL` names one of them counts as the base, both when
+checking that main did not move on during a verification and on the Ring 0 board.
 
 The checks Job needs the Secret `canary-checks`: join's service account (which mints
 the e2e test users' onboarding links, as the Invitation Desk does) and the seeder's

@@ -16,7 +16,8 @@ import settings as settings_module  # noqa: E402
 import ringstate  # noqa: E402
 from ringstate import ROOT_RESOURCES, RingState, application, cards_for  # noqa: E402
 
-BASE = "https://github.com/stephan271/smallworlds.git"
+BASE = "https://github.com/smallworlds-project/smallworlds.git"
+BASES = frozenset({BASE, "https://github.com/stephan271/smallworlds.git"})
 HEAD = "h" * 40
 OLDER = "o" * 40
 
@@ -151,22 +152,26 @@ class CardsTest(unittest.TestCase):
 
 class ApplicationTest(unittest.TestCase):
     def test_a_chart_application_reports_its_chart_version(self):
-        app = application(argo_app("traefik", chart="traefik", wave="-10"), BASE)
+        app = application(argo_app("traefik", chart="traefik", wave="-10"), BASES)
         self.assertEqual(("chart", "traefik", "1.2.3", None, -10, "platform"),
                          (app["source"], app["chart"], app["version"], app["revision"], app["wave"], app["group"]))
 
     def test_an_overlay_application_reports_its_revision_and_images(self):
-        app = application(argo_app("immich", repo="https://github.com/x/overlay.git", images=("b:2", "a:1")), BASE)
+        app = application(argo_app("immich", repo="https://github.com/x/overlay.git", images=("b:2", "a:1")), BASES)
         self.assertEqual(("overlay", "r" * 40, ["a:1", "b:2"], "apps"),
                          (app["source"], app["revision"], app["images"], app["group"]))
         self.assertIsNone(app["operation"]["message"], "a successful sync's message is noise")
 
     def test_a_failed_sync_message_is_kept_and_cut(self):
-        app = application(argo_app("forgejo", phase="Failed", message="x" * 1000), BASE)
+        app = application(argo_app("forgejo", phase="Failed", message="x" * 1000), BASES)
         self.assertEqual(300, len(app["operation"]["message"]))
 
+    def test_the_base_at_either_address_is_the_base(self):
+        for repo in sorted(BASES):
+            self.assertEqual("base", application(argo_app("join", repo=repo), BASES)["source"], repo)
+
     def test_machinery_is_its_own_group(self):
-        self.assertEqual("machinery", application(argo_app("canary-follower"), BASE)["group"])
+        self.assertEqual("machinery", application(argo_app("canary-follower"), BASES)["group"])
 
 
 class SnapshotTest(unittest.TestCase):

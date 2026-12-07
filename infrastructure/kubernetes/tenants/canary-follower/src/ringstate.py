@@ -103,7 +103,7 @@ def _short(text: str | None) -> str | None:
     return text if len(text) <= MESSAGE_LIMIT else text[:MESSAGE_LIMIT - 1] + "…"
 
 
-def application(app: dict, base_repo_url: str) -> dict:
+def application(app: dict, base_repo_urls: frozenset[str]) -> dict:
     """One Application as Argo CD reports it; nothing from inside the cluster."""
     spec = app.get("spec", {})
     source = spec.get("source") or (spec.get("sources") or [{}])[0]
@@ -119,7 +119,7 @@ def application(app: dict, base_repo_url: str) -> dict:
         "health": status.get("health", {}).get("status", "Unknown"),
         "sync": status.get("sync", {}).get("status", "Unknown"),
         # Helm chart, base repository, or the overlay that routes it (CLAUDE.md).
-        "source": "chart" if source.get("chart") else ("base" if repo == base_repo_url else "overlay"),
+        "source": "chart" if source.get("chart") else ("base" if repo in base_repo_urls else "overlay"),
         "chart": source.get("chart"),
         "version": source.get("targetRevision") if source.get("chart") else None,
         "revision": revision if not source.get("chart") else None,
@@ -207,7 +207,7 @@ class RingState:
     def _applications(self) -> list[dict]:
         apps = self.kube.get(f"/apis/argoproj.io/v1alpha1/namespaces/{self.s.argocd_namespace}"
                              "/applications").get("items", [])
-        return sorted((application(a, self.s.base_repo_url) for a in apps),
+        return sorted((application(a, self.s.base_repo_urls) for a in apps),
                       key=lambda a: (a["wave"], a["name"]))
 
     def _now(self, head: dict, pulls: list[dict], commits: list[dict]) -> dict:

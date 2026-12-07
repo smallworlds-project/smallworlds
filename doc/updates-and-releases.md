@@ -52,7 +52,7 @@ member data, reverts by itself.
 | **Checks Jobs** | Ring 0, cut from suspended CronJobs | the e2e suite with full OIDC sign-ins, `seed.py check` (the example members' data read back), storage checks | the Secret `canary-checks` |
 | **Ring 0 Steward** | Ring 0's server, **beside** K3s: a GitHub Actions runner as the Linux user `steward`, running Claude Code | diagnoses an incident, acts on Ring 0, opens fix PRs, prepares majors | ServiceAccount `ring0-steward` (no Secrets, no exec); its own GitHub App; a Claude token in the overlay's secrets |
 | **Incidents** | issues in Ring 0's private overlay | the evidence (Ring 0's logs, so never in the public repository) and the incident's state | — |
-| **Ring 0 board** | GitHub Pages, <https://stephan271.github.io/smallworlds/> | draws `ring0.json` from the branch `ring-state`; public, read-only | — |
+| **Ring 0 board** | GitHub Pages, <https://smallworlds-project.github.io/smallworlds/> | draws `ring0.json` from the branch `ring-state`; public, read-only | — |
 | **Alerts** | Ring 0's Alertmanager → ntfy | `CanaryCommitFailed` (warning), `Ring0NeedsPerson` | `monitoring/smallworlds-notify` |
 | **Update Desk** | the Operator's own computer, only while in use | takes a community along Ring 0's verified path (§5) | the Operator's git, kubeconfig and a read-only GitHub token |
 

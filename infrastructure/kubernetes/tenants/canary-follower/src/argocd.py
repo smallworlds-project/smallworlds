@@ -237,12 +237,13 @@ class ArgoCD:
                 return False, sorted(lagging)
             self.sleep(interval)
 
-    def not_at(self, sha: str, base_repo_url: str) -> list[str]:
-        """Applications sourced straight from the base that run another
-        revision than sha: main moved on while this commit was verified."""
+    def not_at(self, sha: str, base_repo_urls: frozenset[str]) -> list[str]:
+        """Applications sourced straight from the base (at any of its
+        addresses) that run another revision than sha: main moved on while
+        this commit was verified."""
         stale = []
         for app in self.list():
             for source, revision in zip(_sources(app), _revisions(app)):
-                if source.get("repoURL", "").rstrip("/") == base_repo_url and revision != sha:
+                if source.get("repoURL", "").rstrip("/") in base_repo_urls and revision != sha:
                     stale.append(f"{app['metadata']['name']}@{revision[:12]}")
         return sorted(stale)

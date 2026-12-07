@@ -81,7 +81,8 @@ class Collector:
         now = self.clock()
         document = state.build(
             self.readings, now,
-            base_repo_url=config.BASE_REPO_URL, root_app=config.ROOT_APP,
+            base_repo_url=config.BASE_REPO_URL, former_base_repo_urls=config.FORMER_BASE_REPO_URLS,
+            root_app=config.ROOT_APP,
             ring0_board_url=config.RING0_BOARD_URL, refresh_seconds=config.REFRESH_SECONDS,
             slow_minutes=config.SLOW_OPERATION_MINUTES, stale_hours=config.BACKUP_STALE_HOURS)
         with self._lock:
@@ -108,7 +109,7 @@ class Collector:
         result = {"ring0": ring0, "compare": None, "compare_error": None}
         apps = self.readings["applications"].data
         running, _ = state.base_revision((apps or {}).get("items", []) if isinstance(apps, dict) else [],
-                                         config.BASE_REPO_URL)
+                                         config.BASE_REPO_URLS)
         newest = state.newest_verified(ring0)
         listed = {c.get("commit") for c in ring0.get("commits", [])}
         if not running or not newest or running in listed or running == newest["commit"]:

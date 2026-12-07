@@ -290,7 +290,7 @@ class Follower:
                 return self._finish(sha, "failure", "Not converged: " + _list(lagging), steps)
             steps.append("converged")
 
-            stale = self.argocd.not_at(sha, s.base_repo_url)
+            stale = self.argocd.not_at(sha, s.base_repo_urls)
             if stale:
                 return self._finish(sha, "error",
                                     "Superseded before verified: " + _list(stale), steps,

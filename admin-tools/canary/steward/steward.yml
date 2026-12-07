@@ -1,6 +1,6 @@
 # The Ring 0 Steward (design-per-app-updates.md §5.3, docs/adr/0064).
 #
-# Template: admin-tools/canary/steward/steward.yml in stephan271/smallworlds.
+# Template: admin-tools/canary/steward/steward.yml in smallworlds-project/smallworlds.
 # It runs as .github/workflows/steward.yml in the PRIVATE Ring 0 overlay
 # repository only, on the self-hosted runner on Ring 0's server
 # (admin-tools/canary/install-steward-runner.sh).
@@ -68,13 +68,13 @@ jobs:
         with:
           app-id: ${{ vars.STEWARD_APP_ID }}
           private-key: ${{ secrets.STEWARD_APP_PRIVATE_KEY }}
-          owner: stephan271
+          owner: smallworlds-project
           repositories: smallworlds,my-canary-installation
 
       - name: The base repository at main
         uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
         with:
-          repository: stephan271/smallworlds
+          repository: smallworlds-project/smallworlds
           token: ${{ steps.app.outputs.token }}
           path: smallworlds
           fetch-depth: 0

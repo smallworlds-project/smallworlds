@@ -53,7 +53,9 @@ plans-and-walkthroughs/ designs and walkthroughs
   for URLs a tool writes, and `SLUGS` for every address the base has had. A tool
   that reads an overlay, a rendered Application or a cluster recognises all of
   `SLUGS`. Release tags are immutable, so old addresses stay in use. Never
-  write a single owner into a pattern that recognises the base.
+  write a single owner into a pattern that recognises the base. The services
+  that run in the cluster cannot import it and keep their own list:
+  `FORMER_REPOS` (Canary Follower) and `FORMER_BASE_REPO_URLS` (Operator Board).
 
 **Things that must change together**
 
