@@ -1,31 +1,25 @@
 {
  "schema": 1,
- "updated": "2026-12-07T21:57:33Z",
+ "updated": "2026-12-07T22:03:47Z",
  "repository": "smallworlds-project/smallworlds",
  "branch": "main",
  "head": {
   "commit": "d06576dfb19da584eb49f12e7f04f5c5c7b637ff",
-  "state": "pending",
-  "description": "Ring 0 is syncing and verifying this commit",
-  "date": "2026-12-07T21:44:50Z"
+  "state": "success",
+  "description": "Ring 0: converged, load settled after 2 min, smoke 17 hosts, e2e 56 passed, 9 skipped; data 4/4 apps intact, storage: Garage v2.6.0, rclone\u2026",
+  "date": "2026-12-07T22:02:20Z"
  },
  "now": {
-  "state": "updating",
+  "state": "up-to-date",
   "commit": "d06576dfb19da584eb49f12e7f04f5c5c7b637ff",
-  "pull": {
-   "number": 246,
-   "title": "Talk and video sources: the base's new address",
-   "cards": [
-    "repository"
-   ]
-  },
-  "step": "quiet",
-  "step_since": "2026-12-07T21:57:20Z",
-  "started": "2026-12-07T21:44:49Z",
+  "pull": null,
+  "step": null,
+  "step_since": null,
+  "started": null,
   "queued": [],
   "stuck": null,
   "action": "merged #243",
-  "waiting": null
+  "waiting": "no queued update is ready"
  },
  "applications": [
   {
@@ -615,9 +609,9 @@
     "repository"
    ],
    "verdict": {
-    "state": "pending",
-    "description": "Ring 0 is syncing and verifying this commit",
-    "date": "2026-12-07T21:44:50Z"
+    "state": "success",
+    "description": "Ring 0: converged, load settled after 2 min, smoke 17 hosts, e2e 56 passed, 9 skipped; data 4/4 apps intact, storage: Garage v2.6.0, rclone\u2026",
+    "date": "2026-12-07T22:02:20Z"
    }
   },
   {
