@@ -1,13 +1,13 @@
 {
  "schema": 1,
- "updated": "2026-12-07T20:43:58Z",
+ "updated": "2026-12-07T20:46:05Z",
  "repository": "smallworlds-project/smallworlds",
  "branch": "main",
  "head": {
   "commit": "57b0a0aa36ef992c5276f1a447d49f4076033dd8",
-  "state": null,
-  "description": null,
-  "date": null
+  "state": "pending",
+  "description": "Ring 0 is syncing and verifying this commit",
+  "date": "2026-12-07T20:45:47Z"
  },
  "now": {
   "state": "updating",
@@ -19,9 +19,9 @@
     "jitsi"
    ]
   },
-  "step": "waiting",
-  "step_since": null,
-  "started": null,
+  "step": "sync",
+  "step_since": "2026-12-07T20:45:48Z",
+  "started": "2026-12-07T20:45:47Z",
   "queued": [
    {
     "number": 242,
@@ -355,8 +355,8 @@
    "revision": "63cee026440234ec5bf9105858bbd3ead050eb3b",
    "images": [],
    "operation": {
-    "phase": "Succeeded",
-    "finished": "2026-12-07T20:16:51Z",
+    "phase": "Running",
+    "finished": null,
     "message": null
    },
    "wave": 0
@@ -631,7 +631,11 @@
    "cards": [
     "jitsi"
    ],
-   "verdict": null
+   "verdict": {
+    "state": "pending",
+    "description": "Ring 0 is syncing and verifying this commit",
+    "date": "2026-12-07T20:45:47Z"
+   }
   },
   {
    "commit": "00565e8a705217e1e33ade7a4134f1a48105f134",
