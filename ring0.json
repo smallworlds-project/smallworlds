@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-07T20:04:10Z",
+ "updated": "2026-12-07T20:06:17Z",
  "repository": "smallworlds-project/smallworlds",
  "branch": "main",
  "head": {
@@ -19,8 +19,8 @@
     "traefik"
    ]
   },
-  "step": "storage",
-  "step_since": "2026-12-07T20:04:02Z",
+  "step": "quiet",
+  "step_since": "2026-12-07T20:05:03Z",
   "started": "2026-12-07T19:52:11Z",
   "queued": [
    {
