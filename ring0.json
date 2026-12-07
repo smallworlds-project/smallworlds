@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-07T04:55:48Z",
+ "updated": "2026-12-07T04:59:58Z",
  "repository": "stephan271/smallworlds",
  "branch": "main",
  "head": {
@@ -19,13 +19,13 @@
     "kube-prometheus-stack"
    ]
   },
-  "step": "quiet",
-  "step_since": "2026-12-07T04:54:56Z",
-  "started": "2026-12-07T04:43:42Z",
+  "step": "waiting",
+  "step_since": null,
+  "started": null,
   "queued": [],
   "stuck": null,
   "action": "merged #236",
-  "waiting": null
+  "waiting": "no queued update is ready"
  },
  "applications": [
   {
