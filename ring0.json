@@ -1,25 +1,19 @@
 {
  "schema": 1,
- "updated": "2026-12-07T04:59:58Z",
+ "updated": "2026-12-07T05:02:04Z",
  "repository": "stephan271/smallworlds",
  "branch": "main",
  "head": {
   "commit": "ece3855031255de4e3f8cb2abda483083444fbd2",
-  "state": "pending",
-  "description": "Ring 0 is syncing and verifying this commit",
-  "date": "2026-12-07T04:43:43Z"
+  "state": "success",
+  "description": "Ring 0: converged, load settled after 2 min, smoke 17 hosts, e2e 56 passed, 9 skipped; data 4/4 apps intact, storage: Garage v2.6.0, rclone\u2026",
+  "date": "2026-12-07T04:59:56Z"
  },
  "now": {
-  "state": "updating",
+  "state": "up-to-date",
   "commit": "ece3855031255de4e3f8cb2abda483083444fbd2",
-  "pull": {
-   "number": 236,
-   "title": "Update Helm chart kube-prometheus-stack to v94.4.2 (#236)",
-   "cards": [
-    "kube-prometheus-stack"
-   ]
-  },
-  "step": "waiting",
+  "pull": null,
+  "step": null,
   "step_since": null,
   "started": null,
   "queued": [],
@@ -615,9 +609,9 @@
     "kube-prometheus-stack"
    ],
    "verdict": {
-    "state": "pending",
-    "description": "Ring 0 is syncing and verifying this commit",
-    "date": "2026-12-07T04:43:43Z"
+    "state": "success",
+    "description": "Ring 0: converged, load settled after 2 min, smoke 17 hosts, e2e 56 passed, 9 skipped; data 4/4 apps intact, storage: Garage v2.6.0, rclone\u2026",
+    "date": "2026-12-07T04:59:56Z"
    }
   },
   {
