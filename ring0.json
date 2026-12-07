@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-07T20:20:57Z",
+ "updated": "2026-12-07T20:23:04Z",
  "repository": "smallworlds-project/smallworlds",
  "branch": "main",
  "head": {
@@ -41,8 +41,8 @@
     "velero"
    ]
   },
-  "step": "converge",
-  "step_since": "2026-12-07T20:17:36Z",
+  "step": "settle",
+  "step_since": "2026-12-07T20:21:23Z",
   "started": "2026-12-07T20:15:14Z",
   "queued": [
    {
@@ -574,9 +574,9 @@
     "docker.io/tailscale/tailscale:v1.106.4@sha256:f35eb2bb8142b452a8f3bd04b163406200c3a28cb11437b539efdec9bad23a9c"
    ],
    "operation": {
-    "phase": "Running",
-    "finished": null,
-    "message": "waiting for completion of hook batch/Job/member-gateway-enroll"
+    "phase": "Succeeded",
+    "finished": "2026-12-07T20:20:59Z",
+    "message": null
    },
    "wave": 1
   },
@@ -599,9 +599,9 @@
     "rclone/rclone:1.76@sha256:7cbeec24a44f206067597c0368be4de90ae19a64d5113c7d1938bd737a81e466"
    ],
    "operation": {
-    "phase": "Running",
-    "finished": null,
-    "message": "waiting for completion of hook batch/Job/nextcloud-oidc-config"
+    "phase": "Succeeded",
+    "finished": "2026-12-07T20:21:14Z",
+    "message": null
    },
    "wave": 1
   },
