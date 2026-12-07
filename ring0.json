@@ -1,34 +1,31 @@
 {
  "schema": 1,
- "updated": "2026-12-07T21:36:23Z",
+ "updated": "2026-12-07T21:40:35Z",
  "repository": "smallworlds-project/smallworlds",
  "branch": "main",
  "head": {
-  "commit": "6bcc5bf9a001f96f48dd015571221b4d45e3ff22",
-  "state": "success",
-  "description": "Ring 0: converged, load settled after 3 min, smoke 17 hosts, e2e 56 passed, 9 skipped; data 4/4 apps intact, storage: Garage v2.6.0, rclone\u2026",
-  "date": "2026-12-07T21:34:35Z"
+  "commit": "a7628d79fa24ca6502872c338afbc4053e1ac79c",
+  "state": null,
+  "description": null,
+  "date": null
  },
  "now": {
   "state": "updating",
-  "commit": "6bcc5bf9a001f96f48dd015571221b4d45e3ff22",
-  "pull": null,
-  "step": "merge",
+  "commit": "a7628d79fa24ca6502872c338afbc4053e1ac79c",
+  "pull": {
+   "number": 243,
+   "title": "Update stalwart (#243)",
+   "cards": [
+    "stalwart"
+   ]
+  },
+  "step": "waiting",
   "step_since": null,
   "started": null,
-  "queued": [
-   {
-    "number": 243,
-    "title": "Update stalwart",
-    "cards": [
-     "stalwart"
-    ],
-    "since": "2026-12-07T17:15:32Z"
-   }
-  ],
+  "queued": [],
   "stuck": null,
-  "action": "merged #242",
-  "waiting": "no queued update is ready"
+  "action": "merged #243",
+  "waiting": null
  },
  "applications": [
   {
@@ -609,6 +606,17 @@
  ],
  "commits": [
   {
+   "commit": "a7628d79fa24ca6502872c338afbc4053e1ac79c",
+   "title": "Update stalwart (#243)",
+   "author": "renovate[bot]",
+   "date": "2026-12-07T21:39:45Z",
+   "pull": 243,
+   "cards": [
+    "stalwart"
+   ],
+   "verdict": null
+  },
+  {
    "commit": "6bcc5bf9a001f96f48dd015571221b4d45e3ff22",
    "title": "Update Helm chart kube-prometheus-stack to v94.5.0 (#242)",
    "author": "renovate[bot]",
@@ -1001,37 +1009,20 @@
     "description": "Ring 0: converged, load settled after 2 min, smoke 17 hosts, e2e 56 passed, 9 skipped; data 4/4 apps intact, storage: Garage v2.6.0, rclone\u2026",
     "date": "2026-12-06T01:41:38Z"
    }
-  },
-  {
-   "commit": "a07234e1b6ce64bf0258c5fc390aaa5a576d2297",
-   "title": "Lock file maintenance (#202)",
-   "author": "renovate[bot]",
-   "date": "2026-12-05T19:24:19Z",
-   "pull": 202,
-   "cards": [
-    "canary-follower"
-   ],
-   "verdict": {
-    "state": "success",
-    "description": "Ring 0: converged, load settled after 2 min, smoke 17 hosts, e2e 56 passed, 9 skipped; data 4/4 apps intact, storage: Garage v2.6.0, rclone\u2026",
-    "date": "2026-12-05T19:47:22Z"
-   }
   }
  ],
  "pulls": [
   {
-   "number": 243,
-   "title": "Update stalwart",
-   "author": "renovate[bot]",
-   "created": "2026-12-07T17:15:32Z",
+   "number": 246,
+   "title": "Talk and video sources: the base's new address",
+   "author": "stephan271",
+   "created": "2026-12-07T21:39:48Z",
    "draft": false,
-   "queued": true,
+   "queued": false,
    "rejected": false,
-   "labels": [
-    "ring0-queue"
-   ],
+   "labels": [],
    "cards": [
-    "stalwart"
+    "repository"
    ]
   }
  ]
