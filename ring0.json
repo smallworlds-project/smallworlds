@@ -1,21 +1,27 @@
 {
  "schema": 1,
- "updated": "2026-12-07T17:12:11Z",
+ "updated": "2026-12-07T17:14:18Z",
  "repository": "stephan271/smallworlds",
  "branch": "main",
  "head": {
-  "commit": "ece3855031255de4e3f8cb2abda483083444fbd2",
-  "state": "success",
-  "description": "Ring 0: converged, load settled after 2 min, smoke 17 hosts, e2e 56 passed, 9 skipped; data 4/4 apps intact, storage: Garage v2.6.0, rclone\u2026",
-  "date": "2026-12-07T04:59:56Z"
+  "commit": "74b2bb322e0f4c9b33b2d2e1fce2b94fe2698d5b",
+  "state": "pending",
+  "description": "Ring 0 is syncing and verifying this commit",
+  "date": "2026-12-07T17:13:52Z"
  },
  "now": {
-  "state": "up-to-date",
-  "commit": "ece3855031255de4e3f8cb2abda483083444fbd2",
-  "pull": null,
-  "step": null,
-  "step_since": null,
-  "started": null,
+  "state": "updating",
+  "commit": "74b2bb322e0f4c9b33b2d2e1fce2b94fe2698d5b",
+  "pull": {
+   "number": 237,
+   "title": "Recognise the base repository by its old and its new address",
+   "cards": [
+    "repository"
+   ]
+  },
+  "step": "sync",
+  "step_since": "2026-12-07T17:13:53Z",
+  "started": "2026-12-07T17:13:52Z",
   "queued": [],
   "stuck": null,
   "action": "merged #236",
@@ -332,9 +338,9 @@
    "revision": "63cee026440234ec5bf9105858bbd3ead050eb3b",
    "images": [],
    "operation": {
-    "phase": "Succeeded",
-    "finished": "2026-12-07T04:44:27Z",
-    "message": null
+    "phase": "Running",
+    "finished": null,
+    "message": "waiting for healthy state of storage.k8s.io/StorageClass/static-local and 4 more resources"
    },
    "wave": 0
   },
@@ -599,6 +605,32 @@
   }
  ],
  "commits": [
+  {
+   "commit": "74b2bb322e0f4c9b33b2d2e1fce2b94fe2698d5b",
+   "title": "Recognise the base repository by its old and its new address",
+   "author": "stephan271",
+   "date": "2026-12-07T17:13:07Z",
+   "pull": 237,
+   "cards": [
+    "repository"
+   ],
+   "verdict": {
+    "state": "pending",
+    "description": "Ring 0 is syncing and verifying this commit",
+    "date": "2026-12-07T17:13:52Z"
+   }
+  },
+  {
+   "commit": "12ff70d76011018fcd1885429cc1d0aad3fb7e59",
+   "title": "Recognise the base repository by its old and its new address",
+   "author": "stephan271",
+   "date": "2026-12-07T17:11:05Z",
+   "pull": null,
+   "cards": [
+    "repository"
+   ],
+   "verdict": null
+  },
   {
    "commit": "ece3855031255de4e3f8cb2abda483083444fbd2",
    "title": "Update Helm chart kube-prometheus-stack to v94.4.2 (#236)",
@@ -929,47 +961,7 @@
     "description": "Ring 0: converged, load settled after 2 min, smoke 17 hosts, e2e 56 passed, 9 skipped; data 4/4 apps intact, storage: Garage v2.5.0, rclone\u2026",
     "date": "2026-12-05T14:13:59Z"
    }
-  },
-  {
-   "commit": "7062236301f3f3f3f28dc1c07982424e18fc83a6",
-   "title": "Update Desk: roll out a change of your own from the page",
-   "author": "stephan271",
-   "date": "2026-12-05T13:48:17Z",
-   "pull": null,
-   "cards": [
-    "repository"
-   ],
-   "verdict": null
-  },
-  {
-   "commit": "2a7592308a9c639f6f9d12dffa3898319c60edb5",
-   "title": "Update Terraform hcloud to v1.71.0 (#224)",
-   "author": "renovate[bot]",
-   "date": "2026-12-05T11:02:54Z",
-   "pull": 224,
-   "cards": [
-    "repository"
-   ],
-   "verdict": {
-    "state": "success",
-    "description": "Ring 0: converged, load settled after 2 min, smoke 17 hosts, e2e 56 passed, 9 skipped; data 4/4 apps intact, storage: Garage v2.5.0, rclone\u2026",
-    "date": "2026-12-05T11:24:14Z"
-   }
   }
  ],
- "pulls": [
-  {
-   "number": 237,
-   "title": "Recognise the base repository by its old and its new address",
-   "author": "stephan271",
-   "created": "2026-12-07T17:11:19Z",
-   "draft": false,
-   "queued": false,
-   "rejected": false,
-   "labels": [],
-   "cards": [
-    "repository"
-   ]
-  }
- ]
+ "pulls": []
 }
