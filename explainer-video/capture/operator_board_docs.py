@@ -19,7 +19,7 @@ sys.path.insert(0, os.path.join(TENANT, "src"))
 import state  # noqa: E402
 
 DOMAIN = "riverchoir.example"
-BASE = "https://github.com/stephan271/smallworlds.git"
+BASE = "https://github.com/smallworlds-project/smallworlds.git"
 OVERLAY = "https://github.com/riverchoir-ops/riverchoir-config.git"
 
 ring0 = json.load(open(sys.argv[1]))
@@ -109,7 +109,7 @@ def document(alerts, stale=None):
          "backups": reading(backups(stale)), "rings": reading({"ring0": ring0, "compare": None, "compare_error": None}),
          "receivers": reading(RECEIVERS)}, NOW,
         base_repo_url=BASE, root_app="smallworlds-root",
-        ring0_board_url="https://stephan271.github.io/smallworlds/", refresh_seconds=30, slow_minutes=10)
+        ring0_board_url="https://smallworlds-project.github.io/smallworlds/", refresh_seconds=30, slow_minutes=10)
 
 
 STALE = {"labels": {"alertname": "CNPGBackupStale", "severity": "critical", "namespace": "forgejo"},

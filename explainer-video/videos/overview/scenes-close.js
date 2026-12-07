@@ -30,7 +30,7 @@
       <div class="abs" style="left:0;right:0;top:110px;display:flex;justify-content:center"><div class="lg">${logoSvg(320, 'logo-close2')}</div></div>
       <div class="abs wordmark wm" style="left:0;right:0;top:450px;text-align:center;font-size:132px">Small<b>Worlds</b></div>
       <div class="abs tagline tg" style="left:0;right:0;top:640px;text-align:center;font-size:56px;color:#fff">Every community in <em>control</em> of its digital world.</div>
-      <div class="abs url mono" style="left:0;right:0;top:770px;text-align:center;font-size:32px;color:var(--mute)">github.com/stephan271/smallworlds</div>
+      <div class="abs url mono" style="left:0;right:0;top:770px;text-align:center;font-size:32px;color:var(--mute)">github.com/smallworlds-project/smallworlds</div>
     </div>`);
 
   const T = (p) => cue('close', p).start;
