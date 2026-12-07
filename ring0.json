@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-07T17:39:36Z",
+ "updated": "2026-12-07T17:41:41Z",
  "repository": "stephan271/smallworlds",
  "branch": "main",
  "head": {
@@ -19,8 +19,8 @@
     "keycloak"
    ]
   },
-  "step": "sync",
-  "step_since": "2026-12-07T17:39:30Z",
+  "step": "converge",
+  "step_since": "2026-12-07T17:41:10Z",
   "started": "2026-12-07T17:38:58Z",
   "queued": [
    {
@@ -85,9 +85,9 @@
     "quay.io/jetstack/cert-manager-webhook:v1.21.3"
    ],
    "operation": {
-    "phase": "Succeeded",
-    "finished": "2026-12-07T17:15:58Z",
-    "message": null
+    "phase": "Running",
+    "finished": null,
+    "message": "waiting for healthy state of /ServiceAccount/cert-manager and 43 more resources"
    },
    "wave": -10
   },
@@ -105,7 +105,7 @@
    ],
    "operation": {
     "phase": "Succeeded",
-    "finished": "2026-12-07T17:15:21Z",
+    "finished": "2026-12-07T17:41:28Z",
     "message": null
    },
    "wave": -10
@@ -143,7 +143,7 @@
    ],
    "operation": {
     "phase": "Succeeded",
-    "finished": "2026-12-07T17:15:18Z",
+    "finished": "2026-12-07T17:41:29Z",
     "message": null
    },
    "wave": -9
@@ -162,7 +162,7 @@
    ],
    "operation": {
     "phase": "Succeeded",
-    "finished": "2026-12-07T17:15:21Z",
+    "finished": "2026-12-07T17:41:28Z",
     "message": null
    },
    "wave": -9
@@ -181,7 +181,7 @@
    ],
    "operation": {
     "phase": "Succeeded",
-    "finished": "2026-12-07T17:15:24Z",
+    "finished": "2026-12-07T17:41:34Z",
     "message": null
    },
    "wave": -5
@@ -200,7 +200,7 @@
    ],
    "operation": {
     "phase": "Succeeded",
-    "finished": "2026-12-07T17:15:24Z",
+    "finished": "2026-12-07T17:41:35Z",
     "message": null
    },
    "wave": -5
@@ -219,7 +219,7 @@
    ],
    "operation": {
     "phase": "Succeeded",
-    "finished": "2026-12-07T17:15:05Z",
+    "finished": "2026-12-07T17:41:11Z",
     "message": null
    },
    "wave": 0
@@ -238,7 +238,7 @@
    ],
    "operation": {
     "phase": "Succeeded",
-    "finished": "2026-12-07T17:15:21Z",
+    "finished": "2026-12-07T17:41:28Z",
     "message": null
    },
    "wave": 0
@@ -256,9 +256,9 @@
     "ghcr.io/euro-office/documentserver:v9.3.4-hotfix.1@sha256:889e681923d2dcc8bdfb92fe128d10e185fcff880d302b6a0c0c7bf339499290"
    ],
    "operation": {
-    "phase": "Succeeded",
-    "finished": "2026-12-07T17:15:55Z",
-    "message": null
+    "phase": "Running",
+    "finished": null,
+    "message": "waiting for healthy state of /ServiceAccount/euro-office-secret-init and 2 more resources"
    },
    "wave": 0
   },
@@ -276,16 +276,16 @@
     "docker.io/tailscale/tailscale:v1.106.3@sha256:c5566a976f36ba480daa74c8cb059eba6004e902c9998c08ab876a643ce050b4"
    ],
    "operation": {
-    "phase": "Succeeded",
-    "finished": "2026-12-07T17:15:54Z",
-    "message": null
+    "phase": "Running",
+    "finished": null,
+    "message": "waiting for healthy state of /ServiceAccount/private-gateway and 12 more resources"
    },
    "wave": 0
   },
   {
    "name": "keycloak",
    "group": "platform",
-   "health": "Healthy",
+   "health": "Progressing",
    "sync": "Synced",
    "source": "overlay",
    "chart": null,
@@ -295,12 +295,12 @@
     "ghcr.io/cloudnative-pg/cloudnative-pg:1.30.2",
     "ghcr.io/cloudnative-pg/plugin-barman-cloud-sidecar:v0.14.0",
     "ghcr.io/tensorchord/cloudnative-pgvecto.rs:16.4-v0.3.0",
-    "quay.io/keycloak/keycloak@sha256:7e66a96e4739239070aeaf72e4c5decf0f7f682cfc725b9f7ea2b336eaba38b3"
+    "quay.io/keycloak/keycloak@sha256:b12c63c23040beff917078db3d32acfefae21383dc96362cd4b47dd7a9e3ec43"
    ],
    "operation": {
-    "phase": "Succeeded",
-    "finished": "2026-12-07T17:18:42Z",
-    "message": null
+    "phase": "Running",
+    "finished": null,
+    "message": "waiting for deletion of hook /ServiceAccount/pre-update-backup and 2 more hooks"
    },
    "wave": 0
   },
@@ -324,8 +324,8 @@
     "registry.k8s.io/kube-state-metrics/kube-state-metrics:v2.20.0"
    ],
    "operation": {
-    "phase": "Succeeded",
-    "finished": "2026-12-07T17:17:40Z",
+    "phase": "Running",
+    "finished": null,
     "message": null
    },
    "wave": 0
@@ -344,8 +344,8 @@
     "docker.io/grafana/loki:3.7.11@sha256:4c86f2ad5003304c8da84d29da2279b04eb999d716f8089c88e4fa4a44b0781e"
    ],
    "operation": {
-    "phase": "Succeeded",
-    "finished": "2026-12-07T17:15:36Z",
+    "phase": "Running",
+    "finished": null,
     "message": null
    },
    "wave": 0
@@ -354,17 +354,17 @@
    "name": "operator-board",
    "group": "platform",
    "health": "Healthy",
-   "sync": "Synced",
+   "sync": "Unknown",
    "source": "overlay",
    "chart": null,
    "version": null,
-   "revision": "63cee026440234ec5bf9105858bbd3ead050eb3b",
+   "revision": "HEAD",
    "images": [
     "python:3.15-slim@sha256:08a4c22c92b79ec821a7ad49768480039ee5b7accac3955228e75366e30abc8e"
    ],
    "operation": {
-    "phase": "Succeeded",
-    "finished": "2026-12-07T17:15:38Z",
+    "phase": "Running",
+    "finished": null,
     "message": null
    },
    "wave": 0
@@ -372,7 +372,7 @@
   {
    "name": "smallworlds-root",
    "group": "machinery",
-   "health": "Healthy",
+   "health": "Progressing",
    "sync": "Synced",
    "source": "overlay",
    "chart": null,
@@ -381,7 +381,7 @@
    "images": [],
    "operation": {
     "phase": "Succeeded",
-    "finished": "2026-12-07T17:14:31Z",
+    "finished": "2026-12-07T17:40:12Z",
     "message": null
    },
    "wave": 0
@@ -419,9 +419,9 @@
     "ghcr.io/bulwarkmail/webmail:1.22.2@sha256:707097284fdb66163c6fc4a6349fb0b82029054097063eb257b017eee2832e83"
    ],
    "operation": {
-    "phase": "Succeeded",
-    "finished": "2026-12-07T17:16:47Z",
-    "message": null
+    "phase": "Running",
+    "finished": null,
+    "message": "waiting for healthy state of /ServiceAccount/setup-sa and 1 more resources"
    },
    "wave": 1
   },
@@ -439,7 +439,7 @@
    ],
    "operation": {
     "phase": "Succeeded",
-    "finished": "2026-12-07T17:15:26Z",
+    "finished": "2026-12-07T17:41:34Z",
     "message": null
    },
    "wave": 1
@@ -458,7 +458,7 @@
    ],
    "operation": {
     "phase": "Succeeded",
-    "finished": "2026-12-07T17:15:12Z",
+    "finished": "2026-12-07T17:41:23Z",
     "message": null
    },
    "wave": 1
@@ -481,9 +481,9 @@
     "rclone/rclone:1.76@sha256:7cbeec24a44f206067597c0368be4de90ae19a64d5113c7d1938bd737a81e466"
    ],
    "operation": {
-    "phase": "Succeeded",
-    "finished": "2026-12-07T17:18:29Z",
-    "message": null
+    "phase": "Running",
+    "finished": null,
+    "message": "waiting for deletion of hook /ServiceAccount/pre-update-backup and 2 more hooks"
    },
    "wave": 1
   },
@@ -491,11 +491,11 @@
    "name": "immich",
    "group": "apps",
    "health": "Healthy",
-   "sync": "Synced",
+   "sync": "Unknown",
    "source": "overlay",
    "chart": null,
    "version": null,
-   "revision": "63cee026440234ec5bf9105858bbd3ead050eb3b",
+   "revision": "HEAD",
    "images": [
     "docker.io/redis:8.10-alpine@sha256:7958cfbb9d152f87dadfbc89f1b0b15938f0b81ff8982feb327476f4911935c3",
     "ghcr.io/cloudnative-pg/cloudnative-pg:1.30.2",
@@ -506,8 +506,8 @@
     "rclone/rclone:1.76@sha256:7cbeec24a44f206067597c0368be4de90ae19a64d5113c7d1938bd737a81e466"
    ],
    "operation": {
-    "phase": "Succeeded",
-    "finished": "2026-12-07T17:18:46Z",
+    "phase": "Running",
+    "finished": null,
     "message": null
    },
    "wave": 1
@@ -529,9 +529,9 @@
     "ghcr.io/jitsi/web:stable-11509-1"
    ],
    "operation": {
-    "phase": "Succeeded",
-    "finished": "2026-12-07T17:16:52Z",
-    "message": null
+    "phase": "Running",
+    "finished": null,
+    "message": "waiting for healthy state of /ServiceAccount/setup-sa and 1 more resources"
    },
    "wave": 1
   },
@@ -539,17 +539,17 @@
    "name": "join",
    "group": "apps",
    "health": "Healthy",
-   "sync": "Synced",
+   "sync": "Unknown",
    "source": "overlay",
    "chart": null,
    "version": null,
-   "revision": "63cee026440234ec5bf9105858bbd3ead050eb3b",
+   "revision": "HEAD",
    "images": [
     "python:3.15-slim@sha256:08a4c22c92b79ec821a7ad49768480039ee5b7accac3955228e75366e30abc8e"
    ],
    "operation": {
-    "phase": "Succeeded",
-    "finished": "2026-12-07T17:18:33Z",
+    "phase": "Running",
+    "finished": null,
     "message": null
    },
    "wave": 1
@@ -569,8 +569,8 @@
     "docker.io/tailscale/tailscale:v1.106.3@sha256:c5566a976f36ba480daa74c8cb059eba6004e902c9998c08ab876a643ce050b4"
    ],
    "operation": {
-    "phase": "Succeeded",
-    "finished": "2026-12-07T17:18:37Z",
+    "phase": "Running",
+    "finished": null,
     "message": null
    },
    "wave": 1
@@ -579,11 +579,11 @@
    "name": "nextcloud",
    "group": "apps",
    "health": "Healthy",
-   "sync": "Synced",
+   "sync": "Unknown",
    "source": "overlay",
    "chart": null,
    "version": null,
-   "revision": "63cee026440234ec5bf9105858bbd3ead050eb3b",
+   "revision": "HEAD",
    "images": [
     "docker.io/alpine/k8s:1.37.3@sha256:13dc944ef9f90986517337e9145e0f25457a825ff2b5c285e06252542326e5aa",
     "docker.io/library/nextcloud:35.0.3-apache",
@@ -594,8 +594,8 @@
     "rclone/rclone:1.76@sha256:7cbeec24a44f206067597c0368be4de90ae19a64d5113c7d1938bd737a81e466"
    ],
    "operation": {
-    "phase": "Succeeded",
-    "finished": "2026-12-07T17:19:00Z",
+    "phase": "Running",
+    "finished": null,
     "message": null
    },
    "wave": 1
@@ -604,17 +604,17 @@
    "name": "pod-gateway",
    "group": "apps",
    "health": "Healthy",
-   "sync": "Synced",
+   "sync": "Unknown",
    "source": "overlay",
    "chart": null,
    "version": null,
-   "revision": "63cee026440234ec5bf9105858bbd3ead050eb3b",
+   "revision": "HEAD",
    "images": [
     "python:3.15-slim@sha256:08a4c22c92b79ec821a7ad49768480039ee5b7accac3955228e75366e30abc8e"
    ],
    "operation": {
-    "phase": "Succeeded",
-    "finished": "2026-12-07T17:16:18Z",
+    "phase": "Running",
+    "finished": null,
     "message": null
    },
    "wave": 1
@@ -639,8 +639,8 @@
     "stalwartlabs/stalwart:v1.2.3@sha256:40a828e9523a8df0506f4ad8168faa99ed62b5cc305c3aba56adcb11cb4c8505"
    ],
    "operation": {
-    "phase": "Succeeded",
-    "finished": "2026-12-07T17:18:05Z",
+    "phase": "Running",
+    "finished": null,
     "message": null
    },
    "wave": 1
