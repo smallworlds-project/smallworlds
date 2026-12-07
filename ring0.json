@@ -1,30 +1,28 @@
 {
  "schema": 1,
- "updated": "2026-12-07T21:04:58Z",
+ "updated": "2026-12-07T21:09:11Z",
  "repository": "smallworlds-project/smallworlds",
  "branch": "main",
  "head": {
-  "commit": "57b0a0aa36ef992c5276f1a447d49f4076033dd8",
-  "state": "success",
-  "description": "Ring 0: converged, load settled after 3 min, smoke 17 hosts, e2e 56 passed, 9 skipped; data 4/4 apps intact, storage: Garage v2.6.0, rclone\u2026",
-  "date": "2026-12-07T21:03:34Z"
+  "commit": "6bcc5bf9a001f96f48dd015571221b4d45e3ff22",
+  "state": null,
+  "description": null,
+  "date": null
  },
  "now": {
   "state": "updating",
-  "commit": "57b0a0aa36ef992c5276f1a447d49f4076033dd8",
-  "pull": null,
-  "step": "merge",
+  "commit": "6bcc5bf9a001f96f48dd015571221b4d45e3ff22",
+  "pull": {
+   "number": 242,
+   "title": "Update Helm chart kube-prometheus-stack to v94.5.0 (#242)",
+   "cards": [
+    "kube-prometheus-stack"
+   ]
+  },
+  "step": "waiting",
   "step_since": null,
   "started": null,
   "queued": [
-   {
-    "number": 242,
-    "title": "Update Helm chart kube-prometheus-stack to v94.5.0",
-    "cards": [
-     "kube-prometheus-stack"
-    ],
-    "since": "2026-12-07T17:15:17Z"
-   },
    {
     "number": 243,
     "title": "Update stalwart",
@@ -35,8 +33,8 @@
    }
   ],
   "stuck": null,
-  "action": "merged #241",
-  "waiting": "no queued update is ready"
+  "action": "merged #242",
+  "waiting": null
  },
  "applications": [
   {
@@ -617,6 +615,17 @@
  ],
  "commits": [
   {
+   "commit": "6bcc5bf9a001f96f48dd015571221b4d45e3ff22",
+   "title": "Update Helm chart kube-prometheus-stack to v94.5.0 (#242)",
+   "author": "renovate[bot]",
+   "date": "2026-12-07T21:08:48Z",
+   "pull": 242,
+   "cards": [
+    "kube-prometheus-stack"
+   ],
+   "verdict": null
+  },
+  {
    "commit": "57b0a0aa36ef992c5276f1a447d49f4076033dd8",
    "title": "Update Helm chart jitsi-meet to v3.15.0 (#241)",
    "author": "renovate[bot]",
@@ -1009,39 +1018,9 @@
     "description": "Ring 0: converged, load settled after 2 min, smoke 17 hosts, e2e 56 passed, 9 skipped; data 4/4 apps intact, storage: Garage v2.6.0, rclone\u2026",
     "date": "2026-12-05T19:47:22Z"
    }
-  },
-  {
-   "commit": "7ee1b8175b19cf9ccf7c9b7d53541e2c970bf0a3",
-   "title": "Say that the PR checks render with Helm 4",
-   "author": "stephan271",
-   "date": "2026-12-05T18:50:25Z",
-   "pull": 227,
-   "cards": [
-    "repository"
-   ],
-   "verdict": {
-    "state": "success",
-    "description": "Ring 0: converged, load settled after 2 min, smoke 17 hosts, e2e 56 passed, 9 skipped; data 4/4 apps intact, storage: Garage v2.6.0, rclone\u2026",
-    "date": "2026-12-05T19:19:09Z"
-   }
   }
  ],
  "pulls": [
-  {
-   "number": 242,
-   "title": "Update Helm chart kube-prometheus-stack to v94.5.0",
-   "author": "renovate[bot]",
-   "created": "2026-12-07T17:15:17Z",
-   "draft": false,
-   "queued": true,
-   "rejected": false,
-   "labels": [
-    "ring0-queue"
-   ],
-   "cards": [
-    "kube-prometheus-stack"
-   ]
-  },
   {
    "number": 243,
    "title": "Update stalwart",
