@@ -32,7 +32,7 @@ import pins  # noqa: E402
 
 START = "3eadc13e9"   # 2026-11-22, the community's base commit
 MAIN = "21917d4"      # 2026-11-24, the newest commit shown as main
-B = "https://github.com/stephan271/smallworlds.git"
+B = "https://github.com/smallworlds-project/smallworlds.git"
 APPS = ("nextcloud", "immich", "jitsi", "excalidraw", "forgejo")
 CACHE = os.path.expanduser("~/.smallworlds/update-desk/verdicts.json")
 
@@ -78,10 +78,10 @@ with open(os.path.join(src, "dashboard", "kustomization.yaml"), "w") as handle:
                  "        path: /spec/rules/0/host\n        value: dashboard.riverchoir.example\n")
 with open(os.path.join(src, "kustomization.yaml"), "w") as handle:
     handle.write("resources:\n"
-                 f"  - https://github.com/stephan271/smallworlds.git/infrastructure/kubernetes?ref={start}\n"
-                 + "".join(f"  - https://raw.githubusercontent.com/stephan271/smallworlds/{start}/infrastructure/kubernetes/apps/{a}.yaml\n" for a in APPS))
+                 f"  - https://github.com/smallworlds-project/smallworlds.git/infrastructure/kubernetes?ref={start}\n"
+                 + "".join(f"  - https://raw.githubusercontent.com/smallworlds-project/smallworlds/{start}/infrastructure/kubernetes/apps/{a}.yaml\n" for a in APPS))
 with open(os.path.join(src, "keycloak", "kustomization.yaml"), "w") as handle:
-    handle.write(f"resources:\n  - https://github.com/stephan271/smallworlds.git/infrastructure/kubernetes/tenants/keycloak?ref={start}\n")
+    handle.write(f"resources:\n  - https://github.com/smallworlds-project/smallworlds.git/infrastructure/kubernetes/tenants/keycloak?ref={start}\n")
 git(src, "init", "-q", "-b", "main")
 git(src, "add", "-A")
 git(src, "commit", "-q", "-m", "riverchoir.example")

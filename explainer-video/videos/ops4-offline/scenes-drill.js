@@ -42,14 +42,14 @@
         <div class="chip op" style="font-size:26px;padding:13px 22px;color:#cdbcf7;border-color:rgba(154,98,245,.7)">${ico('heart')} Better with every operator</div>
       </div>
       <div class="card repo4" style="left:460px;top:760px;width:1000px;padding:30px 36px;display:flex;align-items:center;gap:24px">
-        ${ico('git', 'font-size:50px;color:var(--teal)')}<div><div class="mono" style="font-size:32px">github.com/stephan271/smallworlds</div>
+        ${ico('git', 'font-size:50px;color:var(--teal)')}<div><div class="mono" style="font-size:32px">github.com/smallworlds-project/smallworlds</div>
         <div class="hb" style="margin-top:10px;font:500 23px/1.3 var(--sans);color:var(--mute)">doc/ · the technical handbook</div></div></div>
     </div>
     <div class="stB">
       <div class="abs" style="left:0;right:0;top:110px;display:flex;justify-content:center"><div class="lg">${logoSvg(320, 'logo-ep4-close')}</div></div>
       <div class="abs wordmark wm" style="left:0;right:0;top:450px;text-align:center;font-size:132px">Small<b>Worlds</b></div>
       <div class="abs tagline tg" style="left:0;right:0;top:640px;text-align:center;font-size:56px;color:#fff">Every community in <em>control</em> of its digital world.</div>
-      <div class="abs url mono" style="left:0;right:0;top:770px;text-align:center;font-size:32px;color:var(--mute)">github.com/stephan271/smallworlds</div>
+      <div class="abs url mono" style="left:0;right:0;top:770px;text-align:center;font-size:32px;color:var(--mute)">github.com/smallworlds-project/smallworlds</div>
     </div>`);
   const T = (p) => cue('close', p).start;
   rise(s.$('.stA > .abs'), s.t0 + 0.1);

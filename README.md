@@ -3,7 +3,7 @@
 
 > **Massive Transformative Purpose:** [Sovereignty now: every community in control of its digital world.](strategy-paper.md#massive-transformative-purpose)
 
-Watch the [overview video](https://www.youtube.com/watch?v=SlmCuCO0QyM) (4:38) or the [SmallWorlds Lightning Talk](https://rawcdn.githack.com/smallworlds-project/smallworlds/d3ba9b4/lightning_talk.html).
+Watch the [overview video](https://www.youtube.com/watch?v=SlmCuCO0QyM) (4:38) or the [SmallWorlds Lightning Talk](https://rawcdn.githack.com/smallworlds-project/smallworlds/ddfb5de/lightning_talk.html).
 For Operators, the four-part video series *Operating a SmallWorlds cluster* is on the
 [SmallWorlds YouTube channel](https://www.youtube.com/@SmallWorlds-j3q).
 
