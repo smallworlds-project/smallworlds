@@ -1,6 +1,6 @@
 [Unit]
 Description=Pull the personal pod archive
-Documentation=https://github.com/stephan271/smallworlds/blob/main/doc/pod-archive.md
+Documentation=https://github.com/smallworlds-project/smallworlds/blob/main/doc/pod-archive.md
 After=network-online.target
 Wants=network-online.target
 

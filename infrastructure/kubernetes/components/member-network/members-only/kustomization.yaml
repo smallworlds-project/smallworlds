@@ -9,7 +9,7 @@
 # kustomization:
 #
 #   components:
-#     - https://github.com/stephan271/smallworlds.git/infrastructure/kubernetes/components/member-network/members-only?ref=<tag>
+#     - https://github.com/smallworlds-project/smallworlds.git/infrastructure/kubernetes/components/member-network/members-only?ref=<tag>
 #
 # It moves every Ingress of the tenant, so it fits a tenant that has no public
 # part at all. Stalwart has one (port 25) and has its own Component.

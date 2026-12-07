@@ -47,8 +47,9 @@ SECURITY=0
 if [ "${2:-}" = "--security" ]; then SECURITY=1; elif [ -n "${2:-}" ]; then usage; fi
 
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
-REPO_SLUG="${SMALLWORLDS_REPO:-stephan271/smallworlds}"
-BASE_REPO_PATTERN="repoURL: ['\"]\\?https://github.com/stephan271/smallworlds.git['\"]\\?\$"
+REPO_SLUG="${SMALLWORLDS_REPO:-smallworlds-project/smallworlds}"
+# An Application of the base, by its current or its former address (lib/base_repo.py).
+BASE_REPO_PATTERN="repoURL: ['\"]\\?https://github.com/\\(smallworlds-project\\|stephan271\\)/smallworlds.git['\"]\\?\$"
 
 git fetch --tags origin
 

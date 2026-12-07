@@ -31,7 +31,7 @@
 
   <!-- Base repository -->
   <rect x="260" y="62" width="500" height="168" rx="10" fill="#f5f3ff" stroke="#a78bfa" stroke-width="1.5"/>
-  <text x="510" y="88" text-anchor="middle" font-size="16" font-weight="700" fill="#4c1d95">stephan271/smallworlds · public base</text>
+  <text x="510" y="88" text-anchor="middle" font-size="16" font-weight="700" fill="#4c1d95">smallworlds-project/smallworlds · public base</text>
   <g font-size="13.5" fill="#334155">
     <text x="282" y="118">• update PRs, waiting in the queue</text>
     <text x="282" y="142">• <tspan font-weight="700">main</tspan>, each commit with the status <tspan font-family="ui-monospace, Menlo, monospace" font-size="12.5">ring0/verified</tspan></text>

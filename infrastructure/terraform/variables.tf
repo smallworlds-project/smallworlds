@@ -1,7 +1,7 @@
 variable "git_url" {
   description = "The URL of the Git repository"
   type        = string
-  default     = "https://github.com/stephan271/smallworlds.git"
+  default     = "https://github.com/smallworlds-project/smallworlds.git"
 }
 
 variable "git_username" {

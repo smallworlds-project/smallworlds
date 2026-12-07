@@ -15,7 +15,7 @@ import sys
 
 STATE = os.environ["FAKE_KUBE_STATE"]
 OVERLAY = os.environ.get("FAKE_KUBE_OVERLAY", "")
-BASE = "https://github.com/stephan271/smallworlds.git"
+BASE = "https://github.com/smallworlds-project/smallworlds.git"
 
 
 def load():

@@ -13,7 +13,7 @@ metadata:
 spec:
   project: default
   source:
-    repoURL: 'https://github.com/stephan271/smallworlds.git'
+    repoURL: 'https://github.com/smallworlds-project/smallworlds.git'
     targetRevision: HEAD
     path: infrastructure/kubernetes/tenants/canary-follower
   destination:

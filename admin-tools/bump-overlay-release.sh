@@ -92,7 +92,7 @@ if version_at_least v1.2.30 && [ ! -f "$OVERLAY/headscale/kustomization.yaml" ] 
 apiVersion: kustomize.config.k8s.io/v1beta1
 kind: Kustomization
 resources:
-  - https://github.com/stephan271/smallworlds.git/infrastructure/kubernetes/tenants/headscale?ref=$TO
+  - https://github.com/smallworlds-project/smallworlds.git/infrastructure/kubernetes/tenants/headscale?ref=$TO
 patches:
   - target:
       kind: Ingress

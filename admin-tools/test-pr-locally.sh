@@ -324,7 +324,7 @@ metadata:
   name: repo-git-creds
   namespace: argocd
 stringData:
-  url: "https://github.com/stephan271/smallworlds.git"
+  url: "https://github.com/smallworlds-project/smallworlds.git"
   username: "dummy"
   password: "dummy"
 ---

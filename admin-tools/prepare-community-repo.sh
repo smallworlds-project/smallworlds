@@ -128,7 +128,7 @@ if [ -n "$STORED_VERSION" ]; then
     DEFAULT_VERSION="$STORED_VERSION"
 else
     # Fetch the latest semantic version tag
-    LATEST_TAG=$(git ls-remote --tags --sort=-v:refname https://github.com/stephan271/smallworlds.git | grep -Eo 'v[0-9]+\.[0-9]+\.[0-9]+' | head -n 1 2>/dev/null)
+    LATEST_TAG=$(git ls-remote --tags --sort=-v:refname https://github.com/smallworlds-project/smallworlds.git | grep -Eo 'v[0-9]+\.[0-9]+\.[0-9]+' | head -n 1 2>/dev/null)
     DEFAULT_VERSION="${LATEST_TAG:-v1.0.0}"
 fi
 ask_prefilled "5. Pin to which upstream smallworlds version tag (e.g. v1.0.0, or HEAD to track latest): " SMALLWORLDS_VERSION "$DEFAULT_VERSION" required
@@ -422,7 +422,7 @@ for app in "${APPS[@]}"; do
         mkdir -p "$app"
         cat <<EOF > "$app/kustomization.yaml"
 resources:
-  - https://github.com/stephan271/smallworlds.git/infrastructure/kubernetes/tenants/$app?ref=${SMALLWORLDS_VERSION}
+  - https://github.com/smallworlds-project/smallworlds.git/infrastructure/kubernetes/tenants/$app?ref=${SMALLWORLDS_VERSION}
 
 # Add your patches for $app here
 # patches:
@@ -479,9 +479,9 @@ if [ -f "kustomization.yaml" ]; then
             echo -e "Adding $app to kustomization.yaml..."
             # Insert resource before 'patches:' or at the end
             if grep -q "^patches:" kustomization.yaml; then
-                awk '/^patches:/{print "  - https://raw.githubusercontent.com/stephan271/smallworlds/'"${SMALLWORLDS_VERSION}"'/infrastructure/kubernetes/apps/'"$app"'.yaml"}1' kustomization.yaml > kustomization.yaml.tmp && mv kustomization.yaml.tmp kustomization.yaml
+                awk '/^patches:/{print "  - https://raw.githubusercontent.com/smallworlds-project/smallworlds/'"${SMALLWORLDS_VERSION}"'/infrastructure/kubernetes/apps/'"$app"'.yaml"}1' kustomization.yaml > kustomization.yaml.tmp && mv kustomization.yaml.tmp kustomization.yaml
             else
-                echo "  - https://raw.githubusercontent.com/stephan271/smallworlds/${SMALLWORLDS_VERSION}/infrastructure/kubernetes/apps/$app.yaml" >> kustomization.yaml
+                echo "  - https://raw.githubusercontent.com/smallworlds-project/smallworlds/${SMALLWORLDS_VERSION}/infrastructure/kubernetes/apps/$app.yaml" >> kustomization.yaml
             fi
             
             # Append the patch at the end
@@ -546,13 +546,13 @@ else
 # kustomization.yaml
 resources:
   # This line connects your server to the public Central Foundation Repository root
-  - https://github.com/stephan271/smallworlds.git/infrastructure/kubernetes?ref=${SMALLWORLDS_VERSION}
+  - https://github.com/smallworlds-project/smallworlds.git/infrastructure/kubernetes?ref=${SMALLWORLDS_VERSION}
 EOF
 
     for app in "${SELECTED_APPS[@]}"; do
         cat <<EOF >> kustomization.yaml
   # Include the ArgoCD Application manifest for $app
-  - https://raw.githubusercontent.com/stephan271/smallworlds/${SMALLWORLDS_VERSION}/infrastructure/kubernetes/apps/$app.yaml
+  - https://raw.githubusercontent.com/smallworlds-project/smallworlds/${SMALLWORLDS_VERSION}/infrastructure/kubernetes/apps/$app.yaml
 EOF
     done
 
@@ -632,14 +632,14 @@ if [ ! -f "renovate.json" ]; then
         "smallworlds\\.git/[^\\s?]*\\?ref=(?<currentValue>v[0-9][0-9.]*)",
         "raw\\.githubusercontent\\.com/(?:stephan271|smallworlds-project)/smallworlds/(?<currentValue>v[0-9][0-9.]*)/"
       ],
-      "depNameTemplate": "stephan271/smallworlds",
+      "depNameTemplate": "smallworlds-project/smallworlds",
       "datasourceTemplate": "github-tags",
       "versioningTemplate": "semver"
     }
   ],
   "packageRules": [
     {
-      "matchDepNames": ["stephan271/smallworlds", "smallworlds-project/smallworlds"],
+      "matchDepNames": ["smallworlds-project/smallworlds", "stephan271/smallworlds"],
       "groupName": "SmallWorlds base",
       "schedule": ["before 6am on monday"],
       "allowedVersions": "/^v\\d+\\.\\d+\\.\\d+$/",

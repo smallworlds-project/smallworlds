@@ -30,7 +30,7 @@ COMMUNITY_CONFIG = os.environ.get("SMALLWORLDS_COMMUNITY_CONFIG") or \
     os.path.expanduser("~/.config/smallworlds/community-setup.conf")
 INIT_CACHE = os.environ.get("SMALLWORLDS_INIT_CACHE") or \
     os.path.join(REPO_ROOT, ".smallworlds-cache.env")
-UPSTREAM_REPO = "https://github.com/stephan271/smallworlds.git"
+UPSTREAM_REPO = "https://github.com/smallworlds-project/smallworlds.git"
 
 # The rules for an S3 endpoint and a bucket prefix belong to the generator that
 # writes them into the overlay; the wizard asks it rather than keeping a second

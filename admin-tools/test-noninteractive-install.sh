@@ -550,14 +550,23 @@ if [[ "$(policy_rules)" == "two-weeks 14 days True" ]]; then
 else
     fail "renovate.json waits 14 days before offering a release ($(policy_rules))"
 fi
-# The base moves to smallworlds-project (lib/base_repo.py): every rule on it names both addresses.
+# The base moved to smallworlds-project (lib/base_repo.py, ADR 0070): every rule on it names
+# both addresses, and a release found is reported under the current one.
 base_names="$(python3 -c 'import json,sys
 print(sorted({tuple(r.get("matchDepNames", [])) for r in json.load(open(sys.argv[1]))["packageRules"]}))' \
     "$overlay/renovate.json")"
-if [[ "$base_names" == "[('stephan271/smallworlds', 'smallworlds-project/smallworlds')]" ]]; then
+if [[ "$base_names" == "[('smallworlds-project/smallworlds', 'stephan271/smallworlds')]" ]]; then
     pass "renovate.json's rules know the base by both addresses"
 else
     fail "renovate.json's rules know the base by both addresses ($base_names)"
+fi
+dep_names="$(python3 -c 'import json,sys
+print(sorted({m.get("depNameTemplate") for m in json.load(open(sys.argv[1]))["customManagers"]}))' \
+    "$overlay/renovate.json")"
+if [[ "$dep_names" == "['smallworlds-project/smallworlds']" ]]; then
+    pass "renovate.json names the base by its current address"
+else
+    fail "renovate.json names the base by its current address ($dep_names)"
 fi
 set_stored STORED_FOLLOW_POLICY manual
 run_prepare >/dev/null

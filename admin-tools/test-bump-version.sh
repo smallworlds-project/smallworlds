@@ -23,6 +23,13 @@ spec:
     targetRevision: HEAD
     path: infrastructure/kubernetes/tenants/join
 APP
+cat > infrastructure/kubernetes/apps/forgejo.yaml <<'APP'
+spec:
+  source:
+    repoURL: 'https://github.com/smallworlds-project/smallworlds.git'
+    targetRevision: HEAD
+    path: infrastructure/kubernetes/tenants/forgejo
+APP
 cat > infrastructure/kubernetes/apps/trivy-operator.yaml <<'APP'
 spec:
   source:
@@ -49,7 +56,7 @@ main_before="$(git rev-parse main)"
 
 # The fake GitHub: statuses newest first, as the API lists them. "Now" is fixed.
 api="$scratch/api"
-status_file() { mkdir -p "$api/repos/stephan271/smallworlds/commits/$1"; cat > "$api/repos/stephan271/smallworlds/commits/$1/statuses"; }
+status_file() { mkdir -p "$api/repos/smallworlds-project/smallworlds/commits/$1"; cat > "$api/repos/smallworlds-project/smallworlds/commits/$1/statuses"; }
 status_file "$soaked" <<'JSON'
 [{"context": "ring0/verified", "state": "success", "created_at": "2026-11-06T09:00:00Z", "description": "ok"},
  {"context": "ring0/verified", "state": "pending", "created_at": "2026-11-06T08:00:00Z"}]
@@ -106,6 +113,8 @@ check "and the tag says it skipped the gate, and why" \
 
 echo "bump-version — a release pins the base's Applications to itself"
 check "the base's Application names the tag in the release" \
+    "git show v1.2.44:infrastructure/kubernetes/apps/forgejo.yaml | grep -q 'targetRevision: v1.2.44'"
+check "by its former address too" \
     "git show v1.2.44:infrastructure/kubernetes/apps/join.yaml | grep -q 'targetRevision: v1.2.44'"
 check "a Helm chart's version is left alone" \
     "git show v1.2.44:infrastructure/kubernetes/apps/trivy-operator.yaml | grep -q 'targetRevision: \"0.33.2\"'"
