@@ -9,7 +9,7 @@ spec:
   project: default
   source:
     # REPLACE this with the actual URL of your citizennet git repository
-    repoURL: 'https://github.com/stephan271/smallworlds.git'
+    repoURL: 'https://github.com/smallworlds-project/smallworlds.git'
     targetRevision: HEAD
     path: infrastructure/kubernetes
   destination:

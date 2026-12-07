@@ -24,7 +24,7 @@ HERE = Path(__file__).resolve().parent
 REPO = HERE.parent
 GENERATOR = HERE / "generate_member_network_patches.py"
 STORAGE = HERE / "generate_storage_patches.py"
-BASE_URL = "https://github.com/stephan271/smallworlds.git/infrastructure/kubernetes"
+BASE_URL = "https://github.com/smallworlds-project/smallworlds.git/infrastructure/kubernetes"
 
 passed = failed = 0
 
@@ -194,8 +194,8 @@ with tempfile.TemporaryDirectory() as outer:
     root.write_text(f"""resources:
   - {BASE_URL}?ref=v2.1.0
   # Include the ArgoCD Application manifest for member-network
-  - https://raw.githubusercontent.com/stephan271/smallworlds/v2.1.0/infrastructure/kubernetes/apps/member-network.yaml
-  - https://raw.githubusercontent.com/stephan271/smallworlds/v2.1.0/infrastructure/kubernetes/apps/forgejo.yaml
+  - https://raw.githubusercontent.com/smallworlds-project/smallworlds/v2.1.0/infrastructure/kubernetes/apps/member-network.yaml
+  - https://raw.githubusercontent.com/smallworlds-project/smallworlds/v2.1.0/infrastructure/kubernetes/apps/forgejo.yaml
 
 patches:
   - target:

@@ -29,7 +29,7 @@ import units  # noqa: E402
 import versions  # noqa: E402
 
 K8S = "infrastructure/kubernetes/"
-B = "https://github.com/stephan271/smallworlds.git"
+B = "https://github.com/smallworlds-project/smallworlds.git"
 
 
 def git(cwd, *args, env=None):
@@ -163,15 +163,15 @@ class Fixture:
         bare remote of its own."""
         root = os.path.join(self.tmp.name, "overlay-src")
         files = {"kustomization.yaml": "resources:\n"
-                 f"  - https://github.com/stephan271/smallworlds.git/infrastructure/kubernetes?ref={ref}\n"
-                 + "".join(f"  - https://raw.githubusercontent.com/stephan271/smallworlds/{ref}/infrastructure/kubernetes/apps/{a}.yaml\n" for a in apps)
+                 f"  - https://github.com/smallworlds-project/smallworlds.git/infrastructure/kubernetes?ref={ref}\n"
+                 + "".join(f"  - https://raw.githubusercontent.com/smallworlds-project/smallworlds/{ref}/infrastructure/kubernetes/apps/{a}.yaml\n" for a in apps)
                  + "\npatches:\n"
                  "  - target:\n      group: argoproj.io\n      kind: Application\n      name: keycloak\n"
                  "    patch: |-\n      - op: replace\n        path: /spec/source/targetRevision\n        value: HEAD\n"
                  "      - op: replace\n        path: /spec/source/repoURL\n        value: https://github.com/someone/my-overlay.git\n"
                  "      - op: replace\n        path: /spec/source/path\n        value: keycloak\n",
                  "keycloak/kustomization.yaml": "resources:\n"
-                 f"  - https://github.com/stephan271/smallworlds.git/infrastructure/kubernetes/tenants/keycloak?ref={ref}\n"}
+                 f"  - https://github.com/smallworlds-project/smallworlds.git/infrastructure/kubernetes/tenants/keycloak?ref={ref}\n"}
         os.makedirs(root)
         write(root, files)
         git(root, "init", "-q", "-b", "main")
@@ -309,8 +309,8 @@ class Versions(unittest.TestCase):
 class Pins(unittest.TestCase):
     ROOT = textwrap.dedent("""\
         resources:
-          - https://github.com/stephan271/smallworlds.git/infrastructure/kubernetes?ref=v1.3.0
-          - https://raw.githubusercontent.com/stephan271/smallworlds/v1.3.0/infrastructure/kubernetes/apps/jitsi.yaml
+          - https://github.com/smallworlds-project/smallworlds.git/infrastructure/kubernetes?ref=v1.3.0
+          - https://raw.githubusercontent.com/smallworlds-project/smallworlds/v1.3.0/infrastructure/kubernetes/apps/jitsi.yaml
 
         patches:
           - target:
@@ -342,7 +342,7 @@ class Pins(unittest.TestCase):
 
     def texts(self):
         return {"kustomization.yaml": self.ROOT,
-                "jitsi/kustomization.yaml": "resources:\n  - https://github.com/stephan271/smallworlds.git/infrastructure/kubernetes/tenants/jitsi?ref=v1.3.0\n"}
+                "jitsi/kustomization.yaml": "resources:\n  - https://github.com/smallworlds-project/smallworlds.git/infrastructure/kubernetes/tenants/jitsi?ref=v1.3.0\n"}
 
     def test_read(self):
         overlay = pins.read("/x", texts=self.texts())
@@ -402,17 +402,17 @@ class Pins(unittest.TestCase):
             """)
         self.assertEqual(pins.never_head(rendered, self.SHA), ["join reads HEAD"])
         self.assertEqual(pins.never_head(rendered.replace("HEAD", self.SHA), self.SHA), [])
-        moved = rendered.replace(B, "https://github.com/smallworlds-project/smallworlds.git")
-        self.assertEqual(pins.never_head(moved, self.SHA), ["join reads HEAD"], "the new address is the base too")
+        former = rendered.replace(B, "https://github.com/stephan271/smallworlds.git")
+        self.assertEqual(pins.never_head(former, self.SHA), ["join reads HEAD"], "the former address is the base too")
 
-    # The base moves to the organisation smallworlds-project (base_repo.py): an
-    # overlay may name it by either address, even both at once.
+    # The base moved to the organisation smallworlds-project (base_repo.py, ADR
+    # 0070): an overlay may name it by either address, even both at once.
     OLD, NEW = "stephan271/smallworlds", "smallworlds-project/smallworlds"
 
     def test_reads_the_base_by_either_address(self):
         mixed = dict(self.texts())
-        mixed["jitsi/kustomization.yaml"] = mixed["jitsi/kustomization.yaml"].replace(self.OLD, self.NEW)
-        for texts in (mixed, {k: v.replace(self.OLD, self.NEW) for k, v in self.texts().items()}):
+        mixed["jitsi/kustomization.yaml"] = mixed["jitsi/kustomization.yaml"].replace(self.NEW, self.OLD)
+        for texts in (mixed, {k: v.replace(self.NEW, self.OLD) for k, v in self.texts().items()}):
             overlay = pins.read("/x", texts=texts)
             self.assertEqual(overlay.ref, "v1.3.0")
             self.assertEqual(overlay.routed, {"jitsi": "jitsi"})
@@ -423,19 +423,15 @@ class Pins(unittest.TestCase):
                          "an overlay repository named like the base is still the overlay")
 
     def test_a_step_writes_the_current_address(self):
-        newer = {k: v.replace(self.OLD, self.NEW) for k, v in self.texts().items()}
-        changed = pins.rewrite(newer, self.SHA, ["join"], pins.read("/x", texts=newer))
+        self.assertEqual(pins.BASE_REPO, self.NEW)
+        older = {k: v.replace(self.NEW, self.OLD) for k, v in self.texts().items()}
+        changed = pins.rewrite(older, self.SHA, ["join"], pins.read("/x", texts=older))
         written = "".join(changed.values())
-        self.assertNotIn(self.NEW, written, "a step writes BASE_REPO")
-        self.assertIn(f"https://github.com/{pins.BASE_REPO}.git/infrastructure/kubernetes?ref={self.SHA}", written)
-        self.assertIn(f"https://raw.githubusercontent.com/{pins.BASE_REPO}/{self.SHA}/", written)
-        # Once the new address is the current one, a step moves an old overlay to it.
-        current = (self.NEW, self.OLD)
-        changed = pins.rewrite(self.texts(), "v1.4.0", [], pins.read("/x", texts=self.texts(), repos=current),
-                               repos=current)
-        self.assertEqual(changed["kustomization.yaml"],
-                         self.ROOT.replace("v1.3.0", "v1.4.0").replace(self.OLD, self.NEW))
-        self.assertNotIn(self.OLD, changed["jitsi/kustomization.yaml"])
+        self.assertNotIn(self.OLD, written, "a step moves an overlay to the current address")
+        self.assertIn(f"https://github.com/{self.NEW}.git/infrastructure/kubernetes?ref={self.SHA}", written)
+        self.assertIn(f"https://raw.githubusercontent.com/{self.NEW}/{self.SHA}/", written)
+        changed = pins.rewrite(older, "v1.4.0", [], pins.read("/x", texts=older))
+        self.assertEqual(changed["kustomization.yaml"], self.ROOT.replace("v1.3.0", "v1.4.0"))
 
     def test_head_tracking_by_either_address(self):
         app = "kind: Application\nspec:\n  source:\n    repoURL: https://github.com/{}.git\n    targetRevision: HEAD\n"

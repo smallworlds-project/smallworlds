@@ -174,7 +174,7 @@ private settings repository, and the cluster uses it to read that repository.
 On your own computer:
 
 ```bash
-git clone https://github.com/stephan271/smallworlds.git
+git clone https://github.com/smallworlds-project/smallworlds.git
 cd smallworlds
 ./smallworlds-setup
 ```

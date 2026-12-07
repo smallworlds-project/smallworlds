@@ -22,7 +22,7 @@ spec:
     # Pinned to an exact release, like every other third-party input here: the
     # plugin signs nothing and a moving tag would change what produces the
     # backups without anybody deciding to.
-    repoURL: 'https://github.com/stephan271/smallworlds.git'
+    repoURL: 'https://github.com/smallworlds-project/smallworlds.git'
     targetRevision: HEAD
     path: infrastructure/kubernetes/tenants/cnpg-barman-plugin
   destination:

@@ -1,10 +1,10 @@
 """Where the SmallWorlds base repository lives on GitHub, and where it lived.
 
-The base moves from the personal account to the organisation
-`smallworlds-project` (.scratch/github-organisation/checklist.md). Every release
-tag up to the move names the old address, and tags are immutable, so overlays,
-clusters and offline bundles will carry both for good: GitHub redirects the old
-one as long as no repository of that name is created again.
+The base moved from the personal account `stephan271` to the organisation
+`smallworlds-project` on 2026-12-07 (docs/adr/0070). Every release tag up to
+the move names the old address, and tags are immutable, so overlays, clusters
+and offline bundles carry both for good: GitHub redirects the old one as long
+as no repository of that name is created again.
 
     SLUG    the address new URLs are written with
     SLUGS   every address a URL of the base may carry; recognise all of them
@@ -20,8 +20,8 @@ import re
 OLD = "stephan271/smallworlds"
 NEW = "smallworlds-project/smallworlds"
 
-SLUG = OLD
-SLUGS = (OLD, NEW)
+SLUG = NEW  # since 2026-12-07; the repository moved that day
+SLUGS = (NEW, OLD)
 
 # Regex alternation matching any slug, e.g. inside a URL pattern.
 PATTERN = "(?:" + "|".join(re.escape(slug) for slug in SLUGS) + ")"

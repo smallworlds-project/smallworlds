@@ -312,6 +312,7 @@ Outside the chapters: `install-contabo-datalix.md` is a start-to-finish operator
 ## Project-wide contracts
 
 - **OIDC client secrets**: any tenant using `bases/keycloak-client-job` must read `keycloak-secret` (`clientId`, `client-secret`) — never define a custom secret name for this (`.agents/AGENTS.md`).
+- **The base's address**: `github.com/smallworlds-project/smallworlds` since 2026-12-07 (`docs/adr/0070`). Every tag up to then names `stephan271/smallworlds`, which only works through GitHub's redirect — **never create a repository of that name again**. Tools write `SLUG` and recognise every one of `SLUGS` in `admin-tools/lib/base_repo.py`; never write a single owner into a pattern that recognises the base.
 
 ## Agent skills
 

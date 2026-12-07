@@ -7,7 +7,7 @@
 # kustomization:
 #
 #   components:
-#     - https://github.com/stephan271/smallworlds.git/infrastructure/kubernetes/components/member-network/stalwart?ref=<tag>
+#     - https://github.com/smallworlds-project/smallworlds.git/infrastructure/kubernetes/components/member-network/stalwart?ref=<tag>
 #
 # 465 and 993 are closed by taking them off the LoadBalancer Service, which
 # is what publishes a port on the node, so they are closed whatever the

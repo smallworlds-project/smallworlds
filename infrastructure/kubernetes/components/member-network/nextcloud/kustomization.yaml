@@ -2,7 +2,7 @@
 # Network on includes this Component in its nextcloud/ kustomization:
 #
 #   components:
-#     - https://github.com/stephan271/smallworlds.git/infrastructure/kubernetes/components/member-network/nextcloud?ref=<tag>
+#     - https://github.com/smallworlds-project/smallworlds.git/infrastructure/kubernetes/components/member-network/nextcloud?ref=<tag>
 #
 # and patches the host of `nextcloud-guest` as it does that of `nextcloud`.
 #

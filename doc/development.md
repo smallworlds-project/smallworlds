@@ -49,7 +49,8 @@ plans-and-walkthroughs/ designs and walkthroughs
   gets a patch in `generate_storage_patches.py` and a case in
   `test-object-storage.py` ([chapter 4](gitops.md), §5).
 - **Secret values never go into Git** (ADR 0010). The installer plants them.
-- **The base repository's address** is in `admin-tools/lib/base_repo.py`: `SLUG`
+- **The base repository's address** is in `admin-tools/lib/base_repo.py`
+  (moved to `smallworlds-project` on 2026-12-07, ADR 0070): `SLUG`
   for URLs a tool writes, and `SLUGS` for every address the base has had. A tool
   that reads an overlay, a rendered Application or a cluster recognises all of
   `SLUGS`. Release tags are immutable, so old addresses stay in use. Never

@@ -3,7 +3,7 @@
 # its immich/ kustomization:
 #
 #   components:
-#     - https://github.com/stephan271/smallworlds.git/infrastructure/kubernetes/components/member-network/gallery?ref=<tag>
+#     - https://github.com/smallworlds-project/smallworlds.git/infrastructure/kubernetes/components/member-network/gallery?ref=<tag>
 #
 # No host patch is needed: the guest routes match `photos.` by regex.
 #
