@@ -1,30 +1,28 @@
 {
  "schema": 1,
- "updated": "2026-12-07T19:38:57Z",
+ "updated": "2026-12-07T19:47:20Z",
  "repository": "smallworlds-project/smallworlds",
  "branch": "main",
  "head": {
-  "commit": "27b6ad1e06cb3bba1c468ecc1d55baa953b4244d",
-  "state": "success",
-  "description": "Ring 0: converged, load settled after 3 min, smoke 17 hosts, e2e 56 passed, 9 skipped; data 4/4 apps intact, storage: Garage v2.6.0, rclone\u2026",
-  "date": "2026-12-07T19:26:40Z"
+  "commit": "a641d4206671b74f24649ff34edf8fdd39001ddf",
+  "state": null,
+  "description": null,
+  "date": null
  },
  "now": {
   "state": "updating",
-  "commit": "27b6ad1e06cb3bba1c468ecc1d55baa953b4244d",
-  "pull": null,
-  "step": "merge",
+  "commit": "a641d4206671b74f24649ff34edf8fdd39001ddf",
+  "pull": {
+   "number": 240,
+   "title": "Update Helm chart traefik to v43.0.1 (#240)",
+   "cards": [
+    "traefik"
+   ]
+  },
+  "step": "waiting",
   "step_since": null,
   "started": null,
   "queued": [
-   {
-    "number": 240,
-    "title": "Update Helm chart traefik to v43.0.1",
-    "cards": [
-     "traefik"
-    ],
-    "since": "2026-12-07T17:14:54Z"
-   },
    {
     "number": 241,
     "title": "Update Helm chart jitsi-meet to v3.15.0",
@@ -51,8 +49,8 @@
    }
   ],
   "stuck": null,
-  "action": null,
-  "waiting": "no queued update is ready"
+  "action": "merged #240",
+  "waiting": null
  },
  "applications": [
   {
@@ -633,6 +631,17 @@
  ],
  "commits": [
   {
+   "commit": "a641d4206671b74f24649ff34edf8fdd39001ddf",
+   "title": "Update Helm chart traefik to v43.0.1 (#240)",
+   "author": "renovate[bot]",
+   "date": "2026-12-07T19:47:07Z",
+   "pull": 240,
+   "cards": [
+    "traefik"
+   ],
+   "verdict": null
+  },
+  {
    "commit": "27b6ad1e06cb3bba1c468ecc1d55baa953b4244d",
    "title": "Point Ring 0's machinery at the base's new address (merge only after the transfer)",
    "author": "stephan271",
@@ -977,39 +986,9 @@
     "repository"
    ],
    "verdict": null
-  },
-  {
-   "commit": "ce691f0cc1d4a2a65f4abf963a60432222fe23c6",
-   "title": "Update github actions (major)",
-   "author": "stephan271",
-   "date": "2026-12-05T18:30:07Z",
-   "pull": 95,
-   "cards": [
-    "repository"
-   ],
-   "verdict": {
-    "state": "error",
-    "description": "Superseded before verified: velero@cc7add872b87",
-    "date": "2026-12-05T18:38:17Z"
-   }
   }
  ],
  "pulls": [
-  {
-   "number": 240,
-   "title": "Update Helm chart traefik to v43.0.1",
-   "author": "renovate[bot]",
-   "created": "2026-12-07T17:14:54Z",
-   "draft": false,
-   "queued": true,
-   "rejected": false,
-   "labels": [
-    "ring0-queue"
-   ],
-   "cards": [
-    "traefik"
-   ]
-  },
   {
    "number": 241,
    "title": "Update Helm chart jitsi-meet to v3.15.0",
