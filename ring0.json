@@ -1,36 +1,28 @@
 {
  "schema": 1,
- "updated": "2026-12-07T17:29:06Z",
+ "updated": "2026-12-07T17:35:23Z",
  "repository": "stephan271/smallworlds",
  "branch": "main",
  "head": {
-  "commit": "74b2bb322e0f4c9b33b2d2e1fce2b94fe2698d5b",
-  "state": "pending",
-  "description": "Ring 0 is syncing and verifying this commit",
-  "date": "2026-12-07T17:13:52Z"
+  "commit": "47aa7a2a88c29df429e80778dccb4aef653c56c5",
+  "state": null,
+  "description": null,
+  "date": null
  },
  "now": {
   "state": "updating",
-  "commit": "74b2bb322e0f4c9b33b2d2e1fce2b94fe2698d5b",
+  "commit": "47aa7a2a88c29df429e80778dccb4aef653c56c5",
   "pull": {
-   "number": 237,
-   "title": "Recognise the base repository by its old and its new address",
+   "number": 238,
+   "title": "Update Docker image quay.io/keycloak/keycloak to b12c63c (#238)",
    "cards": [
-    "repository"
+    "keycloak"
    ]
   },
-  "step": "quiet",
-  "step_since": "2026-12-07T17:28:48Z",
-  "started": "2026-12-07T17:13:52Z",
+  "step": "waiting",
+  "step_since": null,
+  "started": null,
   "queued": [
-   {
-    "number": 238,
-    "title": "Update Docker image quay.io/keycloak/keycloak to b12c63c",
-    "cards": [
-     "keycloak"
-    ],
-    "since": "2026-12-07T17:14:32Z"
-   },
    {
     "number": 239,
     "title": "Update Docker image docker.io/tailscale/tailscale to v1.106.4",
@@ -74,8 +66,8 @@
    }
   ],
   "stuck": null,
-  "action": "merged #236",
-  "waiting": "no queued update is ready"
+  "action": "merged #238",
+  "waiting": null
  },
  "applications": [
   {
@@ -656,6 +648,17 @@
  ],
  "commits": [
   {
+   "commit": "47aa7a2a88c29df429e80778dccb4aef653c56c5",
+   "title": "Update Docker image quay.io/keycloak/keycloak to b12c63c (#238)",
+   "author": "renovate[bot]",
+   "date": "2026-12-07T17:33:53Z",
+   "pull": 238,
+   "cards": [
+    "keycloak"
+   ],
+   "verdict": null
+  },
+  {
    "commit": "74b2bb322e0f4c9b33b2d2e1fce2b94fe2698d5b",
    "title": "Recognise the base repository by its old and its new address",
    "author": "stephan271",
@@ -665,9 +668,9 @@
     "repository"
    ],
    "verdict": {
-    "state": "pending",
-    "description": "Ring 0 is syncing and verifying this commit",
-    "date": "2026-12-07T17:13:52Z"
+    "state": "success",
+    "description": "Ring 0: converged, load settled after 4 min, smoke 17 hosts, e2e 56 passed, 9 skipped; data 4/4 apps intact, storage: Garage v2.6.0, rclone\u2026",
+    "date": "2026-12-07T17:33:48Z"
    }
   },
   {
@@ -996,39 +999,9 @@
     "repository"
    ],
    "verdict": null
-  },
-  {
-   "commit": "506ee65f01f2ab41945f83cbb02904e5d738afb8",
-   "title": "Update Desk: roll out a change of your own from the page",
-   "author": "stephan271",
-   "date": "2026-12-05T13:53:49Z",
-   "pull": 225,
-   "cards": [
-    "repository"
-   ],
-   "verdict": {
-    "state": "success",
-    "description": "Ring 0: converged, load settled after 2 min, smoke 17 hosts, e2e 56 passed, 9 skipped; data 4/4 apps intact, storage: Garage v2.5.0, rclone\u2026",
-    "date": "2026-12-05T14:13:59Z"
-   }
   }
  ],
  "pulls": [
-  {
-   "number": 238,
-   "title": "Update Docker image quay.io/keycloak/keycloak to b12c63c",
-   "author": "renovate[bot]",
-   "created": "2026-12-07T17:14:32Z",
-   "draft": false,
-   "queued": true,
-   "rejected": false,
-   "labels": [
-    "ring0-queue"
-   ],
-   "cards": [
-    "keycloak"
-   ]
-  },
   {
    "number": 239,
    "title": "Update Docker image docker.io/tailscale/tailscale to v1.106.4",
