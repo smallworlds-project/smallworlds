@@ -1,49 +1,21 @@
 {
  "schema": 1,
- "updated": "2026-12-07T20:31:26Z",
+ "updated": "2026-12-07T20:35:36Z",
  "repository": "smallworlds-project/smallworlds",
  "branch": "main",
  "head": {
   "commit": "00565e8a705217e1e33ade7a4134f1a48105f134",
-  "state": "pending",
-  "description": "Ring 0 is syncing and verifying this commit",
-  "date": "2026-12-07T20:15:14Z"
+  "state": "success",
+  "description": "Ring 0: backup 5 databases, converged, load settled after 3 min, smoke 17 hosts, e2e 55 passed, 1 flaky, 9 skipped; data 4/4 apps intact, s\u2026",
+  "date": "2026-12-07T20:35:28Z"
  },
  "now": {
   "state": "updating",
   "commit": "00565e8a705217e1e33ade7a4134f1a48105f134",
-  "pull": {
-   "number": 245,
-   "title": "Write the base's new address everywhere",
-   "cards": [
-    "backup-replicator",
-    "bulwark",
-    "canary-follower",
-    "cnpg-barman-plugin",
-    "collabora",
-    "dashboard",
-    "euro-office",
-    "excalidraw",
-    "forgejo",
-    "headscale",
-    "immich",
-    "jitsi",
-    "join",
-    "keycloak",
-    "logging",
-    "member-network",
-    "nextcloud",
-    "operator-board",
-    "pod-gateway",
-    "repository",
-    "smallworlds-root",
-    "stalwart",
-    "velero"
-   ]
-  },
-  "step": "quiet",
-  "step_since": "2026-12-07T20:30:27Z",
-  "started": "2026-12-07T20:15:14Z",
+  "pull": null,
+  "step": "merge",
+  "step_since": null,
+  "started": null,
   "queued": [
    {
     "number": 241,
@@ -684,9 +656,9 @@
     "velero"
    ],
    "verdict": {
-    "state": "pending",
-    "description": "Ring 0 is syncing and verifying this commit",
-    "date": "2026-12-07T20:15:14Z"
+    "state": "success",
+    "description": "Ring 0: backup 5 databases, converged, load settled after 3 min, smoke 17 hosts, e2e 55 passed, 1 flaky, 9 skipped; data 4/4 apps intact, s\u2026",
+    "date": "2026-12-07T20:35:28Z"
    }
   },
   {
