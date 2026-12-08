@@ -130,7 +130,8 @@ DNS-01, HTTP-01 and self-signed, and there is no DDNS. Two steps are new,
 between K3s and Argo CD:
 
 - **Images**: each archive from `images.tsv` is imported with
-  `ctr images import --platform linux/amd64`, named by its digest and pinned
+  `ctr images import --platform linux/<arch>` (the bundle's `architecture`,
+  amd64 or arm64), named by its digest and pinned
   (ADR 0069), so Argo CD's first sync finds every image. Roughly five minutes.
 - **The git server**: a manifest in K3s's own manifests directory starts one
   pod that serves the bare repository from a host path, before Argo CD exists.
@@ -163,7 +164,8 @@ things:
 - **The pinned files arrive through the same check.** In bundle mode the
   installer and the Argo CD manifest are read from `file://` URLs by the same
   `fetch_verified`. K3s and its airgap archive are checked against the
-  release's `sha256sum-amd64.txt`, as the K3s installer does online.
+  release's `sha256sum-<arch>.txt`, as the K3s installer does online; both
+  lines must be in it, since `sha256sum -c` checks only the lines it is given.
 - **No default route.** `ip route get` fails, and under `pipefail` that ended
   the bootstrap silently before its fallback. The drill found it.
 - **Every community name must resolve in the cluster.** The CoreDNS override
@@ -432,6 +434,7 @@ the Applications, because a comparison error stays cached for the old commit.
 | **Proven** (2026-12-02) | K3s and pods run from sparse amd64 archives imported with `ctr`; Argo CD reads `git://` from an in-cluster `git daemon` (SHA and `HEAD`); every Application renders from the bundle without network; Gallery's models load without network; every Pod trusts the Cluster CA through one admission policy (Nextcloud through its own import); Nextcloud's apps and Gallery's models come from the bundle (Nextcloud's sign-in redirects to Keycloak, Gallery's ML answers); **the whole install on a VM with no route out** (Ring 1's selection: 21 Applications Synced and Healthy, CNPG, Garage, Keycloak and Headscale included; from a LAN device that trusts only the Cluster CA, every application answers with a verified certificate and Keycloak's OIDC discovery works) |
 | **Proven** (2026-12-03) | **the two-stick route** on a VM with no route out: `install-smallworlds` with no options (one disk, `--backup-on-same-disk`), 23 minutes to 21 Applications Synced and Healthy; then `restore-smallworlds` of a 1.2 GB export (Keycloak, Gallery with its vector extensions, Nextcloud, join, Headscale) into the running community, 7 minutes. `seed.py check`: a passkey sign-in through the restored Keycloak lands on the same Gallery account; every photo's checksum, the largest original byte for byte, album and shared-space roles, every Nextcloud file, the share, the calendar entry and the contact read back unchanged. A mounted gate holds a Pod; a declared but unmounted one does not |
 | **Unknown, drill decides** | Stalwart (Rust) and Bulwark trusting the root; Android apps; Forgejo and Stalwart data in an export (the drilled community ran neither) |
+| **Assumed, not drilled** (2026-12-08) | **arm64** (`--arch arm64`): every image of the base publishes linux/arm64 and K3s publishes its arm64 files, but nothing has run on arm64 yet. Gallery's model cache is fetched by the bundling machine's own ML image and holds model files only (the graphs prepared for a CPU are removed), so it should load on arm64; Euro-Office and Jitsi's video bridge are the least used arm64 builds. A Raspberry Pi 5 kernel with 16K pages is not covered (`.scratch/offline-arm64/issues/01`) |
 
 **The drill** is a disposable VM without a route out: bundle and export of a
 seeded community, the offline install, then sign-in, files and photos checked

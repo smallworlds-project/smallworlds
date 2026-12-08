@@ -29,8 +29,9 @@ cp "$here/make-offline-stick.sh" "$here/make-data-stick.sh" "$tools/"
 cp "$here/offline-stick/"* "$tools/offline-stick/"
 cat > "$tools/make-offline-bundle.py" <<'EOF'
 #!/bin/sh
-# stub: --out DIR --ref REF
+# stub: --out DIR --ref REF --arch ARCH
 mkdir -p "$2/images" && echo image > "$2/images/a.tar" && echo "$4" > "$2/ref" && echo sums > "$2/SHA256SUMS"
+echo "$6" > "$2/architecture" && echo "$2" > "$2/out"
 EOF
 cat > "$tools/export-community-data.py" <<'EOF'
 #!/bin/sh
@@ -98,6 +99,19 @@ fresh="$work/fresh" && mkdir -p "$fresh"
 SW_BUNDLE_DIR="$work/made" "$tools/make-offline-stick.sh" "$fresh" --ref v9.9.9 >/dev/null 2>&1
 check "without --bundle it makes one for --ref first" \
     "[ \"\$(cat '$fresh/smallworlds-offline/ref')\" = v9.9.9 ]"
+check "for amd64 unless told otherwise" "grep -qx amd64 '$fresh/smallworlds-offline/architecture'"
+arm="$work/arm" && mkdir -p "$arm"
+HOME="$work/home" "$tools/make-offline-stick.sh" "$arm" --ref v9.9.9 --arch arm64 >/dev/null 2>&1
+check "an arm64 bundle is made in its own directory" \
+    "grep -qx arm64 '$arm/smallworlds-offline/architecture' && grep -qx '$work/home/smallworlds-offline-arm64' '$arm/smallworlds-offline/out'"
+check "--arch must name amd64 or arm64" \
+    "! '$tools/make-offline-stick.sh' '$fresh' --bundle '$bundle' --arch x86_64 >/dev/null 2>&1"
+check "a bundle without the file is amd64, so --arch arm64 refuses it" \
+    "! '$tools/make-offline-stick.sh' '$fresh' --bundle '$bundle' --arch arm64 >/dev/null 2>&1"
+echo arm64 > "$bundle/architecture"
+out="$("$tools/make-offline-stick.sh" "$fresh" --bundle "$bundle" --arch arm64 --no-verify 2>&1)"
+check "and accepts one made for arm64, saying so" "grep -q 'for linux/arm64 machines' <<<\"\$out\""
+rm "$bundle/architecture"
 
 # --- the data stick -------------------------------------------------------------------------
 data="$work/data" && mkdir -p "$data"

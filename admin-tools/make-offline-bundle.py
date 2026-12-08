@@ -2,10 +2,13 @@
 """Make the Offline Bundle: every file an install of SmallWorlds downloads (docs/adr/0069).
 
     ./admin-tools/make-offline-bundle.py --out /run/media/me/usb/smallworlds-offline [--ref <commit|tag>]
+                                         [--arch amd64|arm64]
 
 Run it on a machine with internet. It takes the base at one commit (default:
 this checkout's HEAD; choose one Ring 0 verified) and stores, for every Platform
-Service and Community Application that commit supports, linux/amd64 only:
+Service and Community Application that commit supports, for one architecture
+(--arch: amd64, the default, or arm64 — an Apple Silicon Mac's Linux VM, a
+Raspberry Pi 5):
 
   git/smallworlds.bundle   the base repository; branch `offline-base` is the commit
   bootstrap/               K3s binary, air-gap archive and installer, Argo CD manifest,
@@ -21,6 +24,7 @@ Service and Community Application that commit supports, linux/amd64 only:
   extras/ml-cache/         Gallery's default machine-learning models, laid out as its
                            /cache (proven: the image loads them all with no network)
   extras/tools/            age, which decrypts a data export's secrets offline
+  architecture             the one word amd64 or arm64; a bundle without it is amd64
   README.md, SHA256SUMS
 
 Choices this bundle makes for now (ADR 0069, Operator's decision 2026-12-02):
@@ -28,12 +32,18 @@ photos are Gallery (the `immich` Application reads tenants/gallery), the office
 suite is Euro-Office (Collabora and Nextcloud's `richdocuments` are left out).
 
 An image archive is an OCI layout holding the image's index or manifest list
-byte for byte with only its linux/amd64 instance in it, so a digest the
-manifests pin stays valid. The offline install imports each with
-`ctr images import --platform linux/amd64` (not K3s's agent/images directory,
-which drops large layers).
+byte for byte with only its instance for the bundle's architecture in it, so a
+digest the manifests pin stays valid. The offline install imports each with
+`ctr images import --platform linux/<arch>` (not K3s's agent/images directory,
+which drops large layers). An image pinned to one platform's manifest instead
+of its index cannot be bundled for another: pin the index.
 
-Running it again into the same directory fetches only what is missing. Before
+Gallery's models are fetched by the ML image for the machine running this tool,
+whatever --arch is: what is kept are the model files, which are the same for
+every architecture; the graphs the service prepares for its own CPU are removed.
+
+One directory holds one architecture: running it again into the same directory
+fetches only what is missing, and refuses another --arch. Before
 it finishes it renders every Application from the bundle alone, in a network
 namespace without network (`unshare -rn`), and fails if one needs the internet.
 
@@ -73,7 +83,8 @@ _spec.loader.exec_module(base_repo)
 BASE_REPO_KEYS = {f"github.com/{slug}" for slug in base_repo.SLUGS}
 K3S_RELEASES = "https://github.com/k3s-io/k3s/releases/download"
 NEXTCLOUD_APPS_API = "https://apps.nextcloud.com/api/v1/platform/{version}/apps.json"
-ARCH = "amd64"
+ARCHITECTURES = ("amd64", "arm64")
+ARCHITECTURE_FILE = "architecture"
 
 # What "every application" means for now (docs/adr/0069).
 EXCLUDED_APPLICATIONS = {
@@ -84,8 +95,11 @@ APPLICATION_PATHS = {"immich": "infrastructure/kubernetes/tenants/gallery"}  # p
 EXCLUDED_NEXTCLOUD_APPS = {"richdocuments": "Collabora's connector"}
 # age decrypts the data export's secrets offline (the node may not have it).
 # Pinned like the Bootstrap Pins; the digest is the one GitHub lists for the asset.
-AGE_URL = "https://github.com/FiloSottile/age/releases/download/v1.3.1/age-v1.3.1-linux-amd64.tar.gz"
-AGE_SHA256 = "bdc69c09cbdd6cf8b1f333d372a1f58247b3a33146406333e30c0f26e8f51377"
+AGE_URL = "https://github.com/FiloSottile/age/releases/download/v1.3.1/age-v1.3.1-linux-{arch}.tar.gz"
+AGE_SHA256 = {
+    "amd64": "bdc69c09cbdd6cf8b1f333d372a1f58247b3a33146406333e30c0f26e8f51377",
+    "arm64": "c6878a324421b69e3e20b00ba17c04bc5c6dab0030cfe55bf8f68fa8d9e9093a",
+}
 
 # Gallery's default models (open-noodle/gallery server/src/dtos/config.dto.ts):
 # search, faces and text are on by default; its own pet and depth models are off.
@@ -659,12 +673,12 @@ def k3s_files(arch: str) -> tuple[str, str, str]:
     return binary, f"k3s-airgap-images-{arch}.tar.zst", f"sha256sum-{arch}.txt"
 
 
-def fetch_bootstrap(pins: dict[str, str], directory: Path) -> Path:
+def fetch_bootstrap(pins: dict[str, str], directory: Path, arch: str) -> Path:
     download(pins["K3S_INSTALLER_URL"], directory / "k3s-install.sh", pins["K3S_INSTALLER_SHA256"])
     manifest = download(pins["ARGOCD_MANIFEST_URL"], directory / "argocd-install.yaml",
                         pins["ARGOCD_MANIFEST_SHA256"])
     release = f"{K3S_RELEASES}/{urllib.parse.quote(pins['K3S_VERSION'], safe='')}"
-    binary, airgap, sums = k3s_files(ARCH)
+    binary, airgap, sums = k3s_files(arch)
     sums_file = download(f"{release}/{sums}", directory / sums)
     expected = dict(reversed(line.split()) for line in sums_file.read_text().splitlines() if line.strip())
     for name in (binary, airgap):
@@ -677,11 +691,27 @@ def fetch_bootstrap(pins: dict[str, str], directory: Path) -> Path:
 # --- image archives ------------------------------------------------------------
 
 
-def amd64_instance(index: dict) -> dict | None:
-    for entry in index.get("manifests") or []:
-        platform = entry.get("platform") or {}
-        if platform.get("os") == "linux" and platform.get("architecture") == ARCH and not platform.get("variant"):
-            return entry
+# The variants containerd's `--platform linux/<arch>` accepts: arm64 images are
+# published as plain `arm64` or as `arm64/v8` (Docker's official images).
+ACCEPTED_VARIANTS = {"amd64": {""}, "arm64": {"", "v8"}}
+
+
+def platform_instance(index: dict, arch: str) -> dict | None:
+    """The linux/<arch> entry of an index, the plain one before a variant."""
+    found = [entry for entry in index.get("manifests") or []
+             if (entry.get("platform") or {}).get("os") == "linux"
+             and entry["platform"].get("architecture") == arch
+             and entry["platform"].get("variant", "") in ACCEPTED_VARIANTS[arch]]
+    return min(found, key=lambda entry: entry["platform"].get("variant", ""), default=None)
+
+
+def bundle_architecture(out: Path) -> str | None:
+    """What an existing bundle directory was made for; None for a new one.
+    Bundles made before the architecture was written down are amd64."""
+    if (out / ARCHITECTURE_FILE).exists():
+        return (out / ARCHITECTURE_FILE).read_text().strip()
+    if (out / "images").exists() or (out / "bootstrap").exists():
+        return "amd64"
     return None
 
 
@@ -707,7 +737,7 @@ def skopeo(args: list[str]) -> subprocess.CompletedProcess:
     return result
 
 
-def write_image_archive(normalized: str, destination: Path, work: Path) -> str:
+def write_image_archive(normalized: str, destination: Path, work: Path, arch: str) -> str:
     """Write one image's archive; returns the digest of what it holds at the top."""
     repository, _, pinned = split_reference(normalized)
     source = source_reference(normalized)
@@ -722,9 +752,9 @@ def write_image_archive(normalized: str, destination: Path, work: Path) -> str:
     try:
         name = image_name(normalized)
         if "manifests" in top:
-            instance = amd64_instance(top)
+            instance = platform_instance(top, arch)
             if not instance:
-                raise BundleError(f"{normalized} has no linux/{ARCH} image")
+                raise BundleError(f"{normalized} has no linux/{arch} image")
             skopeo(["copy", "--quiet", "--retry-times", "3", "--preserve-digests",
                     f"docker://{repository}@{instance['digest']}", f"oci:{layout}:instance"])
             # skopeo will not write a Docker manifest list into an OCI layout
@@ -732,6 +762,10 @@ def write_image_archive(normalized: str, destination: Path, work: Path) -> str:
             (layout / "blobs/sha256" / top_digest.removeprefix("sha256:")).write_bytes(raw)
             (layout / "index.json").write_text(json.dumps(sparse_index_json(media_type, top_digest, len(raw), name)))
         else:
+            config = json.loads(skopeo(["inspect", "--config", "--raw", "--retry-times", "3", source]).stdout)
+            if config.get("architecture") != arch:
+                raise BundleError(f"{normalized} names a single linux/{config.get('architecture')} image, "
+                                  f"not an index: pin the index digest (it may carry linux/{arch})")
             skopeo(["copy", "--quiet", "--retry-times", "3", "--preserve-digests", source, f"oci:{layout}:{name}"])
             index = json.loads((layout / "index.json").read_text())
             for entry in index["manifests"]:
@@ -920,7 +954,7 @@ def readme(facts: dict) -> str:
     return f"""# SmallWorlds Offline Bundle
 
 Made {facts['date']} by `admin-tools/make-offline-bundle.py` from the base at
-`{facts['commit']}` ({facts['ref']}), for linux/{ARCH}. Decision:
+`{facts['commit']}` ({facts['ref']}), for linux/{facts['arch']} (`architecture`). Decision:
 `docs/adr/0069`. {facts['applications']} Applications, {facts['charts']} Helm charts,
 {facts['images']} images ({facts['image_bytes']}), {facts['remote']} remote files.
 
@@ -930,14 +964,14 @@ Gallery; the office suite is Euro-Office.
 | Path | Contents |
 |---|---|
 | `git/smallworlds.bundle` | The base repository; branch `offline-base` is `{facts['commit'][:12]}` |
-| `bootstrap/` | `bootstrap-pins.env`, `k3s`, `k3s-airgap-images-{ARCH}.tar.zst`, `k3s-install.sh`, `argocd-install.yaml` |
+| `bootstrap/` | `bootstrap-pins.env`, `{k3s_files(facts['arch'])[0]}`, `{k3s_files(facts['arch'])[1]}`, `k3s-install.sh`, `argocd-install.yaml` |
 | `charts/` | Every Helm chart; `charts.tsv` names the kustomization or Application that uses it |
 | `remote/` | Files kustomizations name by URL; `remote.tsv` gives the URL and the kustomization |
 | `applications.json` | Every Application of the base as written, in JSON, for the offline install |
 | `schemas/` | JSON schemas that charts' `values.schema.json` reach by URL (`schemas.tsv`). Helm fetches them to validate values, so a chart is placed with them embedded under their own `$id`; a file path cannot work, as Helm resolves relative references against `file:///` |
 | `images/` | One archive per image; `images.tsv` gives reference, archive, digest and users |
 | `extras/nextcloud-apps/` | App-store apps for Nextcloud {facts['nextcloud'] or '?'}, with signatures (`apps.tsv`) |
-| `extras/ml-cache/` | Gallery's default models, laid out as its `/cache` |
+| `extras/ml-cache/` | Gallery's default models, laid out as its `/cache` (model files only: the same for every architecture) |
 | `extras/tools/` | `age`'s release archive (pinned digest), to decrypt a data export's secrets offline |
 
 Before the bundle was finished, every Application was rendered from these
@@ -946,11 +980,11 @@ files alone without network.
 ## Importing an image (offline install)
 
 Each archive holds the image's index or manifest list unchanged, with only its
-linux/{ARCH} image inside. K3s's own `agent/images` directory loses large
+linux/{facts['arch']} image inside. K3s's own `agent/images` directory loses large
 layers, so import directly, name the image by its digest, and pin it:
 
 ```sh
-k3s ctr -n k8s.io images import --platform linux/{ARCH} images/<archive>
+k3s ctr -n k8s.io images import --platform linux/{facts['arch']} images/<archive>
 k3s ctr -n k8s.io images tag --force <name> <repository>@<digest>   # references with a digest
 k3s ctr -n k8s.io images label <name> io.cri-containerd.pinned=pinned
 ```
@@ -1003,6 +1037,8 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--list-only", action="store_true", help="print what would be bundled")
     parser.add_argument("--skip-images", action="store_true", help="everything but the image archives")
     parser.add_argument("--skip-models", action="store_true", help="leave out Gallery's models")
+    parser.add_argument("--arch", choices=ARCHITECTURES, default="amd64",
+                        help="the architecture of the machine it installs on (default: amd64)")
     args = parser.parse_args(argv)
     if not args.list_only and not args.out:
         parser.error("--out is required unless --list-only")
@@ -1030,6 +1066,12 @@ def main(argv: list[str] | None = None) -> int:
 def build(args, base: Path, work: Path) -> int:
     out = Path(args.out).expanduser().resolve() if args.out else work / "out"
     out.mkdir(parents=True, exist_ok=True)
+    made_for = bundle_architecture(out)
+    if made_for and made_for != args.arch:
+        raise BundleError(f"{out} holds a bundle for linux/{made_for}; make the linux/{args.arch} one "
+                          "in another directory")
+    if not args.list_only:
+        (out / ARCHITECTURE_FILE).write_text(args.arch + "\n")
 
     # 1. The base, at one commit.
     if args.ref == "HEAD" and git(base, "status", "--porcelain", "--untracked-files=no"):
@@ -1038,7 +1080,8 @@ def build(args, base: Path, work: Path) -> int:
     tree = export_tree(base, commit, work / "tree")
     pins = parse_pins((tree / "infrastructure/bootstrap-pins.env").read_text())
     kube_version = pins["K3S_VERSION"].lstrip("v").split("+")[0]
-    say(f"base at {commit[:12]} ({args.ref}), K3s {pins['K3S_VERSION']}, Argo CD {pins['ARGOCD_VERSION']}")
+    say(f"base at {commit[:12]} ({args.ref}), K3s {pins['K3S_VERSION']}, Argo CD {pins['ARGOCD_VERSION']}, "
+        f"linux/{args.arch}")
 
     # 2. Render every Application this bundle covers.
     charts = Charts(out / "charts")
@@ -1092,7 +1135,7 @@ def build(args, base: Path, work: Path) -> int:
     if args.list_only:
         manifest = download(pins["ARGOCD_MANIFEST_URL"], work / "argocd-install.yaml", pins["ARGOCD_MANIFEST_SHA256"])
     else:
-        manifest = fetch_bootstrap(pins, bootstrap)
+        manifest = fetch_bootstrap(pins, bootstrap, args.arch)
         shutil.copy(tree / "infrastructure/bootstrap-pins.env", bootstrap / "bootstrap-pins.env")
     found = set()
     images_in(load_docs(manifest.read_text()), found)
@@ -1134,7 +1177,7 @@ def build(args, base: Path, work: Path) -> int:
     for number, image in enumerate(todo, 1):
         say(f"[{number}/{len(todo)}] {image}")
         try:
-            digest = write_image_archive(image, image_dir / archive_name(image), work)
+            digest = write_image_archive(image, image_dir / archive_name(image), work, args.arch)
             known[image] = {"archive": archive_name(image), "digest": digest}
             rows = [[i, known[i]["archive"], known[i]["digest"], ",".join(sorted(needs[i]))]
                     for i in images if i in known]
@@ -1172,7 +1215,8 @@ def build(args, base: Path, work: Path) -> int:
         ml_stamp.write_text(ml_image + "\n")
 
     say("age, for the data export's secrets")
-    download(AGE_URL, out / "extras/tools" / AGE_URL.rsplit("/", 1)[1], AGE_SHA256)
+    age_url = AGE_URL.format(arch=args.arch)
+    download(age_url, out / "extras/tools" / age_url.rsplit("/", 1)[1], AGE_SHA256[args.arch])
 
     # 7. Git.
     say("git bundle")
@@ -1187,6 +1231,7 @@ def build(args, base: Path, work: Path) -> int:
 
     (out / "README.md").write_text(readme({
         "date": datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M UTC"), "commit": commit, "ref": args.ref,
+        "arch": args.arch,
         "applications": len(applications), "charts": len(charts.rows), "images": len(rows),
         "image_bytes": human(total), "remote": len(remote_rows), "nextcloud": nc_version}))
     write_checksums(out)

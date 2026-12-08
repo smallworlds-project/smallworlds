@@ -121,17 +121,18 @@ def verify_export(export: Path, state: Path, run) -> None:
     marker.write_text(digest + "\n")
 
 
-def age_binary(bundle: Path | None, state: Path, run) -> str:
-    """age from PATH, else the one an earlier install kept, else the bundle's."""
+def age_binary(bundle: Path | None, state: Path, run, arch: str) -> str:
+    """age from PATH, else the one an earlier install kept, else the bundle's
+    for this machine's architecture (amd64 or arm64)."""
     found = shutil.which("age")
     if found:
         return found
     tools = state / "tools"
     if (tools / "age").exists():
         return str(tools / "age")
-    archives = sorted((bundle / "extras" / "tools").glob("age-*-linux-amd64.tar.gz")) if bundle else []
+    archives = sorted((bundle / "extras" / "tools").glob(f"age-*-linux-{arch}.tar.gz")) if bundle else []
     if not archives:
-        raise RestoreError("age is not installed and the bundle has none (extras/tools): "
+        raise RestoreError(f"age is not installed and the bundle has none for linux/{arch} (extras/tools): "
                            "it decrypts the export's secrets")
     tools.mkdir(mode=0o700, exist_ok=True)
     run(["tar", "-xzf", str(archives[-1]), "-C", str(tools), "--strip-components=1", "age/age"])

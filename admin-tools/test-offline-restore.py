@@ -325,10 +325,23 @@ class RestoreOnly(unittest.TestCase):
         (self.state / "tools").mkdir()
         (self.state / "tools/age").write_text("")
         with unittest.mock.patch.object(restore.shutil, "which", return_value=None):
-            self.assertEqual(restore.age_binary(None, self.state, None), str(self.state / "tools/age"))
+            self.assertEqual(restore.age_binary(None, self.state, None, "amd64"), str(self.state / "tools/age"))
             (self.state / "tools/age").unlink()
             with self.assertRaises(restore.RestoreError):
-                restore.age_binary(None, self.state, None)
+                restore.age_binary(None, self.state, None, "amd64")
+
+    def test_age_from_the_bundle_is_the_one_for_this_machine(self):
+        bundle = self.state / "bundle"
+        (bundle / "extras/tools").mkdir(parents=True)
+        for arch in ("amd64", "arm64"):
+            (bundle / f"extras/tools/age-v1.3.1-linux-{arch}.tar.gz").write_text("")
+        calls = []
+        with unittest.mock.patch.object(restore.shutil, "which", return_value=None):
+            restore.age_binary(bundle, self.state, lambda cmd: calls.append(cmd), "arm64")
+            self.assertIn(str(bundle / "extras/tools/age-v1.3.1-linux-arm64.tar.gz"), calls[0])
+            (bundle / "extras/tools/age-v1.3.1-linux-arm64.tar.gz").unlink()
+            with self.assertRaisesRegex(restore.RestoreError, "linux/arm64"):
+                restore.age_binary(bundle, self.state, lambda cmd: None, "arm64")
 
     def test_released_namespaces_are_not_held_again(self):
         (self.state / "restore").mkdir()

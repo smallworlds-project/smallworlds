@@ -103,8 +103,36 @@ class SparseArchives(unittest.TestCase):
         {"digest": "sha256:att", "platform": {"os": "unknown", "architecture": "unknown"}}]}
 
     def test_the_plain_amd64_instance_is_chosen(self):
-        self.assertEqual(bundle.amd64_instance(self.INDEX)["digest"], "sha256:amd")
-        self.assertIsNone(bundle.amd64_instance({"manifests": [self.INDEX["manifests"][0]]}))
+        self.assertEqual(bundle.platform_instance(self.INDEX, "amd64")["digest"], "sha256:amd")
+        self.assertIsNone(bundle.platform_instance({"manifests": [self.INDEX["manifests"][0]]}, "amd64"))
+
+    def test_arm64_with_or_without_its_v8_variant(self):
+        """Docker's official images say arm64/v8, most others plain arm64; 32-bit arm is not arm64."""
+        plain = {"digest": "sha256:a64", "platform": {"os": "linux", "architecture": "arm64"}}
+        v8 = {"digest": "sha256:a64v8", "platform": {"os": "linux", "architecture": "arm64", "variant": "v8"}}
+        self.assertEqual(bundle.platform_instance({"manifests": [*self.INDEX["manifests"], v8]}, "arm64")["digest"],
+                         "sha256:a64v8")
+        self.assertEqual(bundle.platform_instance({"manifests": [v8, plain]}, "arm64")["digest"], "sha256:a64")
+        self.assertIsNone(bundle.platform_instance(self.INDEX, "arm64"))
+
+    def test_one_directory_holds_one_architecture(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            out = Path(tmp)
+            self.assertIsNone(bundle.bundle_architecture(out))
+            (out / "images").mkdir()
+            self.assertEqual(bundle.bundle_architecture(out), "amd64", "bundles made before the file are amd64")
+            (out / "architecture").write_text("arm64\n")
+            self.assertEqual(bundle.bundle_architecture(out), "arm64")
+            args = type("Args", (), {"out": str(out), "arch": "amd64", "list_only": False, "ref": "HEAD"})()
+            with self.assertRaisesRegex(bundle.BundleError, "linux/arm64"):
+                bundle.build(args, Path(tmp) / "no-base", Path(tmp))
+            self.assertEqual((out / "architecture").read_text(), "arm64\n")
+
+    def test_every_architecture_has_its_tools(self):
+        for arch in bundle.ARCHITECTURES:
+            self.assertRegex(bundle.AGE_SHA256[arch], r"^[0-9a-f]{64}$")
+            self.assertIn(f"linux-{arch}.tar.gz", bundle.AGE_URL.format(arch=arch))
+            self.assertIn(arch, bundle.ACCEPTED_VARIANTS)
 
     def test_the_layout_names_the_upstream_index_itself(self):
         index = bundle.sparse_index_json(self.INDEX["mediaType"], DIGEST, 1051, "docker.io/collabora/code:24")
@@ -170,6 +198,8 @@ class TheBase(unittest.TestCase):
                     "ARGOCD_VERSION", "ARGOCD_MANIFEST_URL", "ARGOCD_MANIFEST_SHA256"):
             self.assertIn(key, pins)
         self.assertEqual(bundle.k3s_files("amd64"), ("k3s", "k3s-airgap-images-amd64.tar.zst", "sha256sum-amd64.txt"))
+        self.assertEqual(bundle.k3s_files("arm64"),
+                         ("k3s-arm64", "k3s-airgap-images-arm64.tar.zst", "sha256sum-arm64.txt"))
 
 
 class NextcloudApps(unittest.TestCase):
