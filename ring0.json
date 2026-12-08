@@ -1,34 +1,31 @@
 {
  "schema": 1,
- "updated": "2026-12-08T05:25:54Z",
+ "updated": "2026-12-08T05:28:00Z",
  "repository": "smallworlds-project/smallworlds",
  "branch": "main",
  "head": {
-  "commit": "d06576dfb19da584eb49f12e7f04f5c5c7b637ff",
-  "state": "success",
-  "description": "Ring 0: converged, load settled after 2 min, smoke 17 hosts, e2e 56 passed, 9 skipped; data 4/4 apps intact, storage: Garage v2.6.0, rclone\u2026",
-  "date": "2026-12-07T22:02:20Z"
+  "commit": "174da774833f737dd65abca024b23f51e0caf468",
+  "state": null,
+  "description": null,
+  "date": null
  },
  "now": {
   "state": "updating",
-  "commit": "d06576dfb19da584eb49f12e7f04f5c5c7b637ff",
-  "pull": null,
-  "step": "merge",
+  "commit": "174da774833f737dd65abca024b23f51e0caf468",
+  "pull": {
+   "number": 247,
+   "title": "Update Helm chart traefik to v43.1.0 (#247)",
+   "cards": [
+    "traefik"
+   ]
+  },
+  "step": "waiting",
   "step_since": null,
   "started": null,
-  "queued": [
-   {
-    "number": 247,
-    "title": "Update Helm chart traefik to v43.1.0",
-    "cards": [
-     "traefik"
-    ],
-    "since": "2026-12-08T05:24:44Z"
-   }
-  ],
+  "queued": [],
   "stuck": null,
-  "action": "merged #243",
-  "waiting": "no queued update is ready"
+  "action": "merged #247",
+  "waiting": null
  },
  "applications": [
   {
@@ -609,6 +606,17 @@
  ],
  "commits": [
   {
+   "commit": "174da774833f737dd65abca024b23f51e0caf468",
+   "title": "Update Helm chart traefik to v43.1.0 (#247)",
+   "author": "renovate[bot]",
+   "date": "2026-12-08T05:27:39Z",
+   "pull": 247,
+   "cards": [
+    "traefik"
+   ],
+   "verdict": null
+  },
+  {
    "commit": "d06576dfb19da584eb49f12e7f04f5c5c7b637ff",
    "title": "Talk and video sources: the base's new address",
    "author": "stephan271",
@@ -984,42 +992,7 @@
     "smallworlds-root"
    ],
    "verdict": null
-  },
-  {
-   "commit": "c03b63f8dcce139c651c012d9ef3b36c5f46446c",
-   "title": "Replace the abandoned loki-stack chart with Loki 3 and Alloy",
-   "author": "stephan271",
-   "date": "2026-12-06T14:24:49Z",
-   "pull": 230,
-   "cards": [
-    "logging",
-    "loki-stack",
-    "operator-board",
-    "repository",
-    "smallworlds-root"
-   ],
-   "verdict": {
-    "state": "error",
-    "description": "Follower error: TimeoutError: smallworlds-root did not finish syncing",
-    "date": "2026-12-06T14:31:45Z"
-   }
   }
  ],
- "pulls": [
-  {
-   "number": 247,
-   "title": "Update Helm chart traefik to v43.1.0",
-   "author": "renovate[bot]",
-   "created": "2026-12-08T05:24:44Z",
-   "draft": false,
-   "queued": true,
-   "rejected": false,
-   "labels": [
-    "ring0-queue"
-   ],
-   "cards": [
-    "traefik"
-   ]
-  }
- ]
+ "pulls": []
 }
