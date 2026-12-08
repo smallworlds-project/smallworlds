@@ -1,6 +1,8 @@
 # SmallWorlds Roadmap
 
-This document outlines the upcoming steps and future direction of the SmallWorlds project, separated into Applications and Infrastructure.
+What SmallWorlds offers today and what is planned next: applications, social
+media, deployment targets and infrastructure. Why the project exists and the
+principles it follows are in the [strategy paper](strategy-paper.md).
 
 ## Checklist semantics
 
@@ -9,17 +11,20 @@ This document outlines the upcoming steps and future direction of the SmallWorld
 
 ## Applications
 
-The following applications are planned to expand the capabilities of the SmallWorlds sovereign citizen cloud:
+### Available today
 
-### Video Conferencing
-- **✅ Initial implementation exists:** Jitsi Meet integration.
-- **Recommendation:** **Jitsi Meet**
-  - *Why:* Jitsi Meet is lightweight, purely open-source, and integrates beautifully with standard auth setups. It is self-hostable, respects privacy, and requires minimal overhead compared to alternatives like BigBlueButton (which is better suited for structured classroom learning rather than general-purpose video calls). If deep integration with Nextcloud is preferred, Nextcloud Talk is also an option, but Jitsi Meet remains the superior standalone video conferencing tool.
+Each is optional; components and licenses are listed in the [README](README.md#what-a-community-gets).
 
-### Drawing and Diagramming
-- **✅ Initial implementation exists:** Excalidraw integration.
-- **Target:** **Excalidraw**
-  - *Details:* A collaborative, virtual whiteboard tool that excels in sketching diagrams and wireframes. It is highly popular due to its intuitive interface and handwritten aesthetic. We will host the Excalidraw Docker container and potentially integrate it with our storage solutions.
+| Need | Application |
+| :--- | :--- |
+| Files and collaboration | ✅ Nextcloud |
+| Office documents | ✅ Collabora Online **or** Euro-Office, inside Nextcloud |
+| Photos and videos | ✅ Immich **or** its fork Gallery, which keeps the photos in S3 |
+| Git and software collaboration | ✅ Forgejo |
+| Video calls | ✅ Jitsi Meet |
+| Whiteboard | ✅ Excalidraw |
+| Mail | ✅ Stalwart with the Bulwark webmail (opt-in) |
+| Personal archive at home | ✅ Pod gateway: an append-only copy of a member's data on their own device |
 
 ### Data Analysis
 - **⬜ Planned — no initial implementation yet.**
@@ -32,9 +37,9 @@ The following applications are planned to expand the capabilities of the SmallWo
   - *Details:* Real-time collaborative LaTeX editor. Essential for academic and professional publication authoring. The open-source community edition provides a solid foundation for robust document compilation.
 
 ### Software Project Management
-- **⬜ Open — Plane was removed on 2026-11-11 ([`docs/adr/0061`](docs/adr/0061-plane-is-removed-until-a-replacement-is-chosen.md)); a replacement is still to be chosen.**
+- **⬜ Open — Plane was removed on 2026-11-11 ([`docs/adr/0061`](docs/adr/0061-plane-is-removed-until-a-replacement-is-chosen.md)); a replacement is still to be chosen.** Until then, Forgejo's issues and project boards cover the basics.
 - **Previous choice:** **Plane** (previously Taiga)
-  - *Why it was chosen:* Plane is the modern default for self-hosted agile PM: full self-hosting with no user or feature limits in the Community Edition, a rapid development pace, and Scrum/Kanban boards, sprints, user stories, and issues — providing a more comprehensive planning interface than Forgejo's built-in issue tracking. We moved away from **Taiga** because Kaleidos, the company behind it, has wound down; its designated successor **Tenzu** shipped its first stable release in September 2025 but is still far from Taiga's feature parity. If deep waterfall/Gantt planning is ever needed, **OpenProject** is the heavier alternative, but Plane best fits our needs.
+  - *Why it was chosen:* Plane is the modern default for self-hosted agile PM: full self-hosting with no user or feature limits in the Community Edition, a rapid development pace, and Scrum/Kanban boards, sprints, user stories, and issues — providing a more comprehensive planning interface than Forgejo's built-in issue tracking. We moved away from **Taiga** because Kaleidos, the company behind it, has wound down; its designated successor **Tenzu** shipped its first stable release in September 2025 but is still far from Taiga's feature parity. If deep waterfall/Gantt planning is ever needed, **OpenProject** is the heavier alternative.
 
 ### Wiki Documentation
 - **⬜ Planned — no initial implementation yet.**
@@ -71,9 +76,8 @@ To counteract these issues, social media apps in this project must reject these 
   - *Details:* The gold standard for self-hosted, federated microblogging (ActivityPub protocol). Mastodon strictly enforces chronological feeds with no algorithmic manipulation, no ads, and no addictive dark patterns, making it the perfect decentralized alternative to X/Twitter.
 
 ### Image Sharing
-- **⬜ Planned — no initial implementation yet.**
-- **Recommendation:** **Pixelfed**
-  - *Details:* A federated image-sharing platform that respects privacy. Like Mastodon, it offers chronological timelines without targeted ads or third-party tracking, acting as a healthy, ethical alternative to Instagram.
+- **✅ Initial implementation exists:** **Gallery** (or Immich).
+  - *Details:* Members share albums with each other, and a share link opens an album to people outside the community without an account ([`doc/tenant-immich.md`](doc/tenant-immich.md)). There is no feed, no ranking and no advertising: photos reach the people they are shared with. **Pixelfed** stays an option if a federated public timeline is ever wanted.
 
 ### Video Sharing
 - **⬜ Planned — no initial implementation yet.**
@@ -84,48 +88,33 @@ To counteract these issues, social media apps in this project must reject these 
 
 ## Deployment targets
 
-### Local installation
-- **⬜ Planned — no initial implementation yet:** support installation on a home server or other on-premises hardware without Hetzner Cloud APIs or infrastructure.
-
-### Other cloud providers
-- **⬜ Planned — no initial implementation yet:** support providers beyond Hetzner Cloud, beginning with provider-specific infrastructure, DNS, storage, and bootstrap modules.
+- **✅ Hetzner Cloud:** the VM, volumes, firewall and DNS created by Terraform ([Installation](doc/installation.md)).
+- **✅ A machine in the LAN:** a home server or other on-premises hardware, reachable at home only or also from the internet ([Local machines and rented servers](doc/local-deployment.md)).
+- **✅ Other providers:** a server rented anywhere is the LAN target with its own host firewall ([ADR 0055](docs/adr/0055-a-rented-server-is-the-local-target-with-its-own-firewall.md)); DNS can be kept by hand ([ADR 0056](docs/adr/0056-dns-can-be-kept-by-hand.md)) and object storage can be an external S3 provider ([ADR 0053](docs/adr/0053-object-storage-is-in-house-or-external.md)). Provider-specific Terraform modules are not planned.
+- **✅ Without internet:** install and run from a prepared USB bundle ([ADR 0069](docs/adr/0069-a-community-can-be-installed-and-run-without-internet.md)).
 
 ## Infrastructure
 
-The vision for SmallWorlds infrastructure is to move towards a fully autonomous, agent-driven system for lifecycle management. Below are the steps to arrive at this state:
+The earlier vision was a fully autonomous cluster, run by an AI agent inside it.
+It was dropped: the in-cluster agents were removed in November 2026
+([ADR 0063](docs/adr/0063-hermes-and-remediation-are-removed.md)), and the
+direction now is automation the Operator stays in charge of. Nothing changes a
+community unless its Operator decides so.
 
-### Step 0: Backup functions
-- **✅ Initial implementation exists:** scheduled CNPG backups to Garage S3, Velero cluster backups, and the backup-replicator job.
-- ensure each application has a scheduled backup based on the garage S3 service
-- keep second backup instance on local server at customers home address
+### Backups
+- **✅ Initial implementation exists:** continuous PostgreSQL archiving, daily Velero backups, a backup volume kept apart from the operational one, offsite replication, and members' own archive devices at home (the pod gateway) ([Storage and backup](doc/storage-and-backup.md)).
+- **⬜ Open:** the restore drills that have not been run yet, listed in Storage and backup.
 
-### Step 1: GitOps Foundation
-- **✅ Initial implementation exists:** Argo CD and Kustomize-based GitOps.
-- **Goal:** Ensure all infrastructure components and app configurations are 100% declaratively managed.
-- **Action:** Solidify ArgoCD/Flux deployments. Every app (including the new ones listed above) must be deployed via Kustomize or Helm charts driven completely by Git commits. Manual `kubectl` actions should be read-only or strictly temporary.
+### GitOps
+- **✅ Initial implementation exists:** Argo CD and Kustomize; every component is declared in Git, and the bootstrap installs pinned, checksummed versions ([ADR 0057](docs/adr/0057-bootstrap-inputs-are-pins-in-the-repository.md)).
 
-### Step 2: Observability and Telemetry Integration
-- **✅ Initial implementation exists:** Prometheus, Alertmanager, Loki, and Grafana.
-- **Goal:** Provide the agent with "senses" to understand cluster health.
-- **Action:** Deploy Prometheus, Alertmanager, Loki, and Grafana. Expose structured logs, metrics, and alerts to a unified message bus or API that an AI agent can query and subscribe to.
+### Observability and alerting
+- **✅ Initial implementation exists:** Prometheus, Alertmanager, Grafana, Loki and Alloy; alerts reach the Operator by push notification and a heartbeat ([ADR 0049](docs/adr/0049-mail-is-opt-in-and-notification-is-not-mail.md)); one read-only Operator Board ([ADR 0068](docs/adr/0068-one-read-only-operator-board-leads-to-every-operator-tool.md)).
 
-### Step 3: CI/CD Pipeline as an Agent Interface
-- **✅ Initial implementation exists:** staging/E2E runner and Renovate pull-request automation.
-- **Goal:** Allow the agent to propose changes safely.
-- **Action:** Establish pipelines where the agent can run tests, lint manifests, and create Pull Requests (in Forgejo). Human approval is still required at this stage for the agent's PRs.
+### Verified updates
+- **✅ Initial implementation exists:** Renovate proposes updates; Ring 0, a canary cluster, verifies every commit on `main` and merges the next update by itself ([ADR 0060](docs/adr/0060-updates-move-through-three-release-rings.md)). When Ring 0 is stuck, the Ring 0 Steward, an agent beside Ring 0 that acts only through pull requests, fixes forward ([ADR 0064](docs/adr/0064-a-stuck-ring-0-is-handed-to-an-agent-that-acts-on-ring-0.md)).
+- **✅ Initial implementation exists:** communities adopt what Ring 0 verified with the local Update Desk ([ADR 0067](docs/adr/0067-operators-follow-ring-0s-path-from-a-local-update-desk.md)).
+- **⬜ Planned:** adopting updates per application rather than all at once ([ADR 0065](docs/adr/0065-communities-adopt-ring-0s-verified-state-per-application.md), proposed).
 
-### Step 4: The SRE Agent Platform
-- **Replaced (2026-11-13):** the in-cluster Hermes agent was removed (`docs/adr/0063`). Agent work now happens beside Ring 0, in GitHub, through pull requests only: the Ring 0 Steward (`docs/adr/0064`, `plans-and-walkthroughs/design-per-app-updates.md`).
-- **Goal:** Deploy a localized LLM-powered agent to manage operations.
-- **Action:** Introduce an agent framework (like the Hermes Agent or an open-source equivalent) that has access to:
-  1. The cluster's observability stack (to detect failing pods, OOM errors, or network issues).
-  2. The Git repository (to patch configurations, bump image tags, or scale resources).
-  3. The Kubernetes API (for real-time safe remediation, like restarting stuck pods).
-
-### Step 5: Autonomous Lifecycle Management
-- **Replaced (2026-11-13):** the in-cluster remediation service was removed (`docs/adr/0063`). Continuous updates run through Ring 0's merge queue and the Ring 0 Steward; communities adopt them per application on the Update Desk (`docs/adr/0065`).
-- **Goal:** Closed-loop self-healing and continuous updates.
-- **Action:** Empower the agent to handle routine maintenance autonomously without human intervention.
-  - **App Updates:** The agent detects a new release of Nextcloud, tests the upgrade in a temporary namespace, and automatically pushes the update to production if health checks pass.
-  - **Self-Healing:** If the agent detects a database performance bottleneck, it autonomously submits a PR to increase resource limits and applies it.
-  - **Status Page Integration:** The agent automatically updates `status.json` dynamically when an application is degraded or under maintenance, immediately reflecting the change on the dashboard.
+### Mail without a mail server
+- **⬜ Planned:** the target design of [ADR 0049](docs/adr/0049-mail-is-opt-in-and-notification-is-not-mail.md), described in [`doc/mail.md`](doc/mail.md), is largely not built.
