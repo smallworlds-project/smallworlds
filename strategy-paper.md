@@ -1,8 +1,8 @@
-# SmallWorlds: Technical Strategy and Implementation Approach
+# SmallWorlds: Strategy
 
 ## Massive Transformative Purpose
 
-> **Every community in control of its digital world.**
+> **Sovereignty now: every community in control of its digital world.**
 
 This is the change SmallWorlds exists to advance. It is broader than providing a
 self-hosted application bundle: communities should be able to choose their digital
@@ -14,39 +14,112 @@ The MTP is also a strategy filter: prefer work that gives more communities meani
 control, makes that control easier to exercise, or expands the parts of digital life
 they can govern for themselves.
 
-## 1. Executive Summary
-The SmallWorlds project envisions a distributed, decentralized network of community-operated digital hubs ("small worlds") offering a complete suite of privacy-respecting, everyday software applications. The goal is to provide a 99% coverage of normal user needs through fully automated, secure, and fun-to-use platforms. This document outlines the technological strategy to realize this vision, starting with an initial pilot of an Immich server on European cloud infrastructure.
+## 1. The approach
 
-## 2. Core Architectural Principles
-To achieve decentralization, high security, and low operational overhead, the system will be built on the following principles:
-- **Infrastructure as Code (IaC) & GitOps:** Every configuration, application state, and infrastructure definition will be version-controlled. Changes are made via Git commits, enabling full traceability and automated rollouts.
-- **Sovereign Cloud Native:** Hosted on European cloud providers (e.g., Hetzner, Scaleway, Exoscale) to ensure compliance with GDPR and digital sovereignty. 
-- **Privacy & Security by Design:** Implementing Zero-Trust network models, automated certificate management (Let's Encrypt), and decentralized identity (OIDC/Passkeys via Keycloak).
-- **Modularity:** Applications are decoupled from the underlying hardware, allowing easy migration, backup, and scaling.
-- **Isolated Stateful Services (Databases & Caches):** Following a "shared-nothing" architecture, each application will receive its own dedicated transactional database and cache instance (e.g., Immich and Nextcloud will not share a single PostgreSQL cluster). This guarantees robust fault isolation, eliminates version-locking dependencies during upgrades, and limits the blast radius of potential security vulnerabilities.
-- **Shared Object Storage (S3):** Unlike transactional databases, the S3 object storage layer (e.g., Garage or MinIO) is designed to be highly scalable, multitenant by default, and stateless from the application's perspective. Applications will share a single robust S3 cluster but will be securely isolated into separate buckets with dedicated access credentials.
+A "small world" is a family, a club or a village running its own digital
+platform: files, photos, video calls, Git, mail and a whiteboard, with one
+sign-in, on one machine the community controls. One person, the Operator, looks
+after it. Members need no technical knowledge, and the Operator should not need
+to be a Kubernetes expert either.
 
-## 3. Technology Evaluation for Automation
+SmallWorlds gets there by automating what a community cannot afford to do by
+hand: installing, updating, backing up and checking the platform. Everything a
+community runs is declared in Git and kept in that state by the cluster itself,
+and every update is tried on a canary cluster before any community is offered it.
 
-We will heavily leverage existing, battle-tested Operators for backing services. A prime example is **CloudNativePG**, an operator that fully automates the lifecycle of PostgreSQL. It solves the complex problem of database administration in Kubernetes by automatically handling:
-- High Availability (HA) and automated failover
-- Streaming replication and point-in-time recovery (PITR) backups
-- Seamless, zero-downtime rolling updates
+SmallWorlds is a prototype. One community runs on it today, beside the canary
+cluster, but it does not yet promise stability or upgrade guarantees.
 
-By relying on such Operators, we abstract away the most difficult parts of running a cloud service (the stateful data layer) and ensure enterprise-grade reliability for every isolated application database.
-**Recommended Strategy:** 
-We will use a **GitOps approach (using ArgoCD or Flux)** to orchestrate the entire "bundle". The GitOps controller will automatically sync the cluster state with a Git repository. We will use existing **Helm Charts** for the applications (like Immich) and rely on **existing Operators** exclusively for backing services (Databases, Storage, Cert-Manager). This provides the "fully automated" experience you want with significantly reduced development overhead.
+## 2. Principles
 
-## 4. Phase 1: The Immich Pilot
-To prove the architecture's viability, we will deploy **Immich** (Google Photos alternative) as the initial pilot. Immich is a perfect acid-test because it requires:
-- High-performance storage for media (S3-compatible, e.g., Garage/Minio).
-- Relational Database (PostgreSQL) and Cache (Redis).
-- Machine Learning containers for facial recognition and object detection.
-- Mobile client integration.
+- **The community holds the keys.** The machine, the domain, the private
+  configuration repository and every credential belong to the community. The
+  machine can be a Hetzner Cloud VM, a server rented anywhere else, a computer
+  in someone's home, or one on a network with no internet at all
+  ([ADR 0055](docs/adr/0055-a-rented-server-is-the-local-target-with-its-own-firewall.md),
+  [ADR 0069](docs/adr/0069-a-community-can-be-installed-and-run-without-internet.md)).
+  No provider is required, and none is special.
+- **Everything is declared in Git.** The public base repository holds every
+  manifest; each community's private overlay adds its own settings. Argo CD keeps
+  the cluster in the state the overlay names, and nothing else changes it: there
+  is no agent inside a community's cluster acting on its own initiative
+  ([ADR 0063](docs/adr/0063-hermes-and-remediation-are-removed.md)).
+- **Nothing changes a community unless its Operator decides so.** Updates move
+  through release rings and are adopted deliberately (§4).
+- **Private by default.** Members join by invitation
+  ([ADR 0058](docs/adr/0058-members-are-invited-through-a-join-page.md)) and sign
+  in with passkeys only. Operator tools are reachable only through the
+  Operator's private network, and member applications can sit on a private
+  member network of their own
+  ([ADR 0066](docs/adr/0066-member-applications-can-sit-on-a-member-network-chosen-at-install.md)).
+  There is no advertising.
+- **Shared nothing where it matters.** Each application gets its own PostgreSQL
+  cluster and its own cache, so an upgrade or a fault in one cannot lock or
+  break another. Object storage is shared, with a separate bucket and key per
+  application, either in-house (Garage) or at an external S3 provider
+  ([ADR 0053](docs/adr/0053-object-storage-is-in-house-or-external.md)).
+- **Small enough for one machine.** A single node keeps cost and operating
+  effort within reach of a small community. The price is no high availability:
+  SmallWorlds relies on being rebuilt quickly from Git and backups instead.
+- **Applications are choices.** Each member application is optional, and where
+  good alternatives exist the community picks one (Immich or Gallery, Collabora
+  or Euro-Office). Mail is opt-in
+  ([ADR 0049](docs/adr/0049-mail-is-opt-in-and-notification-is-not-mail.md)).
 
-By successfully automating Immich on a European cloud, we validate the networking, storage, database operators, and GitOps pipeline. 
+## 3. Build on proven components
 
-## 5. Ongoing Automation & Security
-- **Updates:** Using tools like *RenovateBot* to automatically create pull requests for software updates, which the GitOps pipeline then automatically deploys.
-- **Backups:** Automated, encrypted off-site backups using *Velero* (for cluster state) and *Rclone/Borg* (for user data).
-- **Federation:** Once the base node is stable, we will explore federation protocols (ActivityPub, Matrix) to link isolated "small worlds" together, forming the broader CitizenNet.
+SmallWorlds writes as little software of its own as it can. Hard problems go
+to established open-source projects: K3s for Kubernetes, Argo CD for GitOps,
+Keycloak for identity, Traefik and cert-manager for the edge, Headscale for the
+private networks, CloudNativePG for databases (continuous archiving and
+point-in-time recovery), Garage for object storage, Velero for cluster state,
+and Prometheus, Grafana and Loki for monitoring. The member applications are
+upstream projects too, configured to sign in through Keycloak and back up into
+the platform.
+
+Its own code fills the gaps between them and stays small and free of
+dependencies where it can: the setup wizard, the Update Desk, the join page and
+Invitation Desk, the Operator Board and the pod archive.
+
+## 4. How updates reach a community
+
+Keeping software up to date is the main cost of running a platform, and the
+main risk. SmallWorlds splits it into three release rings
+([ADR 0060](docs/adr/0060-updates-move-through-three-release-rings.md)):
+
+1. **Ring 0**, a canary cluster with every application and example data, follows
+   the base repository's `main` branch. Renovate proposes updates; Ring 0 merges
+   them one at a time, verifies each (backups, sync, end-to-end tests, a quiet
+   period) and publishes the verdict on a public board. When it gets stuck, an
+   agent that may act on Ring 0 only fixes forward through pull requests
+   ([ADR 0064](docs/adr/0064-a-stuck-ring-0-is-handed-to-an-agent-that-acts-on-ring-0.md)).
+2. **Ring 1**, the project's own community, adopts what Ring 0 verified with the
+   Update Desk, step by step
+   ([ADR 0067](docs/adr/0067-operators-follow-ring-0s-path-from-a-local-update-desk.md)).
+3. **Ring 2**, every other community, does the same when its Operator chooses,
+   or follows release tags.
+
+A community therefore never receives an update that no cluster has run before,
+and never one its Operator did not choose.
+
+## 5. Data and recovery
+
+A community's data must survive its machine. Databases archive continuously to
+S3; Velero dumps the cluster's resources and generated secrets daily; file
+data is copied to a backup volume kept apart from the operational one
+([ADR 0048](docs/adr/0048-backup-data-is-physically-separated-from-operational-data.md)).
+An offsite copy is either built in (external S3) or one replication job away.
+Members can additionally keep an append-only archive of their own data on a
+device at home ([ADR 0047](docs/adr/0047-pod-archive-is-an-append-only-object-protocol.md)).
+Restores are drilled, not assumed; [Storage and backup](doc/storage-and-backup.md)
+records which ones have been proven.
+
+## 6. Outlook
+
+- **More of digital life:** the [Roadmap](Roadmap.md) lists the applications
+  planned next, such as a wiki, project management and data analysis.
+- **More communities:** installing and running a small world should become easy
+  enough for an Operator without platform experience.
+- **Linked small worlds:** once a single node is dependable, federation
+  protocols (ActivityPub, Matrix) can connect separate small worlds into a
+  wider network, without giving up any one community's control.
