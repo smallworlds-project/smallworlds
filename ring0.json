@@ -1,19 +1,25 @@
 {
  "schema": 1,
- "updated": "2026-12-08T16:45:53Z",
+ "updated": "2026-12-08T17:46:08Z",
  "repository": "smallworlds-project/smallworlds",
  "branch": "main",
  "head": {
-  "commit": "8acd139f73daeb10ca1233c9789749c2d2ce3b45",
-  "state": "success",
-  "description": "Ring 0: backup 1 databases, converged, load settled after 2 min, smoke 17 hosts, e2e 56 passed, 9 skipped; data 4/4 apps intact, storage: G\u2026",
-  "date": "2026-12-08T09:17:12Z"
+  "commit": "d2576f15ce5544a6a658de86c4a33537b22f9a0a",
+  "state": null,
+  "description": null,
+  "date": null
  },
  "now": {
-  "state": "up-to-date",
-  "commit": "8acd139f73daeb10ca1233c9789749c2d2ce3b45",
-  "pull": null,
-  "step": null,
+  "state": "updating",
+  "commit": "d2576f15ce5544a6a658de86c4a33537b22f9a0a",
+  "pull": {
+   "number": 250,
+   "title": "Offline install: bundles for arm64 as well as amd64",
+   "cards": [
+    "repository"
+   ]
+  },
+  "step": "waiting",
   "step_since": null,
   "started": null,
   "queued": [],
@@ -600,6 +606,28 @@
  ],
  "commits": [
   {
+   "commit": "d2576f15ce5544a6a658de86c4a33537b22f9a0a",
+   "title": "Offline install: bundles for arm64 as well as amd64",
+   "author": "stephan271",
+   "date": "2026-12-08T17:45:31Z",
+   "pull": 250,
+   "cards": [
+    "repository"
+   ],
+   "verdict": null
+  },
+  {
+   "commit": "96fdaf8683b276d207753654b6eae9d274725c0b",
+   "title": "Offline install: bundles for arm64 as well as amd64",
+   "author": "stephan271",
+   "date": "2026-12-08T09:43:08Z",
+   "pull": null,
+   "cards": [
+    "repository"
+   ],
+   "verdict": null
+  },
+  {
    "commit": "8acd139f73daeb10ca1233c9789749c2d2ce3b45",
    "title": "Stalwart: pin the multi-arch index, not its amd64 image",
    "author": "stephan271",
@@ -960,51 +988,7 @@
     "description": "Ring 0: backup 1 databases, converged, load settled after 3 min, smoke 17 hosts, e2e 56 passed, 9 skipped; data 4/4 apps intact, storage: G\u2026",
     "date": "2026-12-07T04:33:29Z"
    }
-  },
-  {
-   "commit": "82ccebd7780f913b73e874ca06712fac71308b6d",
-   "title": "Update Docker image docker.io/postgres to cac45fb (#234)",
-   "author": "renovate[bot]",
-   "date": "2026-12-06T20:43:04Z",
-   "pull": 234,
-   "cards": [
-    "immich"
-   ],
-   "verdict": {
-    "state": "success",
-    "description": "Ring 0: backup 1 databases, converged, load settled after 2 min, smoke 17 hosts, e2e 56 passed, 9 skipped; data 4/4 apps intact, storage: G\u2026",
-    "date": "2026-12-06T21:04:50Z"
-   }
-  },
-  {
-   "commit": "f16df7fa38e3064926f949a1dbbd224943654b62",
-   "title": "Renovate: no digest pin for OCI charts in helmCharts",
-   "author": "stephan271",
-   "date": "2026-12-06T20:24:00Z",
-   "pull": 233,
-   "cards": [
-    "repository"
-   ],
-   "verdict": {
-    "state": "success",
-    "description": "Ring 0: converged, load settled after 2 min, smoke 17 hosts, e2e 56 passed, 9 skipped; data 4/4 apps intact, storage: Garage v2.6.0, rclone\u2026",
-    "date": "2026-12-06T20:42:59Z"
-   }
   }
  ],
- "pulls": [
-  {
-   "number": 250,
-   "title": "Offline install: bundles for arm64 as well as amd64",
-   "author": "stephan271",
-   "created": "2026-12-08T09:43:26Z",
-   "draft": false,
-   "queued": false,
-   "rejected": false,
-   "labels": [],
-   "cards": [
-    "repository"
-   ]
-  }
- ]
+ "pulls": []
 }
