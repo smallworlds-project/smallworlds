@@ -1,27 +1,21 @@
 {
  "schema": 1,
- "updated": "2026-12-08T09:13:00Z",
+ "updated": "2026-12-08T09:19:17Z",
  "repository": "smallworlds-project/smallworlds",
  "branch": "main",
  "head": {
   "commit": "8acd139f73daeb10ca1233c9789749c2d2ce3b45",
-  "state": "pending",
-  "description": "Ring 0 is syncing and verifying this commit",
-  "date": "2026-12-08T09:00:51Z"
+  "state": "success",
+  "description": "Ring 0: backup 1 databases, converged, load settled after 2 min, smoke 17 hosts, e2e 56 passed, 9 skipped; data 4/4 apps intact, storage: G\u2026",
+  "date": "2026-12-08T09:17:12Z"
  },
  "now": {
-  "state": "updating",
+  "state": "up-to-date",
   "commit": "8acd139f73daeb10ca1233c9789749c2d2ce3b45",
-  "pull": {
-   "number": 249,
-   "title": "Stalwart: pin the multi-arch index, not its amd64 image",
-   "cards": [
-    "stalwart"
-   ]
-  },
-  "step": "quiet",
-  "step_since": "2026-12-08T09:12:12Z",
-  "started": "2026-12-08T09:00:50Z",
+  "pull": null,
+  "step": null,
+  "step_since": null,
+  "started": null,
   "queued": [],
   "stuck": null,
   "action": "merged #247",
@@ -615,9 +609,9 @@
     "stalwart"
    ],
    "verdict": {
-    "state": "pending",
-    "description": "Ring 0 is syncing and verifying this commit",
-    "date": "2026-12-08T09:00:51Z"
+    "state": "success",
+    "description": "Ring 0: backup 1 databases, converged, load settled after 2 min, smoke 17 hosts, e2e 56 passed, 9 skipped; data 4/4 apps intact, storage: G\u2026",
+    "date": "2026-12-08T09:17:12Z"
    }
   },
   {
