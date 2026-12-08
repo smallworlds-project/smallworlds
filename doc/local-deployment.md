@@ -404,8 +404,9 @@ the export, at install time or later. Two USB sticks carry them to a machine
 that has never been online (below).
 
 `admin-tools/make-offline-bundle.py` stores every file an install downloads,
-for every Application of one base commit (linux/amd64; photos are Gallery, the
-office suite is Euro-Office): the base as a `git bundle`, K3s and the Argo CD
+for every Application of one base commit and one architecture (`--arch`:
+`amd64`, the default, or `arm64`; photos are Gallery, the office suite is
+Euro-Office): the base as a `git bundle`, K3s and the Argo CD
 manifest checked against the Bootstrap Pins, every Helm chart and every file a
 kustomization names by URL, each with where it is used, one archive per image,
 Nextcloud's app-store apps and Gallery's models.
@@ -413,6 +414,7 @@ Nextcloud's app-store apps and Gallery's models.
 ```bash
 ./admin-tools/make-offline-bundle.py --out <usb disk>/smallworlds-offline --ref <verified commit or tag>
 ./admin-tools/make-offline-bundle.py --list-only            # what it would take
+./admin-tools/make-offline-bundle.py --out <dir> --ref <commit> --arch arm64   # for an arm64 machine
 ```
 
 About 12 GB. Running it again into the same directory fetches only what is
@@ -429,8 +431,9 @@ No git hosting, chart repository or registry is needed offline:
   GitOps Overlay with its remote references rewritten to paths, beside the base
   tree), served to Argo CD by one pod K3s starts itself.
 - **Images**: each archive keeps the image's index or manifest list byte for
-  byte with only the amd64 image inside, so pinned digests stay valid. The
-  offline install imports them with `ctr images import --platform linux/amd64`,
+  byte with only the image for the bundle's architecture inside, so pinned
+  digests stay valid. The offline install imports them with
+  `ctr images import --platform linux/<arch>`,
   tags the digest reference, pins them, and requires `ctr images check` to call
   every one complete. **Do not use K3s's `agent/images` directory**: it logged
   success for Collabora's image while dropping its 499 MB layer, and did the
@@ -449,6 +452,16 @@ No git hosting, chart repository or registry is needed offline:
   into `custom_apps` (its OIDC job's `app:install` then says "already
   installed" and `app:enable` takes over), and turns Gallery's model cache,
   an `emptyDir` online, into the directory with the models.
+
+**Architectures.** A bundle holds one: its `architecture` file says `amd64` or
+`arm64` (a bundle without it is amd64), and one directory never holds both, so
+an arm64 bundle needs its own `--out`. The installer and the bootstrap refuse
+a machine of another architecture before anything is installed. Gallery's
+models are fetched by the bundling machine's own ML image whatever `--arch`
+is: the cache keeps the model files only, which are the same everywhere. An
+image pinned by one platform's manifest instead of its index has no arm64
+instance and stops an arm64 bundle (Stalwart's was, until 2026-12-08); pin the
+index digest. arm64 is not drilled yet (`design-offline-install.md` §6).
 
 Pitfalls found on the way: K3s refuses to start without a default route, even
 with nothing to route to; and a stale registry login in `~/.docker/config.json`
@@ -580,7 +593,7 @@ community from a stick by one command:
 
 ```bash
 ./admin-tools/make-offline-stick.sh /run/media/$USER/STICK --ref <verified commit> \
-    --domain example.org --apps nextcloud,immich,jitsi,euro-office
+    --domain example.org --apps nextcloud,immich,jitsi,euro-office [--arch arm64]
 ./admin-tools/make-data-stick.sh /run/media/$USER/DATA --kubeconfig <file>     # later, or the same stick
 ```
 
@@ -597,6 +610,16 @@ always match. Without `--backup-dir` it passes `--backup-on-same-disk`, which
 lets the bootstrap put the Recovery Points on the data's disk
 (`ALLOW_SHARED_BACKUP_DISK=1`, refused otherwise). It then adds the hosts
 line to the machine's `/etc/hosts` and the Cluster CA to its system trust.
+A stick is for one architecture (`--arch`, default amd64; an arm64 bundle
+is made in `~/smallworlds-offline-arm64`). The data stick is not: an export
+restores on either. **On a Mac**, the machine is a Linux VM (UTM, VMware
+Fusion): arm64 on Apple Silicon, amd64 on an Intel Mac. It needs bridged
+networking (with NAT only the Mac reaches the community), a fixed address
+(a DHCP reservation for the VM), 16 GB of memory, and the stick passed
+through to the VM after ejecting it in Finder; an SD card goes through a
+USB card reader, since the built-in slot is often not a USB device. The Mac
+stays awake (`caffeinate -s`), and trusts `smallworlds-ca.crt` in the System
+keychain like any other device.
 The data stick must have a Linux filesystem, because Nextcloud's object names
 contain `:`. It must be LUKS-encrypted unless `--allow-unencrypted`, since it
 holds everybody's files in the clear. `make-data-stick.sh` measures first and

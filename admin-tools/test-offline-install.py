@@ -16,6 +16,7 @@ import subprocess
 import sys
 import tempfile
 import unittest
+import unittest.mock
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
@@ -159,6 +160,72 @@ class Bootstrap(unittest.TestCase):
                                  capture_output=True, text=True, env={"PATH": f"{stubs}:/usr/bin:/bin"})
             self.assertEqual((out.returncode, out.stdout.strip()), (0, "192.168.1.20"), out.stderr)
 
+    def run_block(self, block: str, machine: str, env: dict | None = None) -> subprocess.CompletedProcess:
+        """`block` of the bootstrap under `set -euo pipefail`, on a machine whose uname -m says `machine`."""
+        stubs = Path(self.tmp) / "stubs"
+        stubs.mkdir(exist_ok=True)
+        (stubs / "uname").write_text(f"#!/bin/sh\necho {machine}\n")
+        (stubs / "uname").chmod(0o755)
+        function = re.search(r"^machine_arch\(\) \{$.*?^\}$", BOOTSTRAP.read_text(), re.M | re.S).group(0)
+        return subprocess.run(["bash", "-c", f"set -euo pipefail\nRED= NC=\n{function}\n{block}"],
+                              capture_output=True, text=True,
+                              env={"PATH": f"{stubs}:/usr/bin:/bin", **(env or {})})
+
+    def setUp(self):
+        self.tmp = tempfile.mkdtemp()
+
+    def tearDown(self):
+        shutil.rmtree(self.tmp, ignore_errors=True)
+
+    def test_the_machine_is_named_as_k3s_and_images_name_it(self):
+        for machine, expected in (("x86_64", "amd64"), ("aarch64", "arm64"), ("arm64", "arm64"),
+                                  ("riscv64", "riscv64")):
+            out = self.run_block("machine_arch", machine)
+            self.assertEqual(out.stdout.strip(), expected, machine)
+
+    def test_a_bundle_is_only_for_its_own_architecture(self):
+        block = re.search(r"^    BUNDLE_ARCH=amd64$.*?^    K3S_SUMS=.*?$", BOOTSTRAP.read_text(), re.M | re.S).group(0)
+        block += '\necho "$BUNDLE_ARCH $K3S_BINARY $K3S_AIRGAP $K3S_SUMS"'
+        bundle = Path(self.tmp) / "bundle"
+        bundle.mkdir()
+        env = {"SMALLWORLDS_BUNDLE": str(bundle)}
+        out = self.run_block(block, "x86_64", env)
+        self.assertEqual(out.stdout.strip(), "amd64 k3s k3s-airgap-images-amd64.tar.zst sha256sum-amd64.txt",
+                         "a bundle without the file is amd64")
+        out = self.run_block(block, "aarch64", env)
+        self.assertNotEqual(out.returncode, 0)
+        self.assertIn("is for linux/amd64, this machine is aarch64: make the bundle with --arch arm64", out.stderr)
+        (bundle / "architecture").write_text("arm64\n")
+        out = self.run_block(block, "aarch64", env)
+        self.assertEqual(out.stdout.strip(), "arm64 k3s-arm64 k3s-airgap-images-arm64.tar.zst sha256sum-arm64.txt")
+        self.assertNotEqual(self.run_block(block, "x86_64", env).returncode, 0)
+
+    def test_k3s_is_checked_against_both_release_checksums(self):
+        condition = re.search(r"^    k3s_sums=.*?; then$", BOOTSTRAP.read_text(), re.M | re.S).group(0)
+        block = f"{condition}\n    echo refused\nelse\n    echo accepted\nfi"
+        bootstrap = Path(self.tmp) / "bootstrap"
+        bootstrap.mkdir()
+        (bootstrap / "k3s-arm64").write_text("binary")
+        (bootstrap / "k3s-airgap-images-arm64.tar.zst").write_text("images")
+        sums = subprocess.run(["sha256sum", "k3s-arm64", "k3s-airgap-images-arm64.tar.zst"], cwd=bootstrap,
+                              capture_output=True, text=True, check=True).stdout
+        env = {"BUNDLE_BOOTSTRAP": str(bootstrap), "K3S_BINARY": "k3s-arm64",
+               "K3S_AIRGAP": "k3s-airgap-images-arm64.tar.zst", "K3S_SUMS": "sha256sum-arm64.txt"}
+        cases = {"accepted": sums + "0" * 64 + "  k3s\n",                       # other files are ignored
+                 "refused": sums.splitlines()[1] + "\n"}                         # the binary's line is missing
+        for expected, text in cases.items():
+            (bootstrap / "sha256sum-arm64.txt").write_text(text)
+            self.assertEqual(self.run_block(block, "aarch64", env).stdout.strip(), expected, text)
+        (bootstrap / "sha256sum-arm64.txt").write_text(sums)
+        (bootstrap / "k3s-arm64").write_text("changed")
+        out = self.run_block(block, "aarch64", env).stdout.splitlines()
+        self.assertEqual(out, ["k3s-arm64: FAILED", "refused"])
+
+    def test_images_are_imported_for_the_bundles_architecture(self):
+        script = BOOTSTRAP.read_text()
+        self.assertNotIn("--platform linux/amd64", script)
+        self.assertEqual(script.count('--platform "linux/$BUNDLE_ARCH"'), 2)
+
     def test_bundle_mode_never_leaves_images_to_k3s(self):
         script = BOOTSTRAP.read_text()
         self.assertNotIn("agent/images", re.sub(r"^\s*#.*$", "", script, flags=re.M),
@@ -173,6 +240,32 @@ class Bootstrap(unittest.TestCase):
         self.assertIn('imagePullPolicy: "IfNotPresent"', script)
         for name in ("containers", "initContainers"):
             self.assertIn(f"for list in containers initContainers", script)
+
+
+class Preflight(unittest.TestCase):
+    def test_a_bundle_for_another_architecture_is_refused_before_its_checksums(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            bundle = Path(tmp)
+            for part in ("bootstrap/bootstrap-pins.env", "git/smallworlds.bundle", "images/images.tsv",
+                         "applications.json"):
+                (bundle / part).parent.mkdir(parents=True, exist_ok=True)
+                (bundle / part).write_text("")
+            args = type("Args", (), {"bundle": bundle, "export": None})()
+            uname = lambda machine: unittest.mock.patch.object(  # noqa: E731
+                install.os, "uname", return_value=type("U", (), {"machine": machine})())
+            with unittest.mock.patch.object(install.os, "geteuid", return_value=0), \
+                    unittest.mock.patch.object(install, "missing_tools", return_value=[]), \
+                    unittest.mock.patch.object(install, "verify_bundle") as verify:
+                with uname("aarch64"), self.assertRaisesRegex(install.InstallError,
+                                                              "for linux/amd64, this machine is aarch64.*--arch arm64"):
+                    install.preflight(args)
+                (bundle / "architecture").write_text("arm64\n")
+                with uname("x86_64"), self.assertRaisesRegex(install.InstallError, "--arch amd64"):
+                    install.preflight(args)
+                verify.assert_not_called()
+                self.assertEqual(install.bundle_architecture(bundle), "arm64")
+                with uname("aarch64"):
+                    self.assertEqual(install.machine_architecture(), "arm64")
 
 
 class ClusterTrust(unittest.TestCase):

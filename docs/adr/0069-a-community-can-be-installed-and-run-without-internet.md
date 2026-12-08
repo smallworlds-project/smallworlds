@@ -10,7 +10,8 @@ it, two while the internet is still there and one after:
 
 1. **The Offline Bundle** (`admin-tools/make-offline-bundle.py`, online): every
    file any SmallWorlds install downloads, for **every** Platform Service and
-   Community Application the base supports, for linux/amd64.
+   Community Application the base supports, for one architecture: linux/amd64
+   or linux/arm64.
 2. **The data export** (online): the community's Recovery Points, in the form
    the restore procedures of `doc/storage-and-backup.md` §7 already read.
 3. **The offline install** (offline): K3s, Argo CD and the community from the
@@ -90,9 +91,10 @@ in Argo CD's own image. Plain HTTP would not do: Argo CD resolves revisions
 with go-git, which reads only the smart protocols.
 
 **Images.** Each image is an OCI archive holding the image's index or manifest
-list byte for byte, with only its linux/amd64 instance present. The digest a
-manifest pins therefore stays valid. The offline install imports each archive
-with `ctr images import --platform linux/amd64`, adds the digest reference and
+list byte for byte, with only the instance for the bundle's architecture
+present. The digest a manifest pins therefore stays valid. The offline install
+imports each archive with `ctr images import --platform linux/<arch>`, adds the
+digest reference and
 pins the image so the kubelet never collects it. It does not use K3s's own
 import directory (next section), not even for K3s's own images. An admission
 policy makes every container's pull policy `IfNotPresent`, because `Always`
@@ -165,8 +167,11 @@ was offline.
 - **One archive per image duplicates shared layers**, about 0.7 GB at
   `0f818c2`, in exchange for archives that can be fetched, checked and
   imported one at a time.
-- **linux/amd64 only for now.** Another architecture means a second set of
-  archives and a second K3s download.
+- **One architecture per bundle.** amd64 at first; arm64 since 2026-12-08
+  (`--arch arm64`: an Apple Silicon Mac's Linux VM, a Raspberry Pi 5), a
+  second set of archives and a second K3s download. The bundle names its
+  architecture, and the install refuses a machine of another. Every image
+  must be pinned by its index digest, not by one platform's manifest.
 - **`docs/adr/0057` still holds.** The pins name the bytes; they are now also
   carried.
 - **The registry-based bundle of the first draft is replaced.** It needed a

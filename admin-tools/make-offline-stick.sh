@@ -3,11 +3,15 @@
 # without internet, by one command on that machine (docs/adr/0069).
 #
 #   ./admin-tools/make-offline-stick.sh <stick mount point> [--bundle <dir> | --ref <commit|tag>]
-#                                       [--domain <domain> --apps <apps>]
+#                                       [--arch amd64|arm64] [--domain <domain> --apps <apps>]
 #
 # Run it on a machine with internet. Without --bundle it makes (or completes)
 # the Offline Bundle for --ref (default HEAD) in $SW_BUNDLE_DIR (default
-# ~/smallworlds-offline) first, then copies it. On the stick:
+# ~/smallworlds-offline, ~/smallworlds-offline-arm64 for arm64) first, then
+# copies it. --arch is the architecture of the machine the stick installs on:
+# amd64 (default; most PCs and laptops, an Intel Mac's VM) or arm64 (an Apple
+# Silicon Mac's VM, a Raspberry Pi 5). With --bundle it must match the bundle.
+# On the stick:
 #
 #   smallworlds-offline/        the Offline Bundle (about 11 GB)
 #   install-smallworlds         sudo bash <stick>/install-smallworlds   (the one command)
@@ -29,15 +33,16 @@ here="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 say() { printf '>>> %s\n' "$*"; }
 die() { printf '!!! %s\n' "$*" >&2; exit 1; }
 
-stick="" bundle="" ref="HEAD" domain="" apps="" verify=1
+stick="" bundle="" ref="HEAD" domain="" apps="" verify=1 arch=""
 while [ $# -gt 0 ]; do
     case "$1" in
         --bundle) bundle="$2"; shift 2 ;;
         --ref) ref="$2"; shift 2 ;;
         --domain) domain="$2"; shift 2 ;;
         --apps) apps="$2"; shift 2 ;;
+        --arch) arch="$2"; shift 2 ;;
         --no-verify) verify=""; shift ;;
-        -h|--help) sed -n '2,27p' "$0"; exit 0 ;;
+        -h|--help) sed -n '2,31p' "$0"; exit 0 ;;
         -*) die "unknown option $1" ;;
         *) [ -z "$stick" ] || die "one stick at a time"; stick="$1"; shift ;;
     esac
@@ -48,6 +53,10 @@ stick="$(cd "$stick" && pwd)"
 if { [ -n "$domain" ] && [ -z "$apps" ]; } || { [ -z "$domain" ] && [ -n "$apps" ]; }; then
     die "--domain and --apps go together"
 fi
+case "$arch" in
+    ""|amd64|arm64) ;;
+    *) die "--arch is amd64 or arm64" ;;
+esac
 
 # A directory on the machine's own disk is almost certainly a typo for the
 # stick; SW_STICK_ANY_DIR=1 is for tests and for preparing a stick image.
@@ -63,12 +72,21 @@ case "$fstype" in
 esac
 
 if [ -z "$bundle" ]; then
-    bundle="${SW_BUNDLE_DIR:-$HOME/smallworlds-offline}"
-    say "making the Offline Bundle for $ref in $bundle (only what is missing is fetched)"
-    "$here/make-offline-bundle.py" --out "$bundle" --ref "$ref"
+    arch="${arch:-amd64}"
+    # One bundle directory holds one architecture (make-offline-bundle.py refuses another).
+    default="$HOME/smallworlds-offline"
+    [ "$arch" = amd64 ] || default="$HOME/smallworlds-offline-$arch"
+    bundle="${SW_BUNDLE_DIR:-$default}"
+    say "making the linux/$arch Offline Bundle for $ref in $bundle (only what is missing is fetched)"
+    "$here/make-offline-bundle.py" --out "$bundle" --ref "$ref" --arch "$arch"
 fi
 bundle="$(cd "$bundle" && pwd)"
 [ -f "$bundle/SHA256SUMS" ] || die "$bundle is not a finished Offline Bundle (no SHA256SUMS)"
+made_for=amd64  # bundles made before the architecture was written down
+if [ -f "$bundle/architecture" ]; then made_for="$(tr -d '[:space:]' < "$bundle/architecture")"; fi
+if [ -n "$arch" ] && [ "$arch" != "$made_for" ]; then
+    die "$bundle is a linux/$made_for bundle, not linux/$arch"
+fi
 
 if [ "$fstype" = vfat ]; then
     big="$(find "$bundle" -type f -size +4194303k | head -1)"
@@ -133,5 +151,5 @@ $bad
     fi
     say "every file reads back as written"
 fi
-say "the stick is ready. On the Linux machine: sudo bash <stick>/install-smallworlds"
+say "the stick is ready, for linux/$made_for machines. On the Linux machine: sudo bash <stick>/install-smallworlds"
 say "(the installer checks every file against SHA256SUMS before it uses one)"

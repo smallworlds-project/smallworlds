@@ -6,7 +6,10 @@ do) that has no internet, or restores the community's data into it.
 
 What the machine needs
 ----------------------
-- Linux on x86-64 (amd64), with systemd; 16 GB of memory (every application
+- Linux with systemd, on the architecture this stick was made for
+  (smallworlds-offline/architecture: amd64 = x86-64, arm64 = ARM; a stick
+  without that file is amd64). install-smallworlds refuses another. 16 GB of
+  memory (every application
   together uses about 10 GB); 40 GB free disk for the software, plus twice
   the community's data (live, and in the Recovery Points beside it).
 - python3 (3.11 or newer), git, curl, openssl, ip, and dnsmasq (so phones
@@ -18,6 +21,13 @@ What the machine needs
   its own can make one (install-smallworlds says how). The install is bound
   to the address it found (K3s and every device's hosts line use it), so give
   the machine a fixed one: a DHCP reservation in the router, or the dummy one.
+
+A Mac: install in a Linux VM (UTM or VMware Fusion). Apple Silicon needs an
+arm64 stick, an Intel Mac an amd64 one. Give the VM 16 GB of memory, bridged
+networking (with NAT, phones cannot reach it) and a fixed address. Eject the
+stick in Finder, then pass it through to the VM (UTM: the USB icon in the
+toolbar) and mount it there (lsblk; sudo mount /dev/sdX1 /mnt). An SD card
+goes through a USB card reader. Keep the Mac awake (caffeinate -s).
 
 1. Install (the software stick)
 -------------------------------

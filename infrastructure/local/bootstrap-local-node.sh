@@ -97,7 +97,9 @@
 #
 # Without internet (docs/adr/0069, plans-and-walkthroughs/design-offline-install.md;
 # normally set by smallworlds-offline-install, which verifies the bundle first):
-#   SMALLWORLDS_BUNDLE an Offline Bundle directory (admin-tools/make-offline-bundle.py).
+#   SMALLWORLDS_BUNDLE an Offline Bundle directory (admin-tools/make-offline-bundle.py),
+#                     made for this machine's architecture (its `architecture`
+#                     file: amd64 or arm64; none means amd64; another is refused).
 #                     Nothing is downloaded: K3s, its installer, its own images
 #                     and the Argo CD manifest come from the bundle's bootstrap/
 #                     and are checked against the same pins; every image in
@@ -239,12 +241,35 @@ if ! [[ "$K3S_VERSION" =~ ^[A-Za-z0-9][A-Za-z0-9._+~-]*$ ]]; then
     exit 1
 fi
 
+# machine_arch: this machine as K3s's release files and image platforms name it.
+machine_arch() {
+    case "$(uname -m)" in
+        x86_64|amd64) echo amd64 ;;
+        aarch64|arm64) echo arm64 ;;
+        *) uname -m ;;
+    esac
+}
+
 # Without internet the same two pinned files are read from the bundle, through
 # the same check below: curl reads file:// as it reads https://, and a bundle
 # made for another pin fails on the digest exactly as a moved upstream would.
 if [ -n "$SMALLWORLDS_BUNDLE" ]; then
     BUNDLE_BOOTSTRAP="$(cd "$SMALLWORLDS_BUNDLE" 2>/dev/null && pwd)/bootstrap"
-    for file in k3s-install.sh argocd-install.yaml k3s k3s-airgap-images-amd64.tar.zst sha256sum-amd64.txt; do
+    # One bundle holds one architecture; bundles made before it was written
+    # down are amd64. K3s's release names the amd64 binary plain `k3s`.
+    BUNDLE_ARCH=amd64
+    if [ -r "$SMALLWORLDS_BUNDLE/architecture" ]; then
+        BUNDLE_ARCH="$(tr -d '[:space:]' < "$SMALLWORLDS_BUNDLE/architecture")"
+    fi
+    if [ "$BUNDLE_ARCH" != "$(machine_arch)" ]; then
+        echo -e "${RED}$SMALLWORLDS_BUNDLE is for linux/$BUNDLE_ARCH, this machine is $(uname -m): make the bundle with --arch $(machine_arch).${NC}" >&2
+        exit 1
+    fi
+    K3S_BINARY=k3s
+    [ "$BUNDLE_ARCH" = amd64 ] || K3S_BINARY="k3s-$BUNDLE_ARCH"
+    K3S_AIRGAP="k3s-airgap-images-$BUNDLE_ARCH.tar.zst"
+    K3S_SUMS="sha256sum-$BUNDLE_ARCH.txt"
+    for file in k3s-install.sh argocd-install.yaml "$K3S_BINARY" "$K3S_AIRGAP" "$K3S_SUMS"; do
         if [ ! -r "$BUNDLE_BOOTSTRAP/$file" ]; then
             echo -e "${RED}$SMALLWORLDS_BUNDLE is not an Offline Bundle: bootstrap/$file is missing.${NC}" >&2
             exit 1
@@ -435,8 +460,11 @@ if [ -n "$SMALLWORLDS_BUNDLE" ]; then
     # installer checks them against the release's checksum file, and so does
     # this, against the copy of that file the bundle carries.
     echo -e "${CYAN}Checking K3s and its images against the release's checksums...${NC}"
-    if ! ( cd "$BUNDLE_BOOTSTRAP" \
-           && grep -E '  (k3s|k3s-airgap-images-amd64\.tar\.zst)$' sha256sum-amd64.txt | sha256sum -c --quiet - ); then
+    # Both lines must be there: sha256sum -c checks only the lines it is given.
+    k3s_sums="$(awk -v binary="$K3S_BINARY" -v airgap="$K3S_AIRGAP" '$2 == binary || $2 == airgap' \
+                "$BUNDLE_BOOTSTRAP/$K3S_SUMS")"
+    if [ "$(grep -c . <<<"$k3s_sums")" != 2 ] \
+       || ! ( cd "$BUNDLE_BOOTSTRAP" && sha256sum -c --quiet - <<<"$k3s_sums" ); then
         echo -e "${RED}K3s in $BUNDLE_BOOTSTRAP does not match its release checksums; nothing was installed.${NC}" >&2
         exit 1
     fi
@@ -1252,7 +1280,7 @@ if [ ! -f "$MARKER_DIR/k3s-ready" ]; then
     if [ -n "$SMALLWORLDS_BUNDLE" ]; then
         # Where the installer would have downloaded it to. K3s's own images
         # (pause, CoreDNS, ...) are imported at 4b, not from agent/images.
-        install -m 755 "$BUNDLE_BOOTSTRAP/k3s" /usr/local/bin/k3s
+        install -m 755 "$BUNDLE_BOOTSTRAP/$K3S_BINARY" /usr/local/bin/k3s
         if ! /usr/local/bin/k3s --version 2>/dev/null | grep -qF "$K3S_VERSION"; then
             echo -e "${RED}The bundle's K3s is not $K3S_VERSION, the version pinned for this base.${NC}" >&2
             exit 1
@@ -1306,7 +1334,7 @@ if [ -n "$SMALLWORLDS_BUNDLE" ]; then
     IMAGES_TSV="$SMALLWORLDS_BUNDLE/images/images.tsv"
     CTR="k3s ctr -n k8s.io"
     echo -e "${CYAN}Importing K3s's own images (pause, CoreDNS, ...)...${NC}"
-    $CTR images import --platform linux/amd64 "$BUNDLE_BOOTSTRAP/k3s-airgap-images-amd64.tar.zst" >/dev/null
+    $CTR images import --platform "linux/$BUNDLE_ARCH" "$BUNDLE_BOOTSTRAP/$K3S_AIRGAP" >/dev/null
     # Only a complete image is skipped, so running this again repairs one that
     # lost a layer instead of stopping at the check below.
     present="$($CTR images check 2>/dev/null | awk 'NR > 1 && $4 == "complete" {print $1}')"
@@ -1319,7 +1347,7 @@ if [ -n "$SMALLWORLDS_BUNDLE" ]; then
         by_digest="$repository@$digest"
         if ! grep -qxF "$by_digest" <<<"$present"; then
             echo "  [$count/$total] $reference"
-            $CTR images import --platform linux/amd64 "$SMALLWORLDS_BUNDLE/images/$archive" >/dev/null
+            $CTR images import --platform "linux/$BUNDLE_ARCH" "$SMALLWORLDS_BUNDLE/images/$archive" >/dev/null
             [ "$name" = "$by_digest" ] || $CTR images tag --force "$name" "$by_digest" >/dev/null
         fi
     done < <(tail -n +2 "$IMAGES_TSV")

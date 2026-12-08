@@ -75,7 +75,9 @@ plans-and-walkthroughs/ designs and walkthroughs
 **Versions**
 
 - Pin every image to a version or digest, never `latest`. Init jobs use
-  `alpine/k8s:<version>`.
+  `alpine/k8s:<version>`. A digest is the index's (`skopeo inspect --raw`
+  of the tag), never one platform's manifest: an arm64 Offline Bundle cannot
+  take an amd64-only pin ([chapter 3](local-deployment.md), "Without internet").
 - K3s and Argo CD come only from `bootstrap-pins.env`; never fetch
   `https://get.k3s.io` or a branch URL in a bootstrap path.
 - Never add `targetRevision: <tag>` on `main`; the release does it

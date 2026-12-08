@@ -10,7 +10,8 @@ Runs on the Cluster Node as root, Python standard library only. Every stage can
 be run again: what is already there is kept (the Cluster CA, the generated
 passwords) or checked and skipped (the bundle's checksums, images).
 
-  preflight   tools, the bundle's SHA256SUMS, this checkout's pins = the bundle's
+  preflight   tools, the bundle made for this machine's architecture (amd64 or
+              arm64), the bundle's SHA256SUMS, this checkout's pins = the bundle's
   cluster CA  root (10 years, name-constrained to the domain; its key stays here,
               root-only) and issuing CA (2 years) under /var/lib/smallworlds-offline/ca
   repository  the Offline Repository (generate_offline_repository.py), published
@@ -67,6 +68,8 @@ SUBDOMAIN_BY_APP = {"nextcloud": "files", "immich": "photos", "forgejo": "git", 
                     "jitsi": "meet", "collabora": "office", "euro-office": "office", "stalwart": "mail",
                     "bulwark": "webmail", "pod-gateway": "pod"}
 ROOT_DAYS, ISSUING_DAYS = 3650, 730
+# What the kernel calls the machine, as K3s's releases and image platforms name it.
+MACHINE_ARCHITECTURES = {"x86_64": "amd64", "amd64": "amd64", "aarch64": "arm64", "arm64": "arm64"}
 
 
 class InstallError(Exception):
@@ -99,6 +102,18 @@ def load(name: str, path: Path):
 
 def missing_tools() -> list[str]:
     return [tool for tool in REQUIRED_TOOLS if shutil.which(tool) is None]
+
+
+def machine_architecture() -> str:
+    machine = os.uname().machine
+    return MACHINE_ARCHITECTURES.get(machine, machine)
+
+
+def bundle_architecture(bundle: Path) -> str:
+    """What the bundle was made for (make-offline-bundle.py --arch); bundles made
+    before it was written down are amd64."""
+    file = bundle / "architecture"
+    return file.read_text().strip() if file.exists() else "amd64"
 
 
 def pins_differ(checkout_pins: Path, bundle_pins: Path) -> bool:
@@ -138,6 +153,13 @@ def preflight(args) -> None:
     for part in ("bootstrap/bootstrap-pins.env", "git/smallworlds.bundle", "images/images.tsv", "applications.json"):
         if not (args.bundle / part).exists():
             raise InstallError(f"{args.bundle} is not an Offline Bundle: {part} is missing")
+    # Before the checksums, which read the whole bundle: a Mac's Linux VM is
+    # arm64 on Apple Silicon, and an amd64 bundle cannot run there.
+    made_for, machine = bundle_architecture(args.bundle), machine_architecture()
+    if made_for != machine:
+        raise InstallError(f"the bundle is for linux/{made_for}, this machine is {os.uname().machine}: "
+                           f"make one with make-offline-bundle.py --arch {machine} (or make-offline-stick.sh "
+                           f"--arch {machine})")
     if pins_differ(REPOSITORY_ROOT / "infrastructure/bootstrap-pins.env", args.bundle / "bootstrap/bootstrap-pins.env"):
         raise InstallError("this checkout pins another K3s or Argo CD than the bundle: run the tool from the "
                            "checkout the bundle was made from (git clone -b offline-base <bundle>/git/smallworlds.bundle)")
@@ -166,7 +188,7 @@ def prepare_restore(args) -> None:
     restore_tools = load("offline_restore", HERE / "offline_restore.py")
     args.manifest = restore_tools.read_manifest(args.export, args.domain, args.accept_inconsistent)
     restore_tools.verify_export(args.export, STATE, run)
-    age = restore_tools.age_binary(args.bundle, STATE, run)
+    age = restore_tools.age_binary(args.bundle, STATE, run, machine_architecture())
     args.restore_secrets = restore_tools.decrypt_secrets(args.export, args.manifest, age, args.age_identity)
     args.restored_values = restore_tools.cluster_values(args.restore_secrets)
     optional = load("offline_repo", HERE / "generate_offline_repository.py").OPTIONAL_APPS
@@ -460,7 +482,8 @@ def keep_for_restore(args) -> None:
         print(f"!!! {error}: a later --restore-only will need the bundle's images", file=sys.stderr)
     INSTALL_RECORD.write_text(json.dumps(record, indent=2) + "\n")
     try:
-        load("offline_restore", HERE / "offline_restore.py").age_binary(args.bundle, STATE, run)
+        load("offline_restore", HERE / "offline_restore.py").age_binary(args.bundle, STATE, run,
+                                                                        machine_architecture())
     except Exception as error:  # an old bundle without age: only a restore needs it
         print(f"!!! {error}", file=sys.stderr)
 
