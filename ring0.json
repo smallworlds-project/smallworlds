@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-08T19:08:16Z",
+ "updated": "2026-12-08T19:10:23Z",
  "repository": "smallworlds-project/smallworlds",
  "branch": "main",
  "head": {
@@ -19,8 +19,8 @@
     "immich"
    ]
   },
-  "step": "converge",
-  "step_since": "2026-12-08T19:05:34Z",
+  "step": "settle",
+  "step_since": "2026-12-08T19:08:36Z",
   "started": "2026-12-08T19:03:55Z",
   "queued": [],
   "stuck": null,
@@ -552,9 +552,9 @@
     "rclone/rclone:1.76@sha256:7cbeec24a44f206067597c0368be4de90ae19a64d5113c7d1938bd737a81e466"
    ],
    "operation": {
-    "phase": "Running",
-    "finished": null,
-    "message": "waiting for completion of hook batch/Job/nextcloud-oidc-config"
+    "phase": "Succeeded",
+    "finished": "2026-12-08T19:08:20Z",
+    "message": null
    },
    "wave": 1
   },
