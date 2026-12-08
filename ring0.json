@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-08T05:05:09Z",
+ "updated": "2026-12-08T05:25:54Z",
  "repository": "smallworlds-project/smallworlds",
  "branch": "main",
  "head": {
@@ -10,13 +10,22 @@
   "date": "2026-12-07T22:02:20Z"
  },
  "now": {
-  "state": "up-to-date",
+  "state": "updating",
   "commit": "d06576dfb19da584eb49f12e7f04f5c5c7b637ff",
   "pull": null,
-  "step": null,
+  "step": "merge",
   "step_since": null,
   "started": null,
-  "queued": [],
+  "queued": [
+   {
+    "number": 247,
+    "title": "Update Helm chart traefik to v43.1.0",
+    "cards": [
+     "traefik"
+    ],
+    "since": "2026-12-08T05:24:44Z"
+   }
+  ],
   "stuck": null,
   "action": "merged #243",
   "waiting": "no queued update is ready"
@@ -996,5 +1005,21 @@
    }
   }
  ],
- "pulls": []
+ "pulls": [
+  {
+   "number": 247,
+   "title": "Update Helm chart traefik to v43.1.0",
+   "author": "renovate[bot]",
+   "created": "2026-12-08T05:24:44Z",
+   "draft": false,
+   "queued": true,
+   "rejected": false,
+   "labels": [
+    "ring0-queue"
+   ],
+   "cards": [
+    "traefik"
+   ]
+  }
+ ]
 }
