@@ -1,30 +1,28 @@
 {
  "schema": 1,
- "updated": "2026-12-08T18:28:21Z",
+ "updated": "2026-12-08T18:32:33Z",
  "repository": "smallworlds-project/smallworlds",
  "branch": "main",
  "head": {
-  "commit": "64f6bbe223dac891a44acdff6e7efe3681e8707a",
-  "state": "success",
-  "description": "Ring 0: backup 1 databases, converged, load settled after 2 min, smoke 17 hosts, e2e 56 passed, 9 skipped; data 4/4 apps intact, storage: G\u2026",
-  "date": "2026-12-08T18:26:37Z"
+  "commit": "3e600658d7ef213eb6d3fa6bd5f9252d23fde091",
+  "state": null,
+  "description": null,
+  "date": null
  },
  "now": {
   "state": "updating",
-  "commit": "64f6bbe223dac891a44acdff6e7efe3681e8707a",
-  "pull": null,
-  "step": "merge",
+  "commit": "3e600658d7ef213eb6d3fa6bd5f9252d23fde091",
+  "pull": {
+   "number": 252,
+   "title": "Update Docker image docker.io/redis to 87c6160 (#252)",
+   "cards": [
+    "nextcloud"
+   ]
+  },
+  "step": "waiting",
   "step_since": null,
   "started": null,
   "queued": [
-   {
-    "number": 252,
-    "title": "Update Docker image docker.io/redis to 87c6160",
-    "cards": [
-     "nextcloud"
-    ],
-    "since": "2026-12-08T17:47:09Z"
-   },
    {
     "number": 253,
     "title": "Update Docker image docker.io/redis to v8.12",
@@ -35,8 +33,8 @@
    }
   ],
   "stuck": null,
-  "action": "merged #251",
-  "waiting": "no queued update is ready"
+  "action": "merged #252",
+  "waiting": null
  },
  "applications": [
   {
@@ -617,6 +615,17 @@
  ],
  "commits": [
   {
+   "commit": "3e600658d7ef213eb6d3fa6bd5f9252d23fde091",
+   "title": "Update Docker image docker.io/redis to 87c6160 (#252)",
+   "author": "renovate[bot]",
+   "date": "2026-12-08T18:31:49Z",
+   "pull": 252,
+   "cards": [
+    "nextcloud"
+   ],
+   "verdict": null
+  },
+  {
    "commit": "64f6bbe223dac891a44acdff6e7efe3681e8707a",
    "title": "Update Docker image docker.io/redis to 87c6160 (#251)",
    "author": "renovate[bot]",
@@ -988,39 +997,9 @@
     "repository"
    ],
    "verdict": null
-  },
-  {
-   "commit": "ece3855031255de4e3f8cb2abda483083444fbd2",
-   "title": "Update Helm chart kube-prometheus-stack to v94.4.2 (#236)",
-   "author": "renovate[bot]",
-   "date": "2026-12-07T04:38:38Z",
-   "pull": 236,
-   "cards": [
-    "kube-prometheus-stack"
-   ],
-   "verdict": {
-    "state": "success",
-    "description": "Ring 0: converged, load settled after 2 min, smoke 17 hosts, e2e 56 passed, 9 skipped; data 4/4 apps intact, storage: Garage v2.6.0, rclone\u2026",
-    "date": "2026-12-07T04:59:56Z"
-   }
   }
  ],
  "pulls": [
-  {
-   "number": 252,
-   "title": "Update Docker image docker.io/redis to 87c6160",
-   "author": "renovate[bot]",
-   "created": "2026-12-08T17:47:09Z",
-   "draft": false,
-   "queued": true,
-   "rejected": false,
-   "labels": [
-    "ring0-queue"
-   ],
-   "cards": [
-    "nextcloud"
-   ]
-  },
   {
    "number": 253,
    "title": "Update Docker image docker.io/redis to v8.12",
