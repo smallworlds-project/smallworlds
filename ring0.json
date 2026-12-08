@@ -1,13 +1,13 @@
 {
  "schema": 1,
- "updated": "2026-12-08T05:32:11Z",
+ "updated": "2026-12-08T05:34:17Z",
  "repository": "smallworlds-project/smallworlds",
  "branch": "main",
  "head": {
   "commit": "174da774833f737dd65abca024b23f51e0caf468",
-  "state": null,
-  "description": null,
-  "date": null
+  "state": "error",
+  "description": "Follower error: HTTPError: HTTP Error 503: Service Unavailable",
+  "date": "2026-12-08T05:32:55Z"
  },
  "now": {
   "state": "updating",
@@ -19,7 +19,7 @@
     "traefik"
    ]
   },
-  "step": "waiting",
+  "step": "retry",
   "step_since": null,
   "started": null,
   "queued": [],
@@ -75,14 +75,14 @@
    "sync": "Synced",
    "source": "chart",
    "chart": "traefik",
-   "version": "43.0.1",
+   "version": "43.1.0",
    "revision": null,
    "images": [
     "docker.io/traefik:v3.8.0"
    ],
    "operation": {
     "phase": "Succeeded",
-    "finished": "2026-12-07T21:46:52Z",
+    "finished": "2026-12-08T05:33:43Z",
     "message": null
    },
    "wave": -10
@@ -114,7 +114,7 @@
    "source": "base",
    "chart": null,
    "version": null,
-   "revision": "d06576dfb19da584eb49f12e7f04f5c5c7b637ff",
+   "revision": "174da774833f737dd65abca024b23f51e0caf468",
    "images": [
     "ghcr.io/cloudnative-pg/plugin-barman-cloud:v0.14.0"
    ],
@@ -296,7 +296,7 @@
    "source": "base",
    "chart": null,
    "version": null,
-   "revision": "d06576dfb19da584eb49f12e7f04f5c5c7b637ff",
+   "revision": "174da774833f737dd65abca024b23f51e0caf468",
    "images": [
     "docker.io/grafana/alloy:v1.22.0@sha256:9acc2529bc1edb7f5b2bd801dd8334ebc80c158e3a9e5526ecd7c9a273d43189",
     "docker.io/grafana/loki:3.7.11@sha256:4c86f2ad5003304c8da84d29da2279b04eb999d716f8089c88e4fa4a44b0781e"
@@ -339,7 +339,7 @@
    "images": [],
    "operation": {
     "phase": "Succeeded",
-    "finished": "2026-12-07T21:45:35Z",
+    "finished": "2026-12-08T05:33:37Z",
     "message": null
    },
    "wave": 0
@@ -614,7 +614,11 @@
    "cards": [
     "traefik"
    ],
-   "verdict": null
+   "verdict": {
+    "state": "error",
+    "description": "Follower error: HTTPError: HTTP Error 503: Service Unavailable",
+    "date": "2026-12-08T05:32:55Z"
+   }
   },
   {
    "commit": "d06576dfb19da584eb49f12e7f04f5c5c7b637ff",
