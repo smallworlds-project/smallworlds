@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-08T08:24:58Z",
+ "updated": "2026-12-08T08:29:09Z",
  "repository": "smallworlds-project/smallworlds",
  "branch": "main",
  "head": {
@@ -11,17 +11,11 @@
  },
  "now": {
   "state": "updating",
-  "commit": "f7c349d48c7d2980c194e28a17f5206962e7ebf4",
-  "pull": {
-   "number": 248,
-   "title": "README and strategy paper: restructure, bring up to date",
-   "cards": [
-    "repository"
-   ]
-  },
-  "step": "quiet",
-  "step_since": "2026-12-08T08:24:00Z",
-  "started": "2026-12-08T08:10:45Z",
+  "commit": "3c1ac0fa15d2c4370750da1bd68dff2922b7337c",
+  "pull": null,
+  "step": "waiting",
+  "step_since": null,
+  "started": null,
   "queued": [],
   "stuck": null,
   "action": "merged #247",
@@ -626,9 +620,9 @@
     "repository"
    ],
    "verdict": {
-    "state": "pending",
-    "description": "Ring 0 is syncing and verifying this commit",
-    "date": "2026-12-08T08:10:45Z"
+    "state": "success",
+    "description": "Ring 0: converged, load settled after 2 min, smoke 17 hosts, e2e 56 passed, 9 skipped; data 4/4 apps intact, storage: Garage v2.6.0, rclone\u2026",
+    "date": "2026-12-08T08:29:01Z"
    }
   },
   {
