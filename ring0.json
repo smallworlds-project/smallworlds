@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-08T17:46:08Z",
+ "updated": "2026-12-08T17:48:16Z",
  "repository": "smallworlds-project/smallworlds",
  "branch": "main",
  "head": {
@@ -22,7 +22,32 @@
   "step": "waiting",
   "step_since": null,
   "started": null,
-  "queued": [],
+  "queued": [
+   {
+    "number": 251,
+    "title": "Update Docker image docker.io/redis to 87c6160",
+    "cards": [
+     "forgejo"
+    ],
+    "since": "2026-12-08T17:46:56Z"
+   },
+   {
+    "number": 252,
+    "title": "Update Docker image docker.io/redis to 87c6160",
+    "cards": [
+     "nextcloud"
+    ],
+    "since": "2026-12-08T17:47:09Z"
+   },
+   {
+    "number": 253,
+    "title": "Update Docker image docker.io/redis to v8.12",
+    "cards": [
+     "immich"
+    ],
+    "since": "2026-12-08T17:47:24Z"
+   }
+  ],
   "stuck": null,
   "action": "merged #247",
   "waiting": "no queued update is ready"
@@ -114,7 +139,7 @@
    "source": "base",
    "chart": null,
    "version": null,
-   "revision": "8acd139f73daeb10ca1233c9789749c2d2ce3b45",
+   "revision": "d2576f15ce5544a6a658de86c4a33537b22f9a0a",
    "images": [
     "ghcr.io/cloudnative-pg/plugin-barman-cloud:v0.14.0"
    ],
@@ -171,7 +196,7 @@
    "source": "base",
    "chart": null,
    "version": null,
-   "revision": "8acd139f73daeb10ca1233c9789749c2d2ce3b45",
+   "revision": "d2576f15ce5544a6a658de86c4a33537b22f9a0a",
    "images": [
     "rclone/rclone:1.76@sha256:7cbeec24a44f206067597c0368be4de90ae19a64d5113c7d1938bd737a81e466"
    ],
@@ -990,5 +1015,51 @@
    }
   }
  ],
- "pulls": []
+ "pulls": [
+  {
+   "number": 251,
+   "title": "Update Docker image docker.io/redis to 87c6160",
+   "author": "renovate[bot]",
+   "created": "2026-12-08T17:46:56Z",
+   "draft": false,
+   "queued": true,
+   "rejected": false,
+   "labels": [
+    "ring0-queue"
+   ],
+   "cards": [
+    "forgejo"
+   ]
+  },
+  {
+   "number": 252,
+   "title": "Update Docker image docker.io/redis to 87c6160",
+   "author": "renovate[bot]",
+   "created": "2026-12-08T17:47:09Z",
+   "draft": false,
+   "queued": true,
+   "rejected": false,
+   "labels": [
+    "ring0-queue"
+   ],
+   "cards": [
+    "nextcloud"
+   ]
+  },
+  {
+   "number": 253,
+   "title": "Update Docker image docker.io/redis to v8.12",
+   "author": "renovate[bot]",
+   "created": "2026-12-08T17:47:24Z",
+   "draft": false,
+   "queued": true,
+   "rejected": false,
+   "labels": [
+    "ring0-queue"
+   ],
+   "cards": [
+    "immich"
+   ]
+  }
+ ]
 }
