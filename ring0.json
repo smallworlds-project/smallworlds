@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-08T07:51:29Z",
+ "updated": "2026-12-08T07:55:41Z",
  "repository": "smallworlds-project/smallworlds",
  "branch": "main",
  "head": {
@@ -992,5 +992,19 @@
    "verdict": null
   }
  ],
- "pulls": []
+ "pulls": [
+  {
+   "number": 248,
+   "title": "README and strategy paper: restructure, bring up to date",
+   "author": "stephan271",
+   "created": "2026-12-08T07:55:31Z",
+   "draft": false,
+   "queued": false,
+   "rejected": false,
+   "labels": [],
+   "cards": [
+    "repository"
+   ]
+  }
+ ]
 }
