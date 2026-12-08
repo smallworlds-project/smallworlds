@@ -1,34 +1,31 @@
 {
  "schema": 1,
- "updated": "2026-12-08T18:55:40Z",
+ "updated": "2026-12-08T18:59:51Z",
  "repository": "smallworlds-project/smallworlds",
  "branch": "main",
  "head": {
-  "commit": "3e600658d7ef213eb6d3fa6bd5f9252d23fde091",
-  "state": "success",
-  "description": "Ring 0: backup 1 databases, converged, load settled after 2 min, smoke 17 hosts, e2e 56 passed, 9 skipped; data 4/4 apps intact, storage: G\u2026",
-  "date": "2026-12-08T18:53:38Z"
+  "commit": "e4958db349c4f35d924f10fbd88b75641ae45225",
+  "state": null,
+  "description": null,
+  "date": null
  },
  "now": {
   "state": "updating",
-  "commit": "3e600658d7ef213eb6d3fa6bd5f9252d23fde091",
-  "pull": null,
-  "step": "merge",
+  "commit": "e4958db349c4f35d924f10fbd88b75641ae45225",
+  "pull": {
+   "number": 253,
+   "title": "Update Docker image docker.io/redis to v8.12 (#253)",
+   "cards": [
+    "immich"
+   ]
+  },
+  "step": "waiting",
   "step_since": null,
   "started": null,
-  "queued": [
-   {
-    "number": 253,
-    "title": "Update Docker image docker.io/redis to v8.12",
-    "cards": [
-     "immich"
-    ],
-    "since": "2026-12-08T17:47:24Z"
-   }
-  ],
+  "queued": [],
   "stuck": null,
-  "action": "merged #252",
-  "waiting": "no queued update is ready"
+  "action": "merged #253",
+  "waiting": null
  },
  "applications": [
   {
@@ -117,7 +114,7 @@
    "source": "base",
    "chart": null,
    "version": null,
-   "revision": "3e600658d7ef213eb6d3fa6bd5f9252d23fde091",
+   "revision": "e4958db349c4f35d924f10fbd88b75641ae45225",
    "images": [
     "ghcr.io/cloudnative-pg/plugin-barman-cloud:v0.14.0"
    ],
@@ -609,6 +606,17 @@
  ],
  "commits": [
   {
+   "commit": "e4958db349c4f35d924f10fbd88b75641ae45225",
+   "title": "Update Docker image docker.io/redis to v8.12 (#253)",
+   "author": "renovate[bot]",
+   "date": "2026-12-08T18:58:50Z",
+   "pull": 253,
+   "cards": [
+    "immich"
+   ],
+   "verdict": null
+  },
+  {
    "commit": "3e600658d7ef213eb6d3fa6bd5f9252d23fde091",
    "title": "Update Docker image docker.io/redis to 87c6160 (#252)",
    "author": "renovate[bot]",
@@ -984,34 +992,7 @@
     "description": "Ring 0: converged, load settled after 4 min, smoke 17 hosts, e2e 56 passed, 9 skipped; data 4/4 apps intact, storage: Garage v2.6.0, rclone\u2026",
     "date": "2026-12-07T17:33:48Z"
    }
-  },
-  {
-   "commit": "12ff70d76011018fcd1885429cc1d0aad3fb7e59",
-   "title": "Recognise the base repository by its old and its new address",
-   "author": "stephan271",
-   "date": "2026-12-07T17:11:05Z",
-   "pull": null,
-   "cards": [
-    "repository"
-   ],
-   "verdict": null
   }
  ],
- "pulls": [
-  {
-   "number": 253,
-   "title": "Update Docker image docker.io/redis to v8.12",
-   "author": "renovate[bot]",
-   "created": "2026-12-08T17:47:24Z",
-   "draft": false,
-   "queued": true,
-   "rejected": false,
-   "labels": [
-    "ring0-queue"
-   ],
-   "cards": [
-    "immich"
-   ]
-  }
- ]
+ "pulls": []
 }
