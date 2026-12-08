@@ -1,36 +1,28 @@
 {
  "schema": 1,
- "updated": "2026-12-08T18:00:53Z",
+ "updated": "2026-12-08T18:07:13Z",
  "repository": "smallworlds-project/smallworlds",
  "branch": "main",
  "head": {
-  "commit": "d2576f15ce5544a6a658de86c4a33537b22f9a0a",
-  "state": "pending",
-  "description": "Ring 0 is syncing and verifying this commit",
-  "date": "2026-12-08T17:48:50Z"
+  "commit": "64f6bbe223dac891a44acdff6e7efe3681e8707a",
+  "state": null,
+  "description": null,
+  "date": null
  },
  "now": {
   "state": "updating",
-  "commit": "d2576f15ce5544a6a658de86c4a33537b22f9a0a",
+  "commit": "64f6bbe223dac891a44acdff6e7efe3681e8707a",
   "pull": {
-   "number": 250,
-   "title": "Offline install: bundles for arm64 as well as amd64",
+   "number": 251,
+   "title": "Update Docker image docker.io/redis to 87c6160 (#251)",
    "cards": [
-    "repository"
+    "forgejo"
    ]
   },
-  "step": "quiet",
-  "step_since": "2026-12-08T18:00:20Z",
-  "started": "2026-12-08T17:48:50Z",
+  "step": "waiting",
+  "step_since": null,
+  "started": null,
   "queued": [
-   {
-    "number": 251,
-    "title": "Update Docker image docker.io/redis to 87c6160",
-    "cards": [
-     "forgejo"
-    ],
-    "since": "2026-12-08T17:46:56Z"
-   },
    {
     "number": 252,
     "title": "Update Docker image docker.io/redis to 87c6160",
@@ -49,8 +41,8 @@
    }
   ],
   "stuck": null,
-  "action": "merged #247",
-  "waiting": "no queued update is ready"
+  "action": "merged #251",
+  "waiting": null
  },
  "applications": [
   {
@@ -631,6 +623,17 @@
  ],
  "commits": [
   {
+   "commit": "64f6bbe223dac891a44acdff6e7efe3681e8707a",
+   "title": "Update Docker image docker.io/redis to 87c6160 (#251)",
+   "author": "renovate[bot]",
+   "date": "2026-12-08T18:05:26Z",
+   "pull": 251,
+   "cards": [
+    "forgejo"
+   ],
+   "verdict": null
+  },
+  {
    "commit": "d2576f15ce5544a6a658de86c4a33537b22f9a0a",
    "title": "Offline install: bundles for arm64 as well as amd64",
    "author": "stephan271",
@@ -640,9 +643,9 @@
     "repository"
    ],
    "verdict": {
-    "state": "pending",
-    "description": "Ring 0 is syncing and verifying this commit",
-    "date": "2026-12-08T17:48:50Z"
+    "state": "success",
+    "description": "Ring 0: converged, load settled after 3 min, smoke 17 hosts, e2e 56 passed, 9 skipped; data 4/4 apps intact, storage: Garage v2.6.0, rclone\u2026",
+    "date": "2026-12-08T18:05:21Z"
    }
   },
   {
@@ -1002,39 +1005,9 @@
     "description": "Ring 0: converged, load settled after 2 min, smoke 17 hosts, e2e 56 passed, 9 skipped; data 4/4 apps intact, storage: Garage v2.6.0, rclone\u2026",
     "date": "2026-12-07T04:59:56Z"
    }
-  },
-  {
-   "commit": "b712b75860119dd6f41b3c1a82dce563c433a9b6",
-   "title": "Update Docker image stalwartlabs/stalwart to v1.2.3 (#235)",
-   "author": "renovate[bot]",
-   "date": "2026-12-07T04:09:24Z",
-   "pull": 235,
-   "cards": [
-    "stalwart"
-   ],
-   "verdict": {
-    "state": "success",
-    "description": "Ring 0: backup 1 databases, converged, load settled after 3 min, smoke 17 hosts, e2e 56 passed, 9 skipped; data 4/4 apps intact, storage: G\u2026",
-    "date": "2026-12-07T04:33:29Z"
-   }
   }
  ],
  "pulls": [
-  {
-   "number": 251,
-   "title": "Update Docker image docker.io/redis to 87c6160",
-   "author": "renovate[bot]",
-   "created": "2026-12-08T17:46:56Z",
-   "draft": false,
-   "queued": true,
-   "rejected": false,
-   "labels": [
-    "ring0-queue"
-   ],
-   "cards": [
-    "forgejo"
-   ]
-  },
   {
    "number": 252,
    "title": "Update Docker image docker.io/redis to 87c6160",
