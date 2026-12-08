@@ -1,31 +1,25 @@
 {
  "schema": 1,
- "updated": "2026-12-08T19:16:40Z",
+ "updated": "2026-12-08T19:20:51Z",
  "repository": "smallworlds-project/smallworlds",
  "branch": "main",
  "head": {
   "commit": "e4958db349c4f35d924f10fbd88b75641ae45225",
-  "state": "pending",
-  "description": "Ring 0 is syncing and verifying this commit",
-  "date": "2026-12-08T19:03:56Z"
+  "state": "success",
+  "description": "Ring 0: backup 1 databases, converged, load settled after 2 min, smoke 17 hosts, e2e 56 passed, 9 skipped; data 4/4 apps intact, storage: G\u2026",
+  "date": "2026-12-08T19:20:39Z"
  },
  "now": {
-  "state": "updating",
+  "state": "up-to-date",
   "commit": "e4958db349c4f35d924f10fbd88b75641ae45225",
-  "pull": {
-   "number": 253,
-   "title": "Update Docker image docker.io/redis to v8.12 (#253)",
-   "cards": [
-    "immich"
-   ]
-  },
-  "step": "quiet",
-  "step_since": "2026-12-08T19:15:39Z",
-  "started": "2026-12-08T19:03:55Z",
+  "pull": null,
+  "step": null,
+  "step_since": null,
+  "started": null,
   "queued": [],
   "stuck": null,
   "action": "merged #253",
-  "waiting": null
+  "waiting": "no queued update is ready"
  },
  "applications": [
   {
@@ -615,9 +609,9 @@
     "immich"
    ],
    "verdict": {
-    "state": "pending",
-    "description": "Ring 0 is syncing and verifying this commit",
-    "date": "2026-12-08T19:03:56Z"
+    "state": "success",
+    "description": "Ring 0: backup 1 databases, converged, load settled after 2 min, smoke 17 hosts, e2e 56 passed, 9 skipped; data 4/4 apps intact, storage: G\u2026",
+    "date": "2026-12-08T19:20:39Z"
    }
   },
   {
