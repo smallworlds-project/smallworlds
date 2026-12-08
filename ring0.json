@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-08T09:19:17Z",
+ "updated": "2026-12-08T09:44:10Z",
  "repository": "smallworlds-project/smallworlds",
  "branch": "main",
  "head": {
@@ -992,5 +992,19 @@
    }
   }
  ],
- "pulls": []
+ "pulls": [
+  {
+   "number": 250,
+   "title": "Offline install: bundles for arm64 as well as amd64",
+   "author": "stephan271",
+   "created": "2026-12-08T09:43:26Z",
+   "draft": false,
+   "queued": false,
+   "rejected": false,
+   "labels": [],
+   "cards": [
+    "repository"
+   ]
+  }
+ ]
 }
