@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-09T22:17:49Z",
+ "updated": "2026-12-09T23:17:48Z",
  "repository": "smallworlds-project/smallworlds",
  "branch": "main",
  "head": {
@@ -10,13 +10,22 @@
   "date": "2026-12-08T19:20:39Z"
  },
  "now": {
-  "state": "up-to-date",
+  "state": "updating",
   "commit": "e4958db349c4f35d924f10fbd88b75641ae45225",
   "pull": null,
-  "step": null,
+  "step": "merge",
   "step_since": null,
   "started": null,
-  "queued": [],
+  "queued": [
+   {
+    "number": 254,
+    "title": "Update dependency helm to v4.3.3",
+    "cards": [
+     "repository"
+    ],
+    "since": "2026-12-09T23:16:51Z"
+   }
+  ],
   "stuck": null,
   "action": "merged #253",
   "waiting": "no queued update is ready"
@@ -990,5 +999,21 @@
    }
   }
  ],
- "pulls": []
+ "pulls": [
+  {
+   "number": 254,
+   "title": "Update dependency helm to v4.3.3",
+   "author": "renovate[bot]",
+   "created": "2026-12-09T23:16:51Z",
+   "draft": false,
+   "queued": true,
+   "rejected": false,
+   "labels": [
+    "ring0-queue"
+   ],
+   "cards": [
+    "repository"
+   ]
+  }
+ ]
 }
