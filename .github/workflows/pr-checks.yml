@@ -21,7 +21,7 @@ jobs:
         with:
           # Helm 4: kubectl's built-in kustomize renders every tenant with it
           # (checked on #95). It once ran `helm version -c`, which Helm 4 refuses.
-          version: v4.3.2
+          version: v4.3.3
       - uses: azure/setup-kubectl@bda439f5f36b99b262ebdcd3613869bddb064c8e # v5
       - name: kubectl kustomize --enable-helm
         run: |
@@ -106,7 +106,7 @@ jobs:
         with:
           # Helm 4: kubectl's built-in kustomize renders every tenant with it
           # (checked on #95). It once ran `helm version -c`, which Helm 4 refuses.
-          version: v4.3.2
+          version: v4.3.3
       - uses: azure/setup-kubectl@bda439f5f36b99b262ebdcd3613869bddb064c8e # v5
       - name: ${{ matrix.test }}
         env:
