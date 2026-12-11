@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-11T05:13:10Z",
+ "updated": "2026-12-11T05:33:50Z",
  "repository": "smallworlds-project/smallworlds",
  "branch": "main",
  "head": {
@@ -24,6 +24,30 @@
      "stalwart"
     ],
     "since": "2026-12-10T20:58:24Z"
+   },
+   {
+    "number": 256,
+    "title": "Update Docker image docker.io/grafana/alloy to v1.22.1",
+    "cards": [
+     "logging"
+    ],
+    "since": "2026-12-11T05:33:05Z"
+   },
+   {
+    "number": 257,
+    "title": "Update Docker image ghcr.io/gethomepage/homepage to v2.10.0",
+    "cards": [
+     "dashboard"
+    ],
+    "since": "2026-12-11T05:33:15Z"
+   },
+   {
+    "number": 258,
+    "title": "Update Docker image mcr.microsoft.com/playwright to v1.66.0",
+    "cards": [
+     "canary-follower"
+    ],
+    "since": "2026-12-11T05:33:24Z"
    }
   ],
   "stuck": null,
@@ -387,15 +411,13 @@
   {
    "name": "canary-follower",
    "group": "machinery",
-   "health": "Healthy",
-   "sync": "Synced",
+   "health": "Missing",
+   "sync": "Unknown",
    "source": "base",
    "chart": null,
    "version": null,
    "revision": "e4958db349c4f35d924f10fbd88b75641ae45225",
-   "images": [
-    "python:3.15-slim@sha256:08a4c22c92b79ec821a7ad49768480039ee5b7accac3955228e75366e30abc8e"
-   ],
+   "images": [],
    "operation": {
     "phase": "Succeeded",
     "finished": "2026-12-08T19:05:45Z",
@@ -1013,6 +1035,51 @@
    ],
    "cards": [
     "stalwart"
+   ]
+  },
+  {
+   "number": 256,
+   "title": "Update Docker image docker.io/grafana/alloy to v1.22.1",
+   "author": "renovate[bot]",
+   "created": "2026-12-11T05:33:05Z",
+   "draft": false,
+   "queued": true,
+   "rejected": false,
+   "labels": [
+    "ring0-queue"
+   ],
+   "cards": [
+    "logging"
+   ]
+  },
+  {
+   "number": 257,
+   "title": "Update Docker image ghcr.io/gethomepage/homepage to v2.10.0",
+   "author": "renovate[bot]",
+   "created": "2026-12-11T05:33:15Z",
+   "draft": false,
+   "queued": true,
+   "rejected": false,
+   "labels": [
+    "ring0-queue"
+   ],
+   "cards": [
+    "dashboard"
+   ]
+  },
+  {
+   "number": 258,
+   "title": "Update Docker image mcr.microsoft.com/playwright to v1.66.0",
+   "author": "renovate[bot]",
+   "created": "2026-12-11T05:33:24Z",
+   "draft": false,
+   "queued": true,
+   "rejected": false,
+   "labels": [
+    "ring0-queue"
+   ],
+   "cards": [
+    "canary-follower"
    ]
   }
  ]
