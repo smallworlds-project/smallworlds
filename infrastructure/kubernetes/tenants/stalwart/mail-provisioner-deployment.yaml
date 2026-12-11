@@ -147,7 +147,7 @@ data:
                     password=db_password
                 )
                 cursor = conn.cursor()
-                cursor.execute("SELECT username FROM user_entity WHERE realm_id = 'smallworlds';")
+                cursor.execute("SELECT username FROM user_entity WHERE realm_id = 'smallworlds' AND enabled = true;")
                 kc_users = [row[0] for row in cursor.fetchall()]
                 cursor.close()
                 conn.close()

@@ -11,6 +11,8 @@ def _required(name):
 
 
 LISTEN_PORT = int(os.environ.get("LISTEN_PORT", "8080"))
+METRICS_PORT = int(os.environ.get("METRICS_PORT", "9090"))
+MAX_HEARTBEAT_BYTES = int(os.environ.get("MAX_HEARTBEAT_BYTES", "4096"))
 
 S3_ENDPOINT = os.environ.get(
     "S3_ENDPOINT", "http://garage.garage-system.svc.cluster.local:3900"

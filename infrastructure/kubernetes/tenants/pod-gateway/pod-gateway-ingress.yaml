@@ -6,6 +6,9 @@ metadata:
   annotations:
     cert-manager.io/cluster-issuer: letsencrypt-prod
     cert-manager.io/private-key-algorithm: ECDSA
+    # Baseline security headers (bases/edge-protection). Rate limit is
+    # deliberately excluded per doc/hardening.md §2 so bulk syncs are not throttled.
+    traefik.ingress.kubernetes.io/router.middlewares: pod-gateway-edge-headers@kubernetescrd
     # Deliberately no buffering middleware: objects are whole photos and videos,
     # and Traefik streams them through by default. Buffering would spool every
     # asset to the Traefik pod's disk on the way past.

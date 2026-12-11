@@ -140,6 +140,50 @@ spec:
                   port: 443
                   targetPort: members
                   protocol: TCP
+          # Restrict the `operators` entrypoint (9443) to the Private Gateway
+          # (headscale/private-gateway) and Ring 0's in-cluster checks Job
+          # (canary-follower, which does not exist on community clusters).
+          # Without this, any pod in the cluster can connect directly to
+          # traefik-internal:9443 and bypass the public LAN allow-list
+          # (doc/hardening.md §1, §6). Public entrypoints (web 8000, websecure
+          # 8443), `members` (9444), health (9000), and metrics (9100) stay open
+          # as before.
+          - apiVersion: networking.k8s.io/v1
+            kind: NetworkPolicy
+            metadata:
+              name: traefik-operators-ingress
+              namespace: traefik-system
+            spec:
+              podSelector:
+                matchLabels:
+                  app.kubernetes.io/name: traefik
+              policyTypes:
+                - Ingress
+              ingress:
+                - ports:
+                    - port: 8000
+                      protocol: TCP
+                    - port: 8443
+                      protocol: TCP
+                    - port: 9444
+                      protocol: TCP
+                    - port: 9000
+                      protocol: TCP
+                    - port: 9100
+                      protocol: TCP
+                - from:
+                    - namespaceSelector:
+                        matchLabels:
+                          kubernetes.io/metadata.name: headscale
+                      podSelector:
+                        matchLabels:
+                          app.kubernetes.io/name: private-gateway
+                    - namespaceSelector:
+                        matchLabels:
+                          kubernetes.io/metadata.name: canary-follower
+                  ports:
+                    - port: 9443
+                      protocol: TCP
   destination:
     server: 'https://kubernetes.default.svc'
     namespace: traefik-system

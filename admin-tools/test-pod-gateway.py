@@ -108,6 +108,9 @@ class FakeS3:
 
 
 class FakeTokens:
+    def devices(self):
+        return [("alice-pi", "alice"), ("bob-pi", "bob")]
+
     def resolve(self, token):
         if token == "agent-token":
             return Principal("agent", "immich-exporter", sources=["immich"])
@@ -149,6 +152,11 @@ def main():
     server.tokens = FakeTokens()
     threading.Thread(target=server.serve_forever, daemon=True).start()
     url = f"http://127.0.0.1:{server.server_address[1]}"
+
+    metrics_server = ThreadingHTTPServer(("127.0.0.1", 0), gateway.MetricsHandler)
+    metrics_server.gateway = server
+    threading.Thread(target=metrics_server.serve_forever, daemon=True).start()
+    metrics_url = f"http://127.0.0.1:{metrics_server.server_address[1]}"
 
     print("\nappend path")
     status, _ = append(url, "agent-token", "alice", "immich/2026/a.jpg", b"first photo")
@@ -224,11 +232,27 @@ def main():
     print("\npath traversal")
     status, _ = append(url, "agent-token", "alice", "immich/../../etc/passwd", b"x")
     check("traversal in an object key is refused", status == 400, f"got {status}")
+    status, _ = append(url, "agent-token", "..", "immich/2026/x.jpg", b"x")
+    check("traversal in user_id is refused", status == 400, f"got {status}")
+    status, _ = append(url, "agent-token", "alice%2F..%2Fbob", "immich/2026/x.jpg", b"x")
+    check("slash in user_id is refused", status == 400, f"got {status}")
     try:
         pod_agent.safe_relative_path("../../etc/passwd")
         check("agent rejects a traversing key", False, "no exception")
     except ValueError:
         check("agent rejects a traversing key", True)
+
+    print("\nmetrics isolation & input bounds")
+    status, _ = request(url, "GET", "/metrics")
+    check("/metrics is not served on the API port", status == 404, f"got {status}")
+    status, body = request(metrics_url, "GET", "/metrics")
+    check("/metrics is served on the dedicated metrics port",
+          status == 200 and b"pod_gateway_up" in body, f"got {status}")
+    big_body = b"{" + b" " * 5000 + b"}"
+    status, _ = request(url, "POST", "/pod/v1/alice/heartbeat", "alice-token", big_body,
+                        {"Content-Type": "application/json",
+                         "Content-Length": str(len(big_body))})
+    check("oversized heartbeat body is rejected", status == 413, f"got {status}")
 
     print("\nsource scoping")
     status, _ = append(url, "agent-token", "alice", "other/1.txt", b"x",
@@ -287,6 +311,7 @@ def main():
                        immich_export.object_key(LIVE_ROW), b"jpeg bytes")
     check("a real immich key appends cleanly", status == 201, f"got {status}")
 
+    metrics_server.shutdown()
     server.shutdown()
     print()
     if FAILURES:

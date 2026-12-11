@@ -1,0 +1,33 @@
+# Restrict ingress to pod-gateway:
+# - port 8080 (API): Traefik (devices) and immich (pod-export CronJob)
+# - port 9090 (metrics): monitoring namespace (Prometheus) only
+# Egress is left open because the S3 backend may be an external provider.
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: pod-gateway
+  namespace: pod-gateway
+spec:
+  podSelector:
+    matchLabels:
+      app: pod-gateway
+  policyTypes:
+    - Ingress
+  ingress:
+    - from:
+        - namespaceSelector:
+            matchLabels:
+              kubernetes.io/metadata.name: traefik-system
+        - namespaceSelector:
+            matchLabels:
+              kubernetes.io/metadata.name: immich
+      ports:
+        - port: 8080
+          protocol: TCP
+    - from:
+        - namespaceSelector:
+            matchLabels:
+              kubernetes.io/metadata.name: monitoring
+      ports:
+        - port: 9090
+          protocol: TCP
