@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-11T12:15:05Z",
+ "updated": "2026-12-11T12:17:12Z",
  "repository": "smallworlds-project/smallworlds",
  "branch": "main",
  "head": {
@@ -30,6 +30,16 @@
      "stalwart"
     ],
     "since": "2026-12-10T20:58:24Z"
+   },
+   {
+    "number": 267,
+    "title": "Headscale: give the CLI socket a writable directory",
+    "cards": [
+     "headscale",
+     "member-network",
+     "repository"
+    ],
+    "since": "2026-12-11T12:16:30Z"
    }
   ],
   "stuck": null,
@@ -339,7 +349,7 @@
   {
    "name": "smallworlds-root",
    "group": "machinery",
-   "health": "Progressing",
+   "health": "Degraded",
    "sync": "Synced",
    "source": "overlay",
    "chart": null,
@@ -524,7 +534,7 @@
   {
    "name": "member-network",
    "group": "platform",
-   "health": "Progressing",
+   "health": "Degraded",
    "sync": "Synced",
    "source": "overlay",
    "chart": null,
@@ -1030,6 +1040,24 @@
    ],
    "cards": [
     "stalwart"
+   ]
+  },
+  {
+   "number": 267,
+   "title": "Headscale: give the CLI socket a writable directory",
+   "author": "smallworlds-steward[bot]",
+   "created": "2026-12-11T12:16:30Z",
+   "draft": false,
+   "queued": true,
+   "rejected": false,
+   "labels": [
+    "ring0-queue",
+    "steward"
+   ],
+   "cards": [
+    "headscale",
+    "member-network",
+    "repository"
    ]
   }
  ]
