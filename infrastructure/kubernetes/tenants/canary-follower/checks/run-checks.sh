@@ -31,6 +31,32 @@ elif ! { echo ">>> fetching ${REPO}@${CHECK_SHA:0:12}"; curl -fsSL --retry 5 --r
   infra "could not fetch ${CHECK_SHA:0:12}"
 fi
 
+# python3 for seed.py and the report summary below. Playwright's images stopped
+# shipping one with v1.66.0 (Node.js now comes from nodejs.org instead of a
+# package that pulled python3 in), so when the image has none, a relocatable
+# CPython (python-build-standalone, stdlib only, no system libraries needed) is
+# fetched and checked against its pinned SHA-256. Change version and digests
+# together: https://github.com/astral-sh/python-build-standalone/releases
+PBS_RELEASE=20261210 PBS_PYTHON=3.13.18
+declare -A PBS_SHA256=(
+  [x86_64]=aa6943f5b800bd64ce831288bfed16c8b3ceed5a7496184b917f85fc89cfa7a9
+  [aarch64]=b1bfe01ff6c4647ae064433f1c05bd25b21984d4d24e12719c8b765bbc8a1bdd
+)
+if ! command -v python3 >/dev/null 2>&1; then
+  arch="$(uname -m)"
+  [[ -n "${PBS_SHA256[$arch]:-}" ]] || infra "no python3 in the image and no pinned CPython for $arch"
+  echo ">>> python3 ${PBS_PYTHON} (not in the image)"
+  pbs="cpython-${PBS_PYTHON}%2B${PBS_RELEASE}-${arch}-unknown-linux-gnu-install_only_stripped.tar.gz"
+  curl -fsSL --retry 5 --retry-all-errors -o /work/python.tar.gz \
+      "https://github.com/astral-sh/python-build-standalone/releases/download/${PBS_RELEASE}/${pbs}" \
+    || infra "could not fetch CPython ${PBS_PYTHON}"
+  echo "${PBS_SHA256[$arch]}  /work/python.tar.gz" | sha256sum -c --quiet - \
+    || infra "CPython ${PBS_PYTHON} does not match its pinned SHA-256"
+  tar -xzf /work/python.tar.gz -C /work && rm /work/python.tar.gz || infra "could not unpack CPython"
+  export PATH="/work/python/bin:$PATH"
+  python3 -c 'import json, ssl, hashlib, urllib.request' || infra "the fetched CPython does not run"
+fi
+
 cd /work/src/e2e-tests
 echo ">>> npm ci"
 npm ci --no-audit --no-fund --loglevel=error || infra "npm ci failed"
