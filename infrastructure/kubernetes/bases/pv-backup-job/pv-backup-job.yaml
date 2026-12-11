@@ -40,10 +40,17 @@ spec:
     spec:
       template:
         spec:
+          automountServiceAccountToken: false
           restartPolicy: OnFailure
+          securityContext:
+            seccompProfile:
+              type: RuntimeDefault
           containers:
             - name: rclone
               image: rclone/rclone:1.76@sha256:7cbeec24a44f206067597c0368be4de90ae19a64d5113c7d1938bd737a81e466
+              securityContext:
+                allowPrivilegeEscalation: false
+                readOnlyRootFilesystem: true
               command: ["/bin/sh", "-c"]
               args:
                 - |
@@ -63,6 +70,8 @@ spec:
                   fi
                   echo "PV backup completed successfully."
               env:
+                - name: HOME
+                  value: "/tmp"
                 - name: S3_DEST
                   value: "REPLACE_ME_IN_PATCH"
                 # rclone remote "garage:" defined entirely via env — no config file.
@@ -105,8 +114,12 @@ spec:
                 - name: data
                   mountPath: /data
                   readOnly: true
+                - name: tmp
+                  mountPath: /tmp
           volumes:
             - name: data
               persistentVolumeClaim:
                 claimName: REPLACE_ME_IN_PATCH
                 readOnly: true
+            - name: tmp
+              emptyDir: {}

@@ -7,6 +7,7 @@ bases:
   - ../../bases/garage-init-job
 
 resources:
+  - ../../bases/edge-protection
   - ../../bases/pre-update-backup
   - objectstore.yaml
   - cnpg-cluster.yaml

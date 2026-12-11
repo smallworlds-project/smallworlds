@@ -6,7 +6,7 @@ metadata:
   annotations:
     cert-manager.io/cluster-issuer: letsencrypt-prod
     cert-manager.io/private-key-algorithm: ECDSA
-    traefik.ingress.kubernetes.io/router.middlewares: stalwart-stalwart-cors@kubernetescrd
+    traefik.ingress.kubernetes.io/router.middlewares: stalwart-stalwart-cors@kubernetescrd,stalwart-edge-ratelimit@kubernetescrd,stalwart-edge-headers@kubernetescrd
 spec:
   rules:
     - host: mail.smallworlds.network

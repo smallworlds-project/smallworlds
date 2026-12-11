@@ -13,8 +13,16 @@ spec:
       labels:
         app: bulwark
     spec:
+      automountServiceAccountToken: false
+      securityContext:
+        seccompProfile:
+          type: RuntimeDefault
       containers:
         - name: bulwark
+          securityContext:
+            allowPrivilegeEscalation: false
+            capabilities:
+              drop: ["ALL"]
           # v1.4.8 shipped a broken build (v1.4.7 UI with mismatched Next.js
           # server actions — the login page's auto-SSO action 404s and users
           # are stuck on "Sign in with SSO")

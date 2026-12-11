@@ -341,3 +341,41 @@ spec:
     - name: jmap
       port: 8080
       targetPort: 8080
+---
+# Restrict direct access to Stalwart's unencrypted HTTP/JMAP/Admin port (8080)
+# to Traefik, Stalwart's own namespace (mail-provisioner, stalwart-init,
+# stalwart-tls-sync), Bulwark, and Ring 0 checks, while leaving SMTP/IMAP
+# ports (25, 465, 993) reachable by mail senders and clients.
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: stalwart-mail-ingress
+  namespace: stalwart
+spec:
+  podSelector:
+    matchLabels:
+      app: stalwart-mail
+  policyTypes:
+    - Ingress
+  ingress:
+    - ports:
+        - protocol: TCP
+          port: 25
+        - protocol: TCP
+          port: 465
+        - protocol: TCP
+          port: 993
+    - from:
+        - podSelector: {}
+        - namespaceSelector:
+            matchLabels:
+              kubernetes.io/metadata.name: traefik-system
+        - namespaceSelector:
+            matchLabels:
+              kubernetes.io/metadata.name: bulwark
+        - namespaceSelector:
+            matchLabels:
+              kubernetes.io/metadata.name: canary-follower
+      ports:
+        - protocol: TCP
+          port: 8080

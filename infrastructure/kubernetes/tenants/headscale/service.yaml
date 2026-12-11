@@ -14,3 +14,27 @@ spec:
       name: http
   selector:
     app.kubernetes.io/name: headscale
+---
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: headscale-ingress
+  namespace: headscale
+spec:
+  podSelector:
+    matchLabels:
+      app.kubernetes.io/name: headscale
+  policyTypes:
+    - Ingress
+  ingress:
+    - from:
+        - podSelector: {}
+        - namespaceSelector:
+            matchLabels:
+              kubernetes.io/metadata.name: traefik-system
+        - namespaceSelector:
+            matchLabels:
+              kubernetes.io/metadata.name: canary-follower
+      ports:
+        - protocol: TCP
+          port: 8080

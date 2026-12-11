@@ -184,6 +184,12 @@ spec:
               mountPath: /etc/headscale-records
       containers:
         - name: headscale
+          securityContext:
+            allowPrivilegeEscalation: false
+            capabilities:
+              drop: ["ALL"]
+            seccompProfile:
+              type: RuntimeDefault
           image: docker.io/headscale/headscale:v0.29.8@sha256:f549a444481d7ab0ad8b506a7ee43cadb00001a20fbaec34b56f8ccb136735e0
           imagePullPolicy: IfNotPresent
           args: ["serve"]
@@ -265,6 +271,7 @@ metadata:
   annotations:
     cert-manager.io/cluster-issuer: letsencrypt-prod
     cert-manager.io/private-key-algorithm: ECDSA
+    traefik.ingress.kubernetes.io/router.middlewares: member-network-edge-ratelimit@kubernetescrd,member-network-edge-headers@kubernetescrd
 spec:
   ingressClassName: traefik
   tls:
@@ -282,3 +289,26 @@ spec:
                 name: headscale
                 port:
                   number: 80
+---
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: member-headscale-ingress
+spec:
+  podSelector:
+    matchLabels:
+      app.kubernetes.io/name: headscale
+  policyTypes:
+    - Ingress
+  ingress:
+    - from:
+        - podSelector: {}
+        - namespaceSelector:
+            matchLabels:
+              kubernetes.io/metadata.name: traefik-system
+        - namespaceSelector:
+            matchLabels:
+              kubernetes.io/metadata.name: canary-follower
+      ports:
+        - protocol: TCP
+          port: 8080

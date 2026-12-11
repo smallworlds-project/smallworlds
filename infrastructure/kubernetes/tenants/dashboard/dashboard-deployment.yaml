@@ -16,8 +16,15 @@ spec:
         app: dashboard
     spec:
       serviceAccountName: homepage-sa
+      securityContext:
+        seccompProfile:
+          type: RuntimeDefault
       containers:
       - name: homepage
+        securityContext:
+          allowPrivilegeEscalation: false
+          capabilities:
+            drop: ["ALL"]
         image: ghcr.io/gethomepage/homepage:v2.10.0@sha256:4bc3722255a9265326a963ec0897fd4281a3431f7506e0b4f72dd51187f2242f
         ports:
         - containerPort: 3000
