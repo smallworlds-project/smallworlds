@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-11T13:40:06Z",
+ "updated": "2026-12-11T14:17:18Z",
  "repository": "smallworlds-project/smallworlds",
  "branch": "main",
  "head": {
@@ -365,7 +365,7 @@
   {
    "name": "smallworlds-root",
    "group": "machinery",
-   "health": "Degraded",
+   "health": "Healthy",
    "sync": "Synced",
    "source": "overlay",
    "chart": null,
@@ -615,7 +615,7 @@
   {
    "name": "stalwart",
    "group": "apps",
-   "health": "Degraded",
+   "health": "Healthy",
    "sync": "Synced",
    "source": "overlay",
    "chart": null,
@@ -632,9 +632,9 @@
     "stalwartlabs/stalwart:v1.2.3@sha256:73444fbe4c57f17dd63eb0b602c3377d46089fc6887730e8eede34d7108d3191"
    ],
    "operation": {
-    "phase": "Failed",
-    "finished": "2026-12-11T13:37:37Z",
-    "message": "one or more synchronization tasks completed unsuccessfully"
+    "phase": "Running",
+    "finished": null,
+    "message": "waiting for completion of hook /ServiceAccount/pre-update-backup and 2 more hooks"
    },
    "wave": 1
   }
