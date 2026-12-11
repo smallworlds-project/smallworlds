@@ -1,27 +1,27 @@
 {
  "schema": 1,
- "updated": "2026-12-11T06:38:33Z",
+ "updated": "2026-12-11T06:44:46Z",
  "repository": "smallworlds-project/smallworlds",
  "branch": "main",
  "head": {
-  "commit": "d2af530834bb2d98a81b56f90584ecfb204a4550",
-  "state": "pending",
-  "description": "Ring 0 is syncing and verifying this commit",
-  "date": "2026-12-11T06:32:17Z"
+  "commit": "3c2c3de2b595d09037505d0761230b0c00cb6f67",
+  "state": null,
+  "description": null,
+  "date": null
  },
  "now": {
   "state": "updating",
-  "commit": "d2af530834bb2d98a81b56f90584ecfb204a4550",
+  "commit": "3c2c3de2b595d09037505d0761230b0c00cb6f67",
   "pull": {
-   "number": 258,
-   "title": "Update Docker image mcr.microsoft.com/playwright to v1.66.0 (#258)",
+   "number": 260,
+   "title": "Revert \"Update Docker image mcr.microsoft.com/playwright to v1.66.0\" (#260)",
    "cards": [
     "canary-follower"
    ]
   },
-  "step": "checks",
-  "step_since": "2026-12-11T06:37:29Z",
-  "started": "2026-12-11T06:32:17Z",
+  "step": "waiting",
+  "step_since": null,
+  "started": null,
   "queued": [
    {
     "number": 255,
@@ -41,7 +41,7 @@
    }
   ],
   "stuck": null,
-  "action": "merged #258",
+  "action": "reverted by #260",
   "waiting": null
  },
  "applications": [
@@ -623,6 +623,17 @@
  ],
  "commits": [
   {
+   "commit": "3c2c3de2b595d09037505d0761230b0c00cb6f67",
+   "title": "Revert \"Update Docker image mcr.microsoft.com/playwright to v1.66.0\" (#260)",
+   "author": "stephan271",
+   "date": "2026-12-11T06:43:10Z",
+   "pull": 260,
+   "cards": [
+    "canary-follower"
+   ],
+   "verdict": null
+  },
+  {
    "commit": "d2af530834bb2d98a81b56f90584ecfb204a4550",
    "title": "Update Docker image mcr.microsoft.com/playwright to v1.66.0 (#258)",
    "author": "renovate[bot]",
@@ -632,9 +643,9 @@
     "canary-follower"
    ],
    "verdict": {
-    "state": "pending",
-    "description": "Ring 0 is syncing and verifying this commit",
-    "date": "2026-12-11T06:32:17Z"
+    "state": "failure",
+    "description": "Checks failed: ; data: check failed",
+    "date": "2026-12-11T06:43:01Z"
    }
   },
   {
@@ -999,19 +1010,6 @@
     "description": "Ring 0: converged, load settled after 3 min, smoke 17 hosts, e2e 56 passed, 9 skipped; data 4/4 apps intact, storage: Garage v2.6.0, rclone\u2026",
     "date": "2026-12-07T19:26:40Z"
    }
-  },
-  {
-   "commit": "4fa7ee7256cabd6078e53b8b8643cb5e81f1add4",
-   "title": "Point Ring 0's machinery at the base's new address",
-   "author": "stephan271",
-   "date": "2026-12-07T18:06:36Z",
-   "pull": null,
-   "cards": [
-    "canary-follower",
-    "operator-board",
-    "repository"
-   ],
-   "verdict": null
   }
  ],
  "pulls": [
