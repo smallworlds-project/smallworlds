@@ -1,28 +1,32 @@
 {
  "schema": 1,
- "updated": "2026-12-11T08:49:16Z",
+ "updated": "2026-12-11T08:55:30Z",
  "repository": "smallworlds-project/smallworlds",
  "branch": "main",
  "head": {
-  "commit": "90d8ea178b81349ec07612b9bac1b0e7993de132",
-  "state": "pending",
-  "description": "Ring 0 is syncing and verifying this commit",
-  "date": "2026-12-11T08:37:37Z"
+  "commit": "d614fc0a393fc7ecfd3bc98736b539807f2882e6",
+  "state": null,
+  "description": null,
+  "date": null
  },
  "now": {
   "state": "updating",
-  "commit": "90d8ea178b81349ec07612b9bac1b0e7993de132",
+  "commit": "d614fc0a393fc7ecfd3bc98736b539807f2882e6",
   "pull": {
-   "number": 263,
-   "title": "Stalwart: preserve external client IPs and tighten internal relay rules",
+   "number": 264,
+   "title": "Security: harden pod-gateway, Traefik operators port, bootstrap secrets, and Keycloak/Member Network",
    "cards": [
+    "keycloak",
+    "member-network",
+    "pod-gateway",
     "repository",
-    "stalwart"
+    "stalwart",
+    "traefik"
    ]
   },
-  "step": "quiet",
-  "step_since": "2026-12-11T08:49:03Z",
-  "started": "2026-12-11T08:37:37Z",
+  "step": "waiting",
+  "step_since": null,
+  "started": null,
   "queued": [
    {
     "number": 255,
@@ -624,6 +628,38 @@
  ],
  "commits": [
   {
+   "commit": "d614fc0a393fc7ecfd3bc98736b539807f2882e6",
+   "title": "Security: harden pod-gateway, Traefik operators port, bootstrap secrets, and Keycloak/Member Network",
+   "author": "stephan271",
+   "date": "2026-12-11T08:54:28Z",
+   "pull": 264,
+   "cards": [
+    "keycloak",
+    "member-network",
+    "pod-gateway",
+    "repository",
+    "stalwart",
+    "traefik"
+   ],
+   "verdict": null
+  },
+  {
+   "commit": "d2ea695cd406b4b04d98dfae1d0e6038716d7e9e",
+   "title": "Security: harden pod-gateway, Traefik operators port, bootstrap secrets, and Keycloak/Member Network",
+   "author": "stephan271",
+   "date": "2026-12-11T08:43:56Z",
+   "pull": null,
+   "cards": [
+    "keycloak",
+    "member-network",
+    "pod-gateway",
+    "repository",
+    "stalwart",
+    "traefik"
+   ],
+   "verdict": null
+  },
+  {
    "commit": "90d8ea178b81349ec07612b9bac1b0e7993de132",
    "title": "Stalwart: preserve external client IPs and tighten internal relay rules",
    "author": "stephan271",
@@ -634,9 +670,9 @@
     "stalwart"
    ],
    "verdict": {
-    "state": "pending",
-    "description": "Ring 0 is syncing and verifying this commit",
-    "date": "2026-12-11T08:37:37Z"
+    "state": "success",
+    "description": "Ring 0: backup 1 databases, converged, load settled after 2 min, smoke 17 hosts, e2e 56 passed, 9 skipped; data 4/4 apps intact, storage: G\u2026",
+    "date": "2026-12-11T08:54:03Z"
    }
   },
   {
@@ -941,58 +977,6 @@
     "description": "Ring 0: converged, load settled after 3 min, smoke 17 hosts, e2e 56 passed, 9 skipped; data 4/4 apps intact, storage: Garage v2.6.0, rclone\u2026",
     "date": "2026-12-07T21:34:35Z"
    }
-  },
-  {
-   "commit": "57b0a0aa36ef992c5276f1a447d49f4076033dd8",
-   "title": "Update Helm chart jitsi-meet to v3.15.0 (#241)",
-   "author": "renovate[bot]",
-   "date": "2026-12-07T20:40:42Z",
-   "pull": 241,
-   "cards": [
-    "jitsi"
-   ],
-   "verdict": {
-    "state": "success",
-    "description": "Ring 0: converged, load settled after 3 min, smoke 17 hosts, e2e 56 passed, 9 skipped; data 4/4 apps intact, storage: Garage v2.6.0, rclone\u2026",
-    "date": "2026-12-07T21:03:34Z"
-   }
-  },
-  {
-   "commit": "00565e8a705217e1e33ade7a4134f1a48105f134",
-   "title": "Write the base's new address everywhere",
-   "author": "stephan271",
-   "date": "2026-12-07T20:14:59Z",
-   "pull": 245,
-   "cards": [
-    "backup-replicator",
-    "bulwark",
-    "canary-follower",
-    "cnpg-barman-plugin",
-    "collabora",
-    "dashboard",
-    "euro-office",
-    "excalidraw",
-    "forgejo",
-    "headscale",
-    "immich",
-    "jitsi",
-    "join",
-    "keycloak",
-    "logging",
-    "member-network",
-    "nextcloud",
-    "operator-board",
-    "pod-gateway",
-    "repository",
-    "smallworlds-root",
-    "stalwart",
-    "velero"
-   ],
-   "verdict": {
-    "state": "success",
-    "description": "Ring 0: backup 5 databases, converged, load settled after 3 min, smoke 17 hosts, e2e 55 passed, 1 flaky, 9 skipped; data 4/4 apps intact, s\u2026",
-    "date": "2026-12-07T20:35:28Z"
-   }
   }
  ],
  "pulls": [
@@ -1039,24 +1023,6 @@
    ],
    "cards": [
     "canary-follower"
-   ]
-  },
-  {
-   "number": 264,
-   "title": "Security: harden pod-gateway, Traefik operators port, bootstrap secrets, and Keycloak/Member Network",
-   "author": "stephan271",
-   "created": "2026-12-11T08:45:02Z",
-   "draft": false,
-   "queued": false,
-   "rejected": false,
-   "labels": [],
-   "cards": [
-    "keycloak",
-    "member-network",
-    "pod-gateway",
-    "repository",
-    "stalwart",
-    "traefik"
    ]
   }
  ]
