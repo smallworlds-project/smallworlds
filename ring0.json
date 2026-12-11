@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-11T07:09:48Z",
+ "updated": "2026-12-11T07:11:55Z",
  "repository": "smallworlds-project/smallworlds",
  "branch": "main",
  "head": {
@@ -30,6 +30,14 @@
      "stalwart"
     ],
     "since": "2026-12-10T20:58:24Z"
+   },
+   {
+    "number": 262,
+    "title": "Update Docker image mcr.microsoft.com/playwright to v1.66.0",
+    "cards": [
+     "canary-follower"
+    ],
+    "since": "2026-12-11T07:11:13Z"
    }
   ],
   "stuck": null,
@@ -123,7 +131,7 @@
    "source": "base",
    "chart": null,
    "version": null,
-   "revision": "3c2c3de2b595d09037505d0761230b0c00cb6f67",
+   "revision": "b66d2729ee911b2dfdc428c79c63aa8d02e4dd85",
    "images": [
     "ghcr.io/cloudnative-pg/plugin-barman-cloud:v0.14.0"
    ],
@@ -305,7 +313,7 @@
    "source": "base",
    "chart": null,
    "version": null,
-   "revision": "3c2c3de2b595d09037505d0761230b0c00cb6f67",
+   "revision": "b66d2729ee911b2dfdc428c79c63aa8d02e4dd85",
    "images": [
     "docker.io/grafana/alloy:v1.22.1@sha256:74a1164f67d9ca7aa08e2d83cbe757bfcc1347376f89b90ac41ab1b668881ee9",
     "docker.io/grafana/loki:3.7.11@sha256:4c86f2ad5003304c8da84d29da2279b04eb999d716f8089c88e4fa4a44b0781e"
@@ -400,7 +408,7 @@
    "source": "base",
    "chart": null,
    "version": null,
-   "revision": "3c2c3de2b595d09037505d0761230b0c00cb6f67",
+   "revision": "b66d2729ee911b2dfdc428c79c63aa8d02e4dd85",
    "images": [
     "python:3.15-slim@sha256:08a4c22c92b79ec821a7ad49768480039ee5b7accac3955228e75366e30abc8e"
    ],
@@ -1028,6 +1036,21 @@
    "rejected": false,
    "labels": [
     "steward"
+   ],
+   "cards": [
+    "canary-follower"
+   ]
+  },
+  {
+   "number": 262,
+   "title": "Update Docker image mcr.microsoft.com/playwright to v1.66.0",
+   "author": "renovate[bot]",
+   "created": "2026-12-11T07:11:13Z",
+   "draft": false,
+   "queued": true,
+   "rejected": false,
+   "labels": [
+    "ring0-queue"
    ],
    "cards": [
     "canary-follower"
