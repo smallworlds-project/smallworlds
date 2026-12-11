@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-11T11:52:15Z",
+ "updated": "2026-12-11T12:04:41Z",
  "repository": "smallworlds-project/smallworlds",
  "branch": "main",
  "head": {
@@ -11,26 +11,17 @@
  },
  "now": {
   "state": "updating",
-  "commit": "bd474c106770b73cc80f2c3a3ced290c3f0e91b4",
+  "commit": "6e80203098bc5cd170c520cf4b8c41cce6aae3e6",
   "pull": {
-   "number": 266,
-   "title": "security: defense-in-depth hardening (NetworkPolicies, pod securityContexts, edge middlewares)",
+   "number": 261,
+   "title": "Ring 0 checks: take Playwright v1.66.0, fetch a pinned CPython",
    "cards": [
-    "backup-replicator",
-    "bulwark",
-    "dashboard",
-    "headscale",
-    "member-network",
-    "nextcloud",
-    "operator-board",
-    "repository",
-    "smallworlds-root",
-    "stalwart"
+    "canary-follower"
    ]
   },
-  "step": "converge",
-  "step_since": "2026-12-11T11:18:18Z",
-  "started": "2026-12-11T11:16:12Z",
+  "step": "waiting",
+  "step_since": null,
+  "started": null,
   "queued": [
    {
     "number": 255,
@@ -42,7 +33,7 @@
    }
   ],
   "stuck": null,
-  "action": "merged #259",
+  "action": "not reverted: restore from the pre-update backup",
   "waiting": "no queued update is ready"
  },
  "applications": [
@@ -653,9 +644,9 @@
     "stalwart"
    ],
    "verdict": {
-    "state": "pending",
-    "description": "Ring 0 is syncing and verifying this commit",
-    "date": "2026-12-11T11:16:12Z"
+    "state": "failure",
+    "description": "Not converged: headscale: Synced/Progressing, member-network: Synced/Degraded, smallworlds-root: Synced/Degraded; touches nextcloud, stalwa\u2026",
+    "date": "2026-12-11T12:03:33Z"
    }
   },
   {
