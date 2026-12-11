@@ -1,19 +1,26 @@
 {
  "schema": 1,
- "updated": "2026-12-11T08:30:30Z",
+ "updated": "2026-12-11T08:36:43Z",
  "repository": "smallworlds-project/smallworlds",
  "branch": "main",
  "head": {
-  "commit": "b66d2729ee911b2dfdc428c79c63aa8d02e4dd85",
-  "state": "success",
-  "description": "Ring 0: backup 1 databases, converged, load settled after 2 min, smoke 17 hosts, e2e 56 passed, 9 skipped; data 4/4 apps intact, storage: G\u2026",
-  "date": "2026-12-11T07:31:12Z"
+  "commit": "90d8ea178b81349ec07612b9bac1b0e7993de132",
+  "state": null,
+  "description": null,
+  "date": null
  },
  "now": {
   "state": "updating",
-  "commit": "b66d2729ee911b2dfdc428c79c63aa8d02e4dd85",
-  "pull": null,
-  "step": "merge",
+  "commit": "90d8ea178b81349ec07612b9bac1b0e7993de132",
+  "pull": {
+   "number": 263,
+   "title": "Stalwart: preserve external client IPs and tighten internal relay rules",
+   "cards": [
+    "repository",
+    "stalwart"
+   ]
+  },
+  "step": "waiting",
   "step_since": null,
   "started": null,
   "queued": [
@@ -125,7 +132,7 @@
    "source": "base",
    "chart": null,
    "version": null,
-   "revision": "b66d2729ee911b2dfdc428c79c63aa8d02e4dd85",
+   "revision": "90d8ea178b81349ec07612b9bac1b0e7993de132",
    "images": [
     "ghcr.io/cloudnative-pg/plugin-barman-cloud:v0.14.0"
    ],
@@ -363,7 +370,7 @@
    "source": "base",
    "chart": null,
    "version": null,
-   "revision": "b66d2729ee911b2dfdc428c79c63aa8d02e4dd85",
+   "revision": "90d8ea178b81349ec07612b9bac1b0e7993de132",
    "images": [
     "docker.io/velero/velero:v1.18.2",
     "velero/velero-plugin-for-aws:v1.15.0@sha256:cb8fdbefc54e2d99b124f6611bc8cad31a1e546689dfb2a32c9307339c492750"
@@ -402,7 +409,7 @@
    "source": "base",
    "chart": null,
    "version": null,
-   "revision": "b66d2729ee911b2dfdc428c79c63aa8d02e4dd85",
+   "revision": "90d8ea178b81349ec07612b9bac1b0e7993de132",
    "images": [
     "python:3.15-slim@sha256:08a4c22c92b79ec821a7ad49768480039ee5b7accac3955228e75366e30abc8e"
    ],
@@ -616,6 +623,30 @@
   }
  ],
  "commits": [
+  {
+   "commit": "90d8ea178b81349ec07612b9bac1b0e7993de132",
+   "title": "Stalwart: preserve external client IPs and tighten internal relay rules",
+   "author": "stephan271",
+   "date": "2026-12-11T08:34:57Z",
+   "pull": 263,
+   "cards": [
+    "repository",
+    "stalwart"
+   ],
+   "verdict": null
+  },
+  {
+   "commit": "ad1fb5f371b8b15e31546500c2a481283b10ac05",
+   "title": "Stalwart: preserve external client IPs and tighten internal relay rules",
+   "author": "stephan271",
+   "date": "2026-12-11T08:26:04Z",
+   "pull": null,
+   "cards": [
+    "repository",
+    "stalwart"
+   ],
+   "verdict": null
+  },
   {
    "commit": "b66d2729ee911b2dfdc428c79c63aa8d02e4dd85",
    "title": "Update Helm chart forgejo to v17.3.4 (#259)",
@@ -958,54 +989,6 @@
     "description": "Ring 0: backup 5 databases, converged, load settled after 3 min, smoke 17 hosts, e2e 55 passed, 1 flaky, 9 skipped; data 4/4 apps intact, s\u2026",
     "date": "2026-12-07T20:35:28Z"
    }
-  },
-  {
-   "commit": "ae2b79024213fb336a968dda490ba5f61609cb2f",
-   "title": "Write the base's new address everywhere",
-   "author": "stephan271",
-   "date": "2026-12-07T19:55:11Z",
-   "pull": null,
-   "cards": [
-    "backup-replicator",
-    "bulwark",
-    "canary-follower",
-    "cnpg-barman-plugin",
-    "collabora",
-    "dashboard",
-    "euro-office",
-    "excalidraw",
-    "forgejo",
-    "headscale",
-    "immich",
-    "jitsi",
-    "join",
-    "keycloak",
-    "logging",
-    "member-network",
-    "nextcloud",
-    "operator-board",
-    "pod-gateway",
-    "repository",
-    "smallworlds-root",
-    "stalwart",
-    "velero"
-   ],
-   "verdict": null
-  },
-  {
-   "commit": "a641d4206671b74f24649ff34edf8fdd39001ddf",
-   "title": "Update Helm chart traefik to v43.0.1 (#240)",
-   "author": "renovate[bot]",
-   "date": "2026-12-07T19:47:07Z",
-   "pull": 240,
-   "cards": [
-    "traefik"
-   ],
-   "verdict": {
-    "state": "success",
-    "description": "Ring 0: converged, load settled after 2 min, smoke 17 hosts, e2e 56 passed, 9 skipped; data 4/4 apps intact, storage: Garage v2.6.0, rclone\u2026",
-    "date": "2026-12-07T20:10:04Z"
-   }
   }
  ],
  "pulls": [
@@ -1052,20 +1035,6 @@
    ],
    "cards": [
     "canary-follower"
-   ]
-  },
-  {
-   "number": 263,
-   "title": "Stalwart: preserve external client IPs and tighten internal relay rules",
-   "author": "stephan271",
-   "created": "2026-12-11T08:29:43Z",
-   "draft": false,
-   "queued": false,
-   "rejected": false,
-   "labels": [],
-   "cards": [
-    "repository",
-    "stalwart"
    ]
   }
  ]
