@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-11T07:32:43Z",
+ "updated": "2026-12-11T08:30:30Z",
  "repository": "smallworlds-project/smallworlds",
  "branch": "main",
  "head": {
@@ -1052,6 +1052,20 @@
    ],
    "cards": [
     "canary-follower"
+   ]
+  },
+  {
+   "number": 263,
+   "title": "Stalwart: preserve external client IPs and tighten internal relay rules",
+   "author": "stephan271",
+   "created": "2026-12-11T08:29:43Z",
+   "draft": false,
+   "queued": false,
+   "rejected": false,
+   "labels": [],
+   "cards": [
+    "repository",
+    "stalwart"
    ]
   }
  ]
