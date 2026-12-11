@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-11T15:13:14Z",
+ "updated": "2026-12-11T15:17:25Z",
  "repository": "smallworlds-project/smallworlds",
  "branch": "main",
  "head": {
@@ -353,7 +353,7 @@
   {
    "name": "smallworlds-root",
    "group": "machinery",
-   "health": "Degraded",
+   "health": "Healthy",
    "sync": "Synced",
    "source": "overlay",
    "chart": null,
@@ -603,7 +603,7 @@
   {
    "name": "stalwart",
    "group": "apps",
-   "health": "Degraded",
+   "health": "Healthy",
    "sync": "Synced",
    "source": "overlay",
    "chart": null,
