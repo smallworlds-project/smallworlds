@@ -282,6 +282,9 @@ and check before trusting it.
   `readOnlyRootFilesystem`. Applying them is per-chart and some applications
   break. (Trivy-operator used to report these; it was removed on 2026-11-09 —
   `trivy config` against the rendered manifests gives the same list on demand.)
+  Where they are applied, check what the image writes as root: Headscale's
+  image ships `/var/run` read-only to root (`0555`), so with every capability
+  dropped it needs its socket directory `/var/run/headscale` as an `emptyDir`.
 - **Namespace-wide default-deny NetworkPolicies** (§4).
 - **A NetworkPolicy on Traefik admitting the `operators` port (9443) from the
   Private Gateway only** (§1). `members` (9444) must stay open to the Member
