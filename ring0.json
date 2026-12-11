@@ -1,27 +1,21 @@
 {
  "schema": 1,
- "updated": "2026-12-11T19:59:05Z",
+ "updated": "2026-12-11T20:05:17Z",
  "repository": "smallworlds-project/smallworlds",
  "branch": "main",
  "head": {
   "commit": "756656100de9322c7879cfc5d79f78c5641bc285",
-  "state": "pending",
-  "description": "Ring 0 is syncing and verifying this commit",
-  "date": "2026-12-11T19:47:18Z"
+  "state": "success",
+  "description": "Ring 0: converged, load settled after 2 min, smoke 17 hosts, e2e 56 passed, 9 skipped; data 4/4 apps intact, storage: Garage v2.6.0, rclone\u2026",
+  "date": "2026-12-11T20:03:38Z"
  },
  "now": {
   "state": "updating",
   "commit": "756656100de9322c7879cfc5d79f78c5641bc285",
-  "pull": {
-   "number": 269,
-   "title": "Update Docker image rclone/rclone to 62dae32 (#269)",
-   "cards": [
-    "backup-replicator"
-   ]
-  },
-  "step": "quiet",
-  "step_since": "2026-12-11T19:58:38Z",
-  "started": "2026-12-11T19:47:17Z",
+  "pull": null,
+  "step": "merge",
+  "step_since": null,
+  "started": null,
   "queued": [
    {
     "number": 271,
@@ -34,7 +28,7 @@
   ],
   "stuck": null,
   "action": "merged #269",
-  "waiting": null
+  "waiting": "no queued update is ready"
  },
  "applications": [
   {
@@ -624,9 +618,9 @@
     "backup-replicator"
    ],
    "verdict": {
-    "state": "pending",
-    "description": "Ring 0 is syncing and verifying this commit",
-    "date": "2026-12-11T19:47:18Z"
+    "state": "success",
+    "description": "Ring 0: converged, load settled after 2 min, smoke 17 hosts, e2e 56 passed, 9 skipped; data 4/4 apps intact, storage: Garage v2.6.0, rclone\u2026",
+    "date": "2026-12-11T20:03:38Z"
    }
   },
   {
