@@ -1,27 +1,21 @@
 {
  "schema": 1,
- "updated": "2026-12-11T05:50:35Z",
+ "updated": "2026-12-11T05:56:47Z",
  "repository": "smallworlds-project/smallworlds",
  "branch": "main",
  "head": {
   "commit": "64dc82a606bef2782bb77c1069dcf0ab0f431e45",
-  "state": "pending",
-  "description": "Ring 0 is syncing and verifying this commit",
-  "date": "2026-12-11T05:39:53Z"
+  "state": "success",
+  "description": "Ring 0: converged, load settled after 2 min, smoke 17 hosts, e2e 56 passed, 9 skipped; data 4/4 apps intact, storage: Garage v2.6.0, rclone\u2026",
+  "date": "2026-12-11T05:55:28Z"
  },
  "now": {
   "state": "updating",
   "commit": "64dc82a606bef2782bb77c1069dcf0ab0f431e45",
-  "pull": {
-   "number": 256,
-   "title": "Update Docker image docker.io/grafana/alloy to v1.22.1 (#256)",
-   "cards": [
-    "logging"
-   ]
-  },
-  "step": "quiet",
-  "step_since": "2026-12-11T05:50:28Z",
-  "started": "2026-12-11T05:39:53Z",
+  "pull": null,
+  "step": "merge",
+  "step_since": null,
+  "started": null,
   "queued": [
    {
     "number": 255,
@@ -50,7 +44,7 @@
   ],
   "stuck": null,
   "action": "merged #256",
-  "waiting": null
+  "waiting": "no queued update is ready"
  },
  "applications": [
   {
@@ -640,9 +634,9 @@
     "logging"
    ],
    "verdict": {
-    "state": "pending",
-    "description": "Ring 0 is syncing and verifying this commit",
-    "date": "2026-12-11T05:39:53Z"
+    "state": "success",
+    "description": "Ring 0: converged, load settled after 2 min, smoke 17 hosts, e2e 56 passed, 9 skipped; data 4/4 apps intact, storage: Garage v2.6.0, rclone\u2026",
+    "date": "2026-12-11T05:55:28Z"
    }
   },
   {
