@@ -1,19 +1,25 @@
 {
  "schema": 1,
- "updated": "2026-12-11T18:48:21Z",
+ "updated": "2026-12-11T18:52:32Z",
  "repository": "smallworlds-project/smallworlds",
  "branch": "main",
  "head": {
-  "commit": "f81559257bc58109f2dcb08eb272dc675539037b",
-  "state": "success",
-  "description": "Ring 0: backup 1 databases, converged, load settled after 2 min, smoke 17 hosts, e2e 56 passed, 9 skipped; data 4/4 apps intact, storage: G\u2026",
-  "date": "2026-12-11T18:46:46Z"
+  "commit": "d0f9d816d1a9a4f5e95b3518e58dc9bffda478aa",
+  "state": null,
+  "description": null,
+  "date": null
  },
  "now": {
   "state": "updating",
-  "commit": "f81559257bc58109f2dcb08eb272dc675539037b",
-  "pull": null,
-  "step": "merge",
+  "commit": "d0f9d816d1a9a4f5e95b3518e58dc9bffda478aa",
+  "pull": {
+   "number": 268,
+   "title": "Update Docker image rclone/rclone to 62dae32 (#268)",
+   "cards": [
+    "smallworlds-root"
+   ]
+  },
+  "step": "waiting",
   "step_since": null,
   "started": null,
   "queued": [
@@ -26,14 +32,6 @@
     "since": "2026-12-10T20:58:24Z"
    },
    {
-    "number": 268,
-    "title": "Update Docker image rclone/rclone to 62dae32",
-    "cards": [
-     "smallworlds-root"
-    ],
-    "since": "2026-12-11T12:28:44Z"
-   },
-   {
     "number": 269,
     "title": "Update Docker image rclone/rclone to 62dae32",
     "cards": [
@@ -43,8 +41,8 @@
    }
   ],
   "stuck": null,
-  "action": "verified again after the Ring 0 Steward acted: green",
-  "waiting": "no queued update is ready"
+  "action": "merged #268",
+  "waiting": null
  },
  "applications": [
   {
@@ -625,6 +623,17 @@
  ],
  "commits": [
   {
+   "commit": "d0f9d816d1a9a4f5e95b3518e58dc9bffda478aa",
+   "title": "Update Docker image rclone/rclone to 62dae32 (#268)",
+   "author": "renovate[bot]",
+   "date": "2026-12-11T18:52:09Z",
+   "pull": 268,
+   "cards": [
+    "smallworlds-root"
+   ],
+   "verdict": null
+  },
+  {
    "commit": "f81559257bc58109f2dcb08eb272dc675539037b",
    "title": "Stalwart TLS sync: retry the JMAP call a new pod makes first",
    "author": "stephan271",
@@ -1013,21 +1022,6 @@
     "repository"
    ],
    "verdict": null
-  },
-  {
-   "commit": "8acd139f73daeb10ca1233c9789749c2d2ce3b45",
-   "title": "Stalwart: pin the multi-arch index, not its amd64 image",
-   "author": "stephan271",
-   "date": "2026-12-08T08:58:11Z",
-   "pull": 249,
-   "cards": [
-    "stalwart"
-   ],
-   "verdict": {
-    "state": "success",
-    "description": "Ring 0: backup 1 databases, converged, load settled after 2 min, smoke 17 hosts, e2e 56 passed, 9 skipped; data 4/4 apps intact, storage: G\u2026",
-    "date": "2026-12-08T09:17:12Z"
-   }
   }
  ],
  "pulls": [
@@ -1044,21 +1038,6 @@
    ],
    "cards": [
     "stalwart"
-   ]
-  },
-  {
-   "number": 268,
-   "title": "Update Docker image rclone/rclone to 62dae32",
-   "author": "renovate[bot]",
-   "created": "2026-12-11T12:28:44Z",
-   "draft": false,
-   "queued": true,
-   "rejected": false,
-   "labels": [
-    "ring0-queue"
-   ],
-   "cards": [
-    "smallworlds-root"
    ]
   },
   {
