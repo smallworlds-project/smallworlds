@@ -1,30 +1,28 @@
 {
  "schema": 1,
- "updated": "2026-12-11T19:38:19Z",
+ "updated": "2026-12-11T19:42:28Z",
  "repository": "smallworlds-project/smallworlds",
  "branch": "main",
  "head": {
-  "commit": "d546a8e3e5e5d025ac3c8337a0ab6db05feb69cc",
-  "state": "success",
-  "description": "Ring 0: backup 1 databases, converged, load settled after 3 min, smoke 17 hosts, e2e 56 passed, 9 skipped; data 4/4 apps intact, storage: G\u2026",
-  "date": "2026-12-11T19:37:03Z"
+  "commit": "756656100de9322c7879cfc5d79f78c5641bc285",
+  "state": null,
+  "description": null,
+  "date": null
  },
  "now": {
   "state": "updating",
-  "commit": "d546a8e3e5e5d025ac3c8337a0ab6db05feb69cc",
-  "pull": null,
-  "step": "merge",
+  "commit": "756656100de9322c7879cfc5d79f78c5641bc285",
+  "pull": {
+   "number": 269,
+   "title": "Update Docker image rclone/rclone to 62dae32 (#269)",
+   "cards": [
+    "backup-replicator"
+   ]
+  },
+  "step": "waiting",
   "step_since": null,
   "started": null,
   "queued": [
-   {
-    "number": 269,
-    "title": "Update Docker image rclone/rclone to 62dae32",
-    "cards": [
-     "backup-replicator"
-    ],
-    "since": "2026-12-11T12:28:55Z"
-   },
    {
     "number": 271,
     "title": "Update Helm chart kube-prometheus-stack to v94.6.0",
@@ -35,8 +33,8 @@
    }
   ],
   "stuck": null,
-  "action": "merged #255",
-  "waiting": "no queued update is ready"
+  "action": "merged #269",
+  "waiting": null
  },
  "applications": [
   {
@@ -617,6 +615,17 @@
  ],
  "commits": [
   {
+   "commit": "756656100de9322c7879cfc5d79f78c5641bc285",
+   "title": "Update Docker image rclone/rclone to 62dae32 (#269)",
+   "author": "renovate[bot]",
+   "date": "2026-12-11T19:42:13Z",
+   "pull": 269,
+   "cards": [
+    "backup-replicator"
+   ],
+   "verdict": null
+  },
+  {
    "commit": "d546a8e3e5e5d025ac3c8337a0ab6db05feb69cc",
    "title": "Update Docker image stalwartlabs/stalwart to v1.2.4 (#255)",
    "author": "renovate[bot]",
@@ -1009,39 +1018,9 @@
     "description": "Ring 0: backup 1 databases, converged, load settled after 2 min, smoke 17 hosts, e2e 56 passed, 9 skipped; data 4/4 apps intact, storage: G\u2026",
     "date": "2026-12-08T18:26:37Z"
    }
-  },
-  {
-   "commit": "d2576f15ce5544a6a658de86c4a33537b22f9a0a",
-   "title": "Offline install: bundles for arm64 as well as amd64",
-   "author": "stephan271",
-   "date": "2026-12-08T17:45:31Z",
-   "pull": 250,
-   "cards": [
-    "repository"
-   ],
-   "verdict": {
-    "state": "success",
-    "description": "Ring 0: converged, load settled after 3 min, smoke 17 hosts, e2e 56 passed, 9 skipped; data 4/4 apps intact, storage: Garage v2.6.0, rclone\u2026",
-    "date": "2026-12-08T18:05:21Z"
-   }
   }
  ],
  "pulls": [
-  {
-   "number": 269,
-   "title": "Update Docker image rclone/rclone to 62dae32",
-   "author": "renovate[bot]",
-   "created": "2026-12-11T12:28:55Z",
-   "draft": false,
-   "queued": true,
-   "rejected": false,
-   "labels": [
-    "ring0-queue"
-   ],
-   "cards": [
-    "backup-replicator"
-   ]
-  },
   {
    "number": 271,
    "title": "Update Helm chart kube-prometheus-stack to v94.6.0",
