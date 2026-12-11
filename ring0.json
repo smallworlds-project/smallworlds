@@ -1,13 +1,13 @@
 {
  "schema": 1,
- "updated": "2026-12-11T06:46:52Z",
+ "updated": "2026-12-11T06:48:57Z",
  "repository": "smallworlds-project/smallworlds",
  "branch": "main",
  "head": {
   "commit": "3c2c3de2b595d09037505d0761230b0c00cb6f67",
-  "state": null,
-  "description": null,
-  "date": null
+  "state": "pending",
+  "description": "Ring 0 is syncing and verifying this commit",
+  "date": "2026-12-11T06:48:19Z"
  },
  "now": {
   "state": "updating",
@@ -19,9 +19,9 @@
     "canary-follower"
    ]
   },
-  "step": "waiting",
-  "step_since": null,
-  "started": null,
+  "step": "sync",
+  "step_since": "2026-12-11T06:48:19Z",
+  "started": "2026-12-11T06:48:18Z",
   "queued": [
    {
     "number": 255,
@@ -131,7 +131,7 @@
    "source": "base",
    "chart": null,
    "version": null,
-   "revision": "d2af530834bb2d98a81b56f90584ecfb204a4550",
+   "revision": "3c2c3de2b595d09037505d0761230b0c00cb6f67",
    "images": [
     "ghcr.io/cloudnative-pg/plugin-barman-cloud:v0.14.0"
    ],
@@ -313,7 +313,7 @@
    "source": "base",
    "chart": null,
    "version": null,
-   "revision": "d2af530834bb2d98a81b56f90584ecfb204a4550",
+   "revision": "3c2c3de2b595d09037505d0761230b0c00cb6f67",
    "images": [
     "docker.io/grafana/alloy:v1.22.1@sha256:74a1164f67d9ca7aa08e2d83cbe757bfcc1347376f89b90ac41ab1b668881ee9",
     "docker.io/grafana/loki:3.7.11@sha256:4c86f2ad5003304c8da84d29da2279b04eb999d716f8089c88e4fa4a44b0781e"
@@ -356,7 +356,7 @@
    "images": [],
    "operation": {
     "phase": "Succeeded",
-    "finished": "2026-12-11T06:32:50Z",
+    "finished": "2026-12-11T06:48:51Z",
     "message": null
    },
    "wave": 0
@@ -369,7 +369,7 @@
    "source": "base",
    "chart": null,
    "version": null,
-   "revision": "d2af530834bb2d98a81b56f90584ecfb204a4550",
+   "revision": "3c2c3de2b595d09037505d0761230b0c00cb6f67",
    "images": [
     "docker.io/velero/velero:v1.18.2",
     "velero/velero-plugin-for-aws:v1.15.0@sha256:cb8fdbefc54e2d99b124f6611bc8cad31a1e546689dfb2a32c9307339c492750"
@@ -408,13 +408,13 @@
    "source": "base",
    "chart": null,
    "version": null,
-   "revision": "d2af530834bb2d98a81b56f90584ecfb204a4550",
+   "revision": "3c2c3de2b595d09037505d0761230b0c00cb6f67",
    "images": [
     "python:3.15-slim@sha256:08a4c22c92b79ec821a7ad49768480039ee5b7accac3955228e75366e30abc8e"
    ],
    "operation": {
     "phase": "Succeeded",
-    "finished": "2026-12-11T06:33:25Z",
+    "finished": "2026-12-11T06:48:42Z",
     "message": null
    },
    "wave": 1
@@ -631,7 +631,11 @@
    "cards": [
     "canary-follower"
    ],
-   "verdict": null
+   "verdict": {
+    "state": "pending",
+    "description": "Ring 0 is syncing and verifying this commit",
+    "date": "2026-12-11T06:48:19Z"
+   }
   },
   {
    "commit": "d2af530834bb2d98a81b56f90584ecfb204a4550",
