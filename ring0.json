@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-11T11:25:11Z",
+ "updated": "2026-12-11T11:27:17Z",
  "repository": "smallworlds-project/smallworlds",
  "branch": "main",
  "head": {
@@ -314,7 +314,7 @@
    "source": "base",
    "chart": null,
    "version": null,
-   "revision": "bd474c106770b73cc80f2c3a3ced290c3f0e91b4",
+   "revision": "6e80203098bc5cd170c520cf4b8c41cce6aae3e6",
    "images": [
     "docker.io/grafana/alloy:v1.22.1@sha256:74a1164f67d9ca7aa08e2d83cbe757bfcc1347376f89b90ac41ab1b668881ee9",
     "docker.io/grafana/loki:3.7.11@sha256:4c86f2ad5003304c8da84d29da2279b04eb999d716f8089c88e4fa4a44b0781e"
@@ -348,7 +348,7 @@
   {
    "name": "smallworlds-root",
    "group": "machinery",
-   "health": "Progressing",
+   "health": "Degraded",
    "sync": "Synced",
    "source": "overlay",
    "chart": null,
@@ -409,13 +409,13 @@
    "source": "base",
    "chart": null,
    "version": null,
-   "revision": "bd474c106770b73cc80f2c3a3ced290c3f0e91b4",
+   "revision": "6e80203098bc5cd170c520cf4b8c41cce6aae3e6",
    "images": [
     "python:3.15-slim@sha256:08a4c22c92b79ec821a7ad49768480039ee5b7accac3955228e75366e30abc8e"
    ],
    "operation": {
     "phase": "Succeeded",
-    "finished": "2026-12-11T11:18:31Z",
+    "finished": "2026-12-11T11:26:51Z",
     "message": null
    },
    "wave": 1
@@ -533,7 +533,7 @@
   {
    "name": "member-network",
    "group": "platform",
-   "health": "Progressing",
+   "health": "Degraded",
    "sync": "Synced",
    "source": "overlay",
    "chart": null,
