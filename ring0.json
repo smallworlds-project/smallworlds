@@ -1,27 +1,21 @@
 {
  "schema": 1,
- "updated": "2026-12-11T14:31:56Z",
+ "updated": "2026-12-11T15:13:14Z",
  "repository": "smallworlds-project/smallworlds",
  "branch": "main",
  "head": {
   "commit": "f81559257bc58109f2dcb08eb272dc675539037b",
-  "state": "pending",
-  "description": "Ring 0 is syncing and verifying this commit",
-  "date": "2026-12-11T14:26:03Z"
+  "state": "failure",
+  "description": "Not converged: smallworlds-root: Synced/Degraded, stalwart: Synced/Degraded; touches stalwart: restore, do not revert",
+  "date": "2026-12-11T15:12:29Z"
  },
  "now": {
-  "state": "updating",
+  "state": "stuck",
   "commit": "f81559257bc58109f2dcb08eb272dc675539037b",
-  "pull": {
-   "number": 270,
-   "title": "Stalwart TLS sync: retry the JMAP call a new pod makes first",
-   "cards": [
-    "stalwart"
-   ]
-  },
-  "step": "converge",
-  "step_since": "2026-12-11T14:27:21Z",
-  "started": "2026-12-11T14:26:02Z",
+  "pull": null,
+  "step": null,
+  "step_since": null,
+  "started": null,
   "queued": [
    {
     "number": 255,
@@ -48,8 +42,12 @@
     "since": "2026-12-11T12:28:55Z"
    }
   ],
-  "stuck": null,
-  "action": "not reverted: main has moved on",
+  "stuck": {
+   "condition": "S1",
+   "since": "2026-12-11T15:12:29Z",
+   "summary": "Not converged: smallworlds-root: Synced/Degraded, stalwart: Synced/Degraded; touches stalwart: restore, do not revert"
+  },
+  "action": "not reverted: restore from the pre-update backup",
   "waiting": "no queued update is ready"
  },
  "applications": [
@@ -640,9 +638,9 @@
     "stalwart"
    ],
    "verdict": {
-    "state": "pending",
-    "description": "Ring 0 is syncing and verifying this commit",
-    "date": "2026-12-11T14:26:03Z"
+    "state": "failure",
+    "description": "Not converged: smallworlds-root: Synced/Degraded, stalwart: Synced/Degraded; touches stalwart: restore, do not revert",
+    "date": "2026-12-11T15:12:29Z"
    }
   },
   {
