@@ -47,7 +47,8 @@ public class ActionTokenLinkResource {
         
         // Fallback admin check for Keycloak 26 since AdminPermissions is no longer exposed here
         org.keycloak.models.ClientModel realmManagementClient = session.clients().getClientByClientId(realm, "realm-management");
-        if (!auth.hasRealmRole("admin") && !auth.hasOneOfAppRole(realmManagementClient, "manage-users")) {
+        boolean hasManageUsers = realmManagementClient != null && auth.hasOneOfAppRole(realmManagementClient, "manage-users");
+        if (!auth.hasRealmRole("admin") && !hasManageUsers) {
             throw new jakarta.ws.rs.ForbiddenException("Requires admin or manage-users role");
         }
 

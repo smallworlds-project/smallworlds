@@ -8,6 +8,7 @@ kind: Kustomization
 namespace: member-network
 
 resources:
+  - ../../bases/edge-protection
   - ../../bases/setup-rbac
   - ../../bases/keycloak-client-job
   - headscale.yaml

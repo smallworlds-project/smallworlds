@@ -27,10 +27,22 @@ spec:
     spec:
       template:
         spec:
+          automountServiceAccountToken: false
           restartPolicy: OnFailure
+          securityContext:
+            runAsNonRoot: true
+            runAsUser: 65534
+            runAsGroup: 65534
+            seccompProfile:
+              type: RuntimeDefault
           containers:
             - name: rclone
               image: rclone/rclone:1.76@sha256:7cbeec24a44f206067597c0368be4de90ae19a64d5113c7d1938bd737a81e466
+              securityContext:
+                allowPrivilegeEscalation: false
+                readOnlyRootFilesystem: true
+                capabilities:
+                  drop: ["ALL"]
               command: ["/bin/sh", "-c"]
               args:
                 - |
@@ -68,6 +80,8 @@ spec:
                   fi
                   echo "Replication completed successfully."
               env:
+                - name: HOME
+                  value: "/tmp"
                 # Space-separated. Everything on garage-backup except
                 # pod-gateway. Per-tenant entries are the backup-side copies
                 # written by pv-backup-job / backup-job, not the live buckets.
@@ -87,8 +101,12 @@ spec:
                 - name: rclone-config
                   mountPath: /config/rclone
                   readOnly: true
+                - name: tmp
+                  mountPath: /tmp
           volumes:
             - name: rclone-config
               secret:
                 secretName: replicator-config-secret
                 optional: true
+            - name: tmp
+              emptyDir: {}
