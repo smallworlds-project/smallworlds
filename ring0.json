@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-11T05:35:56Z",
+ "updated": "2026-12-11T05:38:02Z",
  "repository": "smallworlds-project/smallworlds",
  "branch": "main",
  "head": {
@@ -196,7 +196,7 @@
    "source": "base",
    "chart": null,
    "version": null,
-   "revision": "e4958db349c4f35d924f10fbd88b75641ae45225",
+   "revision": "64dc82a606bef2782bb77c1069dcf0ab0f431e45",
    "images": [],
    "operation": {
     "phase": "Succeeded",
@@ -409,13 +409,15 @@
   {
    "name": "canary-follower",
    "group": "machinery",
-   "health": "Missing",
-   "sync": "Unknown",
+   "health": "Healthy",
+   "sync": "Synced",
    "source": "base",
    "chart": null,
    "version": null,
-   "revision": "e4958db349c4f35d924f10fbd88b75641ae45225",
-   "images": [],
+   "revision": "64dc82a606bef2782bb77c1069dcf0ab0f431e45",
+   "images": [
+    "python:3.15-slim@sha256:08a4c22c92b79ec821a7ad49768480039ee5b7accac3955228e75366e30abc8e"
+   ],
    "operation": {
     "phase": "Succeeded",
     "finished": "2026-12-08T19:05:45Z",
