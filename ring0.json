@@ -1,19 +1,25 @@
 {
  "schema": 1,
- "updated": "2026-12-11T07:05:39Z",
+ "updated": "2026-12-11T07:09:48Z",
  "repository": "smallworlds-project/smallworlds",
  "branch": "main",
  "head": {
-  "commit": "3c2c3de2b595d09037505d0761230b0c00cb6f67",
-  "state": "success",
-  "description": "Ring 0: converged, load settled after 2 min, smoke 17 hosts, e2e 56 passed, 9 skipped; data 4/4 apps intact, storage: Garage v2.6.0, rclone\u2026",
-  "date": "2026-12-11T07:04:28Z"
+  "commit": "b66d2729ee911b2dfdc428c79c63aa8d02e4dd85",
+  "state": null,
+  "description": null,
+  "date": null
  },
  "now": {
   "state": "updating",
-  "commit": "3c2c3de2b595d09037505d0761230b0c00cb6f67",
-  "pull": null,
-  "step": "merge",
+  "commit": "b66d2729ee911b2dfdc428c79c63aa8d02e4dd85",
+  "pull": {
+   "number": 259,
+   "title": "Update Helm chart forgejo to v17.3.4 (#259)",
+   "cards": [
+    "forgejo"
+   ]
+  },
+  "step": "waiting",
   "step_since": null,
   "started": null,
   "queued": [
@@ -24,19 +30,11 @@
      "stalwart"
     ],
     "since": "2026-12-10T20:58:24Z"
-   },
-   {
-    "number": 259,
-    "title": "Update Helm chart forgejo to v17.3.4",
-    "cards": [
-     "forgejo"
-    ],
-    "since": "2026-12-11T06:28:22Z"
    }
   ],
   "stuck": null,
-  "action": "reverted by #260",
-  "waiting": "no queued update is ready"
+  "action": "merged #259",
+  "waiting": null
  },
  "applications": [
   {
@@ -617,6 +615,17 @@
  ],
  "commits": [
   {
+   "commit": "b66d2729ee911b2dfdc428c79c63aa8d02e4dd85",
+   "title": "Update Helm chart forgejo to v17.3.4 (#259)",
+   "author": "renovate[bot]",
+   "date": "2026-12-11T07:09:43Z",
+   "pull": 259,
+   "cards": [
+    "forgejo"
+   ],
+   "verdict": null
+  },
+  {
    "commit": "3c2c3de2b595d09037505d0761230b0c00cb6f67",
    "title": "Revert \"Update Docker image mcr.microsoft.com/playwright to v1.66.0\" (#260)",
    "author": "stephan271",
@@ -991,23 +1000,6 @@
     "description": "Ring 0: converged, load settled after 2 min, smoke 17 hosts, e2e 56 passed, 9 skipped; data 4/4 apps intact, storage: Garage v2.6.0, rclone\u2026",
     "date": "2026-12-07T20:10:04Z"
    }
-  },
-  {
-   "commit": "27b6ad1e06cb3bba1c468ecc1d55baa953b4244d",
-   "title": "Point Ring 0's machinery at the base's new address (merge only after the transfer)",
-   "author": "stephan271",
-   "date": "2026-12-07T19:01:34Z",
-   "pull": 244,
-   "cards": [
-    "canary-follower",
-    "operator-board",
-    "repository"
-   ],
-   "verdict": {
-    "state": "success",
-    "description": "Ring 0: converged, load settled after 3 min, smoke 17 hosts, e2e 56 passed, 9 skipped; data 4/4 apps intact, storage: Garage v2.6.0, rclone\u2026",
-    "date": "2026-12-07T19:26:40Z"
-   }
   }
  ],
  "pulls": [
@@ -1024,21 +1016,6 @@
    ],
    "cards": [
     "stalwart"
-   ]
-  },
-  {
-   "number": 259,
-   "title": "Update Helm chart forgejo to v17.3.4",
-   "author": "renovate[bot]",
-   "created": "2026-12-11T06:28:22Z",
-   "draft": false,
-   "queued": true,
-   "rejected": false,
-   "labels": [
-    "ring0-queue"
-   ],
-   "cards": [
-    "forgejo"
    ]
   },
   {
