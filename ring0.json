@@ -1,13 +1,13 @@
 {
  "schema": 1,
- "updated": "2026-12-11T12:27:36Z",
+ "updated": "2026-12-11T12:29:42Z",
  "repository": "smallworlds-project/smallworlds",
  "branch": "main",
  "head": {
   "commit": "b126ef521ba5aa335a4262618fcfc7a5de66f010",
-  "state": null,
-  "description": null,
-  "date": null
+  "state": "pending",
+  "description": "Ring 0 is syncing and verifying this commit",
+  "date": "2026-12-11T12:28:59Z"
  },
  "now": {
   "state": "updating",
@@ -21,9 +21,9 @@
     "repository"
    ]
   },
-  "step": "waiting",
-  "step_since": null,
-  "started": null,
+  "step": "sync",
+  "step_since": "2026-12-11T12:29:00Z",
+  "started": "2026-12-11T12:28:59Z",
   "queued": [
    {
     "number": 255,
@@ -32,6 +32,22 @@
      "stalwart"
     ],
     "since": "2026-12-10T20:58:24Z"
+   },
+   {
+    "number": 268,
+    "title": "Update Docker image rclone/rclone to 62dae32",
+    "cards": [
+     "smallworlds-root"
+    ],
+    "since": "2026-12-11T12:28:44Z"
+   },
+   {
+    "number": 269,
+    "title": "Update Docker image rclone/rclone to 62dae32",
+    "cards": [
+     "backup-replicator"
+    ],
+    "since": "2026-12-11T12:28:55Z"
    }
   ],
   "stuck": null,
@@ -363,7 +379,7 @@
    "source": "base",
    "chart": null,
    "version": null,
-   "revision": "6e80203098bc5cd170c520cf4b8c41cce6aae3e6",
+   "revision": "b126ef521ba5aa335a4262618fcfc7a5de66f010",
    "images": [
     "docker.io/velero/velero:v1.18.2",
     "velero/velero-plugin-for-aws:v1.15.0@sha256:cb8fdbefc54e2d99b124f6611bc8cad31a1e546689dfb2a32c9307339c492750"
@@ -402,7 +418,7 @@
    "source": "base",
    "chart": null,
    "version": null,
-   "revision": "6e80203098bc5cd170c520cf4b8c41cce6aae3e6",
+   "revision": "b126ef521ba5aa335a4262618fcfc7a5de66f010",
    "images": [
     "python:3.15-slim@sha256:08a4c22c92b79ec821a7ad49768480039ee5b7accac3955228e75366e30abc8e"
    ],
@@ -627,7 +643,11 @@
     "member-network",
     "repository"
    ],
-   "verdict": null
+   "verdict": {
+    "state": "pending",
+    "description": "Ring 0 is syncing and verifying this commit",
+    "date": "2026-12-11T12:28:59Z"
+   }
   },
   {
    "commit": "dbd66a1cb1bbc765d022d618db88383992f6baf6",
@@ -1032,6 +1052,36 @@
    ],
    "cards": [
     "stalwart"
+   ]
+  },
+  {
+   "number": 268,
+   "title": "Update Docker image rclone/rclone to 62dae32",
+   "author": "renovate[bot]",
+   "created": "2026-12-11T12:28:44Z",
+   "draft": false,
+   "queued": true,
+   "rejected": false,
+   "labels": [
+    "ring0-queue"
+   ],
+   "cards": [
+    "smallworlds-root"
+   ]
+  },
+  {
+   "number": 269,
+   "title": "Update Docker image rclone/rclone to 62dae32",
+   "author": "renovate[bot]",
+   "created": "2026-12-11T12:28:55Z",
+   "draft": false,
+   "queued": true,
+   "rejected": false,
+   "labels": [
+    "ring0-queue"
+   ],
+   "cards": [
+    "backup-replicator"
    ]
   }
  ]
