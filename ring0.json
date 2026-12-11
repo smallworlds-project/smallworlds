@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-11T06:44:46Z",
+ "updated": "2026-12-11T06:46:52Z",
  "repository": "smallworlds-project/smallworlds",
  "branch": "main",
  "head": {
@@ -188,7 +188,7 @@
    "source": "base",
    "chart": null,
    "version": null,
-   "revision": "d2af530834bb2d98a81b56f90584ecfb204a4550",
+   "revision": "3c2c3de2b595d09037505d0761230b0c00cb6f67",
    "images": [
     "rclone/rclone:1.76@sha256:7cbeec24a44f206067597c0368be4de90ae19a64d5113c7d1938bd737a81e466"
    ],
@@ -1041,6 +1041,21 @@
    ],
    "cards": [
     "forgejo"
+   ]
+  },
+  {
+   "number": 261,
+   "title": "Ring 0 checks: take Playwright v1.66.0, fetch a pinned CPython",
+   "author": "smallworlds-steward[bot]",
+   "created": "2026-12-11T06:46:30Z",
+   "draft": false,
+   "queued": false,
+   "rejected": false,
+   "labels": [
+    "steward"
+   ],
+   "cards": [
+    "canary-follower"
    ]
   }
  ]
