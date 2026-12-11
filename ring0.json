@@ -1,19 +1,25 @@
 {
  "schema": 1,
- "updated": "2026-12-11T05:56:47Z",
+ "updated": "2026-12-11T06:00:57Z",
  "repository": "smallworlds-project/smallworlds",
  "branch": "main",
  "head": {
-  "commit": "64dc82a606bef2782bb77c1069dcf0ab0f431e45",
-  "state": "success",
-  "description": "Ring 0: converged, load settled after 2 min, smoke 17 hosts, e2e 56 passed, 9 skipped; data 4/4 apps intact, storage: Garage v2.6.0, rclone\u2026",
-  "date": "2026-12-11T05:55:28Z"
+  "commit": "e84e189924797cc044c6308d2cd387ee97c66f84",
+  "state": null,
+  "description": null,
+  "date": null
  },
  "now": {
   "state": "updating",
-  "commit": "64dc82a606bef2782bb77c1069dcf0ab0f431e45",
-  "pull": null,
-  "step": "merge",
+  "commit": "e84e189924797cc044c6308d2cd387ee97c66f84",
+  "pull": {
+   "number": 257,
+   "title": "Update Docker image ghcr.io/gethomepage/homepage to v2.10.0 (#257)",
+   "cards": [
+    "dashboard"
+   ]
+  },
+  "step": "waiting",
   "step_since": null,
   "started": null,
   "queued": [
@@ -26,14 +32,6 @@
     "since": "2026-12-10T20:58:24Z"
    },
    {
-    "number": 257,
-    "title": "Update Docker image ghcr.io/gethomepage/homepage to v2.10.0",
-    "cards": [
-     "dashboard"
-    ],
-    "since": "2026-12-11T05:33:15Z"
-   },
-   {
     "number": 258,
     "title": "Update Docker image mcr.microsoft.com/playwright to v1.66.0",
     "cards": [
@@ -43,8 +41,8 @@
    }
   ],
   "stuck": null,
-  "action": "merged #256",
-  "waiting": "no queued update is ready"
+  "action": "merged #257",
+  "waiting": null
  },
  "applications": [
   {
@@ -625,6 +623,17 @@
  ],
  "commits": [
   {
+   "commit": "e84e189924797cc044c6308d2cd387ee97c66f84",
+   "title": "Update Docker image ghcr.io/gethomepage/homepage to v2.10.0 (#257)",
+   "author": "renovate[bot]",
+   "date": "2026-12-11T06:00:42Z",
+   "pull": 257,
+   "cards": [
+    "dashboard"
+   ],
+   "verdict": null
+  },
+  {
    "commit": "64dc82a606bef2782bb77c1069dcf0ab0f431e45",
    "title": "Update Docker image docker.io/grafana/alloy to v1.22.1 (#256)",
    "author": "renovate[bot]",
@@ -1000,21 +1009,6 @@
     "description": "Ring 0: converged, load settled after 5 min, smoke 17 hosts, e2e 56 passed, 9 skipped; data 4/4 apps intact, storage: Garage v2.6.0, rclone\u2026",
     "date": "2026-12-07T18:25:38Z"
    }
-  },
-  {
-   "commit": "47aa7a2a88c29df429e80778dccb4aef653c56c5",
-   "title": "Update Docker image quay.io/keycloak/keycloak to b12c63c (#238)",
-   "author": "renovate[bot]",
-   "date": "2026-12-07T17:33:53Z",
-   "pull": 238,
-   "cards": [
-    "keycloak"
-   ],
-   "verdict": {
-    "state": "success",
-    "description": "Ring 0: backup 1 databases, converged, load settled after 2 min, smoke 17 hosts, e2e 56 passed, 9 skipped; data 4/4 apps intact, storage: G\u2026",
-    "date": "2026-12-07T17:58:40Z"
-   }
   }
  ],
  "pulls": [
@@ -1031,21 +1025,6 @@
    ],
    "cards": [
     "stalwart"
-   ]
-  },
-  {
-   "number": 257,
-   "title": "Update Docker image ghcr.io/gethomepage/homepage to v2.10.0",
-   "author": "renovate[bot]",
-   "created": "2026-12-11T05:33:15Z",
-   "draft": false,
-   "queued": true,
-   "rejected": false,
-   "labels": [
-    "ring0-queue"
-   ],
-   "cards": [
-    "dashboard"
    ]
   },
   {
