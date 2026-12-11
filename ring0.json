@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-11T18:52:32Z",
+ "updated": "2026-12-11T18:54:38Z",
  "repository": "smallworlds-project/smallworlds",
  "branch": "main",
  "head": {
@@ -38,6 +38,14 @@
      "backup-replicator"
     ],
     "since": "2026-12-11T12:28:55Z"
+   },
+   {
+    "number": 271,
+    "title": "Update Helm chart kube-prometheus-stack to v94.6.0",
+    "cards": [
+     "kube-prometheus-stack"
+    ],
+    "since": "2026-12-11T18:53:34Z"
    }
   ],
   "stuck": null,
@@ -1053,6 +1061,21 @@
    ],
    "cards": [
     "backup-replicator"
+   ]
+  },
+  {
+   "number": 271,
+   "title": "Update Helm chart kube-prometheus-stack to v94.6.0",
+   "author": "renovate[bot]",
+   "created": "2026-12-11T18:53:34Z",
+   "draft": false,
+   "queued": true,
+   "rejected": false,
+   "labels": [
+    "ring0-queue"
+   ],
+   "cards": [
+    "kube-prometheus-stack"
    ]
   }
  ]
