@@ -1,13 +1,13 @@
 {
  "schema": 1,
- "updated": "2026-12-11T11:20:56Z",
+ "updated": "2026-12-11T11:23:04Z",
  "repository": "smallworlds-project/smallworlds",
  "branch": "main",
  "head": {
-  "commit": "bd474c106770b73cc80f2c3a3ced290c3f0e91b4",
-  "state": "pending",
-  "description": "Ring 0 is syncing and verifying this commit",
-  "date": "2026-12-11T11:16:12Z"
+  "commit": "6e80203098bc5cd170c520cf4b8c41cce6aae3e6",
+  "state": null,
+  "description": null,
+  "date": null
  },
  "now": {
   "state": "updating",
@@ -276,17 +276,15 @@
    "version": null,
    "revision": "38f53eef95651004a5f6567598f211462d81ec16",
    "images": [
-    "docker.io/alpine/k8s:1.37.3@sha256:13dc944ef9f90986517337e9145e0f25457a825ff2b5c285e06252542326e5aa",
     "ghcr.io/cloudnative-pg/cloudnative-pg:1.30.2",
     "ghcr.io/cloudnative-pg/plugin-barman-cloud-sidecar:v0.14.0",
     "ghcr.io/tensorchord/cloudnative-pgvecto.rs:16.4-v0.3.0",
-    "quay.io/keycloak/keycloak:26.8.2@sha256:b12c63c23040beff917078db3d32acfefae21383dc96362cd4b47dd7a9e3ec43",
     "quay.io/keycloak/keycloak@sha256:b12c63c23040beff917078db3d32acfefae21383dc96362cd4b47dd7a9e3ec43"
    ],
    "operation": {
-    "phase": "Running",
-    "finished": null,
-    "message": "waiting for completion of hook batch/Job/keycloak-realm-config"
+    "phase": "Succeeded",
+    "finished": "2026-12-11T11:21:45Z",
+    "message": null
    },
    "wave": 0
   },
@@ -460,7 +458,6 @@
    "revision": "38f53eef95651004a5f6567598f211462d81ec16",
    "images": [
     "code.forgejo.org/forgejo/forgejo:15.0.13-rootless",
-    "docker.io/alpine/k8s:1.37.3@sha256:13dc944ef9f90986517337e9145e0f25457a825ff2b5c285e06252542326e5aa",
     "docker.io/redis:8.12-alpine@sha256:87c61606a75b9881ae72965b6c1e3a6d676294877cad108035812c34b06b7434",
     "ghcr.io/cloudnative-pg/cloudnative-pg:1.30.2",
     "ghcr.io/cloudnative-pg/plugin-barman-cloud-sidecar:v0.14.0",
@@ -468,9 +465,9 @@
     "rclone/rclone:1.76@sha256:7cbeec24a44f206067597c0368be4de90ae19a64d5113c7d1938bd737a81e466"
    ],
    "operation": {
-    "phase": "Running",
-    "finished": null,
-    "message": "waiting for completion of hook batch/Job/forgejo-oidc-config"
+    "phase": "Succeeded",
+    "finished": "2026-12-11T11:21:22Z",
+    "message": null
    },
    "wave": 1
   },
@@ -484,7 +481,6 @@
    "version": null,
    "revision": "38f53eef95651004a5f6567598f211462d81ec16",
    "images": [
-    "docker.io/alpine/k8s:1.37.3@sha256:13dc944ef9f90986517337e9145e0f25457a825ff2b5c285e06252542326e5aa",
     "docker.io/redis:8.12-alpine@sha256:87c61606a75b9881ae72965b6c1e3a6d676294877cad108035812c34b06b7434",
     "ghcr.io/cloudnative-pg/cloudnative-pg:1.30.2",
     "ghcr.io/cloudnative-pg/plugin-barman-cloud-sidecar:v0.14.0",
@@ -494,9 +490,9 @@
     "rclone/rclone:1.76@sha256:7cbeec24a44f206067597c0368be4de90ae19a64d5113c7d1938bd737a81e466"
    ],
    "operation": {
-    "phase": "Running",
-    "finished": null,
-    "message": "waiting for completion of hook batch/Job/keycloak-client-init"
+    "phase": "Succeeded",
+    "finished": "2026-12-11T11:21:48Z",
+    "message": null
    },
    "wave": 1
   },
@@ -533,13 +529,12 @@
    "version": null,
    "revision": "38f53eef95651004a5f6567598f211462d81ec16",
    "images": [
-    "docker.io/alpine/k8s:1.37.3@sha256:13dc944ef9f90986517337e9145e0f25457a825ff2b5c285e06252542326e5aa",
     "python:3.15-slim@sha256:08a4c22c92b79ec821a7ad49768480039ee5b7accac3955228e75366e30abc8e"
    ],
    "operation": {
-    "phase": "Running",
-    "finished": null,
-    "message": "waiting for completion of hook batch/Job/join-keycloak-setup"
+    "phase": "Succeeded",
+    "finished": "2026-12-11T11:21:43Z",
+    "message": null
    },
    "wave": 1
   },
@@ -558,9 +553,9 @@
     "docker.io/tailscale/tailscale:v1.106.4@sha256:f35eb2bb8142b452a8f3bd04b163406200c3a28cb11437b539efdec9bad23a9c"
    ],
    "operation": {
-    "phase": "Running",
-    "finished": null,
-    "message": "waiting for completion of hook batch/Job/member-reconciler-keycloak and 1 more resources"
+    "phase": "Succeeded",
+    "finished": "2026-12-11T11:21:53Z",
+    "message": null
    },
    "wave": 1
   },
@@ -583,9 +578,9 @@
     "rclone/rclone:1.76@sha256:7cbeec24a44f206067597c0368be4de90ae19a64d5113c7d1938bd737a81e466"
    ],
    "operation": {
-    "phase": "Running",
-    "finished": null,
-    "message": "waiting for completion of hook batch/Job/keycloak-client-init"
+    "phase": "Succeeded",
+    "finished": "2026-12-11T11:21:58Z",
+    "message": null
    },
    "wave": 1
   },
@@ -618,7 +613,6 @@
    "version": null,
    "revision": "38f53eef95651004a5f6567598f211462d81ec16",
    "images": [
-    "alpine:3.25@sha256:69447917796609cfd4bc55d0e4989e311549510ca3c5ee4eb768e25dce5f78bc",
     "docker.io/alpine/k8s:1.37.3@sha256:13dc944ef9f90986517337e9145e0f25457a825ff2b5c285e06252542326e5aa",
     "ghcr.io/cloudnative-pg/cloudnative-pg:1.30.2",
     "ghcr.io/cloudnative-pg/plugin-barman-cloud-sidecar:v0.14.0",
@@ -629,14 +623,25 @@
     "stalwartlabs/stalwart:v1.2.3@sha256:73444fbe4c57f17dd63eb0b602c3377d46089fc6887730e8eede34d7108d3191"
    ],
    "operation": {
-    "phase": "Running",
-    "finished": null,
-    "message": "waiting for completion of hook batch/Job/stalwart-init"
+    "phase": "Succeeded",
+    "finished": "2026-12-11T11:21:04Z",
+    "message": null
    },
    "wave": 1
   }
  ],
  "commits": [
+  {
+   "commit": "6e80203098bc5cd170c520cf4b8c41cce6aae3e6",
+   "title": "Ring 0 checks: take Playwright v1.66.0, fetch a pinned CPython",
+   "author": "stephan271",
+   "date": "2026-12-11T11:21:59Z",
+   "pull": 261,
+   "cards": [
+    "canary-follower"
+   ],
+   "verdict": null
+  },
   {
    "commit": "bd474c106770b73cc80f2c3a3ced290c3f0e91b4",
    "title": "security: defense-in-depth hardening (NetworkPolicies, pod securityContexts, edge middlewares)",
@@ -813,6 +818,17 @@
     "description": "Ring 0: backup 1 databases, converged, load settled after 2 min, smoke 17 hosts, e2e 56 passed, 9 skipped; data 4/4 apps intact, storage: G\u2026",
     "date": "2026-12-11T07:31:12Z"
    }
+  },
+  {
+   "commit": "602249eb1bb30748eb4fd71e64e1db42c929843a",
+   "title": "Ring 0 checks: take Playwright v1.66.0, fetch a pinned CPython",
+   "author": "smallworlds-steward[bot]",
+   "date": "2026-12-11T06:46:16Z",
+   "pull": null,
+   "cards": [
+    "canary-follower"
+   ],
+   "verdict": null
   },
   {
    "commit": "3c2c3de2b595d09037505d0761230b0c00cb6f67",
@@ -1011,36 +1027,6 @@
     "repository"
    ],
    "verdict": null
-  },
-  {
-   "commit": "174da774833f737dd65abca024b23f51e0caf468",
-   "title": "Update Helm chart traefik to v43.1.0 (#247)",
-   "author": "renovate[bot]",
-   "date": "2026-12-08T05:27:39Z",
-   "pull": 247,
-   "cards": [
-    "traefik"
-   ],
-   "verdict": {
-    "state": "success",
-    "description": "Ring 0: converged, load settled after 2 min, smoke 17 hosts, e2e 56 passed, 9 skipped; data 4/4 apps intact, storage: Garage v2.6.0, rclone\u2026",
-    "date": "2026-12-08T06:49:41Z"
-   }
-  },
-  {
-   "commit": "d06576dfb19da584eb49f12e7f04f5c5c7b637ff",
-   "title": "Talk and video sources: the base's new address",
-   "author": "stephan271",
-   "date": "2026-12-07T21:43:33Z",
-   "pull": 246,
-   "cards": [
-    "repository"
-   ],
-   "verdict": {
-    "state": "success",
-    "description": "Ring 0: converged, load settled after 2 min, smoke 17 hosts, e2e 56 passed, 9 skipped; data 4/4 apps intact, storage: Garage v2.6.0, rclone\u2026",
-    "date": "2026-12-07T22:02:20Z"
-   }
   }
  ],
  "pulls": [
@@ -1057,21 +1043,6 @@
    ],
    "cards": [
     "stalwart"
-   ]
-  },
-  {
-   "number": 261,
-   "title": "Ring 0 checks: take Playwright v1.66.0, fetch a pinned CPython",
-   "author": "smallworlds-steward[bot]",
-   "created": "2026-12-11T06:46:30Z",
-   "draft": false,
-   "queued": false,
-   "rejected": false,
-   "labels": [
-    "steward"
-   ],
-   "cards": [
-    "canary-follower"
    ]
   },
   {
