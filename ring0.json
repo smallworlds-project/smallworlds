@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-11T06:28:05Z",
+ "updated": "2026-12-11T06:30:11Z",
  "repository": "smallworlds-project/smallworlds",
  "branch": "main",
  "head": {
@@ -30,6 +30,14 @@
      "stalwart"
     ],
     "since": "2026-12-10T20:58:24Z"
+   },
+   {
+    "number": 259,
+    "title": "Update Helm chart forgejo to v17.3.4",
+    "cards": [
+     "forgejo"
+    ],
+    "since": "2026-12-11T06:28:22Z"
    }
   ],
   "stuck": null,
@@ -123,7 +131,7 @@
    "source": "base",
    "chart": null,
    "version": null,
-   "revision": "e84e189924797cc044c6308d2cd387ee97c66f84",
+   "revision": "d2af530834bb2d98a81b56f90584ecfb204a4550",
    "images": [
     "ghcr.io/cloudnative-pg/plugin-barman-cloud:v0.14.0"
    ],
@@ -180,7 +188,7 @@
    "source": "base",
    "chart": null,
    "version": null,
-   "revision": "e84e189924797cc044c6308d2cd387ee97c66f84",
+   "revision": "d2af530834bb2d98a81b56f90584ecfb204a4550",
    "images": [
     "rclone/rclone:1.76@sha256:7cbeec24a44f206067597c0368be4de90ae19a64d5113c7d1938bd737a81e466"
    ],
@@ -305,7 +313,7 @@
    "source": "base",
    "chart": null,
    "version": null,
-   "revision": "e84e189924797cc044c6308d2cd387ee97c66f84",
+   "revision": "d2af530834bb2d98a81b56f90584ecfb204a4550",
    "images": [
     "docker.io/grafana/alloy:v1.22.1@sha256:74a1164f67d9ca7aa08e2d83cbe757bfcc1347376f89b90ac41ab1b668881ee9",
     "docker.io/grafana/loki:3.7.11@sha256:4c86f2ad5003304c8da84d29da2279b04eb999d716f8089c88e4fa4a44b0781e"
@@ -361,7 +369,7 @@
    "source": "base",
    "chart": null,
    "version": null,
-   "revision": "e84e189924797cc044c6308d2cd387ee97c66f84",
+   "revision": "d2af530834bb2d98a81b56f90584ecfb204a4550",
    "images": [
     "docker.io/velero/velero:v1.18.2",
     "velero/velero-plugin-for-aws:v1.15.0@sha256:cb8fdbefc54e2d99b124f6611bc8cad31a1e546689dfb2a32c9307339c492750"
@@ -1016,6 +1024,21 @@
    ],
    "cards": [
     "stalwart"
+   ]
+  },
+  {
+   "number": 259,
+   "title": "Update Helm chart forgejo to v17.3.4",
+   "author": "renovate[bot]",
+   "created": "2026-12-11T06:28:22Z",
+   "draft": false,
+   "queued": true,
+   "rejected": false,
+   "labels": [
+    "ring0-queue"
+   ],
+   "cards": [
+    "forgejo"
    ]
   }
  ]
