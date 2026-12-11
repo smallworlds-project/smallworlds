@@ -1,25 +1,27 @@
 {
  "schema": 1,
- "updated": "2026-12-11T12:19:18Z",
+ "updated": "2026-12-11T12:27:36Z",
  "repository": "smallworlds-project/smallworlds",
  "branch": "main",
  "head": {
-  "commit": "6e80203098bc5cd170c520cf4b8c41cce6aae3e6",
-  "state": "error",
-  "description": "Follower error: TimeoutError: smallworlds-root did not finish syncing",
-  "date": "2026-12-11T12:13:46Z"
+  "commit": "b126ef521ba5aa335a4262618fcfc7a5de66f010",
+  "state": null,
+  "description": null,
+  "date": null
  },
  "now": {
   "state": "updating",
-  "commit": "6e80203098bc5cd170c520cf4b8c41cce6aae3e6",
+  "commit": "b126ef521ba5aa335a4262618fcfc7a5de66f010",
   "pull": {
-   "number": 261,
-   "title": "Ring 0 checks: take Playwright v1.66.0, fetch a pinned CPython",
+   "number": 267,
+   "title": "Headscale: give the CLI socket a writable directory",
    "cards": [
-    "canary-follower"
+    "headscale",
+    "member-network",
+    "repository"
    ]
   },
-  "step": "retry",
+  "step": "waiting",
   "step_since": null,
   "started": null,
   "queued": [
@@ -30,16 +32,6 @@
      "stalwart"
     ],
     "since": "2026-12-10T20:58:24Z"
-   },
-   {
-    "number": 267,
-    "title": "Headscale: give the CLI socket a writable directory",
-    "cards": [
-     "headscale",
-     "member-network",
-     "repository"
-    ],
-    "since": "2026-12-11T12:16:30Z"
    }
   ],
   "stuck": null,
@@ -625,6 +617,32 @@
  ],
  "commits": [
   {
+   "commit": "b126ef521ba5aa335a4262618fcfc7a5de66f010",
+   "title": "Headscale: give the CLI socket a writable directory",
+   "author": "stephan271",
+   "date": "2026-12-11T12:27:02Z",
+   "pull": 267,
+   "cards": [
+    "headscale",
+    "member-network",
+    "repository"
+   ],
+   "verdict": null
+  },
+  {
+   "commit": "dbd66a1cb1bbc765d022d618db88383992f6baf6",
+   "title": "Headscale: give the CLI socket a writable directory",
+   "author": "smallworlds-steward[bot]",
+   "date": "2026-12-11T12:16:14Z",
+   "pull": null,
+   "cards": [
+    "headscale",
+    "member-network",
+    "repository"
+   ],
+   "verdict": null
+  },
+  {
    "commit": "6e80203098bc5cd170c520cf4b8c41cce6aae3e6",
    "title": "Ring 0 checks: take Playwright v1.66.0, fetch a pinned CPython",
    "author": "stephan271",
@@ -998,32 +1016,6 @@
     "description": "Ring 0: converged, load settled after 2 min, smoke 17 hosts, e2e 56 passed, 9 skipped; data 4/4 apps intact, storage: Garage v2.6.0, rclone\u2026",
     "date": "2026-12-08T08:50:42Z"
    }
-  },
-  {
-   "commit": "f7c349d48c7d2980c194e28a17f5206962e7ebf4",
-   "title": "README and strategy paper: restructure, bring up to date",
-   "author": "stephan271",
-   "date": "2026-12-08T08:10:19Z",
-   "pull": 248,
-   "cards": [
-    "repository"
-   ],
-   "verdict": {
-    "state": "success",
-    "description": "Ring 0: converged, load settled after 2 min, smoke 17 hosts, e2e 56 passed, 9 skipped; data 4/4 apps intact, storage: Garage v2.6.0, rclone\u2026",
-    "date": "2026-12-08T08:29:01Z"
-   }
-  },
-  {
-   "commit": "c7f08dfc673d737e05e19cec3035df6b1045627d",
-   "title": "README and strategy paper: restructure, bring up to date",
-   "author": "stephan271",
-   "date": "2026-12-08T07:55:19Z",
-   "pull": null,
-   "cards": [
-    "repository"
-   ],
-   "verdict": null
   }
  ],
  "pulls": [
@@ -1040,24 +1032,6 @@
    ],
    "cards": [
     "stalwart"
-   ]
-  },
-  {
-   "number": 267,
-   "title": "Headscale: give the CLI socket a writable directory",
-   "author": "smallworlds-steward[bot]",
-   "created": "2026-12-11T12:16:30Z",
-   "draft": false,
-   "queued": true,
-   "rejected": false,
-   "labels": [
-    "ring0-queue",
-    "steward"
-   ],
-   "cards": [
-    "headscale",
-    "member-network",
-    "repository"
    ]
   }
  ]
