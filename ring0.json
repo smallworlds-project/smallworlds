@@ -1,34 +1,31 @@
 {
  "schema": 1,
- "updated": "2026-12-11T20:05:17Z",
+ "updated": "2026-12-11T20:09:27Z",
  "repository": "smallworlds-project/smallworlds",
  "branch": "main",
  "head": {
-  "commit": "756656100de9322c7879cfc5d79f78c5641bc285",
-  "state": "success",
-  "description": "Ring 0: converged, load settled after 2 min, smoke 17 hosts, e2e 56 passed, 9 skipped; data 4/4 apps intact, storage: Garage v2.6.0, rclone\u2026",
-  "date": "2026-12-11T20:03:38Z"
+  "commit": "69111449fb508982756119044c80febf906e4e11",
+  "state": null,
+  "description": null,
+  "date": null
  },
  "now": {
   "state": "updating",
-  "commit": "756656100de9322c7879cfc5d79f78c5641bc285",
-  "pull": null,
-  "step": "merge",
+  "commit": "69111449fb508982756119044c80febf906e4e11",
+  "pull": {
+   "number": 271,
+   "title": "Update Helm chart kube-prometheus-stack to v94.6.0 (#271)",
+   "cards": [
+    "kube-prometheus-stack"
+   ]
+  },
+  "step": "waiting",
   "step_since": null,
   "started": null,
-  "queued": [
-   {
-    "number": 271,
-    "title": "Update Helm chart kube-prometheus-stack to v94.6.0",
-    "cards": [
-     "kube-prometheus-stack"
-    ],
-    "since": "2026-12-11T18:53:34Z"
-   }
-  ],
+  "queued": [],
   "stuck": null,
-  "action": "merged #269",
-  "waiting": "no queued update is ready"
+  "action": "merged #271",
+  "waiting": null
  },
  "applications": [
   {
@@ -609,6 +606,17 @@
  ],
  "commits": [
   {
+   "commit": "69111449fb508982756119044c80febf906e4e11",
+   "title": "Update Helm chart kube-prometheus-stack to v94.6.0 (#271)",
+   "author": "renovate[bot]",
+   "date": "2026-12-11T20:08:48Z",
+   "pull": 271,
+   "cards": [
+    "kube-prometheus-stack"
+   ],
+   "verdict": null
+  },
+  {
    "commit": "756656100de9322c7879cfc5d79f78c5641bc285",
    "title": "Update Docker image rclone/rclone to 62dae32 (#269)",
    "author": "renovate[bot]",
@@ -1001,38 +1009,7 @@
     "description": "Ring 0: backup 1 databases, converged, load settled after 2 min, smoke 17 hosts, e2e 56 passed, 9 skipped; data 4/4 apps intact, storage: G\u2026",
     "date": "2026-12-08T18:53:38Z"
    }
-  },
-  {
-   "commit": "64f6bbe223dac891a44acdff6e7efe3681e8707a",
-   "title": "Update Docker image docker.io/redis to 87c6160 (#251)",
-   "author": "renovate[bot]",
-   "date": "2026-12-08T18:05:26Z",
-   "pull": 251,
-   "cards": [
-    "forgejo"
-   ],
-   "verdict": {
-    "state": "success",
-    "description": "Ring 0: backup 1 databases, converged, load settled after 2 min, smoke 17 hosts, e2e 56 passed, 9 skipped; data 4/4 apps intact, storage: G\u2026",
-    "date": "2026-12-08T18:26:37Z"
-   }
   }
  ],
- "pulls": [
-  {
-   "number": 271,
-   "title": "Update Helm chart kube-prometheus-stack to v94.6.0",
-   "author": "renovate[bot]",
-   "created": "2026-12-11T18:53:34Z",
-   "draft": false,
-   "queued": true,
-   "rejected": false,
-   "labels": [
-    "ring0-queue"
-   ],
-   "cards": [
-    "kube-prometheus-stack"
-   ]
-  }
- ]
+ "pulls": []
 }
