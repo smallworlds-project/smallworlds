@@ -265,7 +265,7 @@ spec:
             - name: STALWART_MTA_OUTBOUND_STRATEGY_DEFAULT_EHLO
               value: "mail$(ENV_EXT).$(DOMAIN)"
             - name: STALWART_SESSION_RCPT_ALLOW_RELAYING
-              value: "!is_empty(authenticated_as) || starts_with(remote_ip, '10.42.') || starts_with(remote_ip, '10.43.')"
+              value: "!is_empty(authenticated_as) || (local_port == 25 && (starts_with(remote_ip, '10.42.') || starts_with(remote_ip, '10.43.') || starts_with(remote_ip, '127.')))"
             # Default roles are written once, on a store's first start, so a
             # store made by an earlier version lacks the permissions added since
             # (v1.0.2 encryption, v1.0.3 scopes, v1.1.0 passkeys). With this set,
@@ -321,6 +321,11 @@ metadata:
   namespace: stalwart
 spec:
   type: LoadBalancer
+  # Preserve the external sender's real IP. With the default (Cluster), K3s's
+  # ServiceLB SNATs external SMTP/IMAP traffic to 10.42.0.1, which matches the
+  # cluster-internal relay rules and turns port 25 into an open SMTP relay
+  # (while also bypassing SPF/DMARC/rDNS checks). Same fix as apps/traefik.yaml.
+  externalTrafficPolicy: Local
   selector:
     app: stalwart-mail
   ports:
