@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-11T10:02:03Z",
+ "updated": "2026-12-11T10:04:09Z",
  "repository": "smallworlds-project/smallworlds",
  "branch": "main",
  "head": {
@@ -383,15 +383,16 @@
    "source": "base",
    "chart": null,
    "version": null,
-   "revision": "d614fc0a393fc7ecfd3bc98736b539807f2882e6",
+   "revision": "dd38994c6019e829553641c4d89d057af7a564b7",
    "images": [
+    "docker.io/alpine/k8s:1.37.3@sha256:13dc944ef9f90986517337e9145e0f25457a825ff2b5c285e06252542326e5aa",
     "docker.io/velero/velero:v1.18.2",
     "velero/velero-plugin-for-aws:v1.15.0@sha256:cb8fdbefc54e2d99b124f6611bc8cad31a1e546689dfb2a32c9307339c492750"
    ],
    "operation": {
-    "phase": "Succeeded",
-    "finished": "2026-12-11T09:02:00Z",
-    "message": null
+    "phase": "Running",
+    "finished": null,
+    "message": "waiting for completion of hook batch/Job/velero-garage-init"
    },
    "wave": 0
   },
