@@ -1,19 +1,25 @@
 {
  "schema": 1,
- "updated": "2026-12-11T05:33:50Z",
+ "updated": "2026-12-11T05:35:56Z",
  "repository": "smallworlds-project/smallworlds",
  "branch": "main",
  "head": {
-  "commit": "e4958db349c4f35d924f10fbd88b75641ae45225",
-  "state": "success",
-  "description": "Ring 0: backup 1 databases, converged, load settled after 2 min, smoke 17 hosts, e2e 56 passed, 9 skipped; data 4/4 apps intact, storage: G\u2026",
-  "date": "2026-12-08T19:20:39Z"
+  "commit": "64dc82a606bef2782bb77c1069dcf0ab0f431e45",
+  "state": null,
+  "description": null,
+  "date": null
  },
  "now": {
   "state": "updating",
-  "commit": "e4958db349c4f35d924f10fbd88b75641ae45225",
-  "pull": null,
-  "step": "merge",
+  "commit": "64dc82a606bef2782bb77c1069dcf0ab0f431e45",
+  "pull": {
+   "number": 256,
+   "title": "Update Docker image docker.io/grafana/alloy to v1.22.1 (#256)",
+   "cards": [
+    "logging"
+   ]
+  },
+  "step": "waiting",
   "step_since": null,
   "started": null,
   "queued": [
@@ -24,14 +30,6 @@
      "stalwart"
     ],
     "since": "2026-12-10T20:58:24Z"
-   },
-   {
-    "number": 256,
-    "title": "Update Docker image docker.io/grafana/alloy to v1.22.1",
-    "cards": [
-     "logging"
-    ],
-    "since": "2026-12-11T05:33:05Z"
    },
    {
     "number": 257,
@@ -51,8 +49,8 @@
    }
   ],
   "stuck": null,
-  "action": "merged #253",
-  "waiting": "no queued update is ready"
+  "action": "merged #256",
+  "waiting": null
  },
  "applications": [
   {
@@ -629,6 +627,17 @@
  ],
  "commits": [
   {
+   "commit": "64dc82a606bef2782bb77c1069dcf0ab0f431e45",
+   "title": "Update Docker image docker.io/grafana/alloy to v1.22.1 (#256)",
+   "author": "renovate[bot]",
+   "date": "2026-12-11T05:34:46Z",
+   "pull": 256,
+   "cards": [
+    "logging"
+   ],
+   "verdict": null
+  },
+  {
    "commit": "e4958db349c4f35d924f10fbd88b75641ae45225",
    "title": "Update Docker image docker.io/redis to v8.12 (#253)",
    "author": "renovate[bot]",
@@ -1004,21 +1013,6 @@
     "description": "Ring 0: backup 1 databases, converged, load settled after 2 min, smoke 17 hosts, e2e 56 passed, 9 skipped; data 4/4 apps intact, storage: G\u2026",
     "date": "2026-12-07T17:58:40Z"
    }
-  },
-  {
-   "commit": "74b2bb322e0f4c9b33b2d2e1fce2b94fe2698d5b",
-   "title": "Recognise the base repository by its old and its new address",
-   "author": "stephan271",
-   "date": "2026-12-07T17:13:07Z",
-   "pull": 237,
-   "cards": [
-    "repository"
-   ],
-   "verdict": {
-    "state": "success",
-    "description": "Ring 0: converged, load settled after 4 min, smoke 17 hosts, e2e 56 passed, 9 skipped; data 4/4 apps intact, storage: Garage v2.6.0, rclone\u2026",
-    "date": "2026-12-07T17:33:48Z"
-   }
   }
  ],
  "pulls": [
@@ -1035,21 +1029,6 @@
    ],
    "cards": [
     "stalwart"
-   ]
-  },
-  {
-   "number": 256,
-   "title": "Update Docker image docker.io/grafana/alloy to v1.22.1",
-   "author": "renovate[bot]",
-   "created": "2026-12-11T05:33:05Z",
-   "draft": false,
-   "queued": true,
-   "rejected": false,
-   "labels": [
-    "ring0-queue"
-   ],
-   "cards": [
-    "logging"
    ]
   },
   {
