@@ -1,27 +1,21 @@
 {
  "schema": 1,
- "updated": "2026-12-11T18:42:07Z",
+ "updated": "2026-12-11T18:48:21Z",
  "repository": "smallworlds-project/smallworlds",
  "branch": "main",
  "head": {
   "commit": "f81559257bc58109f2dcb08eb272dc675539037b",
-  "state": "pending",
-  "description": "Ring 0 is syncing and verifying this commit",
-  "date": "2026-12-11T18:29:45Z"
+  "state": "success",
+  "description": "Ring 0: backup 1 databases, converged, load settled after 2 min, smoke 17 hosts, e2e 56 passed, 9 skipped; data 4/4 apps intact, storage: G\u2026",
+  "date": "2026-12-11T18:46:46Z"
  },
  "now": {
   "state": "updating",
   "commit": "f81559257bc58109f2dcb08eb272dc675539037b",
-  "pull": {
-   "number": 270,
-   "title": "Stalwart TLS sync: retry the JMAP call a new pod makes first",
-   "cards": [
-    "stalwart"
-   ]
-  },
-  "step": "quiet",
-  "step_since": "2026-12-11T18:41:46Z",
-  "started": "2026-12-11T18:29:45Z",
+  "pull": null,
+  "step": "merge",
+  "step_since": null,
+  "started": null,
   "queued": [
    {
     "number": 255,
@@ -49,7 +43,7 @@
    }
   ],
   "stuck": null,
-  "action": "not reverted: restore from the pre-update backup",
+  "action": "verified again after the Ring 0 Steward acted: green",
   "waiting": "no queued update is ready"
  },
  "applications": [
@@ -640,9 +634,9 @@
     "stalwart"
    ],
    "verdict": {
-    "state": "pending",
-    "description": "Ring 0 is syncing and verifying this commit",
-    "date": "2026-12-11T18:29:45Z"
+    "state": "success",
+    "description": "Ring 0: backup 1 databases, converged, load settled after 2 min, smoke 17 hosts, e2e 56 passed, 9 skipped; data 4/4 apps intact, storage: G\u2026",
+    "date": "2026-12-11T18:46:46Z"
    }
   },
   {
