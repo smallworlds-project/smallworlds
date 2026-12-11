@@ -1,15 +1,15 @@
 #!/bin/bash
-# Removes the devices of members whose Keycloak account has been deleted
-# (docs/adr/0066, "Leaving removes the devices"). Run by the CronJob in
+# Removes the devices of members whose Keycloak account has been deleted or
+# disabled (docs/adr/0066, "Leaving removes the devices"). Run by the CronJob in
 # member-reconciler.yaml.
 #
 # The member Headscale records each member as a user whose provider_id is
 # `<issuer>/<Keycloak user id>`. For every such user this asks Keycloak for that
-# id. Only Keycloak's own "User not found" removes anything: then the user's
-# devices are deleted, and the Headscale user with them. Any other answer (a
-# timeout, a 401, a missing realm, a reply that is not Keycloak's) leaves the
-# user alone and makes the run fail, so an outage can never remove a member.
-# A disabled account keeps its devices: only deletion counts as leaving.
+# id. Only Keycloak's own "User not found" (404) or an explicit `enabled: false`
+# removes anything: then the user's devices are deleted, and the Headscale user
+# with them. Any other answer (a timeout, a 401, a missing realm, a reply that
+# is not Keycloak's) leaves the user alone and makes the run fail, so an outage
+# can never remove a member.
 #
 # Tagged devices (the Member Gateway) belong to no member and are never
 # touched. Neither are users from another realm.
@@ -69,18 +69,24 @@ while IFS=$'\t' read -r id name provider_id; do
   code="${body##*$'\n'}"
   body="${body%$'\n'*}"
 
+  reason=""
   if [[ "$code" == 200 ]]; then
-    kept=$((kept + 1))
-    continue
-  fi
-  if [[ "$code" != 404 ]] || ! jq -e '.error == "User not found"' >/dev/null 2>&1 <<<"$body"; then
+    if jq -e '.enabled == false' >/dev/null 2>&1 <<<"$body"; then
+      reason="disabled"
+    else
+      kept=$((kept + 1))
+      continue
+    fi
+  elif [[ "$code" == 404 ]] && jq -e '.error == "User not found"' >/dev/null 2>&1 <<<"$body"; then
+    reason="deleted"
+  else
     log "Keycloak answered $code for $name ($sub); leaving it alone."
     failed=1
     continue
   fi
 
   devices=$(jq -r --argjson user "$id" '.[] | select(.user.id == $user) | "\(.id) \(.name)"' <<<"$nodes")
-  log "The account of $name ($sub) is deleted; removing its devices: ${devices:-none}."
+  log "The account of $name ($sub) is $reason; removing its devices: ${devices:-none}."
   if [[ "${DRY_RUN:-}" == 1 ]]; then
     continue
   fi

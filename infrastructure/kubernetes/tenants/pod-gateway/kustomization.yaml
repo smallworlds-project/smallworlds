@@ -7,11 +7,13 @@ bases:
   - ../../bases/garage-init-job
 
 resources:
+  - ../../bases/edge-protection
   - pod-gateway-config.yaml
   - pod-gateway-deployment.yaml
   - pod-gateway-service.yaml
   - pod-gateway-ingress.yaml
   - pod-gateway-servicemonitor.yaml
+  - pod-gateway-networkpolicy.yaml
 
 patches:
   - target:

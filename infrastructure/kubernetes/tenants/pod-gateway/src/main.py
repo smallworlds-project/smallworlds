@@ -6,6 +6,7 @@ in one place, in `_dispatch`.
 """
 
 import json
+import re
 import threading
 import time
 import urllib.parse
@@ -24,6 +25,106 @@ _append_bytes = 0
 _conflicts = 0
 _denied = 0
 _heartbeats = {}       # (device, user_id) -> dict
+
+
+_USER_ID_RE = re.compile(r"^[A-Za-z0-9._-]{1,128}$")
+
+
+def _valid_user_id(user_id):
+    return bool(user_id) and user_id not in (".", "..") and bool(_USER_ID_RE.match(user_id))
+
+
+def _prom_escape(value):
+    return str(value).replace("\\", "\\\\").replace("\n", "\\n").replace('"', '\\"')
+
+
+def _render_metrics(server):
+    lines = [
+        "# HELP pod_gateway_up Gateway uptime in seconds.",
+        "# TYPE pod_gateway_up gauge",
+        f"pod_gateway_up {time.time() - STARTED_AT:.0f}",
+        "# HELP pod_gateway_appends_total Objects appended, by source app.",
+        "# TYPE pod_gateway_appends_total counter",
+    ]
+    with _metrics_lock:
+        for source, count in sorted(_appends.items()):
+            lines.append(
+                f'pod_gateway_appends_total{{source="{_prom_escape(source)}"}} {count}'
+            )
+        lines += [
+            "# HELP pod_gateway_append_bytes_total Bytes appended.",
+            "# TYPE pod_gateway_append_bytes_total counter",
+            f"pod_gateway_append_bytes_total {_append_bytes}",
+            "# HELP pod_gateway_conflicts_total Rejected re-writes (expected).",
+            "# TYPE pod_gateway_conflicts_total counter",
+            f"pod_gateway_conflicts_total {_conflicts}",
+            "# HELP pod_gateway_denied_total Rejected unauthorised requests.",
+            "# TYPE pod_gateway_denied_total counter",
+            f"pod_gateway_denied_total {_denied}",
+            "# HELP pod_gateway_orphan_objects Objects stored without a manifest entry.",
+            "# TYPE pod_gateway_orphan_objects gauge",
+            f"pod_gateway_orphan_objects {len(server.store.orphans)}",
+            "# HELP pod_gateway_device_heartbeat_age_seconds Age of the last device heartbeat.",
+            "# TYPE pod_gateway_device_heartbeat_age_seconds gauge",
+        ]
+        # Every enrolled device, reporting or not. A device that has never
+        # checked in (or has not since the gateway restarted) has no
+        # heartbeat series at all, so `absent()` cannot name it and an
+        # age-based alert would stay silent about exactly the case that
+        # matters: a member whose copy has quietly stopped existing.
+        lines += [
+            "# HELP pod_gateway_device_enrolled Enrolled devices, 1 per device.",
+            "# TYPE pod_gateway_device_enrolled gauge",
+        ]
+        for name, user_id in server.tokens.devices():
+            lines.append(
+                f'pod_gateway_device_enrolled{{device="{_prom_escape(name)}",'
+                f'user_id="{_prom_escape(user_id)}"}} 1'
+            )
+
+        now = time.time()
+        for (device, user_id), state in sorted(_heartbeats.items()):
+            labels = (
+                f'device="{_prom_escape(device)}",'
+                f'user_id="{_prom_escape(user_id)}"'
+            )
+            lines.append(
+                f"pod_gateway_device_heartbeat_age_seconds{{{labels}}} "
+                f"{now - state['at']:.0f}"
+            )
+            lines.append(f"pod_gateway_device_last_seq{{{labels}}} {state['last_seq']}")
+            lines.append(
+                f"pod_gateway_device_free_bytes{{{labels}}} {state['free_bytes']}"
+            )
+
+    return ("\n".join(lines) + "\n").encode("utf-8")
+
+
+class MetricsHandler(BaseHTTPRequestHandler):
+    """Dedicated internal-only listener for Prometheus scraping."""
+
+    protocol_version = "HTTP/1.1"
+    server_version = "pod-gateway"
+
+    def log_message(self, fmt, *args):
+        return
+
+    def do_GET(self):
+        path = self.path.split("?", 1)[0]
+        if path != "/metrics":
+            body = b'{"error":"not found"}'
+            self.send_response(404)
+            self.send_header("Content-Type", "application/json")
+            self.send_header("Content-Length", str(len(body)))
+            self.end_headers()
+            self.wfile.write(body)
+            return
+        body = _render_metrics(self.server.gateway)
+        self.send_response(200)
+        self.send_header("Content-Type", "text/plain; version=0.0.4")
+        self.send_header("Content-Length", str(len(body)))
+        self.end_headers()
+        self.wfile.write(body)
 
 
 class _LimitedReader:
@@ -98,14 +199,14 @@ class Handler(BaseHTTPRequestHandler):
 
         if method == "GET" and path == "/healthz":
             return self._send_json(200, {"status": "ok"})
-        if method == "GET" and path == "/metrics":
-            return self._metrics()
 
         # /pod/v1/<user_id>/<verb>[/<key...>]
         if len(parts) < 5 or parts[1] != "pod" or parts[2] != "v1":
             return self._error(404, "not found")
         user_id, verb = parts[3], parts[4]
         key = "/".join(parts[5:])
+        if not _valid_user_id(user_id):
+            return self._error(400, "invalid user_id")
 
         principal = self._principal()
         if principal is None:
@@ -142,6 +243,8 @@ class Handler(BaseHTTPRequestHandler):
             length = int(self.headers.get("Content-Length", ""))
         except ValueError:
             return self._error(411, "Content-Length is required")
+        if length < 0:
+            return self._error(400, "Content-Length must be non-negative")
         if length > config.MAX_OBJECT_BYTES:
             return self._error(413, "object exceeds MAX_OBJECT_BYTES")
 
@@ -231,9 +334,18 @@ class Handler(BaseHTTPRequestHandler):
     def _heartbeat(self, principal, user_id):
         try:
             length = int(self.headers.get("Content-Length", "0"))
+        except ValueError:
+            return self._error(400, "invalid Content-Length")
+        if length < 0:
+            return self._error(400, "Content-Length must be non-negative")
+        if length > config.MAX_HEARTBEAT_BYTES:
+            return self._error(413, "heartbeat body too large")
+        try:
             payload = json.loads(self.rfile.read(length) or b"{}")
         except (ValueError, json.JSONDecodeError):
             return self._error(400, "body must be JSON")
+        if not isinstance(payload, dict):
+            return self._error(400, "body must be a JSON object")
         with _metrics_lock:
             _heartbeats[(principal.name, user_id)] = {
                 "at": time.time(),
@@ -242,68 +354,6 @@ class Handler(BaseHTTPRequestHandler):
                 "objects": int(payload.get("objects", 0) or 0),
             }
         return self._send_json(200, {"status": "ok"})
-
-    # -- metrics ---------------------------------------------------------
-
-    def _metrics(self):
-        lines = [
-            "# HELP pod_gateway_up Gateway uptime in seconds.",
-            "# TYPE pod_gateway_up gauge",
-            f"pod_gateway_up {time.time() - STARTED_AT:.0f}",
-            "# HELP pod_gateway_appends_total Objects appended, by source app.",
-            "# TYPE pod_gateway_appends_total counter",
-        ]
-        with _metrics_lock:
-            for source, count in sorted(_appends.items()):
-                lines.append(f'pod_gateway_appends_total{{source="{source}"}} {count}')
-            lines += [
-                "# HELP pod_gateway_append_bytes_total Bytes appended.",
-                "# TYPE pod_gateway_append_bytes_total counter",
-                f"pod_gateway_append_bytes_total {_append_bytes}",
-                "# HELP pod_gateway_conflicts_total Rejected re-writes (expected).",
-                "# TYPE pod_gateway_conflicts_total counter",
-                f"pod_gateway_conflicts_total {_conflicts}",
-                "# HELP pod_gateway_denied_total Rejected unauthorised requests.",
-                "# TYPE pod_gateway_denied_total counter",
-                f"pod_gateway_denied_total {_denied}",
-                "# HELP pod_gateway_orphan_objects Objects stored without a manifest entry.",
-                "# TYPE pod_gateway_orphan_objects gauge",
-                f"pod_gateway_orphan_objects {len(self.server.store.orphans)}",
-                "# HELP pod_gateway_device_heartbeat_age_seconds Age of the last device heartbeat.",
-                "# TYPE pod_gateway_device_heartbeat_age_seconds gauge",
-            ]
-            # Every enrolled device, reporting or not. A device that has never
-            # checked in (or has not since the gateway restarted) has no
-            # heartbeat series at all, so `absent()` cannot name it and an
-            # age-based alert would stay silent about exactly the case that
-            # matters: a member whose copy has quietly stopped existing.
-            lines += [
-                "# HELP pod_gateway_device_enrolled Enrolled devices, 1 per device.",
-                "# TYPE pod_gateway_device_enrolled gauge",
-            ]
-            for name, user_id in self.server.tokens.devices():
-                lines.append(
-                    f'pod_gateway_device_enrolled{{device="{name}",user_id="{user_id}"}} 1'
-                )
-
-            now = time.time()
-            for (device, user_id), state in sorted(_heartbeats.items()):
-                labels = f'device="{device}",user_id="{user_id}"'
-                lines.append(
-                    f"pod_gateway_device_heartbeat_age_seconds{{{labels}}} "
-                    f"{now - state['at']:.0f}"
-                )
-                lines.append(f"pod_gateway_device_last_seq{{{labels}}} {state['last_seq']}")
-                lines.append(
-                    f"pod_gateway_device_free_bytes{{{labels}}} {state['free_bytes']}"
-                )
-
-        body = ("\n".join(lines) + "\n").encode("utf-8")
-        self.send_response(200)
-        self.send_header("Content-Type", "text/plain; version=0.0.4")
-        self.send_header("Content-Length", str(len(body)))
-        self.end_headers()
-        self.wfile.write(body)
 
 
 def main():
@@ -317,8 +367,13 @@ def main():
     server = ThreadingHTTPServer(("", config.LISTEN_PORT), Handler)
     server.store = PodStore(s3, config.SPOOL_MEMORY_BYTES, config.MAX_OBJECT_BYTES)
     server.tokens = TokenStore(config.TOKENS_PATH)
+
+    metrics_server = ThreadingHTTPServer(("", config.METRICS_PORT), MetricsHandler)
+    metrics_server.gateway = server
+    threading.Thread(target=metrics_server.serve_forever, daemon=True, name="metrics").start()
+
     print(
-        f"pod-gateway listening on :{config.LISTEN_PORT}, "
+        f"pod-gateway listening on :{config.LISTEN_PORT} (metrics :{config.METRICS_PORT}), "
         f"bucket={config.S3_BUCKET} region={config.S3_REGION}",
         flush=True,
     )

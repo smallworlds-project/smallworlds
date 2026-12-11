@@ -105,13 +105,14 @@ spec:
               # token handler (docs/adr/0059). Keycloak falls back to its
               # built-in theme if the jar is missing, so this cannot lock
               # anyone out.
-              echo "Enabling German and English and the smallworlds login theme..."
+              echo "Enabling German and English, smallworlds login theme, and disabling username edits..."
               /opt/keycloak/bin/kcadm.sh update realms/smallworlds \
                 -s internationalizationEnabled=true \
                 -s 'supportedLocales=["de","en"]' \
                 -s defaultLocale=en \
                 -s loginTheme=smallworlds \
-                || echo "WARNING: could not set the languages and login theme of the smallworlds realm."
+                -s editUsernameAllowed=false \
+                || echo "WARNING: could not update settings of the smallworlds realm."
 
               echo "Setting onboarding mode to $ONBOARDING_MODE..."
               if [ "$ONBOARDING_MODE" = "self-registration" ]; then

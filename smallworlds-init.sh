@@ -1066,7 +1066,8 @@ if [[ -z "$GARAGE_BACKUP_RPC_SECRET" ]]; then GARAGE_BACKUP_RPC_SECRET=$(openssl
 if [[ -z "$GARAGE_BACKUP_ADMIN_TOKEN" ]]; then GARAGE_BACKUP_ADMIN_TOKEN=$(openssl rand -hex 32); fi
 if [[ -z "$GRAFANA_PASS" ]]; then GRAFANA_PASS=$(LC_ALL=C tr -dc 'A-Za-z0-9' </dev/urandom | head -c 32); fi
 
-# Save values to cache for next time
+# Save values to cache for next time (0600 before writing so tokens are never world-readable)
+install -m 600 /dev/null "$CACHE_FILE"
 cat <<EOF > "$CACHE_FILE"
 DEPLOY_TARGET="${DEPLOY_TARGET}"
 LOCAL_SSH_TARGET="${LOCAL_SSH_TARGET}"
@@ -1137,6 +1138,7 @@ fi
 # Generate the secrets manifest — deployed into the node's k3s auto-apply
 # manifests directory on both deployment targets
 SECRETS_FILE="/tmp/smallworlds-${DOMAIN}-secrets.yaml"
+install -m 600 /dev/null "$SECRETS_FILE"
 cat <<EOF > "$SECRETS_FILE"
 ---
 apiVersion: v1
@@ -1355,8 +1357,12 @@ if [[ "$DEPLOY_TARGET" == "hetzner" ]]; then
     TF_GIT_USER="${GITOPS_REPO_USER}"
     TF_GIT_TOKEN="${GITOPS_REPO_TOKEN}"
 
-    # 2. Generate temporary tfvars file
+    # 2. Generate temporary tfvars file (0600 before writing; secrets like
+    # hcloud_token and git_password are NOT placed in user_data/tfvars — the
+    # hcloud provider reads HCLOUD_TOKEN from the environment, and cluster
+    # secrets are delivered over SSH in smallworlds-secrets.yaml).
     TFVARS_FILE="/tmp/smallworlds-${DOMAIN}.tfvars"
+    install -m 600 /dev/null "$TFVARS_FILE"
     # The selected applications decide which A records exist, so the list is
     # rendered as an HCL array here rather than left to a default.
     TF_APPS_LIST="$(selected_apps | python3 -c "
@@ -1367,9 +1373,6 @@ print(', '.join(json.dumps(line) for line in sys.stdin.read().split()))
 domain_name       = "${DOMAIN}"
 env_ext           = "${ENV_EXT}"
 git_url        = "${GITOPS_REPO_URL}"
-git_username   = "${TF_GIT_USER}"
-git_password   = "${TF_GIT_TOKEN}"
-hcloud_token      = "${HCLOUD_TOKEN}"
 ssh_key_id        = ${SSH_KEY_ID}
 location          = "${HETZNER_LOCATION}"
 server_type       = "${HETZNER_SERVER_TYPE}"
@@ -1527,6 +1530,7 @@ EOF
     fi
 
     KUBECONFIG_LOCAL="$(kubeconfig_path "$(cluster_label "$ENV_EXT")")"
+    install -m 600 /dev/null "$KUBECONFIG_LOCAL"
     if ! ssh_node "cat /etc/rancher/k3s/k3s.yaml" > "$KUBECONFIG_LOCAL" 2>/dev/null \
        || [[ ! -s "$KUBECONFIG_LOCAL" ]]; then
         rm -f "$KUBECONFIG_LOCAL"
@@ -1718,6 +1722,7 @@ EOF
 
     # Config consumed by the bootstrap script on the target machine.
     LOCAL_ENV_FILE="/tmp/smallworlds-${DOMAIN}-local.env"
+    install -m 600 /dev/null "$LOCAL_ENV_FILE"
     cat <<EOF > "$LOCAL_ENV_FILE"
 DOMAIN="${DOMAIN}"
 ENV_EXT="${ENV_EXT}"

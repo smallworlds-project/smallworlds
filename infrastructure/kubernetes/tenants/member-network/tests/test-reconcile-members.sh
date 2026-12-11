@@ -94,6 +94,12 @@ destroy user 2"
 setup; kc "$BEN" 200 '{"id":"x"}'; run
 check "nobody deleted, nothing removed" 0 ""
 
+setup; kc "$BEN" 200 '{"id":"'"$BEN"'","username":"ben","enabled":false}'; run
+check "a disabled member's devices and user are removed" 0 \
+"delete node 3
+delete node 4
+destroy user 2"
+
 setup; run env DRY_RUN=1
 check "a dry run removes nothing" 0 ""
 grep -q "ben-phone" "$WORK/out" && grep -q "ben-laptop" "$WORK/out" \

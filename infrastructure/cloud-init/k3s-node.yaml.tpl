@@ -237,11 +237,14 @@ runcmd:
                   name: hetzner
                   key: token
     ISSUER
+%{ if hcloud_token != "" ~}
   # DNS01 challenge token for the cert-manager-webhook-hetzner solver above,
   # written directly rather than via ArgoCD so it exists before the first
-  # ACME order fires. k3s's manifest controller retries on apply failure, so
-  # this succeeds once the cert-manager Application creates its namespace.
+  # ACME order fires. Only written here when explicitly passed to Terraform;
+  # smallworlds-init.sh plants this Secret over SSH in smallworlds-secrets.yaml
+  # so the token never persists in Hetzner user_data or terraform.tfstate.
   - |
+    install -m 600 /dev/null /var/lib/rancher/k3s/server/manifests/cert-manager-webhook-hetzner-secret.yaml
     cat > /var/lib/rancher/k3s/server/manifests/cert-manager-webhook-hetzner-secret.yaml <<'HETZNERSECRET'
     apiVersion: v1
     kind: Secret
@@ -252,6 +255,7 @@ runcmd:
     stringData:
       token: "${hcloud_token}"
     HETZNERSECRET
+%{ endif ~}
 %{ else ~}
   # Self-signed issuer published under the production name so the
   # cluster-issuer annotations on the Ingresses work unchanged.

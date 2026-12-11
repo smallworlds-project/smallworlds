@@ -7,6 +7,7 @@ variable "git_url" {
 variable "git_username" {
   description = "The Git username for authentication"
   type        = string
+  default     = ""
 }
 
 
@@ -31,6 +32,7 @@ variable "admin_email" {
 variable "git_password" {
   description = "The Git Project Access Token (Reporter role)"
   type        = string
+  default     = ""
   sensitive   = true
 }
 

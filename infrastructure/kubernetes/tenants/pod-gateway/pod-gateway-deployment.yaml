@@ -19,6 +19,14 @@ spec:
       labels:
         app: pod-gateway
     spec:
+      automountServiceAccountToken: false
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 10001
+        runAsGroup: 10001
+        fsGroup: 10001
+        seccompProfile:
+          type: RuntimeDefault
       containers:
         - name: gateway
           # Pure Python stdlib (SigV4 is signed by hand), run straight from a
@@ -29,6 +37,8 @@ spec:
           ports:
             - name: http
               containerPort: 8080
+            - name: metrics
+              containerPort: 9090
           env:
             # ConfigMap volumes symlink through a timestamped ..data dir; put
             # /app on the path explicitly so imports resolve.
@@ -69,12 +79,20 @@ spec:
             limits:
               memory: 384Mi
               ephemeral-storage: 6Gi
+          securityContext:
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            capabilities:
+              drop: ["ALL"]
           volumeMounts:
             - name: src
               mountPath: /app
+              readOnly: true
             - name: tokens
               mountPath: /etc/pod-gateway
               readOnly: true
+            - name: tmp
+              mountPath: /tmp
       volumes:
         - name: src
           configMap:
@@ -85,3 +103,5 @@ spec:
             # gateway starts before the first device is enrolled.
             secretName: pod-gateway-tokens
             optional: true
+        - name: tmp
+          emptyDir: {}
