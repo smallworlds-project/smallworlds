@@ -44,7 +44,9 @@ Ring 0's follower (`docs/adr/0060`, `plans-and-walkthroughs/design-update-strate
    `admin-tools/canary/`, runs the e2e suite with full OIDC (test users onboarded with a
    passkey through a real action-token link), then `seed.py check`: the example
    members' photos, files, repository and mail, read back with a fresh passkey
-   sign-in. Its summary line goes into the status. A pod that cannot start (a missing
+   sign-in. Playwright's image has had no `python3` since v1.66.0, so the script
+   fetches a relocatable CPython pinned by SHA-256 (`PBS_*` in `run-checks.sh`) when
+   the image lacks one. Its summary line goes into the status. A pod that cannot start (a missing
    Secret, an image that will not pull) is given up on after five minutes, as an error.
    **Storage checks:** then a Job cut from `canary-storage-checks`
    (`storage-checks-job.yaml`, `checks/storage-checks.sh`). Ring 0 keeps both Garage
