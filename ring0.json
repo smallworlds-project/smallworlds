@@ -1,13 +1,13 @@
 {
  "schema": 1,
- "updated": "2026-12-11T14:17:18Z",
+ "updated": "2026-12-11T14:19:24Z",
  "repository": "smallworlds-project/smallworlds",
  "branch": "main",
  "head": {
-  "commit": "b126ef521ba5aa335a4262618fcfc7a5de66f010",
-  "state": "pending",
-  "description": "Ring 0 is syncing and verifying this commit",
-  "date": "2026-12-11T13:34:37Z"
+  "commit": "f81559257bc58109f2dcb08eb272dc675539037b",
+  "state": null,
+  "description": null,
+  "date": null
  },
  "now": {
   "state": "updating",
@@ -48,14 +48,6 @@
      "backup-replicator"
     ],
     "since": "2026-12-11T12:28:55Z"
-   },
-   {
-    "number": 270,
-    "title": "Stalwart TLS sync: retry the JMAP call a new pod makes first",
-    "cards": [
-     "stalwart"
-    ],
-    "since": "2026-12-11T12:38:13Z"
    }
   ],
   "stuck": null,
@@ -365,7 +357,7 @@
   {
    "name": "smallworlds-root",
    "group": "machinery",
-   "health": "Healthy",
+   "health": "Degraded",
    "sync": "Synced",
    "source": "overlay",
    "chart": null,
@@ -615,7 +607,7 @@
   {
    "name": "stalwart",
    "group": "apps",
-   "health": "Healthy",
+   "health": "Degraded",
    "sync": "Synced",
    "source": "overlay",
    "chart": null,
@@ -632,14 +624,36 @@
     "stalwartlabs/stalwart:v1.2.3@sha256:73444fbe4c57f17dd63eb0b602c3377d46089fc6887730e8eede34d7108d3191"
    ],
    "operation": {
-    "phase": "Running",
-    "finished": null,
-    "message": "waiting for completion of hook /ServiceAccount/pre-update-backup and 2 more hooks"
+    "phase": "Succeeded",
+    "finished": "2026-12-11T14:17:54Z",
+    "message": null
    },
    "wave": 1
   }
  ],
  "commits": [
+  {
+   "commit": "f81559257bc58109f2dcb08eb272dc675539037b",
+   "title": "Stalwart TLS sync: retry the JMAP call a new pod makes first",
+   "author": "stephan271",
+   "date": "2026-12-11T14:17:26Z",
+   "pull": 270,
+   "cards": [
+    "stalwart"
+   ],
+   "verdict": null
+  },
+  {
+   "commit": "1abce74fd3106d35f10aa48ed5355b9034074c1b",
+   "title": "Stalwart TLS sync: retry the JMAP call a new pod makes first",
+   "author": "smallworlds-steward[bot]",
+   "date": "2026-12-11T12:38:00Z",
+   "pull": null,
+   "cards": [
+    "stalwart"
+   ],
+   "verdict": null
+  },
   {
    "commit": "b126ef521ba5aa335a4262618fcfc7a5de66f010",
    "title": "Headscale: give the CLI socket a writable directory",
@@ -652,9 +666,9 @@
     "repository"
    ],
    "verdict": {
-    "state": "pending",
-    "description": "Ring 0 is syncing and verifying this commit",
-    "date": "2026-12-11T13:34:37Z"
+    "state": "error",
+    "description": "Follower error: TimeoutError: smallworlds-root kept running an operation",
+    "date": "2026-12-11T12:34:04Z"
    }
   },
   {
@@ -1018,32 +1032,6 @@
     "description": "Ring 0: backup 1 databases, converged, load settled after 2 min, smoke 17 hosts, e2e 56 passed, 9 skipped; data 4/4 apps intact, storage: G\u2026",
     "date": "2026-12-08T09:17:12Z"
    }
-  },
-  {
-   "commit": "c826533309aaf8aeace1bfe6eadd806df8dd8f9c",
-   "title": "Stalwart: pin the multi-arch index, not its amd64 image",
-   "author": "stephan271",
-   "date": "2026-12-08T08:56:44Z",
-   "pull": null,
-   "cards": [
-    "stalwart"
-   ],
-   "verdict": null
-  },
-  {
-   "commit": "3c1ac0fa15d2c4370750da1bd68dff2922b7337c",
-   "title": "Roadmap: bring up to date",
-   "author": "stephan271",
-   "date": "2026-12-08T08:18:23Z",
-   "pull": null,
-   "cards": [
-    "repository"
-   ],
-   "verdict": {
-    "state": "success",
-    "description": "Ring 0: converged, load settled after 2 min, smoke 17 hosts, e2e 56 passed, 9 skipped; data 4/4 apps intact, storage: Garage v2.6.0, rclone\u2026",
-    "date": "2026-12-08T08:50:42Z"
-   }
   }
  ],
  "pulls": [
@@ -1090,22 +1078,6 @@
    ],
    "cards": [
     "backup-replicator"
-   ]
-  },
-  {
-   "number": 270,
-   "title": "Stalwart TLS sync: retry the JMAP call a new pod makes first",
-   "author": "smallworlds-steward[bot]",
-   "created": "2026-12-11T12:38:13Z",
-   "draft": false,
-   "queued": true,
-   "rejected": false,
-   "labels": [
-    "ring0-queue",
-    "steward"
-   ],
-   "cards": [
-    "stalwart"
    ]
   }
  ]
