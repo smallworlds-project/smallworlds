@@ -190,7 +190,7 @@ class RenderTest(unittest.TestCase):
 
     def test_database_backups_follow_the_backup_side(self):
         for app, store, bucket in (("keycloak", "postgres-backups-keycloak", "sw-demo-postgres-backups-keycloak"),
-                                   ("immich", "postgres-backups", "sw-demo-postgres-backups")):
+                                   ("immich", "postgres-backups", "sw-demo-postgres-backups-immich")):
             with self.subTest(app=app):
                 docs = _render(self.overlay(app, K8S / "tenants" / app))
                 spec = _find(docs, "ObjectStore", store)["spec"]
@@ -284,7 +284,7 @@ class RenderTest(unittest.TestCase):
     def test_gallery_takes_the_same_storage_patches_as_immich(self):
         docs = _render(self.overlay("immich", K8S / "tenants" / "gallery"))
         spec = _find(docs, "ObjectStore", "postgres-backups")["spec"]
-        self.assertEqual(spec["configuration"]["destinationPath"], "s3://sw-demo-postgres-backups/")
+        self.assertEqual(spec["configuration"]["destinationPath"], "s3://sw-demo-postgres-backups-immich/")
 
     def test_base_without_patches_still_names_garage(self):
         # The default must not move: an overlay that says nothing gets Garage.
@@ -448,7 +448,7 @@ class InitJobTest(unittest.TestCase):
                              ("BACKUPKEY", "https://backup.other.example:8443", "fra1"))
         by_bucket = {request[2]: request for request in state["requests"]}
         self.assertEqual(by_bucket["sw-demo-forgejo"][3], "PRIMARYKEY:primary-secret")
-        self.assertEqual(by_bucket["sw-demo-postgres-backups"][3], "BACKUPKEY:backup-secret")
+        self.assertEqual(by_bucket["sw-demo-postgres-backups-forgejo"][3], "BACKUPKEY:backup-secret")
 
     def test_pod_archive_lands_on_the_backup_account(self):
         result, state = self.run_job("bases/garage-init-job/garage-init-job.yaml", "pod-gateway",
@@ -493,7 +493,7 @@ class InitJobTest(unittest.TestCase):
         backup = state["secrets"]["nextcloud/garage-secret-backup"]
         self.assertEqual((backup["endpointURL"], backup["bucket"]),
                          ("http://garage-backup.garage-backup-system.svc.cluster.local:3900", "nextcloud"))
-        self.assertEqual(state["secrets"]["nextcloud/garage-secret-cnpg"]["bucket"], "postgres-backups")
+        self.assertEqual(state["secrets"]["nextcloud/garage-secret-cnpg"]["bucket"], "postgres-backups-nextcloud")
 
     def test_garage_mode_upgrades_a_secret_that_predates_the_new_keys(self):
         # A cluster installed before the coordinates travelled with the key:

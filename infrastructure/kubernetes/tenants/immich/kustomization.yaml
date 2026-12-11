@@ -49,13 +49,6 @@ patches:
       - op: replace
         path: /spec/podSelector/matchLabels/cnpg.io~1cluster
         value: database
-  - target:
-      kind: ClusterRoleBinding
-      name: setup-binding
-    patch: |-
-      - op: replace
-        path: /metadata/name
-        value: setup-binding-immich
   # Central, all-user Recovery Point for originals. Personal pod exports remain
   # member-owned copies, but they are not the cluster restore source: recovery
   # must include members without an enrolled device (ADR 0052).

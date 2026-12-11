@@ -88,8 +88,6 @@ spec:
                 exit 1
               fi
 
-              kubectl exec -n garage-backup-system $POD -- /garage key allow velero-key --create-bucket || true
-
               echo "Creating velero-backups bucket..."
               kubectl exec -n garage-backup-system $POD -- /garage bucket create velero-backups || true
               kubectl exec -n garage-backup-system $POD -- /garage bucket allow velero-backups --read --write --owner --key velero-key || true

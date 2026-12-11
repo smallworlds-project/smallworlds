@@ -51,13 +51,6 @@ configMapGenerator:
       - static/qrcode.js
 
 patches:
-  - target:
-      kind: ClusterRoleBinding
-      name: setup-binding
-    patch: |-
-      - op: replace
-        path: /metadata/name
-        value: setup-binding-join
   # Keycloak validates an action token's redirect against these when the
   # member finishes, so /done/<lang> must be covered (design §6).
   - target:

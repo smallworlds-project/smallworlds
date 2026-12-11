@@ -24,13 +24,6 @@ configMapGenerator:
       - reconcile-members.sh
 
 patches:
-  - target:
-      kind: ClusterRoleBinding
-      name: setup-binding
-    patch: |-
-      - op: replace
-        path: /metadata/name
-        value: setup-binding-member-network
   # Headscale's OIDC callback. The client is named after the namespace
   # (`member-network`) and its secret lands in `keycloak-secret`.
   - target:

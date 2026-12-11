@@ -9,7 +9,9 @@
 LIB_REPO_ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"
 LIB_TF_DIR="$LIB_REPO_ROOT/infrastructure/terraform"
 
-SSH_OPTS="-o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null"
+SW_KNOWN_HOSTS="${SW_KNOWN_HOSTS:-$HOME/.smallworlds/known_hosts}"
+mkdir -p "$(dirname "$SW_KNOWN_HOSTS")" && chmod 700 "$(dirname "$SW_KNOWN_HOSTS")" 2>/dev/null || true
+SSH_OPTS="-o StrictHostKeyChecking=accept-new -o UserKnownHostsFile=$SW_KNOWN_HOSTS"
 
 detect_env_ext() {
   if [ -n "${ENV_EXT+x}" ]; then

@@ -46,13 +46,6 @@ patches:
       - op: replace
         path: /spec/podSelector/matchLabels/cnpg.io~1cluster
         value: database
-  - target:
-      kind: ClusterRoleBinding
-      name: setup-binding
-    patch: |-
-      - op: replace
-        path: /metadata/name
-        value: setup-binding-stalwart
 
 replacements:
   # The image the update brings, for the pre-update backup (bases/pre-update-backup).

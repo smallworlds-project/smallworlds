@@ -18,6 +18,7 @@ import json
 import os
 import random
 import re
+import shlex
 import shutil
 import socket
 import struct
@@ -603,12 +604,18 @@ def check_local_target(ssh_target: str, data_dir: str, backup_dir: str,
     if not shutil.which("ssh") and ssh_target != "localhost":
         return unknown("ssh is not installed, so the machine cannot be probed.")
 
-    command = ["sh", "-s", data_dir, backup_dir]
+    command = ["sh", "-s", "--", data_dir, backup_dir]
     if ssh_target != "localhost":
+        known_hosts = os.environ.get(
+            "SW_KNOWN_HOSTS",
+            os.path.expanduser("~/.smallworlds/known_hosts"),
+        )
+        os.makedirs(os.path.dirname(known_hosts), mode=0o700, exist_ok=True)
+        remote_cmd = f"sh -s -- {shlex.quote(data_dir)} {shlex.quote(backup_dir)}"
         command = [
-            "ssh", "-o", "BatchMode=yes", "-o", "StrictHostKeyChecking=no",
-            "-o", "UserKnownHostsFile=/dev/null", "-o", "ConnectTimeout=8",
-            ssh_target, "sh", "-s", data_dir, backup_dir,
+            "ssh", "-o", "BatchMode=yes", "-o", "StrictHostKeyChecking=accept-new",
+            "-o", f"UserKnownHostsFile={known_hosts}", "-o", "ConnectTimeout=8",
+            ssh_target, remote_cmd,
         ]
 
     try:

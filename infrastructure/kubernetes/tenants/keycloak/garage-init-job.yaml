@@ -105,8 +105,6 @@ spec:
               CNPG_ACCESS=$(echo "$CNPG_OUTPUT" | grep "Key ID:" | awk '{print $3}')
               CNPG_SECRET=$(echo "$CNPG_OUTPUT" | grep "Secret key:" | awk '{print $3}')
 
-              kubectl exec -n garage-backup-system $POD -- /garage key allow keycloak-backup-key --create-bucket || true
-
               echo "Creating postgres-backups-keycloak bucket..."
               kubectl exec -n garage-backup-system $POD -- /garage bucket create postgres-backups-keycloak || true
               kubectl exec -n garage-backup-system $POD -- /garage bucket allow postgres-backups-keycloak --read --write --owner --key keycloak-backup-key || true

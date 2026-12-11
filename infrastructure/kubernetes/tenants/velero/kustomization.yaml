@@ -57,12 +57,3 @@ helmCharts:
 resources:
   - ../../bases/setup-rbac
   - ../../bases/velero-garage-init-job
-
-patches:
-  - target:
-      kind: ClusterRoleBinding
-      name: setup-binding
-    patch: |-
-      - op: replace
-        path: /metadata/name
-        value: setup-binding-velero

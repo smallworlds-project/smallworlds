@@ -132,9 +132,10 @@ spec:
                 write_secret garage-secret "$T_KEY" "$T_SECRET"
                 describe_secret garage-secret "$T_ENDPOINT" "$T_REGION" "$T_BUCKET"
 
-                ensure_bucket "$B_ENDPOINT" "$B_REGION" "$B_KEY" "$B_SECRET" "${PREFIX}-postgres-backups"
+                CNPG_BUCKET="${PREFIX}-postgres-backups-${TENANT_NAMESPACE}"
+                ensure_bucket "$B_ENDPOINT" "$B_REGION" "$B_KEY" "$B_SECRET" "$CNPG_BUCKET"
                 write_secret garage-secret-cnpg "$B_KEY" "$B_SECRET"
-                describe_secret garage-secret-cnpg "$B_ENDPOINT" "$B_REGION" "${PREFIX}-postgres-backups"
+                describe_secret garage-secret-cnpg "$B_ENDPOINT" "$B_REGION" "$CNPG_BUCKET"
 
                 # "-backup" keeps it apart from the tenant's own bucket when
                 # both sides are one account, where names share a namespace.
@@ -204,9 +205,6 @@ spec:
                   exit 1
                 fi
 
-                echo "Setting permissions for $TENANT_NAMESPACE key..."
-                kubectl exec -n $TENANT_BUCKET_NAMESPACE $POD -- /garage key allow ${TENANT_NAMESPACE}-key --create-bucket || true
-
                 echo "Creating $TENANT_NAMESPACE bucket..."
                 kubectl exec -n $TENANT_BUCKET_NAMESPACE $POD -- /garage bucket create $TENANT_NAMESPACE || true
                 kubectl exec -n $TENANT_BUCKET_NAMESPACE $POD -- /garage bucket allow $TENANT_NAMESPACE --read --write --owner --key ${TENANT_NAMESPACE}-key || true
@@ -220,11 +218,12 @@ spec:
               fi
               describe_secret garage-secret "$TENANT_BUCKET_ENDPOINT" garage "$TENANT_NAMESPACE"
 
-              # --- Dedicated CNPG key: BACKUP instance ---
-              # Separate key from the tenant's own, so a compromised app
-              # credential cannot reach the backups, and now on separate
-              # storage as well.
-              echo "Setting up dedicated postgres-backups key for CNPG on $GARAGE_BACKUP_NAMESPACE..."
+              # --- Dedicated CNPG key & per-tenant bucket: BACKUP instance ---
+              # Separate key and bucket per tenant so a compromised tenant
+              # credential cannot read, overwrite, or delete another tenant's
+              # PostgreSQL base backups or WAL archives.
+              CNPG_BUCKET="postgres-backups-${TENANT_NAMESPACE}"
+              echo "Setting up dedicated ${CNPG_BUCKET} key for CNPG on $GARAGE_BACKUP_NAMESPACE..."
               kubectl exec -n $GARAGE_BACKUP_NAMESPACE $BACKUP_POD -- /garage key delete --yes ${TENANT_NAMESPACE}-cnpg-key || true
               CNPG_OUTPUT=$(kubectl exec -n $GARAGE_BACKUP_NAMESPACE $BACKUP_POD -- /garage key create ${TENANT_NAMESPACE}-cnpg-key)
               CNPG_ACCESS=$(echo "$CNPG_OUTPUT" | grep "Key ID:" | awk '{print $3}')
@@ -235,11 +234,9 @@ spec:
                 exit 1
               fi
 
-              kubectl exec -n $GARAGE_BACKUP_NAMESPACE $BACKUP_POD -- /garage key allow ${TENANT_NAMESPACE}-cnpg-key --create-bucket || true
-
-              echo "Creating global postgres-backups bucket on the backup instance..."
-              kubectl exec -n $GARAGE_BACKUP_NAMESPACE $BACKUP_POD -- /garage bucket create postgres-backups || true
-              kubectl exec -n $GARAGE_BACKUP_NAMESPACE $BACKUP_POD -- /garage bucket allow postgres-backups --read --write --owner --key ${TENANT_NAMESPACE}-cnpg-key || true
+              echo "Creating per-tenant ${CNPG_BUCKET} bucket on the backup instance..."
+              kubectl exec -n $GARAGE_BACKUP_NAMESPACE $BACKUP_POD -- /garage bucket create "$CNPG_BUCKET" || true
+              kubectl exec -n $GARAGE_BACKUP_NAMESPACE $BACKUP_POD -- /garage bucket allow "$CNPG_BUCKET" --read --write --owner --key ${TENANT_NAMESPACE}-cnpg-key || true
 
               # endpointURL travels with the credential so tenants never have to
               # know which instance holds their backups.
@@ -249,7 +246,7 @@ spec:
                 --from-literal=secretAccessKey="$CNPG_SECRET" \
                 --from-literal=endpointURL="$GARAGE_BACKUP_ENDPOINT" \
                 --dry-run=client -o yaml | kubectl apply -f -
-              describe_secret garage-secret-cnpg "$GARAGE_BACKUP_ENDPOINT" garage postgres-backups
+              describe_secret garage-secret-cnpg "$GARAGE_BACKUP_ENDPOINT" garage "$CNPG_BUCKET"
 
               # --- Per-tenant backup bucket & key: BACKUP instance ---
               # Where this tenant's file-shaped backups land: pv-backup-job

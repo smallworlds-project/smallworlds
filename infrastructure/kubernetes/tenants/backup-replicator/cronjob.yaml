@@ -74,6 +74,10 @@ spec:
                 - name: REPLICATE_BUCKETS
                   value: >-
                     postgres-backups
+                    postgres-backups-nextcloud
+                    postgres-backups-immich
+                    postgres-backups-forgejo
+                    postgres-backups-stalwart
                     postgres-backups-keycloak
                     velero-backups
                     immich
