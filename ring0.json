@@ -1,32 +1,21 @@
 {
  "schema": 1,
- "updated": "2026-12-11T09:12:15Z",
+ "updated": "2026-12-11T09:16:25Z",
  "repository": "smallworlds-project/smallworlds",
  "branch": "main",
  "head": {
   "commit": "d614fc0a393fc7ecfd3bc98736b539807f2882e6",
-  "state": "pending",
-  "description": "Ring 0 is syncing and verifying this commit",
-  "date": "2026-12-11T08:59:10Z"
+  "state": "success",
+  "description": "Ring 0: backup 2 databases, converged, load settled after 2 min, smoke 17 hosts, e2e 56 passed, 9 skipped; data 4/4 apps intact, storage: G\u2026",
+  "date": "2026-12-11T09:15:33Z"
  },
  "now": {
   "state": "updating",
   "commit": "d614fc0a393fc7ecfd3bc98736b539807f2882e6",
-  "pull": {
-   "number": 264,
-   "title": "Security: harden pod-gateway, Traefik operators port, bootstrap secrets, and Keycloak/Member Network",
-   "cards": [
-    "keycloak",
-    "member-network",
-    "pod-gateway",
-    "repository",
-    "stalwart",
-    "traefik"
-   ]
-  },
-  "step": "quiet",
-  "step_since": "2026-12-11T09:10:32Z",
-  "started": "2026-12-11T08:59:10Z",
+  "pull": null,
+  "step": "merge",
+  "step_since": null,
+  "started": null,
   "queued": [
    {
     "number": 255,
@@ -642,9 +631,9 @@
     "traefik"
    ],
    "verdict": {
-    "state": "pending",
-    "description": "Ring 0 is syncing and verifying this commit",
-    "date": "2026-12-11T08:59:10Z"
+    "state": "success",
+    "description": "Ring 0: backup 2 databases, converged, load settled after 2 min, smoke 17 hosts, e2e 56 passed, 9 skipped; data 4/4 apps intact, storage: G\u2026",
+    "date": "2026-12-11T09:15:33Z"
    }
   },
   {
