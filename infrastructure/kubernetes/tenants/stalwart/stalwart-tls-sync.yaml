@@ -25,8 +25,14 @@ data:
     URL="${STALWART_JMAP_URL:-http://stalwart-mail:8080/jmap}"
     CRT=/etc/stalwart/tls/tls.crt
     KEY=/etc/stalwart/tls/tls.key
+    # The stalwart-mail-ingress NetworkPolicy admits this pod by namespace,
+    # but k3s' policy controller adds a new pod's address to the allowed set
+    # only after the pod is running, so the first connection of a short-lived
+    # Job can be refused (curl exit 7) before it is. So retry, refused
+    # connections included, for up to half a minute; -S says why it failed.
+    # A repeated create is harmless: the lookup above takes the first match.
     jmap() {
-      curl -sf -u "admin:$STALWART_PASSWORD" -H 'Content-Type: application/json' "$URL" \
+      curl -sSf --retry 10 --retry-delay 3 --retry-connrefused -u "admin:$STALWART_PASSWORD" -H 'Content-Type: application/json' "$URL" \
         -d "{\"using\":[\"urn:ietf:params:jmap:core\",\"urn:stalwart:jmap\"],\"methodCalls\":[$1]}"
     }
     ID=$(jmap '["x:Certificate/get",{"ids":null},"c0"]' \
