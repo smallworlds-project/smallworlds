@@ -1,13 +1,13 @@
 {
  "schema": 1,
- "updated": "2026-12-11T12:31:48Z",
+ "updated": "2026-12-11T12:35:57Z",
  "repository": "smallworlds-project/smallworlds",
  "branch": "main",
  "head": {
   "commit": "b126ef521ba5aa335a4262618fcfc7a5de66f010",
-  "state": "pending",
-  "description": "Ring 0 is syncing and verifying this commit",
-  "date": "2026-12-11T12:28:59Z"
+  "state": "error",
+  "description": "Follower error: TimeoutError: smallworlds-root kept running an operation",
+  "date": "2026-12-11T12:34:04Z"
  },
  "now": {
   "state": "updating",
@@ -21,9 +21,9 @@
     "repository"
    ]
   },
-  "step": "sync",
-  "step_since": "2026-12-11T12:29:00Z",
-  "started": "2026-12-11T12:28:59Z",
+  "step": "retry",
+  "step_since": null,
+  "started": null,
   "queued": [
    {
     "number": 255,
@@ -250,7 +250,7 @@
   {
    "name": "headscale",
    "group": "platform",
-   "health": "Progressing",
+   "health": "Healthy",
    "sync": "Synced",
    "source": "overlay",
    "chart": null,
@@ -262,7 +262,7 @@
    ],
    "operation": {
     "phase": "Succeeded",
-    "finished": "2026-12-11T11:19:52Z",
+    "finished": "2026-12-11T12:35:45Z",
     "message": null
    },
    "wave": 0
@@ -365,9 +365,9 @@
    "revision": "38f53eef95651004a5f6567598f211462d81ec16",
    "images": [],
    "operation": {
-    "phase": "Running",
-    "finished": null,
-    "message": "waiting for healthy state of argoproj.io/Application/headscale"
+    "phase": "Succeeded",
+    "finished": "2026-12-11T12:35:52Z",
+    "message": null
    },
    "wave": 0
   },
@@ -555,7 +555,7 @@
    ],
    "operation": {
     "phase": "Succeeded",
-    "finished": "2026-12-11T11:21:53Z",
+    "finished": "2026-12-11T12:35:47Z",
     "message": null
    },
    "wave": 1
@@ -644,9 +644,9 @@
     "repository"
    ],
    "verdict": {
-    "state": "pending",
-    "description": "Ring 0 is syncing and verifying this commit",
-    "date": "2026-12-11T12:28:59Z"
+    "state": "error",
+    "description": "Follower error: TimeoutError: smallworlds-root kept running an operation",
+    "date": "2026-12-11T12:34:04Z"
    }
   },
   {
