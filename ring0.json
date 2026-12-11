@@ -1,13 +1,13 @@
 {
  "schema": 1,
- "updated": "2026-12-11T12:10:55Z",
+ "updated": "2026-12-11T12:15:05Z",
  "repository": "smallworlds-project/smallworlds",
  "branch": "main",
  "head": {
   "commit": "6e80203098bc5cd170c520cf4b8c41cce6aae3e6",
-  "state": "pending",
-  "description": "Ring 0 is syncing and verifying this commit",
-  "date": "2026-12-11T12:08:41Z"
+  "state": "error",
+  "description": "Follower error: TimeoutError: smallworlds-root did not finish syncing",
+  "date": "2026-12-11T12:13:46Z"
  },
  "now": {
   "state": "updating",
@@ -19,9 +19,9 @@
     "canary-follower"
    ]
   },
-  "step": "sync",
-  "step_since": "2026-12-11T12:08:42Z",
-  "started": "2026-12-11T12:08:41Z",
+  "step": "retry",
+  "step_since": null,
+  "started": null,
   "queued": [
    {
     "number": 255,
@@ -339,7 +339,7 @@
   {
    "name": "smallworlds-root",
    "group": "machinery",
-   "health": "Degraded",
+   "health": "Progressing",
    "sync": "Synced",
    "source": "overlay",
    "chart": null,
@@ -524,7 +524,7 @@
   {
    "name": "member-network",
    "group": "platform",
-   "health": "Degraded",
+   "health": "Progressing",
    "sync": "Synced",
    "source": "overlay",
    "chart": null,
@@ -624,9 +624,9 @@
     "canary-follower"
    ],
    "verdict": {
-    "state": "pending",
-    "description": "Ring 0 is syncing and verifying this commit",
-    "date": "2026-12-11T12:08:41Z"
+    "state": "error",
+    "description": "Follower error: TimeoutError: smallworlds-root did not finish syncing",
+    "date": "2026-12-11T12:13:46Z"
    }
   },
   {
