@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-11T06:30:11Z",
+ "updated": "2026-12-11T06:32:16Z",
  "repository": "smallworlds-project/smallworlds",
  "branch": "main",
  "head": {
@@ -408,13 +408,13 @@
    "source": "base",
    "chart": null,
    "version": null,
-   "revision": "e84e189924797cc044c6308d2cd387ee97c66f84",
+   "revision": "d2af530834bb2d98a81b56f90584ecfb204a4550",
    "images": [
     "python:3.15-slim@sha256:08a4c22c92b79ec821a7ad49768480039ee5b7accac3955228e75366e30abc8e"
    ],
    "operation": {
     "phase": "Succeeded",
-    "finished": "2026-12-11T06:06:56Z",
+    "finished": "2026-12-11T06:30:28Z",
     "message": null
    },
    "wave": 1
