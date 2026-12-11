@@ -223,6 +223,11 @@ spec:
               readOnly: true
             - name: data
               mountPath: /var/lib/headscale
+            # The CLI socket the member reconciler reaches through
+            # `kubectl exec`. The image's /var/run is root-owned 0555, and
+            # with every capability dropped root cannot create it there.
+            - name: run
+              mountPath: /var/run/headscale
           resources:
             requests:
               cpu: 20m
@@ -245,6 +250,10 @@ spec:
         - name: data
           persistentVolumeClaim:
             claimName: headscale-data
+        - name: run
+          emptyDir:
+            medium: Memory
+            sizeLimit: 1Mi
 ---
 apiVersion: v1
 kind: Service
