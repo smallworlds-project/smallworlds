@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-11T08:42:58Z",
+ "updated": "2026-12-11T08:45:06Z",
  "repository": "smallworlds-project/smallworlds",
  "branch": "main",
  "head": {
@@ -20,8 +20,8 @@
     "stalwart"
    ]
   },
-  "step": "settle",
-  "step_since": "2026-12-11T08:41:59Z",
+  "step": "checks",
+  "step_since": "2026-12-11T08:43:31Z",
   "started": "2026-12-11T08:37:37Z",
   "queued": [
    {
@@ -1039,6 +1039,24 @@
    ],
    "cards": [
     "canary-follower"
+   ]
+  },
+  {
+   "number": 264,
+   "title": "Security: harden pod-gateway, Traefik operators port, bootstrap secrets, and Keycloak/Member Network",
+   "author": "stephan271",
+   "created": "2026-12-11T08:45:02Z",
+   "draft": false,
+   "queued": false,
+   "rejected": false,
+   "labels": [],
+   "cards": [
+    "keycloak",
+    "member-network",
+    "pod-gateway",
+    "repository",
+    "stalwart",
+    "traefik"
    ]
   }
  ]
