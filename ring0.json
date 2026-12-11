@@ -1,27 +1,21 @@
 {
  "schema": 1,
- "updated": "2026-12-11T07:26:30Z",
+ "updated": "2026-12-11T07:32:43Z",
  "repository": "smallworlds-project/smallworlds",
  "branch": "main",
  "head": {
   "commit": "b66d2729ee911b2dfdc428c79c63aa8d02e4dd85",
-  "state": "pending",
-  "description": "Ring 0 is syncing and verifying this commit",
-  "date": "2026-12-11T07:14:48Z"
+  "state": "success",
+  "description": "Ring 0: backup 1 databases, converged, load settled after 2 min, smoke 17 hosts, e2e 56 passed, 9 skipped; data 4/4 apps intact, storage: G\u2026",
+  "date": "2026-12-11T07:31:12Z"
  },
  "now": {
   "state": "updating",
   "commit": "b66d2729ee911b2dfdc428c79c63aa8d02e4dd85",
-  "pull": {
-   "number": 259,
-   "title": "Update Helm chart forgejo to v17.3.4 (#259)",
-   "cards": [
-    "forgejo"
-   ]
-  },
-  "step": "quiet",
-  "step_since": "2026-12-11T07:26:11Z",
-  "started": "2026-12-11T07:14:48Z",
+  "pull": null,
+  "step": "merge",
+  "step_since": null,
+  "started": null,
   "queued": [
    {
     "number": 255,
@@ -42,7 +36,7 @@
   ],
   "stuck": null,
   "action": "merged #259",
-  "waiting": null
+  "waiting": "no queued update is ready"
  },
  "applications": [
   {
@@ -632,9 +626,9 @@
     "forgejo"
    ],
    "verdict": {
-    "state": "pending",
-    "description": "Ring 0 is syncing and verifying this commit",
-    "date": "2026-12-11T07:14:48Z"
+    "state": "success",
+    "description": "Ring 0: backup 1 databases, converged, load settled after 2 min, smoke 17 hosts, e2e 56 passed, 9 skipped; data 4/4 apps intact, storage: G\u2026",
+    "date": "2026-12-11T07:31:12Z"
    }
   },
   {
