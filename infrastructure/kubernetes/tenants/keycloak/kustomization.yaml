@@ -64,13 +64,6 @@ patches:
             - namespaceSelector:
                 matchLabels:
                   kubernetes.io/metadata.name: stalwart
-  - target:
-      kind: ClusterRoleBinding
-      name: setup-binding
-    patch: |-
-      - op: replace
-        path: /metadata/name
-        value: setup-binding-keycloak
 
 helmCharts:
   - name: keycloakx

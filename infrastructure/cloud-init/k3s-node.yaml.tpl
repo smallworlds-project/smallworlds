@@ -396,8 +396,22 @@ runcmd:
     done
 %{ endif ~}
 
-  # 5. Install tailscaled (Phase 1: private overlay network). Install only —
-  # joining the tailnet needs a preauth key that only exists after ArgoCD has
-  # deployed Headscale, so that stays a deliberate admin-tools/setup-vpn.sh
-  # step, not something automated here.
-  - curl -fsSL https://tailscale.com/install.sh | sh
+  # 5. Install tailscaled (Phase 1: private overlay network) from Tailscale's
+  # signed Ubuntu Noble apt repository with a SHA-256-verified archive keyring
+  # (no `curl | sh`). Joining the tailnet needs a preauth key that only exists
+  # after ArgoCD has deployed Headscale, so that stays a deliberate
+  # admin-tools/setup-vpn.sh step, not something automated here.
+  - |
+    set -euo pipefail
+    TAILSCALE_GPG_SHA256="3e03dacf222698c60b8e2f990b809ca1b3e104de127767864284e6c228f1fb39"
+    mkdir -p --mode=0755 /usr/share/keyrings
+    curl --proto '=https' --tlsv1.2 -fsSL \
+      https://pkgs.tailscale.com/stable/ubuntu/noble.noarmor.gpg \
+      -o /tmp/tailscale-archive-keyring.gpg
+    printf '%s  %s\n' "$TAILSCALE_GPG_SHA256" /tmp/tailscale-archive-keyring.gpg | sha256sum -c -
+    install -m 0644 /tmp/tailscale-archive-keyring.gpg /usr/share/keyrings/tailscale-archive-keyring.gpg
+    rm -f /tmp/tailscale-archive-keyring.gpg
+    printf 'deb [signed-by=/usr/share/keyrings/tailscale-archive-keyring.gpg] https://pkgs.tailscale.com/stable/ubuntu noble main\n' \
+      > /etc/apt/sources.list.d/tailscale.list
+    apt-get update
+    DEBIAN_FRONTEND=noninteractive apt-get install -y tailscale

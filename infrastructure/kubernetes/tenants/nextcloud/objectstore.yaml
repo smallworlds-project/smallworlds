@@ -28,7 +28,7 @@ spec:
     # per-tenant name lives on the Cluster in cnpg-cluster.yaml. It still matters
     # just as much — all these clusters are named "database", and barman refuses
     # or corrupts a destination already claimed by another server.
-    destinationPath: s3://postgres-backups/
+    destinationPath: s3://postgres-backups-nextcloud/
     endpointURL: http://garage-backup.garage-backup-system.svc.cluster.local:3900
     s3Credentials:
       accessKeyId:

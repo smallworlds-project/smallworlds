@@ -73,23 +73,231 @@ kind: Namespace
 metadata:
   name: pod-gateway
 ---
-apiVersion: rbac.authorization.k8s.io/v1
-kind: ClusterRole
+apiVersion: v1
+kind: Namespace
 metadata:
-  name: tenant-setup-role
+  name: garage-system
+---
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: garage-backup-system
+---
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: member-network
+---
+# Scoped cross-namespace RBAC for tenant setup/init Jobs (setup-sa and
+# keycloak-setup-sa). Each tenant's own namespace permissions live in
+# bases/setup-rbac/setup-rbac.yaml (or tenants/keycloak/setup-rbac.yaml) as a
+# namespace-local Role/RoleBinding. These Roles grant ONLY the exact cross-
+# namespace operations required during bootstrap, instead of a cluster-wide
+# ClusterRole with access to all Secrets and pods/exec everywhere.
+apiVersion: rbac.authorization.k8s.io/v1
+kind: Role
+metadata:
+  name: tenant-setup-default-read
+  namespace: default
 rules:
   - apiGroups: [""]
-    resources: ["secrets", "configmaps"]
-    verbs: ["get", "list", "create", "patch", "apply", "delete"]
+    resources: ["secrets"]
+    resourceNames: ["smallworlds-object-storage"]
+    verbs: ["get"]
   - apiGroups: [""]
-    resources: ["namespaces"]
-    verbs: ["get", "create"]
+    resources: ["configmaps"]
+    resourceNames: ["smallworlds-global-config"]
+    verbs: ["get"]
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata:
+  name: tenant-setup-default-read
+  namespace: default
+subjects:
+  - kind: ServiceAccount
+    name: setup-sa
+    namespace: nextcloud
+  - kind: ServiceAccount
+    name: setup-sa
+    namespace: immich
+  - kind: ServiceAccount
+    name: setup-sa
+    namespace: forgejo
+  - kind: ServiceAccount
+    name: setup-sa
+    namespace: stalwart
+  - kind: ServiceAccount
+    name: setup-sa
+    namespace: pod-gateway
+  - kind: ServiceAccount
+    name: setup-sa
+    namespace: velero
+  - kind: ServiceAccount
+    name: keycloak-setup-sa
+    namespace: keycloak
+roleRef:
+  kind: Role
+  name: tenant-setup-default-read
+  apiGroup: rbac.authorization.k8s.io
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: Role
+metadata:
+  name: tenant-setup-garage
+  namespace: garage-system
+rules:
   - apiGroups: [""]
     resources: ["pods"]
     verbs: ["get", "list"]
   - apiGroups: [""]
     resources: ["pods/exec"]
     verbs: ["create", "get"]
-  - apiGroups: ["networking.k8s.io"]
-    resources: ["ingresses"]
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata:
+  name: tenant-setup-garage
+  namespace: garage-system
+subjects:
+  - kind: ServiceAccount
+    name: setup-sa
+    namespace: nextcloud
+  - kind: ServiceAccount
+    name: setup-sa
+    namespace: immich
+  - kind: ServiceAccount
+    name: setup-sa
+    namespace: forgejo
+  - kind: ServiceAccount
+    name: setup-sa
+    namespace: stalwart
+roleRef:
+  kind: Role
+  name: tenant-setup-garage
+  apiGroup: rbac.authorization.k8s.io
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: Role
+metadata:
+  name: tenant-setup-garage-backup
+  namespace: garage-backup-system
+rules:
+  - apiGroups: [""]
+    resources: ["pods"]
     verbs: ["get", "list"]
+  - apiGroups: [""]
+    resources: ["pods/exec"]
+    verbs: ["create", "get"]
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata:
+  name: tenant-setup-garage-backup
+  namespace: garage-backup-system
+subjects:
+  - kind: ServiceAccount
+    name: setup-sa
+    namespace: nextcloud
+  - kind: ServiceAccount
+    name: setup-sa
+    namespace: immich
+  - kind: ServiceAccount
+    name: setup-sa
+    namespace: forgejo
+  - kind: ServiceAccount
+    name: setup-sa
+    namespace: stalwart
+  - kind: ServiceAccount
+    name: setup-sa
+    namespace: pod-gateway
+  - kind: ServiceAccount
+    name: setup-sa
+    namespace: velero
+  - kind: ServiceAccount
+    name: keycloak-setup-sa
+    namespace: keycloak
+roleRef:
+  kind: Role
+  name: tenant-setup-garage-backup
+  apiGroup: rbac.authorization.k8s.io
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: Role
+metadata:
+  name: tenant-setup-keycloak
+  namespace: keycloak
+rules:
+  - apiGroups: [""]
+    resources: ["secrets"]
+    resourceNames: ["keycloak-admin-creds"]
+    verbs: ["get"]
+  - apiGroups: [""]
+    resources: ["pods"]
+    verbs: ["get", "list"]
+  - apiGroups: [""]
+    resources: ["pods/exec"]
+    verbs: ["create", "get"]
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata:
+  name: tenant-setup-keycloak
+  namespace: keycloak
+subjects:
+  - kind: ServiceAccount
+    name: setup-sa
+    namespace: nextcloud
+  - kind: ServiceAccount
+    name: setup-sa
+    namespace: immich
+  - kind: ServiceAccount
+    name: setup-sa
+    namespace: forgejo
+  - kind: ServiceAccount
+    name: setup-sa
+    namespace: stalwart
+  - kind: ServiceAccount
+    name: setup-sa
+    namespace: bulwark
+  - kind: ServiceAccount
+    name: setup-sa
+    namespace: jitsi
+  - kind: ServiceAccount
+    name: setup-sa
+    namespace: join
+  - kind: ServiceAccount
+    name: setup-sa
+    namespace: member-network
+roleRef:
+  kind: Role
+  name: tenant-setup-keycloak
+  apiGroup: rbac.authorization.k8s.io
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: Role
+metadata:
+  name: stalwart-keycloak-secret-writer
+  namespace: keycloak
+rules:
+  - apiGroups: [""]
+    resources: ["secrets"]
+    verbs: ["create"]
+  - apiGroups: [""]
+    resources: ["secrets"]
+    resourceNames: ["keycloak-stalwart-secret"]
+    verbs: ["get", "patch", "update"]
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata:
+  name: stalwart-keycloak-secret-writer
+  namespace: keycloak
+subjects:
+  - kind: ServiceAccount
+    name: setup-sa
+    namespace: stalwart
+roleRef:
+  kind: Role
+  name: stalwart-keycloak-secret-writer
+  apiGroup: rbac.authorization.k8s.io

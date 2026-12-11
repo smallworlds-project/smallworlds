@@ -513,10 +513,13 @@ except Exception:
 # Talking to a node that did not exist a minute ago
 # ---------------------------------------------------------------------------
 
-# Host keys change every time a node is rebuilt and there is no prior trust to
-# check against, so checking is theatre. LogLevel=ERROR keeps the resulting
-# warning out of the operator's log without hiding real failures.
-SW_SSH_OPTS=(-o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null
+# Pin host keys on first contact (TOFU) in a SmallWorlds-specific known_hosts
+# file so subsequent connections detect MITM key changes without polluting the
+# user's personal ~/.ssh/known_hosts. If a node is intentionally rebuilt at the
+# same IP, remove the old entry with: ssh-keygen -f "$SW_KNOWN_HOSTS" -R <ip>.
+SW_KNOWN_HOSTS="${SW_KNOWN_HOSTS:-$HOME/.smallworlds/known_hosts}"
+mkdir -p "$(dirname "$SW_KNOWN_HOSTS")" && chmod 700 "$(dirname "$SW_KNOWN_HOSTS")" 2>/dev/null || true
+SW_SSH_OPTS=(-o StrictHostKeyChecking=accept-new -o "UserKnownHostsFile=$SW_KNOWN_HOSTS"
              -o LogLevel=ERROR -o ConnectTimeout=10 -o BatchMode=yes)
 
 ssh_node() { ssh "${SW_SSH_OPTS[@]}" "root@$SERVER_IP" "$@"; }

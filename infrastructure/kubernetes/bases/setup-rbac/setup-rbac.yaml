@@ -9,7 +9,27 @@ metadata:
     argocd.argoproj.io/sync-wave: "-3"
 ---
 apiVersion: rbac.authorization.k8s.io/v1
-kind: ClusterRoleBinding
+kind: Role
+metadata:
+  name: tenant-local-setup
+  annotations:
+    argocd.argoproj.io/sync-wave: "-3"
+rules:
+  - apiGroups: [""]
+    resources: ["secrets", "configmaps"]
+    verbs: ["get", "list", "create", "patch", "update", "delete"]
+  - apiGroups: [""]
+    resources: ["pods"]
+    verbs: ["get", "list"]
+  - apiGroups: [""]
+    resources: ["pods/exec"]
+    verbs: ["create", "get"]
+  - apiGroups: ["networking.k8s.io"]
+    resources: ["ingresses"]
+    verbs: ["get", "list"]
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
 metadata:
   name: setup-binding
   annotations:
@@ -18,6 +38,6 @@ subjects:
   - kind: ServiceAccount
     name: setup-sa
 roleRef:
-  kind: ClusterRole
-  name: tenant-setup-role
+  kind: Role
+  name: tenant-local-setup
   apiGroup: rbac.authorization.k8s.io

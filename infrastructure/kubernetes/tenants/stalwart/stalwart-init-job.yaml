@@ -65,17 +65,39 @@ spec:
               done
               echo "Stalwart JMAP endpoint is online!"
               
-              # 2. Install stalwart-cli, jq and python3
+              # 2. Install stalwart-cli (SHA-256 verified), jq and python3
               echo "Installing stalwart-cli, jq and python3..."
-              apk add --no-cache curl jq python3 bind-tools
+              apk add --no-cache curl jq python3 bind-tools xz
               # The CLI reads the server's schema before every command and stops
               # at a field type it does not know. Stalwart v1.1.0 added the
               # string format "sieve", which the CLI parses from v1.0.14 on;
               # v1.0.10 failed every command (Ring 0, 2026-11-16). Move this pin
               # with the image in stalwart-deployment.yaml, together with the
               # one in mail-provisioner-deployment.yaml.
-              curl --proto '=https' --tlsv1.2 -LsSf https://github.com/stalwartlabs/cli/releases/download/v1.0.14/stalwart-cli-installer.sh | sh
-              CLI="/root/.cargo/bin/stalwart-cli"
+              STALWART_CLI_VERSION="v1.0.14"
+              case "$(uname -m)" in
+                x86_64)
+                  CLI_TARGET="x86_64-unknown-linux-musl"
+                  CLI_SHA256="c90824fe60b29d56c5a590baf321a30d422153f7aa64ac5f840d16f30895e59c"
+                  ;;
+                aarch64)
+                  CLI_TARGET="aarch64-unknown-linux-musl"
+                  CLI_SHA256="bf641b7c5176b327d21465b55ee8b269e1ea874a0c81d27d259e2e723f9e55b4"
+                  ;;
+                *)
+                  echo "Unsupported architecture: $(uname -m)" >&2
+                  exit 1
+                  ;;
+              esac
+              CLI_ARCHIVE="/tmp/stalwart-cli-${CLI_TARGET}.tar.xz"
+              curl --proto '=https' --tlsv1.2 -fsSL \
+                "https://github.com/stalwartlabs/cli/releases/download/${STALWART_CLI_VERSION}/stalwart-cli-${CLI_TARGET}.tar.xz" \
+                -o "$CLI_ARCHIVE"
+              printf '%s  %s\n' "$CLI_SHA256" "$CLI_ARCHIVE" | sha256sum -c -
+              tar -xJf "$CLI_ARCHIVE" -C /tmp "stalwart-cli-${CLI_TARGET}/stalwart-cli"
+              install -m 0755 "/tmp/stalwart-cli-${CLI_TARGET}/stalwart-cli" /usr/local/bin/stalwart-cli
+              rm -rf "$CLI_ARCHIVE" "/tmp/stalwart-cli-${CLI_TARGET}"
+              CLI="/usr/local/bin/stalwart-cli"
               
               # 3. Short buffer to let Stalwart settle
               sleep 5

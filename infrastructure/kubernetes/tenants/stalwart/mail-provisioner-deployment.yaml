@@ -4,6 +4,17 @@ metadata:
   name: mail-provisioner-code
   namespace: stalwart
 data:
+  requirements.txt: |
+    pg8000==1.31.8 \
+        --hash=sha256:81835b63d39f84a4b8aa8b2f1ae512c25cbc167f9dc361daf9755f7fb8e66a21
+    scramp==1.5.0 \
+        --hash=sha256:8280608f568e81da9e9c9d69cac1331b836622d9b48bf5c5e400e16129c6d1fa
+    asn1crypto==1.5.1 \
+        --hash=sha256:db4e40728b728508912cbb3d44f19ce188f218e9eba635821bb4b68564f8fd67
+    python-dateutil==4.0.0 \
+        --hash=sha256:a5e246f79eb80475e691bf93862cead98decd8a498cf53ba0516fcdc0f50dc1c
+    tzdata==2026.6 \
+        --hash=sha256:0a10eec6e13ef16b627fabed9a5f2ba61a62b1c67f327305f4e7e412a70b4aec
   main.py: |
     import os
     import json
@@ -13,14 +24,7 @@ data:
     import ssl
     import urllib.request
     import base64
-
-    # We will install pg8000 at startup, so we import it inside the main loop or after import
-    try:
-        import pg8000.dbapi
-    except ImportError:
-        import subprocess
-        subprocess.run(["pip", "install", "pg8000"], check=True)
-        import pg8000.dbapi
+    import pg8000.dbapi
 
     KC_DB_HOST = os.environ.get("KC_DB_HOST", "keycloak-db-rw.keycloak.svc.cluster.local")
     KC_DB_PORT = int(os.environ.get("KC_DB_PORT", "5432"))
@@ -55,9 +59,11 @@ data:
             
         return os.environ.get("KC_DB_PASSWORD")
 
+    STALWART_CLI = os.environ.get("STALWART_CLI", "/opt/provisioner/bin/stalwart-cli")
+
     def run_stalwart_cli(args):
         cmd = [
-            "/usr/local/bin/stalwart-cli",
+            STALWART_CLI,
             "--url", STALWART_API_URL,
             "--user", "admin",
             "--password", STALWART_API_KEY
@@ -194,21 +200,95 @@ spec:
         app: mail-provisioner
     spec:
       serviceAccountName: mail-provisioner
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 1000
+        runAsGroup: 1000
+        fsGroup: 1000
+        seccompProfile:
+          type: RuntimeDefault
+      initContainers:
+        - name: install-deps
+          image: python:3.15-alpine@sha256:0f9552bb28711333da16915ec146f5e6bb44a7fdac9ced15dc17c2e0206346dd
+          securityContext:
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            capabilities:
+              drop: ["ALL"]
+          env:
+            - name: HOME
+              value: "/tmp"
+            - name: TMPDIR
+              value: "/tmp"
+          command:
+            - "python3"
+            - "-c"
+            - |
+              import hashlib, os, platform, shutil, subprocess, tarfile, urllib.request
+
+              VERSION = "v1.0.14"
+              DIGESTS = {
+                  "x86_64": ("x86_64-unknown-linux-musl", "c90824fe60b29d56c5a590baf321a30d422153f7aa64ac5f840d16f30895e59c"),
+                  "aarch64": ("aarch64-unknown-linux-musl", "bf641b7c5176b327d21465b55ee8b269e1ea874a0c81d27d259e2e723f9e55b4"),
+              }
+              arch = platform.machine()
+              if arch not in DIGESTS:
+                  raise SystemExit(f"Unsupported architecture: {arch}")
+              target, expected_sha = DIGESTS[arch]
+              archive = f"stalwart-cli-{target}.tar.xz"
+              url = f"https://github.com/stalwartlabs/cli/releases/download/{VERSION}/{archive}"
+              dest = f"/tmp/{archive}"
+              urllib.request.urlretrieve(url, dest)
+              actual_sha = hashlib.sha256(open(dest, "rb").read()).hexdigest()
+              if actual_sha != expected_sha:
+                  raise SystemExit(f"SHA-256 mismatch for {archive}: expected {expected_sha}, got {actual_sha}")
+              os.makedirs("/opt/provisioner/bin", exist_ok=True)
+              with tarfile.open(dest, "r:xz") as tf:
+                  member = tf.getmember(f"stalwart-cli-{target}/stalwart-cli")
+                  with tf.extractfile(member) as src, open("/opt/provisioner/bin/stalwart-cli", "wb") as dst:
+                      shutil.copyfileobj(src, dst)
+              os.chmod("/opt/provisioner/bin/stalwart-cli", 0o755)
+              os.remove(dest)
+
+              subprocess.run(
+                  [
+                      "pip", "install", "--no-cache-dir",
+                      "--require-hashes", "--only-binary=:all:",
+                      "--target", "/opt/provisioner/site-packages",
+                      "-r", "/app/requirements.txt",
+                  ],
+                  check=True,
+              )
+          volumeMounts:
+            - name: code-volume
+              mountPath: /app/requirements.txt
+              subPath: requirements.txt
+              readOnly: true
+            - name: provisioner-deps
+              mountPath: /opt/provisioner
+            - name: tmp
+              mountPath: /tmp
       containers:
         - name: provisioner
           image: python:3.15-alpine@sha256:0f9552bb28711333da16915ec146f5e6bb44a7fdac9ced15dc17c2e0206346dd
+          securityContext:
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            capabilities:
+              drop: ["ALL"]
           command:
-            - "/bin/sh"
-            - "-c"
-            - |
-              apk add --no-cache curl jq
-              curl --proto '=https' --tlsv1.2 -LsSf https://github.com/stalwartlabs/cli/releases/download/v1.0.14/stalwart-cli-installer.sh | sh
-              cp /root/.cargo/bin/stalwart-cli /usr/local/bin/stalwart-cli
-              pip install pg8000
-              python -u /app/main.py
+            - "python3"
+            - "-u"
+            - "/app/main.py"
           ports:
             - containerPort: 8081
           env:
+            - name: PYTHONPATH
+              value: "/opt/provisioner/site-packages"
+            - name: STALWART_CLI
+              value: "/opt/provisioner/bin/stalwart-cli"
+            - name: HOME
+              value: "/tmp"
             - name: STALWART_API_URL
               value: "http://stalwart-mail.stalwart.svc.cluster.local:8080"
             - name: STALWART_API_KEY
@@ -237,10 +317,19 @@ spec:
               mountPath: /app/main.py
               subPath: main.py
               readOnly: true
+            - name: provisioner-deps
+              mountPath: /opt/provisioner
+              readOnly: true
+            - name: tmp
+              mountPath: /tmp
       volumes:
         - name: code-volume
           configMap:
             name: mail-provisioner-code
+        - name: provisioner-deps
+          emptyDir: {}
+        - name: tmp
+          emptyDir: {}
 ---
 apiVersion: v1
 kind: Service

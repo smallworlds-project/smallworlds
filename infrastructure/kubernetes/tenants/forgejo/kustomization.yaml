@@ -44,13 +44,6 @@ patches:
       - op: replace
         path: /spec/podSelector/matchLabels/cnpg.io~1cluster
         value: database
-  - target:
-      kind: ClusterRoleBinding
-      name: setup-binding
-    patch: |-
-      - op: replace
-        path: /metadata/name
-        value: setup-binding-forgejo
   # Nightly copy of the git repositories (the S3 storage config only covers
   # LFS/attachments/avatars — bare repos live on this PVC). Staggered after
   # Immich's 00:30 run to be kind to the shared disk.
