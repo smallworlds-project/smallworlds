@@ -1,13 +1,13 @@
 {
  "schema": 1,
- "updated": "2026-12-11T11:14:37Z",
+ "updated": "2026-12-11T11:16:42Z",
  "repository": "smallworlds-project/smallworlds",
  "branch": "main",
  "head": {
   "commit": "bd474c106770b73cc80f2c3a3ced290c3f0e91b4",
-  "state": null,
-  "description": null,
-  "date": null
+  "state": "pending",
+  "description": "Ring 0 is syncing and verifying this commit",
+  "date": "2026-12-11T11:16:12Z"
  },
  "now": {
   "state": "updating",
@@ -28,9 +28,9 @@
     "stalwart"
    ]
   },
-  "step": "waiting",
-  "step_since": null,
-  "started": null,
+  "step": "backup",
+  "step_since": "2026-12-11T11:16:13Z",
+  "started": "2026-12-11T11:16:12Z",
   "queued": [
    {
     "number": 255,
@@ -378,7 +378,7 @@
    "source": "base",
    "chart": null,
    "version": null,
-   "revision": "dd38994c6019e829553641c4d89d057af7a564b7",
+   "revision": "bd474c106770b73cc80f2c3a3ced290c3f0e91b4",
    "images": [
     "docker.io/velero/velero:v1.18.2",
     "velero/velero-plugin-for-aws:v1.15.0@sha256:cb8fdbefc54e2d99b124f6611bc8cad31a1e546689dfb2a32c9307339c492750"
@@ -417,7 +417,7 @@
    "source": "base",
    "chart": null,
    "version": null,
-   "revision": "dd38994c6019e829553641c4d89d057af7a564b7",
+   "revision": "bd474c106770b73cc80f2c3a3ced290c3f0e91b4",
    "images": [
     "python:3.15-slim@sha256:08a4c22c92b79ec821a7ad49768480039ee5b7accac3955228e75366e30abc8e"
    ],
@@ -649,7 +649,11 @@
     "smallworlds-root",
     "stalwart"
    ],
-   "verdict": null
+   "verdict": {
+    "state": "pending",
+    "description": "Ring 0 is syncing and verifying this commit",
+    "date": "2026-12-11T11:16:12Z"
+   }
   },
   {
    "commit": "0b6665400860723eb25dc27f0d2fc3e192832efb",
