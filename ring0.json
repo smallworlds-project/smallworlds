@@ -1,41 +1,21 @@
 {
  "schema": 1,
- "updated": "2026-12-11T10:20:52Z",
+ "updated": "2026-12-11T10:25:02Z",
  "repository": "smallworlds-project/smallworlds",
  "branch": "main",
  "head": {
   "commit": "dd38994c6019e829553641c4d89d057af7a564b7",
-  "state": "pending",
-  "description": "Ring 0 is syncing and verifying this commit",
-  "date": "2026-12-11T10:06:48Z"
+  "state": "success",
+  "description": "Ring 0: backup 5 databases, converged, load settled after 2 min, smoke 17 hosts, e2e 56 passed, 9 skipped; data 4/4 apps intact, storage: G\u2026",
+  "date": "2026-12-11T10:24:56Z"
  },
  "now": {
   "state": "updating",
   "commit": "dd38994c6019e829553641c4d89d057af7a564b7",
-  "pull": {
-   "number": 265,
-   "title": "security: fix high-severity audit findings",
-   "cards": [
-    "backup-replicator",
-    "bulwark",
-    "canary-follower",
-    "forgejo",
-    "immich",
-    "jitsi",
-    "join",
-    "keycloak",
-    "member-network",
-    "nextcloud",
-    "pod-gateway",
-    "repository",
-    "smallworlds-root",
-    "stalwart",
-    "velero"
-   ]
-  },
-  "step": "quiet",
-  "step_since": "2026-12-11T10:19:56Z",
-  "started": "2026-12-11T10:06:47Z",
+  "pull": null,
+  "step": "merge",
+  "step_since": null,
+  "started": null,
   "queued": [
    {
     "number": 255,
@@ -660,9 +640,9 @@
     "velero"
    ],
    "verdict": {
-    "state": "pending",
-    "description": "Ring 0 is syncing and verifying this commit",
-    "date": "2026-12-11T10:06:48Z"
+    "state": "success",
+    "description": "Ring 0: backup 5 databases, converged, load settled after 2 min, smoke 17 hosts, e2e 56 passed, 9 skipped; data 4/4 apps intact, storage: G\u2026",
+    "date": "2026-12-11T10:24:56Z"
    }
   },
   {
