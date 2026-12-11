@@ -91,3 +91,6 @@ admin-tools/users.csv
 
 # Stray tool binaries at the root (a kustomize binary was committed once)
 /kustomize
+
+# Local security audit reports
+security-audit/

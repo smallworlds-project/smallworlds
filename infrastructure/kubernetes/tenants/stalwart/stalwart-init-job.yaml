@@ -135,14 +135,12 @@ spec:
               # 5. Configure System Settings and SenderAuth for Internal Relaying BEFORE domain creation
 
               # Exempt cluster-internal CIDRs from Stalwart's fail2ban. Without
-              # this, Stalwart WILL eventually ban them and 403 every request:
-              # all ingress HTTP arrives from Traefik's pod IP, and k3s's
-              # ServiceLB SNATs all external SMTP/IMAP to the node's flannel
-              # gateway (10.42.0.1) — so internet port-scanners probing port 25
-              # get 10.42.0.1 banned, and one banned proxy IP blocks EVERYONE
-              # (observed live 2026-07-19: Traefik + Alertmanager + 10.42.0.1
-              # all permanently banned; every JMAP call → 403 → Bulwark SSO
-              # dead). Idempotent: skip creation if the entry already exists.
+              # this, Stalwart can ban internal proxies and pods: all ingress
+              # HTTP arrives from Traefik's pod IP, Member Network mail arrives
+              # from the Member Gateway pod IP, and in-cluster senders arrive
+              # from pod IPs (external SMTP/IMAP on stalwart-mail now preserves
+              # the real client IP via externalTrafficPolicy: Local). Idempotent:
+              # skip creation if the entry already exists.
               echo "Allow-listing cluster-internal networks (fail2ban exemption)..."
               EXISTING_ALLOWED=$($CLI query AllowedIp --json 2>/dev/null || true)
               for NET in "10.42.0.0/16" "10.43.0.0/16" "127.0.0.0/8"; do
@@ -157,12 +155,14 @@ spec:
               $CLI create Action --json '{"@type":"ReloadSettings"}' || true
 
               # v1 moved dkimSignDomain from SenderAuth to MtaStageData.
+              # Only authenticated submissions or in-cluster pod relays on port 25
+              # are DKIM-signed; starts_with avoids matching public IPs like 110.42.x.x.
               echo "Configuring DKIM signing for internal relays..."
               $CLI update MtaStageData singleton --json '{
                 "dkimSignDomain": {
                   "match": {
                     "0": {
-                      "if": "is_local_domain(sender_domain) && (!is_empty(authenticated_as) || contains(remote_ip, \"10.42.\") || contains(remote_ip, \"10.43.\"))",
+                      "if": "is_local_domain(sender_domain) && (!is_empty(authenticated_as) || (local_port == 25 && (starts_with(remote_ip, \"10.42.\") || starts_with(remote_ip, \"10.43.\") || starts_with(remote_ip, \"127.\"))))",
                       "then": "sender_domain"
                     }
                   },
@@ -175,7 +175,7 @@ spec:
                 "allowRelaying": {
                   "match": {
                     "0": {
-                      "if": "!is_empty(authenticated_as) || contains(remote_ip, \"10.42.\") || contains(remote_ip, \"10.43.\") || contains(remote_ip, \"127.\")",
+                      "if": "!is_empty(authenticated_as) || (local_port == 25 && (starts_with(remote_ip, \"10.42.\") || starts_with(remote_ip, \"10.43.\") || starts_with(remote_ip, \"127.\")))",
                       "then": "true"
                     }
                   },
@@ -192,7 +192,7 @@ spec:
                       "then": "[plain, login, oauthbearer, xoauth2]"
                     },
                     "1": {
-                      "if": "contains(remote_ip, \"10.42.\") || contains(remote_ip, \"10.43.\") || contains(remote_ip, \"127.\")",
+                      "if": "local_port == 25 && (starts_with(remote_ip, \"10.42.\") || starts_with(remote_ip, \"10.43.\") || starts_with(remote_ip, \"127.\"))",
                       "then": "[plain, login, oauthbearer, xoauth2]"
                     }
                   },
