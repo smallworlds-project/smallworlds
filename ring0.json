@@ -1,13 +1,13 @@
 {
  "schema": 1,
- "updated": "2026-12-11T08:36:43Z",
+ "updated": "2026-12-11T08:38:48Z",
  "repository": "smallworlds-project/smallworlds",
  "branch": "main",
  "head": {
   "commit": "90d8ea178b81349ec07612b9bac1b0e7993de132",
-  "state": null,
-  "description": null,
-  "date": null
+  "state": "pending",
+  "description": "Ring 0 is syncing and verifying this commit",
+  "date": "2026-12-11T08:37:37Z"
  },
  "now": {
   "state": "updating",
@@ -20,9 +20,9 @@
     "stalwart"
    ]
   },
-  "step": "waiting",
-  "step_since": null,
-  "started": null,
+  "step": "sync",
+  "step_since": "2026-12-11T08:37:53Z",
+  "started": "2026-12-11T08:37:37Z",
   "queued": [
    {
     "number": 255,
@@ -189,7 +189,7 @@
    "source": "base",
    "chart": null,
    "version": null,
-   "revision": "b66d2729ee911b2dfdc428c79c63aa8d02e4dd85",
+   "revision": "90d8ea178b81349ec07612b9bac1b0e7993de132",
    "images": [
     "rclone/rclone:1.76@sha256:7cbeec24a44f206067597c0368be4de90ae19a64d5113c7d1938bd737a81e466"
    ],
@@ -314,7 +314,7 @@
    "source": "base",
    "chart": null,
    "version": null,
-   "revision": "b66d2729ee911b2dfdc428c79c63aa8d02e4dd85",
+   "revision": "90d8ea178b81349ec07612b9bac1b0e7993de132",
    "images": [
     "docker.io/grafana/alloy:v1.22.1@sha256:74a1164f67d9ca7aa08e2d83cbe757bfcc1347376f89b90ac41ab1b668881ee9",
     "docker.io/grafana/loki:3.7.11@sha256:4c86f2ad5003304c8da84d29da2279b04eb999d716f8089c88e4fa4a44b0781e"
@@ -357,7 +357,7 @@
    "images": [],
    "operation": {
     "phase": "Succeeded",
-    "finished": "2026-12-11T07:15:38Z",
+    "finished": "2026-12-11T08:38:26Z",
     "message": null
    },
    "wave": 0
@@ -633,7 +633,11 @@
     "repository",
     "stalwart"
    ],
-   "verdict": null
+   "verdict": {
+    "state": "pending",
+    "description": "Ring 0 is syncing and verifying this commit",
+    "date": "2026-12-11T08:37:37Z"
+   }
   },
   {
    "commit": "ad1fb5f371b8b15e31546500c2a481283b10ac05",
