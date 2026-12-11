@@ -1,19 +1,25 @@
 {
  "schema": 1,
- "updated": "2026-12-11T06:23:55Z",
+ "updated": "2026-12-11T06:28:05Z",
  "repository": "smallworlds-project/smallworlds",
  "branch": "main",
  "head": {
-  "commit": "e84e189924797cc044c6308d2cd387ee97c66f84",
-  "state": "success",
-  "description": "Ring 0: converged, load settled after 2 min, smoke 17 hosts, e2e 56 passed, 9 skipped; data 4/4 apps intact, storage: Garage v2.6.0, rclone\u2026",
-  "date": "2026-12-11T06:21:58Z"
+  "commit": "d2af530834bb2d98a81b56f90584ecfb204a4550",
+  "state": null,
+  "description": null,
+  "date": null
  },
  "now": {
   "state": "updating",
-  "commit": "e84e189924797cc044c6308d2cd387ee97c66f84",
-  "pull": null,
-  "step": "merge",
+  "commit": "d2af530834bb2d98a81b56f90584ecfb204a4550",
+  "pull": {
+   "number": 258,
+   "title": "Update Docker image mcr.microsoft.com/playwright to v1.66.0 (#258)",
+   "cards": [
+    "canary-follower"
+   ]
+  },
+  "step": "waiting",
   "step_since": null,
   "started": null,
   "queued": [
@@ -24,19 +30,11 @@
      "stalwart"
     ],
     "since": "2026-12-10T20:58:24Z"
-   },
-   {
-    "number": 258,
-    "title": "Update Docker image mcr.microsoft.com/playwright to v1.66.0",
-    "cards": [
-     "canary-follower"
-    ],
-    "since": "2026-12-11T05:33:24Z"
    }
   ],
   "stuck": null,
-  "action": "merged #257",
-  "waiting": "no queued update is ready"
+  "action": "merged #258",
+  "waiting": null
  },
  "applications": [
   {
@@ -617,6 +615,17 @@
  ],
  "commits": [
   {
+   "commit": "d2af530834bb2d98a81b56f90584ecfb204a4550",
+   "title": "Update Docker image mcr.microsoft.com/playwright to v1.66.0 (#258)",
+   "author": "renovate[bot]",
+   "date": "2026-12-11T06:27:13Z",
+   "pull": 258,
+   "cards": [
+    "canary-follower"
+   ],
+   "verdict": null
+  },
+  {
    "commit": "e84e189924797cc044c6308d2cd387ee97c66f84",
    "title": "Update Docker image ghcr.io/gethomepage/homepage to v2.10.0 (#257)",
    "author": "renovate[bot]",
@@ -991,22 +1000,6 @@
     "repository"
    ],
    "verdict": null
-  },
-  {
-   "commit": "c4c94c6a6bc9bae588105a33ba8bed97226faeea",
-   "title": "Update Docker image docker.io/tailscale/tailscale to v1.106.4 (#239)",
-   "author": "renovate[bot]",
-   "date": "2026-12-07T17:58:44Z",
-   "pull": 239,
-   "cards": [
-    "headscale",
-    "member-network"
-   ],
-   "verdict": {
-    "state": "success",
-    "description": "Ring 0: converged, load settled after 5 min, smoke 17 hosts, e2e 56 passed, 9 skipped; data 4/4 apps intact, storage: Garage v2.6.0, rclone\u2026",
-    "date": "2026-12-07T18:25:38Z"
-   }
   }
  ],
  "pulls": [
@@ -1023,21 +1016,6 @@
    ],
    "cards": [
     "stalwart"
-   ]
-  },
-  {
-   "number": 258,
-   "title": "Update Docker image mcr.microsoft.com/playwright to v1.66.0",
-   "author": "renovate[bot]",
-   "created": "2026-12-11T05:33:24Z",
-   "draft": false,
-   "queued": true,
-   "rejected": false,
-   "labels": [
-    "ring0-queue"
-   ],
-   "cards": [
-    "canary-follower"
    ]
   }
  ]
