@@ -1,13 +1,13 @@
 {
  "schema": 1,
- "updated": "2026-12-11T19:17:34Z",
+ "updated": "2026-12-11T19:19:38Z",
  "repository": "smallworlds-project/smallworlds",
  "branch": "main",
  "head": {
   "commit": "d546a8e3e5e5d025ac3c8337a0ab6db05feb69cc",
-  "state": null,
-  "description": null,
-  "date": null
+  "state": "pending",
+  "description": "Ring 0 is syncing and verifying this commit",
+  "date": "2026-12-11T19:19:01Z"
  },
  "now": {
   "state": "updating",
@@ -19,9 +19,9 @@
     "stalwart"
    ]
   },
-  "step": "waiting",
-  "step_since": null,
-  "started": null,
+  "step": "sync",
+  "step_since": "2026-12-11T19:19:33Z",
+  "started": "2026-12-11T19:19:01Z",
   "queued": [
    {
     "number": 269,
@@ -631,7 +631,11 @@
    "cards": [
     "stalwart"
    ],
-   "verdict": null
+   "verdict": {
+    "state": "pending",
+    "description": "Ring 0 is syncing and verifying this commit",
+    "date": "2026-12-11T19:19:01Z"
+   }
   },
   {
    "commit": "d0f9d816d1a9a4f5e95b3518e58dc9bffda478aa",
