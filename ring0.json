@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-11T11:23:04Z",
+ "updated": "2026-12-11T11:25:11Z",
  "repository": "smallworlds-project/smallworlds",
  "branch": "main",
  "head": {
@@ -39,14 +39,6 @@
      "stalwart"
     ],
     "since": "2026-12-10T20:58:24Z"
-   },
-   {
-    "number": 262,
-    "title": "Update Docker image mcr.microsoft.com/playwright to v1.66.0",
-    "cards": [
-     "canary-follower"
-    ],
-    "since": "2026-12-11T07:11:13Z"
    }
   ],
   "stuck": null,
@@ -140,7 +132,7 @@
    "source": "base",
    "chart": null,
    "version": null,
-   "revision": "bd474c106770b73cc80f2c3a3ced290c3f0e91b4",
+   "revision": "6e80203098bc5cd170c520cf4b8c41cce6aae3e6",
    "images": [
     "ghcr.io/cloudnative-pg/plugin-barman-cloud:v0.14.0"
    ],
@@ -197,7 +189,7 @@
    "source": "base",
    "chart": null,
    "version": null,
-   "revision": "bd474c106770b73cc80f2c3a3ced290c3f0e91b4",
+   "revision": "6e80203098bc5cd170c520cf4b8c41cce6aae3e6",
    "images": [
     "rclone/rclone:1.76@sha256:7cbeec24a44f206067597c0368be4de90ae19a64d5113c7d1938bd737a81e466"
    ],
@@ -356,7 +348,7 @@
   {
    "name": "smallworlds-root",
    "group": "machinery",
-   "health": "Degraded",
+   "health": "Progressing",
    "sync": "Synced",
    "source": "overlay",
    "chart": null,
@@ -378,7 +370,7 @@
    "source": "base",
    "chart": null,
    "version": null,
-   "revision": "bd474c106770b73cc80f2c3a3ced290c3f0e91b4",
+   "revision": "6e80203098bc5cd170c520cf4b8c41cce6aae3e6",
    "images": [
     "docker.io/velero/velero:v1.18.2",
     "velero/velero-plugin-for-aws:v1.15.0@sha256:cb8fdbefc54e2d99b124f6611bc8cad31a1e546689dfb2a32c9307339c492750"
@@ -541,7 +533,7 @@
   {
    "name": "member-network",
    "group": "platform",
-   "health": "Degraded",
+   "health": "Progressing",
    "sync": "Synced",
    "source": "overlay",
    "chart": null,
@@ -1043,21 +1035,6 @@
    ],
    "cards": [
     "stalwart"
-   ]
-  },
-  {
-   "number": 262,
-   "title": "Update Docker image mcr.microsoft.com/playwright to v1.66.0",
-   "author": "renovate[bot]",
-   "created": "2026-12-11T07:11:13Z",
-   "draft": false,
-   "queued": true,
-   "rejected": false,
-   "labels": [
-    "ring0-queue"
-   ],
-   "cards": [
-    "canary-follower"
    ]
   }
  ]
