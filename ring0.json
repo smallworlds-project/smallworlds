@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-11T11:27:17Z",
+ "updated": "2026-12-11T11:50:10Z",
  "repository": "smallworlds-project/smallworlds",
  "branch": "main",
  "head": {
@@ -348,7 +348,7 @@
   {
    "name": "smallworlds-root",
    "group": "machinery",
-   "health": "Degraded",
+   "health": "Progressing",
    "sync": "Synced",
    "source": "overlay",
    "chart": null,
