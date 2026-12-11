@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-11T12:08:50Z",
+ "updated": "2026-12-11T12:10:55Z",
  "repository": "smallworlds-project/smallworlds",
  "branch": "main",
  "head": {
@@ -347,9 +347,9 @@
    "revision": "38f53eef95651004a5f6567598f211462d81ec16",
    "images": [],
    "operation": {
-    "phase": "Succeeded",
-    "finished": "2026-12-11T11:17:25Z",
-    "message": null
+    "phase": "Running",
+    "finished": null,
+    "message": "waiting for healthy state of argoproj.io/Application/headscale"
    },
    "wave": 0
   },
