@@ -1,34 +1,31 @@
 {
  "schema": 1,
- "updated": "2026-12-12T10:29:20Z",
+ "updated": "2026-12-12T10:33:29Z",
  "repository": "smallworlds-project/smallworlds",
  "branch": "main",
  "head": {
-  "commit": "87a2605a574951a7dc8c9fc0996c040ff0280c2d",
-  "state": "success",
-  "description": "Ring 0: converged, load settled after 2 min, smoke 17 hosts, e2e 56 passed, 9 skipped; data 4/4 apps intact, storage: Garage v2.6.0, rclone\u2026",
-  "date": "2026-12-12T07:19:54Z"
+  "commit": "80d966d469e3e863b4099139ced211f250846f98",
+  "state": null,
+  "description": null,
+  "date": null
  },
  "now": {
   "state": "updating",
-  "commit": "87a2605a574951a7dc8c9fc0996c040ff0280c2d",
-  "pull": null,
-  "step": "merge",
+  "commit": "80d966d469e3e863b4099139ced211f250846f98",
+  "pull": {
+   "number": 272,
+   "title": "Update dependency sherpa-onnx-node to v2.0.4 (#272)",
+   "cards": [
+    "repository"
+   ]
+  },
+  "step": "waiting",
   "step_since": null,
   "started": null,
-  "queued": [
-   {
-    "number": 272,
-    "title": "Update dependency sherpa-onnx-node to v2.0.4",
-    "cards": [
-     "repository"
-    ],
-    "since": "2026-12-12T10:28:12Z"
-   }
-  ],
+  "queued": [],
   "stuck": null,
-  "action": "merged #271",
-  "waiting": "no queued update is ready"
+  "action": "merged #272",
+  "waiting": null
  },
  "applications": [
   {
@@ -612,6 +609,17 @@
  ],
  "commits": [
   {
+   "commit": "80d966d469e3e863b4099139ced211f250846f98",
+   "title": "Update dependency sherpa-onnx-node to v2.0.4 (#272)",
+   "author": "renovate[bot]",
+   "date": "2026-12-12T10:32:03Z",
+   "pull": 272,
+   "cards": [
+    "repository"
+   ],
+   "verdict": null
+  },
+  {
    "commit": "87a2605a574951a7dc8c9fc0996c040ff0280c2d",
    "title": "doc: member guide \u2014 PlatformException after photo app sign-in",
    "author": "stephan271",
@@ -1004,38 +1012,7 @@
     "description": "Ring 0: converged, load settled after 2 min, smoke 17 hosts, e2e 56 passed, 9 skipped; data 4/4 apps intact, storage: Garage v2.6.0, rclone\u2026",
     "date": "2026-12-11T05:55:28Z"
    }
-  },
-  {
-   "commit": "e4958db349c4f35d924f10fbd88b75641ae45225",
-   "title": "Update Docker image docker.io/redis to v8.12 (#253)",
-   "author": "renovate[bot]",
-   "date": "2026-12-08T18:58:50Z",
-   "pull": 253,
-   "cards": [
-    "immich"
-   ],
-   "verdict": {
-    "state": "success",
-    "description": "Ring 0: backup 1 databases, converged, load settled after 2 min, smoke 17 hosts, e2e 56 passed, 9 skipped; data 4/4 apps intact, storage: G\u2026",
-    "date": "2026-12-08T19:20:39Z"
-   }
   }
  ],
- "pulls": [
-  {
-   "number": 272,
-   "title": "Update dependency sherpa-onnx-node to v2.0.4",
-   "author": "renovate[bot]",
-   "created": "2026-12-12T10:28:12Z",
-   "draft": false,
-   "queued": true,
-   "rejected": false,
-   "labels": [
-    "ring0-queue"
-   ],
-   "cards": [
-    "repository"
-   ]
-  }
- ]
+ "pulls": []
 }
