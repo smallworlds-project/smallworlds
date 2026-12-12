@@ -1,19 +1,19 @@
 {
  "schema": 1,
- "updated": "2026-12-12T06:10:08Z",
+ "updated": "2026-12-12T07:03:33Z",
  "repository": "smallworlds-project/smallworlds",
  "branch": "main",
  "head": {
-  "commit": "69111449fb508982756119044c80febf906e4e11",
-  "state": "success",
-  "description": "Ring 0: converged, load settled after 2 min, smoke 17 hosts, e2e 56 passed, 9 skipped; data 4/4 apps intact, storage: Garage v2.6.0, rclone\u2026",
-  "date": "2026-12-11T20:32:10Z"
+  "commit": "87a2605a574951a7dc8c9fc0996c040ff0280c2d",
+  "state": null,
+  "description": null,
+  "date": null
  },
  "now": {
-  "state": "up-to-date",
-  "commit": "69111449fb508982756119044c80febf906e4e11",
+  "state": "updating",
+  "commit": "87a2605a574951a7dc8c9fc0996c040ff0280c2d",
   "pull": null,
-  "step": null,
+  "step": "waiting",
   "step_since": null,
   "started": null,
   "queued": [],
@@ -108,7 +108,7 @@
    "source": "base",
    "chart": null,
    "version": null,
-   "revision": "69111449fb508982756119044c80febf906e4e11",
+   "revision": "87a2605a574951a7dc8c9fc0996c040ff0280c2d",
    "images": [
     "ghcr.io/cloudnative-pg/plugin-barman-cloud:v0.14.0"
    ],
@@ -165,7 +165,7 @@
    "source": "base",
    "chart": null,
    "version": null,
-   "revision": "69111449fb508982756119044c80febf906e4e11",
+   "revision": "87a2605a574951a7dc8c9fc0996c040ff0280c2d",
    "images": [
     "rclone/rclone:1.76@sha256:62dae32d3bf7a5d665b6bdb184ae8a154f94a4ef3481de0172d9f25768166134"
    ],
@@ -346,7 +346,7 @@
    "source": "base",
    "chart": null,
    "version": null,
-   "revision": "69111449fb508982756119044c80febf906e4e11",
+   "revision": "87a2605a574951a7dc8c9fc0996c040ff0280c2d",
    "images": [
     "docker.io/velero/velero:v1.18.2",
     "velero/velero-plugin-for-aws:v1.15.0@sha256:cb8fdbefc54e2d99b124f6611bc8cad31a1e546689dfb2a32c9307339c492750"
@@ -602,6 +602,17 @@
   }
  ],
  "commits": [
+  {
+   "commit": "87a2605a574951a7dc8c9fc0996c040ff0280c2d",
+   "title": "doc: member guide \u2014 PlatformException after photo app sign-in",
+   "author": "stephan271",
+   "date": "2026-12-12T07:01:26Z",
+   "pull": null,
+   "cards": [
+    "repository"
+   ],
+   "verdict": null
+  },
   {
    "commit": "69111449fb508982756119044c80febf906e4e11",
    "title": "Update Helm chart kube-prometheus-stack to v94.6.0 (#271)",
@@ -994,21 +1005,6 @@
     "state": "success",
     "description": "Ring 0: backup 1 databases, converged, load settled after 2 min, smoke 17 hosts, e2e 56 passed, 9 skipped; data 4/4 apps intact, storage: G\u2026",
     "date": "2026-12-08T19:20:39Z"
-   }
-  },
-  {
-   "commit": "3e600658d7ef213eb6d3fa6bd5f9252d23fde091",
-   "title": "Update Docker image docker.io/redis to 87c6160 (#252)",
-   "author": "renovate[bot]",
-   "date": "2026-12-08T18:31:49Z",
-   "pull": 252,
-   "cards": [
-    "nextcloud"
-   ],
-   "verdict": {
-    "state": "success",
-    "description": "Ring 0: backup 1 databases, converged, load settled after 2 min, smoke 17 hosts, e2e 56 passed, 9 skipped; data 4/4 apps intact, storage: G\u2026",
-    "date": "2026-12-08T18:53:38Z"
    }
   }
  ],
