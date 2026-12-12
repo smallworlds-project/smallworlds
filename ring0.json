@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-12T10:25:12Z",
+ "updated": "2026-12-12T10:29:20Z",
  "repository": "smallworlds-project/smallworlds",
  "branch": "main",
  "head": {
@@ -10,13 +10,22 @@
   "date": "2026-12-12T07:19:54Z"
  },
  "now": {
-  "state": "up-to-date",
+  "state": "updating",
   "commit": "87a2605a574951a7dc8c9fc0996c040ff0280c2d",
   "pull": null,
-  "step": null,
+  "step": "merge",
   "step_since": null,
   "started": null,
-  "queued": [],
+  "queued": [
+   {
+    "number": 272,
+    "title": "Update dependency sherpa-onnx-node to v2.0.4",
+    "cards": [
+     "repository"
+    ],
+    "since": "2026-12-12T10:28:12Z"
+   }
+  ],
   "stuck": null,
   "action": "merged #271",
   "waiting": "no queued update is ready"
@@ -1012,5 +1021,21 @@
    }
   }
  ],
- "pulls": []
+ "pulls": [
+  {
+   "number": 272,
+   "title": "Update dependency sherpa-onnx-node to v2.0.4",
+   "author": "renovate[bot]",
+   "created": "2026-12-12T10:28:12Z",
+   "draft": false,
+   "queued": true,
+   "rejected": false,
+   "labels": [
+    "ring0-queue"
+   ],
+   "cards": [
+    "repository"
+   ]
+  }
+ ]
 }
