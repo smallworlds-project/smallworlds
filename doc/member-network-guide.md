@@ -107,6 +107,7 @@ nothing else.
 | **"404 page not found"** on `files.<domain>` or another application | This device is not connected. Check that Tailscale is switched on, that your community's account is the active one, and that the app is version 1.104 or later. |
 | **"Use an alternate server" is not in the menu** (Android) | Tap **Connect** on the app's first screen and allow the VPN connection, then look again. |
 | The sign-in page does not open after entering the address | Check the address: `https://network.<domain>`, with `https://` and nothing after it. |
+| The photo app (Gallery or Immich) signs you in, then shows an error starting with **"PlatformException"** (Android) | The app's own data on this phone has become unreadable, typically after the app was reinstalled or restored from a backup. Go to **Settings → Apps → Gallery** (or **Immich**) **→ Storage → Clear storage**, open the app and sign in again. Your photos on the server are not affected. |
 | You got a new phone | Set it up as above; the old one keeps working until it is removed. |
 | You lost a phone or computer | Tell your Operator, who can remove that one device. Your passkey on that device should be removed too (the Operator can do both). |
 
