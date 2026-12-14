@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-14T03:27:50Z",
+ "updated": "2026-12-14T03:29:55Z",
  "repository": "smallworlds-project/smallworlds",
  "branch": "main",
  "head": {
@@ -17,8 +17,8 @@
    "title": "Lock file maintenance (#274)",
    "cards": []
   },
-  "step": "storage",
-  "step_since": "2026-12-14T03:27:16Z",
+  "step": "quiet",
+  "step_since": "2026-12-14T03:28:16Z",
   "started": "2026-12-14T03:15:57Z",
   "queued": [],
   "stuck": null,
