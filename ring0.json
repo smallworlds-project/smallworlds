@@ -1,29 +1,25 @@
 {
  "schema": 1,
- "updated": "2026-12-14T03:29:55Z",
+ "updated": "2026-12-14T03:34:03Z",
  "repository": "smallworlds-project/smallworlds",
  "branch": "main",
  "head": {
   "commit": "9dd6e4278d027abf4438cd3d024425037c83b48d",
-  "state": "pending",
-  "description": "Ring 0 is syncing and verifying this commit",
-  "date": "2026-12-14T03:15:57Z"
+  "state": "success",
+  "description": "Ring 0: converged, load settled after 2 min, smoke 17 hosts, e2e 56 passed, 9 skipped; data 4/4 apps intact, storage: Garage v2.6.0, rclone\u2026",
+  "date": "2026-12-14T03:33:17Z"
  },
  "now": {
-  "state": "updating",
+  "state": "up-to-date",
   "commit": "9dd6e4278d027abf4438cd3d024425037c83b48d",
-  "pull": {
-   "number": 274,
-   "title": "Lock file maintenance (#274)",
-   "cards": []
-  },
-  "step": "quiet",
-  "step_since": "2026-12-14T03:28:16Z",
-  "started": "2026-12-14T03:15:57Z",
+  "pull": null,
+  "step": null,
+  "step_since": null,
+  "started": null,
   "queued": [],
   "stuck": null,
   "action": "merged #274",
-  "waiting": null
+  "waiting": "no queued update is ready"
  },
  "applications": [
   {
@@ -611,9 +607,9 @@
    "pull": 274,
    "cards": [],
    "verdict": {
-    "state": "pending",
-    "description": "Ring 0 is syncing and verifying this commit",
-    "date": "2026-12-14T03:15:57Z"
+    "state": "success",
+    "description": "Ring 0: converged, load settled after 2 min, smoke 17 hosts, e2e 56 passed, 9 skipped; data 4/4 apps intact, storage: Garage v2.6.0, rclone\u2026",
+    "date": "2026-12-14T03:33:17Z"
    }
   },
   {
