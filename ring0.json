@@ -1,39 +1,28 @@
 {
  "schema": 1,
- "updated": "2026-12-14T03:07:08Z",
+ "updated": "2026-12-14T03:11:16Z",
  "repository": "smallworlds-project/smallworlds",
  "branch": "main",
  "head": {
-  "commit": "7c3d2ac93dd02703cc2e11f980e8bd09da46242d",
-  "state": "pending",
-  "description": "Ring 0 is syncing and verifying this commit",
-  "date": "2026-12-14T02:53:13Z"
+  "commit": "9dd6e4278d027abf4438cd3d024425037c83b48d",
+  "state": null,
+  "description": null,
+  "date": null
  },
  "now": {
   "state": "updating",
-  "commit": "7c3d2ac93dd02703cc2e11f980e8bd09da46242d",
+  "commit": "9dd6e4278d027abf4438cd3d024425037c83b48d",
   "pull": {
-   "number": 273,
-   "title": "Lock file maintenance (#273)",
-   "cards": [
-    "repository"
-   ]
+   "number": 274,
+   "title": "Lock file maintenance (#274)",
+   "cards": []
   },
-  "step": "quiet",
-  "step_since": "2026-12-14T03:05:47Z",
-  "started": "2026-12-14T02:53:13Z",
-  "queued": [
-   {
-    "number": 274,
-    "title": "Lock file maintenance",
-    "cards": [
-     "repository"
-    ],
-    "since": "2026-12-14T02:49:25Z"
-   }
-  ],
+  "step": "waiting",
+  "step_since": null,
+  "started": null,
+  "queued": [],
   "stuck": null,
-  "action": "merged #273",
+  "action": "merged #274",
   "waiting": null
  },
  "applications": [
@@ -615,6 +604,15 @@
  ],
  "commits": [
   {
+   "commit": "9dd6e4278d027abf4438cd3d024425037c83b48d",
+   "title": "Lock file maintenance (#274)",
+   "author": "renovate[bot]",
+   "date": "2026-12-14T03:10:53Z",
+   "pull": 274,
+   "cards": [],
+   "verdict": null
+  },
+  {
    "commit": "7c3d2ac93dd02703cc2e11f980e8bd09da46242d",
    "title": "Lock file maintenance (#273)",
    "author": "renovate[bot]",
@@ -624,9 +622,9 @@
     "repository"
    ],
    "verdict": {
-    "state": "pending",
-    "description": "Ring 0 is syncing and verifying this commit",
-    "date": "2026-12-14T02:53:13Z"
+    "state": "success",
+    "description": "Ring 0: converged, load settled after 2 min, smoke 17 hosts, e2e 56 passed, 9 skipped; data 4/4 apps intact, storage: Garage v2.6.0, rclone\u2026",
+    "date": "2026-12-14T03:10:48Z"
    }
   },
   {
@@ -1007,38 +1005,7 @@
     "description": "Checks failed: ; data: check failed",
     "date": "2026-12-11T06:43:01Z"
    }
-  },
-  {
-   "commit": "e84e189924797cc044c6308d2cd387ee97c66f84",
-   "title": "Update Docker image ghcr.io/gethomepage/homepage to v2.10.0 (#257)",
-   "author": "renovate[bot]",
-   "date": "2026-12-11T06:00:42Z",
-   "pull": 257,
-   "cards": [
-    "dashboard"
-   ],
-   "verdict": {
-    "state": "success",
-    "description": "Ring 0: converged, load settled after 2 min, smoke 17 hosts, e2e 56 passed, 9 skipped; data 4/4 apps intact, storage: Garage v2.6.0, rclone\u2026",
-    "date": "2026-12-11T06:21:58Z"
-   }
   }
  ],
- "pulls": [
-  {
-   "number": 274,
-   "title": "Lock file maintenance",
-   "author": "renovate[bot]",
-   "created": "2026-12-14T02:49:25Z",
-   "draft": false,
-   "queued": true,
-   "rejected": false,
-   "labels": [
-    "ring0-queue"
-   ],
-   "cards": [
-    "repository"
-   ]
-  }
- ]
+ "pulls": []
 }
