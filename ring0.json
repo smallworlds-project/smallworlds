@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-14T02:15:29Z",
+ "updated": "2026-12-14T02:46:20Z",
  "repository": "smallworlds-project/smallworlds",
  "branch": "main",
  "head": {
@@ -10,13 +10,22 @@
   "date": "2026-12-12T10:56:38Z"
  },
  "now": {
-  "state": "up-to-date",
+  "state": "updating",
   "commit": "80d966d469e3e863b4099139ced211f250846f98",
   "pull": null,
-  "step": null,
+  "step": "merge",
   "step_since": null,
   "started": null,
-  "queued": [],
+  "queued": [
+   {
+    "number": 273,
+    "title": "Lock file maintenance",
+    "cards": [
+     "repository"
+    ],
+    "since": "2026-12-14T02:44:43Z"
+   }
+  ],
   "stuck": null,
   "action": "merged #272",
   "waiting": "no queued update is ready"
@@ -1007,5 +1016,21 @@
    }
   }
  ],
- "pulls": []
+ "pulls": [
+  {
+   "number": 273,
+   "title": "Lock file maintenance",
+   "author": "renovate[bot]",
+   "created": "2026-12-14T02:44:43Z",
+   "draft": false,
+   "queued": true,
+   "rejected": false,
+   "labels": [
+    "ring0-queue"
+   ],
+   "cards": [
+    "repository"
+   ]
+  }
+ ]
 }
