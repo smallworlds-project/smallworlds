@@ -1,27 +1,27 @@
 {
  "schema": 1,
- "updated": "2026-12-15T20:44:34Z",
+ "updated": "2026-12-15T20:48:42Z",
  "repository": "smallworlds-project/smallworlds",
  "branch": "main",
  "head": {
-  "commit": "e076f1e3f9fca46a7cf15bc111bcaf213e6b0e01",
-  "state": "pending",
-  "description": "Ring 0 is syncing and verifying this commit",
-  "date": "2026-12-15T20:25:50Z"
+  "commit": "0eab59d0d5a0ea6ad4e0ff788ef2995c6f1ac5ee",
+  "state": null,
+  "description": null,
+  "date": null
  },
  "now": {
   "state": "updating",
-  "commit": "e076f1e3f9fca46a7cf15bc111bcaf213e6b0e01",
+  "commit": "0eab59d0d5a0ea6ad4e0ff788ef2995c6f1ac5ee",
   "pull": {
-   "number": 284,
-   "title": "Update Helm chart cloudnative-pg to v0.30.0 (#284)",
+   "number": 285,
+   "title": "Update Helm chart traefik to v43.2.0 (#285)",
    "cards": [
-    "cloudnative-pg"
+    "traefik"
    ]
   },
-  "step": "quiet",
-  "step_since": "2026-12-15T20:42:54Z",
-  "started": "2026-12-15T20:25:50Z",
+  "step": "waiting",
+  "step_since": null,
+  "started": null,
   "queued": [
    {
     "number": 278,
@@ -71,18 +71,10 @@
      "canary-follower"
     ],
     "since": "2026-12-15T19:05:50Z"
-   },
-   {
-    "number": 285,
-    "title": "Update Helm chart traefik to v43.2.0",
-    "cards": [
-     "traefik"
-    ],
-    "since": "2026-12-15T20:22:26Z"
    }
   ],
   "stuck": null,
-  "action": "merged #284",
+  "action": "merged #285",
   "waiting": null
  },
  "applications": [
@@ -664,6 +656,17 @@
  ],
  "commits": [
   {
+   "commit": "0eab59d0d5a0ea6ad4e0ff788ef2995c6f1ac5ee",
+   "title": "Update Helm chart traefik to v43.2.0 (#285)",
+   "author": "renovate[bot]",
+   "date": "2026-12-15T20:48:04Z",
+   "pull": 285,
+   "cards": [
+    "traefik"
+   ],
+   "verdict": null
+  },
+  {
    "commit": "e076f1e3f9fca46a7cf15bc111bcaf213e6b0e01",
    "title": "Update Helm chart cloudnative-pg to v0.30.0 (#284)",
    "author": "renovate[bot]",
@@ -673,9 +676,9 @@
     "cloudnative-pg"
    ],
    "verdict": {
-    "state": "pending",
-    "description": "Ring 0 is syncing and verifying this commit",
-    "date": "2026-12-15T20:25:50Z"
+    "state": "success",
+    "description": "Ring 0: converged, load settled after 1 min, smoke 17 hosts, e2e 56 passed, 9 skipped; data 4/4 apps intact, storage: Garage v2.6.0, rclone\u2026",
+    "date": "2026-12-15T20:47:54Z"
    }
   },
   {
@@ -1065,18 +1068,6 @@
     "description": "Ring 0: backup 1 databases, converged, load settled after 2 min, smoke 17 hosts, e2e 56 passed, 9 skipped; data 4/4 apps intact, storage: G\u2026",
     "date": "2026-12-11T08:54:03Z"
    }
-  },
-  {
-   "commit": "ad1fb5f371b8b15e31546500c2a481283b10ac05",
-   "title": "Stalwart: preserve external client IPs and tighten internal relay rules",
-   "author": "stephan271",
-   "date": "2026-12-11T08:26:04Z",
-   "pull": null,
-   "cards": [
-    "repository",
-    "stalwart"
-   ],
-   "verdict": null
   }
  ],
  "pulls": [
@@ -1169,21 +1160,6 @@
    ],
    "cards": [
     "canary-follower"
-   ]
-  },
-  {
-   "number": 285,
-   "title": "Update Helm chart traefik to v43.2.0",
-   "author": "renovate[bot]",
-   "created": "2026-12-15T20:22:26Z",
-   "draft": false,
-   "queued": true,
-   "rejected": false,
-   "labels": [
-    "ring0-queue"
-   ],
-   "cards": [
-    "traefik"
    ]
   }
  ]
