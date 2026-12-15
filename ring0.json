@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-15T19:37:24Z",
+ "updated": "2026-12-15T19:41:32Z",
  "repository": "smallworlds-project/smallworlds",
  "branch": "main",
  "head": {
@@ -19,8 +19,8 @@
     "nextcloud"
    ]
   },
-  "step": "settle",
-  "step_since": "2026-12-15T19:37:23Z",
+  "step": "checks",
+  "step_since": "2026-12-15T19:39:55Z",
   "started": "2026-12-15T19:32:30Z",
   "queued": [
    {
