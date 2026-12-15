@@ -1,13 +1,13 @@
 {
  "schema": 1,
- "updated": "2026-12-15T19:31:07Z",
+ "updated": "2026-12-15T19:33:14Z",
  "repository": "smallworlds-project/smallworlds",
  "branch": "main",
  "head": {
   "commit": "04ce6ae68512a4e25212cf142f2026fbc2ed0504",
-  "state": null,
-  "description": null,
-  "date": null
+  "state": "pending",
+  "description": "Ring 0 is syncing and verifying this commit",
+  "date": "2026-12-15T19:32:31Z"
  },
  "now": {
   "state": "updating",
@@ -19,9 +19,9 @@
     "nextcloud"
    ]
   },
-  "step": "waiting",
-  "step_since": null,
-  "started": null,
+  "step": "sync",
+  "step_since": "2026-12-15T19:33:02Z",
+  "started": "2026-12-15T19:32:30Z",
   "queued": [
    {
     "number": 277,
@@ -176,7 +176,7 @@
    "source": "base",
    "chart": null,
    "version": null,
-   "revision": "7f577ec2bff300029f25efe520a217f9dbab20ba",
+   "revision": "04ce6ae68512a4e25212cf142f2026fbc2ed0504",
    "images": [
     "ghcr.io/cloudnative-pg/plugin-barman-cloud:v0.14.0"
    ],
@@ -233,7 +233,7 @@
    "source": "base",
    "chart": null,
    "version": null,
-   "revision": "7f577ec2bff300029f25efe520a217f9dbab20ba",
+   "revision": "04ce6ae68512a4e25212cf142f2026fbc2ed0504",
    "images": [
     "rclone/rclone:1.76@sha256:62dae32d3bf7a5d665b6bdb184ae8a154f94a4ef3481de0172d9f25768166134"
    ],
@@ -400,8 +400,8 @@
    "revision": "38f53eef95651004a5f6567598f211462d81ec16",
    "images": [],
    "operation": {
-    "phase": "Succeeded",
-    "finished": "2026-12-15T19:09:53Z",
+    "phase": "Running",
+    "finished": null,
     "message": null
    },
    "wave": 0
@@ -414,7 +414,7 @@
    "source": "base",
    "chart": null,
    "version": null,
-   "revision": "7f577ec2bff300029f25efe520a217f9dbab20ba",
+   "revision": "04ce6ae68512a4e25212cf142f2026fbc2ed0504",
    "images": [
     "docker.io/velero/velero:v1.18.2",
     "velero/velero-plugin-for-aws:v1.15.0@sha256:cb8fdbefc54e2d99b124f6611bc8cad31a1e546689dfb2a32c9307339c492750"
@@ -676,7 +676,11 @@
    "cards": [
     "nextcloud"
    ],
-   "verdict": null
+   "verdict": {
+    "state": "pending",
+    "description": "Ring 0 is syncing and verifying this commit",
+    "date": "2026-12-15T19:32:31Z"
+   }
   },
   {
    "commit": "7f577ec2bff300029f25efe520a217f9dbab20ba",
