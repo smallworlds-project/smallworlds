@@ -1,30 +1,28 @@
 {
  "schema": 1,
- "updated": "2026-12-15T21:11:25Z",
+ "updated": "2026-12-15T21:15:33Z",
  "repository": "smallworlds-project/smallworlds",
  "branch": "main",
  "head": {
-  "commit": "0eab59d0d5a0ea6ad4e0ff788ef2995c6f1ac5ee",
-  "state": "success",
-  "description": "Ring 0: converged, load settled after 2 min, smoke 17 hosts, e2e 56 passed, 9 skipped; data 4/4 apps intact, storage: Garage v2.6.0, rclone\u2026",
-  "date": "2026-12-15T21:10:08Z"
+  "commit": "0a6e1198dd1ee100a3e5619307e00c2d40af142a",
+  "state": null,
+  "description": null,
+  "date": null
  },
  "now": {
   "state": "updating",
-  "commit": "0eab59d0d5a0ea6ad4e0ff788ef2995c6f1ac5ee",
-  "pull": null,
-  "step": "merge",
+  "commit": "0a6e1198dd1ee100a3e5619307e00c2d40af142a",
+  "pull": {
+   "number": 278,
+   "title": "Update immich (#278)",
+   "cards": [
+    "immich"
+   ]
+  },
+  "step": "waiting",
   "step_since": null,
   "started": null,
   "queued": [
-   {
-    "number": 278,
-    "title": "Update immich",
-    "cards": [
-     "immich"
-    ],
-    "since": "2026-12-15T18:58:23Z"
-   },
    {
     "number": 279,
     "title": "Update Docker image docker.io/tailscale/tailscale to v1.106.5",
@@ -68,8 +66,8 @@
    }
   ],
   "stuck": null,
-  "action": "merged #285",
-  "waiting": "no queued update is ready"
+  "action": "merged #278",
+  "waiting": null
  },
  "applications": [
   {
@@ -650,6 +648,17 @@
  ],
  "commits": [
   {
+   "commit": "0a6e1198dd1ee100a3e5619307e00c2d40af142a",
+   "title": "Update immich (#278)",
+   "author": "renovate[bot]",
+   "date": "2026-12-15T21:15:22Z",
+   "pull": 278,
+   "cards": [
+    "immich"
+   ],
+   "verdict": null
+  },
+  {
    "commit": "0eab59d0d5a0ea6ad4e0ff788ef2995c6f1ac5ee",
    "title": "Update Helm chart traefik to v43.2.0 (#285)",
    "author": "renovate[bot]",
@@ -1050,40 +1059,9 @@
     "traefik"
    ],
    "verdict": null
-  },
-  {
-   "commit": "90d8ea178b81349ec07612b9bac1b0e7993de132",
-   "title": "Stalwart: preserve external client IPs and tighten internal relay rules",
-   "author": "stephan271",
-   "date": "2026-12-11T08:34:57Z",
-   "pull": 263,
-   "cards": [
-    "repository",
-    "stalwart"
-   ],
-   "verdict": {
-    "state": "success",
-    "description": "Ring 0: backup 1 databases, converged, load settled after 2 min, smoke 17 hosts, e2e 56 passed, 9 skipped; data 4/4 apps intact, storage: G\u2026",
-    "date": "2026-12-11T08:54:03Z"
-   }
   }
  ],
  "pulls": [
-  {
-   "number": 278,
-   "title": "Update immich",
-   "author": "renovate[bot]",
-   "created": "2026-12-15T18:58:23Z",
-   "draft": false,
-   "queued": true,
-   "rejected": false,
-   "labels": [
-    "ring0-queue"
-   ],
-   "cards": [
-    "immich"
-   ]
-  },
   {
    "number": 279,
    "title": "Update Docker image docker.io/tailscale/tailscale to v1.106.5",
