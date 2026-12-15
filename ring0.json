@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-15T22:21:37Z",
+ "updated": "2026-12-15T22:23:42Z",
  "repository": "smallworlds-project/smallworlds",
  "branch": "main",
  "head": {
@@ -40,6 +40,14 @@
      "canary-follower"
     ],
     "since": "2026-12-15T19:05:50Z"
+   },
+   {
+    "number": 287,
+    "title": "Update Helm chart kube-prometheus-stack to v96 (Steward-prepared major)",
+    "cards": [
+     "kube-prometheus-stack"
+    ],
+    "since": "2026-12-15T22:23:07Z"
    }
   ],
   "stuck": null,
@@ -1094,6 +1102,22 @@
    "labels": [
     "ring0-major",
     "steward-prepare-e5e6b19433"
+   ],
+   "cards": [
+    "kube-prometheus-stack"
+   ]
+  },
+  {
+   "number": 287,
+   "title": "Update Helm chart kube-prometheus-stack to v96 (Steward-prepared major)",
+   "author": "smallworlds-steward[bot]",
+   "created": "2026-12-15T22:23:07Z",
+   "draft": false,
+   "queued": true,
+   "rejected": false,
+   "labels": [
+    "ring0-queue",
+    "steward"
    ],
    "cards": [
     "kube-prometheus-stack"
