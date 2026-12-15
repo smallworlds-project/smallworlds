@@ -1,19 +1,25 @@
 {
  "schema": 1,
- "updated": "2026-12-15T21:58:55Z",
+ "updated": "2026-12-15T22:00:59Z",
  "repository": "smallworlds-project/smallworlds",
  "branch": "main",
  "head": {
-  "commit": "df8dae561cc1df5811a268d51c62d0e1c954e9fc",
-  "state": "success",
-  "description": "Ring 0: converged, load settled after 2 min, smoke 17 hosts, e2e 56 passed, 9 skipped; data 4/4 apps intact, storage: Garage v2.6.0, rclone\u2026",
-  "date": "2026-12-15T21:58:51Z"
+  "commit": "c3d2346a5fe37a6e631561d6897ccf863f37a2a9",
+  "state": null,
+  "description": null,
+  "date": null
  },
  "now": {
   "state": "updating",
-  "commit": "df8dae561cc1df5811a268d51c62d0e1c954e9fc",
-  "pull": null,
-  "step": "merge",
+  "commit": "c3d2346a5fe37a6e631561d6897ccf863f37a2a9",
+  "pull": {
+   "number": 281,
+   "title": "Update Docker image curlimages/curl to v8.24.0 (#281)",
+   "cards": [
+    "smallworlds-root"
+   ]
+  },
+  "step": "waiting",
   "step_since": null,
   "started": null,
   "queued": [
@@ -24,14 +30,6 @@
      "keycloak"
     ],
     "since": "2026-12-15T18:58:46Z"
-   },
-   {
-    "number": 281,
-    "title": "Update Docker image curlimages/curl to v8.24.0",
-    "cards": [
-     "smallworlds-root"
-    ],
-    "since": "2026-12-15T18:58:55Z"
    },
    {
     "number": 282,
@@ -51,7 +49,7 @@
    }
   ],
   "stuck": null,
-  "action": "merged #279",
+  "action": "merged #281",
   "waiting": null
  },
  "applications": [
@@ -198,7 +196,7 @@
    "source": "base",
    "chart": null,
    "version": null,
-   "revision": "df8dae561cc1df5811a268d51c62d0e1c954e9fc",
+   "revision": "c3d2346a5fe37a6e631561d6897ccf863f37a2a9",
    "images": [
     "rclone/rclone:1.76@sha256:62dae32d3bf7a5d665b6bdb184ae8a154f94a4ef3481de0172d9f25768166134"
    ],
@@ -323,7 +321,7 @@
    "source": "base",
    "chart": null,
    "version": null,
-   "revision": "df8dae561cc1df5811a268d51c62d0e1c954e9fc",
+   "revision": "c3d2346a5fe37a6e631561d6897ccf863f37a2a9",
    "images": [
     "docker.io/grafana/alloy:v1.22.1@sha256:74a1164f67d9ca7aa08e2d83cbe757bfcc1347376f89b90ac41ab1b668881ee9",
     "docker.io/grafana/loki:3.7.11@sha256:4c86f2ad5003304c8da84d29da2279b04eb999d716f8089c88e4fa4a44b0781e"
@@ -632,6 +630,17 @@
   }
  ],
  "commits": [
+  {
+   "commit": "c3d2346a5fe37a6e631561d6897ccf863f37a2a9",
+   "title": "Update Docker image curlimages/curl to v8.24.0 (#281)",
+   "author": "renovate[bot]",
+   "date": "2026-12-15T21:58:57Z",
+   "pull": 281,
+   "cards": [
+    "smallworlds-root"
+   ],
+   "verdict": null
+  },
   {
    "commit": "df8dae561cc1df5811a268d51c62d0e1c954e9fc",
    "title": "Update Docker image docker.io/tailscale/tailscale to v1.106.5 (#279)",
@@ -1028,26 +1037,6 @@
     "velero"
    ],
    "verdict": null
-  },
-  {
-   "commit": "d614fc0a393fc7ecfd3bc98736b539807f2882e6",
-   "title": "Security: harden pod-gateway, Traefik operators port, bootstrap secrets, and Keycloak/Member Network",
-   "author": "stephan271",
-   "date": "2026-12-11T08:54:28Z",
-   "pull": 264,
-   "cards": [
-    "keycloak",
-    "member-network",
-    "pod-gateway",
-    "repository",
-    "stalwart",
-    "traefik"
-   ],
-   "verdict": {
-    "state": "success",
-    "description": "Ring 0: backup 2 databases, converged, load settled after 2 min, smoke 17 hosts, e2e 56 passed, 9 skipped; data 4/4 apps intact, storage: G\u2026",
-    "date": "2026-12-11T09:15:33Z"
-   }
   }
  ],
  "pulls": [
@@ -1064,21 +1053,6 @@
    ],
    "cards": [
     "keycloak"
-   ]
-  },
-  {
-   "number": 281,
-   "title": "Update Docker image curlimages/curl to v8.24.0",
-   "author": "renovate[bot]",
-   "created": "2026-12-15T18:58:55Z",
-   "draft": false,
-   "queued": true,
-   "rejected": false,
-   "labels": [
-    "ring0-queue"
-   ],
-   "cards": [
-    "smallworlds-root"
    ]
   },
   {
