@@ -31,7 +31,7 @@ spec:
         - name: join
           # Pure Python stdlib, run straight from a ConfigMap-mounted volume —
           # no image build, no pip, starts offline (same as pod-gateway).
-          image: python:3.15-slim@sha256:08a4c22c92b79ec821a7ad49768480039ee5b7accac3955228e75366e30abc8e
+          image: python:3.15-slim@sha256:b70a7fb3e60ceaf202ec9643be7d05cfddd334840ec58c54cda64242d743e41d
           command: ["python", "-u", "/app/main.py"]
           ports:
             - name: http
