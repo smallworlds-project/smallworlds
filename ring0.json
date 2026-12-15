@@ -1,31 +1,27 @@
 {
  "schema": 1,
- "updated": "2026-12-15T20:17:35Z",
+ "updated": "2026-12-15T20:21:44Z",
  "repository": "smallworlds-project/smallworlds",
  "branch": "main",
  "head": {
-  "commit": "4abadf7e1e420dd69201648b4d1444c51fc1f527",
-  "state": "pending",
-  "description": "Ring 0 is syncing and verifying this commit",
-  "date": "2026-12-15T20:02:42Z"
+  "commit": "e076f1e3f9fca46a7cf15bc111bcaf213e6b0e01",
+  "state": null,
+  "description": null,
+  "date": null
  },
  "now": {
   "state": "updating",
-  "commit": "4abadf7e1e420dd69201648b4d1444c51fc1f527",
+  "commit": "e076f1e3f9fca46a7cf15bc111bcaf213e6b0e01",
   "pull": {
-   "number": 277,
-   "title": "Update Docker image python to b70a7fb (#277)",
+   "number": 284,
+   "title": "Update Helm chart cloudnative-pg to v0.30.0 (#284)",
    "cards": [
-    "canary-follower",
-    "immich",
-    "join",
-    "operator-board",
-    "pod-gateway"
+    "cloudnative-pg"
    ]
   },
-  "step": "quiet",
-  "step_since": "2026-12-15T20:15:36Z",
-  "started": "2026-12-15T20:02:41Z",
+  "step": "waiting",
+  "step_since": null,
+  "started": null,
   "queued": [
    {
     "number": 278,
@@ -75,18 +71,10 @@
      "canary-follower"
     ],
     "since": "2026-12-15T19:05:50Z"
-   },
-   {
-    "number": 284,
-    "title": "Update Helm chart cloudnative-pg to v0.30.0",
-    "cards": [
-     "cloudnative-pg"
-    ],
-    "since": "2026-12-15T19:57:45Z"
    }
   ],
   "stuck": null,
-  "action": null,
+  "action": "merged #284",
   "waiting": null
  },
  "applications": [
@@ -358,7 +346,7 @@
    "source": "base",
    "chart": null,
    "version": null,
-   "revision": "4abadf7e1e420dd69201648b4d1444c51fc1f527",
+   "revision": "e076f1e3f9fca46a7cf15bc111bcaf213e6b0e01",
    "images": [
     "docker.io/grafana/alloy:v1.22.1@sha256:74a1164f67d9ca7aa08e2d83cbe757bfcc1347376f89b90ac41ab1b668881ee9",
     "docker.io/grafana/loki:3.7.11@sha256:4c86f2ad5003304c8da84d29da2279b04eb999d716f8089c88e4fa4a44b0781e"
@@ -453,7 +441,7 @@
    "source": "base",
    "chart": null,
    "version": null,
-   "revision": "4abadf7e1e420dd69201648b4d1444c51fc1f527",
+   "revision": "e076f1e3f9fca46a7cf15bc111bcaf213e6b0e01",
    "images": [
     "python:3.15-slim@sha256:b70a7fb3e60ceaf202ec9643be7d05cfddd334840ec58c54cda64242d743e41d"
    ],
@@ -668,6 +656,17 @@
  ],
  "commits": [
   {
+   "commit": "e076f1e3f9fca46a7cf15bc111bcaf213e6b0e01",
+   "title": "Update Helm chart cloudnative-pg to v0.30.0 (#284)",
+   "author": "renovate[bot]",
+   "date": "2026-12-15T20:20:46Z",
+   "pull": 284,
+   "cards": [
+    "cloudnative-pg"
+   ],
+   "verdict": null
+  },
+  {
    "commit": "4abadf7e1e420dd69201648b4d1444c51fc1f527",
    "title": "Update Docker image python to b70a7fb (#277)",
    "author": "renovate[bot]",
@@ -681,9 +680,9 @@
     "pod-gateway"
    ],
    "verdict": {
-    "state": "pending",
-    "description": "Ring 0 is syncing and verifying this commit",
-    "date": "2026-12-15T20:02:42Z"
+    "state": "success",
+    "description": "Ring 0: backup 1 databases, converged, load settled after 2 min, smoke 17 hosts, e2e 56 passed, 9 skipped; data 4/4 apps intact, storage: G\u2026",
+    "date": "2026-12-15T20:20:36Z"
    }
   },
   {
@@ -1066,21 +1065,6 @@
     "stalwart"
    ],
    "verdict": null
-  },
-  {
-   "commit": "b66d2729ee911b2dfdc428c79c63aa8d02e4dd85",
-   "title": "Update Helm chart forgejo to v17.3.4 (#259)",
-   "author": "renovate[bot]",
-   "date": "2026-12-11T07:09:43Z",
-   "pull": 259,
-   "cards": [
-    "forgejo"
-   ],
-   "verdict": {
-    "state": "success",
-    "description": "Ring 0: backup 1 databases, converged, load settled after 2 min, smoke 17 hosts, e2e 56 passed, 9 skipped; data 4/4 apps intact, storage: G\u2026",
-    "date": "2026-12-11T07:31:12Z"
-   }
   }
  ],
  "pulls": [
@@ -1173,21 +1157,6 @@
    ],
    "cards": [
     "canary-follower"
-   ]
-  },
-  {
-   "number": 284,
-   "title": "Update Helm chart cloudnative-pg to v0.30.0",
-   "author": "renovate[bot]",
-   "created": "2026-12-15T19:57:45Z",
-   "draft": false,
-   "queued": true,
-   "rejected": false,
-   "labels": [
-    "ring0-queue"
-   ],
-   "cards": [
-    "cloudnative-pg"
    ]
   }
  ]
