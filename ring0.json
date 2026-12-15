@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-15T20:36:18Z",
+ "updated": "2026-12-15T20:38:22Z",
  "repository": "smallworlds-project/smallworlds",
  "branch": "main",
  "head": {
@@ -19,8 +19,8 @@
     "cloudnative-pg"
    ]
   },
-  "step": "settle",
-  "step_since": "2026-12-15T20:35:51Z",
+  "step": "checks",
+  "step_since": "2026-12-15T20:36:23Z",
   "started": "2026-12-15T20:25:50Z",
   "queued": [
    {
