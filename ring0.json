@@ -1,34 +1,32 @@
 {
  "schema": 1,
- "updated": "2026-12-15T19:51:54Z",
+ "updated": "2026-12-15T19:58:07Z",
  "repository": "smallworlds-project/smallworlds",
  "branch": "main",
  "head": {
-  "commit": "04ce6ae68512a4e25212cf142f2026fbc2ed0504",
-  "state": "success",
-  "description": "Ring 0: backup 1 databases, converged, load settled after 3 min, smoke 17 hosts, e2e 56 passed, 9 skipped; data 4/4 apps intact, storage: G\u2026",
-  "date": "2026-12-15T19:50:56Z"
+  "commit": "4abadf7e1e420dd69201648b4d1444c51fc1f527",
+  "state": null,
+  "description": null,
+  "date": null
  },
  "now": {
   "state": "updating",
-  "commit": "04ce6ae68512a4e25212cf142f2026fbc2ed0504",
-  "pull": null,
-  "step": "merge",
+  "commit": "4abadf7e1e420dd69201648b4d1444c51fc1f527",
+  "pull": {
+   "number": 277,
+   "title": "Update Docker image python to b70a7fb (#277)",
+   "cards": [
+    "canary-follower",
+    "immich",
+    "join",
+    "operator-board",
+    "pod-gateway"
+   ]
+  },
+  "step": "waiting",
   "step_since": null,
   "started": null,
   "queued": [
-   {
-    "number": 277,
-    "title": "Update Docker image python to b70a7fb",
-    "cards": [
-     "canary-follower",
-     "immich",
-     "join",
-     "operator-board",
-     "pod-gateway"
-    ],
-    "since": "2026-12-15T18:58:13Z"
-   },
    {
     "number": 278,
     "title": "Update immich",
@@ -77,11 +75,19 @@
      "canary-follower"
     ],
     "since": "2026-12-15T19:05:50Z"
+   },
+   {
+    "number": 284,
+    "title": "Update Helm chart cloudnative-pg to v0.30.0",
+    "cards": [
+     "cloudnative-pg"
+    ],
+    "since": "2026-12-15T19:57:45Z"
    }
   ],
   "stuck": null,
-  "action": "merged #276",
-  "waiting": "no queued update is ready"
+  "action": "merged #277",
+  "waiting": null
  },
  "applications": [
   {
@@ -662,6 +668,21 @@
  ],
  "commits": [
   {
+   "commit": "4abadf7e1e420dd69201648b4d1444c51fc1f527",
+   "title": "Update Docker image python to b70a7fb (#277)",
+   "author": "renovate[bot]",
+   "date": "2026-12-15T19:56:11Z",
+   "pull": 277,
+   "cards": [
+    "canary-follower",
+    "immich",
+    "join",
+    "operator-board",
+    "pod-gateway"
+   ],
+   "verdict": null
+  },
+  {
    "commit": "04ce6ae68512a4e25212cf142f2026fbc2ed0504",
    "title": "Update Docker image docker.io/redis to 7c001f9 (#276)",
    "author": "renovate[bot]",
@@ -1056,39 +1077,9 @@
     "description": "Ring 0: backup 1 databases, converged, load settled after 2 min, smoke 17 hosts, e2e 56 passed, 9 skipped; data 4/4 apps intact, storage: G\u2026",
     "date": "2026-12-11T07:31:12Z"
    }
-  },
-  {
-   "commit": "602249eb1bb30748eb4fd71e64e1db42c929843a",
-   "title": "Ring 0 checks: take Playwright v1.66.0, fetch a pinned CPython",
-   "author": "smallworlds-steward[bot]",
-   "date": "2026-12-11T06:46:16Z",
-   "pull": null,
-   "cards": [
-    "canary-follower"
-   ],
-   "verdict": null
   }
  ],
  "pulls": [
-  {
-   "number": 277,
-   "title": "Update Docker image python to b70a7fb",
-   "author": "renovate[bot]",
-   "created": "2026-12-15T18:58:13Z",
-   "draft": false,
-   "queued": true,
-   "rejected": false,
-   "labels": [
-    "ring0-queue"
-   ],
-   "cards": [
-    "canary-follower",
-    "immich",
-    "join",
-    "operator-board",
-    "pod-gateway"
-   ]
-  },
   {
    "number": 278,
    "title": "Update immich",
@@ -1178,6 +1169,21 @@
    ],
    "cards": [
     "canary-follower"
+   ]
+  },
+  {
+   "number": 284,
+   "title": "Update Helm chart cloudnative-pg to v0.30.0",
+   "author": "renovate[bot]",
+   "created": "2026-12-15T19:57:45Z",
+   "draft": false,
+   "queued": true,
+   "rejected": false,
+   "labels": [
+    "ring0-queue"
+   ],
+   "cards": [
+    "cloudnative-pg"
    ]
   }
  ]
