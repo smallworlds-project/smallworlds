@@ -1,28 +1,21 @@
 {
  "schema": 1,
- "updated": "2026-12-15T21:54:49Z",
+ "updated": "2026-12-15T21:58:55Z",
  "repository": "smallworlds-project/smallworlds",
  "branch": "main",
  "head": {
   "commit": "df8dae561cc1df5811a268d51c62d0e1c954e9fc",
-  "state": "pending",
-  "description": "Ring 0 is syncing and verifying this commit",
-  "date": "2026-12-15T21:42:42Z"
+  "state": "success",
+  "description": "Ring 0: converged, load settled after 2 min, smoke 17 hosts, e2e 56 passed, 9 skipped; data 4/4 apps intact, storage: Garage v2.6.0, rclone\u2026",
+  "date": "2026-12-15T21:58:51Z"
  },
  "now": {
   "state": "updating",
   "commit": "df8dae561cc1df5811a268d51c62d0e1c954e9fc",
-  "pull": {
-   "number": 279,
-   "title": "Update Docker image docker.io/tailscale/tailscale to v1.106.5 (#279)",
-   "cards": [
-    "headscale",
-    "member-network"
-   ]
-  },
-  "step": "quiet",
-  "step_since": "2026-12-15T21:53:51Z",
-  "started": "2026-12-15T21:42:41Z",
+  "pull": null,
+  "step": "merge",
+  "step_since": null,
+  "started": null,
   "queued": [
    {
     "number": 280,
@@ -650,9 +643,9 @@
     "member-network"
    ],
    "verdict": {
-    "state": "pending",
-    "description": "Ring 0 is syncing and verifying this commit",
-    "date": "2026-12-15T21:42:42Z"
+    "state": "success",
+    "description": "Ring 0: converged, load settled after 2 min, smoke 17 hosts, e2e 56 passed, 9 skipped; data 4/4 apps intact, storage: Garage v2.6.0, rclone\u2026",
+    "date": "2026-12-15T21:58:51Z"
    }
   },
   {
