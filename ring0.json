@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-15T22:31:58Z",
+ "updated": "2026-12-15T22:34:02Z",
  "repository": "smallworlds-project/smallworlds",
  "branch": "main",
  "head": {
@@ -19,8 +19,8 @@
     "kube-prometheus-stack"
    ]
   },
-  "step": "sync",
-  "step_since": "2026-12-15T22:31:22Z",
+  "step": "converge",
+  "step_since": "2026-12-15T22:32:31Z",
   "started": "2026-12-15T22:31:21Z",
   "queued": [
    {
@@ -77,7 +77,7 @@
    ],
    "operation": {
     "phase": "Succeeded",
-    "finished": "2026-12-15T22:05:48Z",
+    "finished": "2026-12-15T22:33:09Z",
     "message": null
    },
    "wave": -10
@@ -96,7 +96,7 @@
    ],
    "operation": {
     "phase": "Succeeded",
-    "finished": "2026-12-15T22:05:18Z",
+    "finished": "2026-12-15T22:32:39Z",
     "message": null
    },
    "wave": -10
@@ -115,7 +115,7 @@
    ],
    "operation": {
     "phase": "Succeeded",
-    "finished": "2026-12-15T22:05:36Z",
+    "finished": "2026-12-15T22:32:56Z",
     "message": null
    },
    "wave": -10
@@ -134,7 +134,7 @@
    ],
    "operation": {
     "phase": "Succeeded",
-    "finished": "2026-12-15T22:05:18Z",
+    "finished": "2026-12-15T22:32:38Z",
     "message": null
    },
    "wave": -9
@@ -153,7 +153,7 @@
    ],
    "operation": {
     "phase": "Succeeded",
-    "finished": "2026-12-15T22:05:17Z",
+    "finished": "2026-12-15T22:32:38Z",
     "message": null
    },
    "wave": -9
@@ -172,7 +172,7 @@
    ],
    "operation": {
     "phase": "Succeeded",
-    "finished": "2026-12-15T22:05:20Z",
+    "finished": "2026-12-15T22:32:41Z",
     "message": null
    },
    "wave": -5
@@ -191,7 +191,7 @@
    ],
    "operation": {
     "phase": "Succeeded",
-    "finished": "2026-12-15T22:05:21Z",
+    "finished": "2026-12-15T22:32:43Z",
     "message": null
    },
    "wave": -5
@@ -210,7 +210,7 @@
    ],
    "operation": {
     "phase": "Succeeded",
-    "finished": "2026-12-15T22:05:08Z",
+    "finished": "2026-12-15T22:32:31Z",
     "message": null
    },
    "wave": 0
@@ -229,7 +229,7 @@
    ],
    "operation": {
     "phase": "Succeeded",
-    "finished": "2026-12-15T22:05:16Z",
+    "finished": "2026-12-15T22:32:38Z",
     "message": null
    },
    "wave": 0
@@ -248,7 +248,7 @@
    ],
    "operation": {
     "phase": "Succeeded",
-    "finished": "2026-12-15T22:05:46Z",
+    "finished": "2026-12-15T22:32:59Z",
     "message": null
    },
    "wave": 0
@@ -268,7 +268,7 @@
    ],
    "operation": {
     "phase": "Succeeded",
-    "finished": "2026-12-15T22:05:46Z",
+    "finished": "2026-12-15T22:33:03Z",
     "message": null
    },
    "wave": 0
@@ -283,15 +283,17 @@
    "version": null,
    "revision": "38f53eef95651004a5f6567598f211462d81ec16",
    "images": [
+    "docker.io/alpine/k8s:1.37.3@sha256:13dc944ef9f90986517337e9145e0f25457a825ff2b5c285e06252542326e5aa",
     "ghcr.io/cloudnative-pg/cloudnative-pg:1.31.0",
     "ghcr.io/cloudnative-pg/plugin-barman-cloud-sidecar:v0.14.0",
     "ghcr.io/tensorchord/cloudnative-pgvecto.rs:16.4-v0.3.0",
+    "quay.io/keycloak/keycloak:26.8.2@sha256:b12c63c23040beff917078db3d32acfefae21383dc96362cd4b47dd7a9e3ec43",
     "quay.io/keycloak/keycloak@sha256:b12c63c23040beff917078db3d32acfefae21383dc96362cd4b47dd7a9e3ec43"
    ],
    "operation": {
-    "phase": "Succeeded",
-    "finished": "2026-12-15T22:07:43Z",
-    "message": null
+    "phase": "Running",
+    "finished": null,
+    "message": "waiting for completion of hook batch/Job/keycloak-realm-config"
    },
    "wave": 0
   },
@@ -299,7 +301,7 @@
    "name": "kube-prometheus-stack",
    "group": "platform",
    "health": "Healthy",
-   "sync": "OutOfSync",
+   "sync": "Synced",
    "source": "chart",
    "chart": "kube-prometheus-stack",
    "version": "94.7.1",
@@ -313,12 +315,12 @@
     "quay.io/prometheus/alertmanager:v0.35.1",
     "quay.io/prometheus/node-exporter:v1.13.1-distroless",
     "quay.io/prometheus/prometheus:v3.16.0-distroless",
-    "registry.k8s.io/kube-state-metrics/kube-state-metrics:v2.20.0"
+    "registry.k8s.io/kube-state-metrics/kube-state-metrics:v2.21.0"
    ],
    "operation": {
     "phase": "Running",
     "finished": null,
-    "message": "waiting for completion of hook batch/Job/kube-prometheus-stack-admission-create"
+    "message": "waiting for deletion of hook /ServiceAccount/kube-prometheus-stack-admission and 4 more hooks"
    },
    "wave": 0
   },
@@ -330,14 +332,14 @@
    "source": "base",
    "chart": null,
    "version": null,
-   "revision": "c3d2346a5fe37a6e631561d6897ccf863f37a2a9",
+   "revision": "8d11d2b1ba2a22988b0007522fe47a25f9bccca2",
    "images": [
     "docker.io/grafana/alloy:v1.22.1@sha256:74a1164f67d9ca7aa08e2d83cbe757bfcc1347376f89b90ac41ab1b668881ee9",
     "docker.io/grafana/loki:3.7.11@sha256:4c86f2ad5003304c8da84d29da2279b04eb999d716f8089c88e4fa4a44b0781e"
    ],
    "operation": {
     "phase": "Succeeded",
-    "finished": "2026-12-15T22:05:30Z",
+    "finished": "2026-12-15T22:32:46Z",
     "message": null
    },
    "wave": 0
@@ -356,7 +358,7 @@
    ],
    "operation": {
     "phase": "Succeeded",
-    "finished": "2026-12-15T22:05:30Z",
+    "finished": "2026-12-15T22:32:48Z",
     "message": null
    },
    "wave": 0
@@ -372,9 +374,9 @@
    "revision": "38f53eef95651004a5f6567598f211462d81ec16",
    "images": [],
    "operation": {
-    "phase": "Running",
-    "finished": null,
-    "message": "waiting for healthy state of /Namespace/bulwark and 39 more resources"
+    "phase": "Succeeded",
+    "finished": "2026-12-15T22:31:58Z",
+    "message": null
    },
    "wave": 0
   },
@@ -393,7 +395,7 @@
    ],
    "operation": {
     "phase": "Succeeded",
-    "finished": "2026-12-15T22:06:31Z",
+    "finished": "2026-12-15T22:33:45Z",
     "message": null
    },
    "wave": 0
@@ -412,7 +414,7 @@
    ],
    "operation": {
     "phase": "Succeeded",
-    "finished": "2026-12-15T22:06:18Z",
+    "finished": "2026-12-15T22:33:39Z",
     "message": null
    },
    "wave": 1
@@ -431,7 +433,7 @@
    ],
    "operation": {
     "phase": "Succeeded",
-    "finished": "2026-12-15T22:05:22Z",
+    "finished": "2026-12-15T22:32:42Z",
     "message": null
    },
    "wave": 1
@@ -450,7 +452,7 @@
    ],
    "operation": {
     "phase": "Succeeded",
-    "finished": "2026-12-15T22:05:13Z",
+    "finished": "2026-12-15T22:32:36Z",
     "message": null
    },
    "wave": 1
@@ -466,6 +468,7 @@
    "revision": "38f53eef95651004a5f6567598f211462d81ec16",
    "images": [
     "code.forgejo.org/forgejo/forgejo:15.0.13-rootless",
+    "docker.io/alpine/k8s:1.37.3@sha256:13dc944ef9f90986517337e9145e0f25457a825ff2b5c285e06252542326e5aa",
     "docker.io/redis:8.12-alpine@sha256:7c001f908c1ff6b7cb87fabf75dce17abea4de0f4a4a1e26d94a43a7c2a4ddb2",
     "ghcr.io/cloudnative-pg/cloudnative-pg:1.31.0",
     "ghcr.io/cloudnative-pg/plugin-barman-cloud-sidecar:v0.14.0",
@@ -473,9 +476,9 @@
     "rclone/rclone:1.76@sha256:62dae32d3bf7a5d665b6bdb184ae8a154f94a4ef3481de0172d9f25768166134"
    ],
    "operation": {
-    "phase": "Succeeded",
-    "finished": "2026-12-15T22:07:35Z",
-    "message": null
+    "phase": "Running",
+    "finished": null,
+    "message": "waiting for completion of hook batch/Job/keycloak-client-init"
    },
    "wave": 1
   },
@@ -489,6 +492,7 @@
    "version": null,
    "revision": "38f53eef95651004a5f6567598f211462d81ec16",
    "images": [
+    "docker.io/alpine/k8s:1.37.3@sha256:13dc944ef9f90986517337e9145e0f25457a825ff2b5c285e06252542326e5aa",
     "docker.io/redis:8.12-alpine@sha256:7c001f908c1ff6b7cb87fabf75dce17abea4de0f4a4a1e26d94a43a7c2a4ddb2",
     "ghcr.io/cloudnative-pg/cloudnative-pg:1.31.0",
     "ghcr.io/cloudnative-pg/plugin-barman-cloud-sidecar:v0.14.0",
@@ -498,9 +502,9 @@
     "rclone/rclone:1.76@sha256:62dae32d3bf7a5d665b6bdb184ae8a154f94a4ef3481de0172d9f25768166134"
    ],
    "operation": {
-    "phase": "Succeeded",
-    "finished": "2026-12-15T22:07:48Z",
-    "message": null
+    "phase": "Running",
+    "finished": null,
+    "message": "waiting for completion of hook batch/Job/keycloak-client-init"
    },
    "wave": 1
   },
@@ -522,7 +526,7 @@
    ],
    "operation": {
     "phase": "Succeeded",
-    "finished": "2026-12-15T22:06:29Z",
+    "finished": "2026-12-15T22:33:39Z",
     "message": null
    },
    "wave": 1
@@ -537,12 +541,13 @@
    "version": null,
    "revision": "38f53eef95651004a5f6567598f211462d81ec16",
    "images": [
+    "docker.io/alpine/k8s:1.37.3@sha256:13dc944ef9f90986517337e9145e0f25457a825ff2b5c285e06252542326e5aa",
     "python:3.15-slim@sha256:b70a7fb3e60ceaf202ec9643be7d05cfddd334840ec58c54cda64242d743e41d"
    ],
    "operation": {
-    "phase": "Succeeded",
-    "finished": "2026-12-15T22:07:40Z",
-    "message": null
+    "phase": "Running",
+    "finished": null,
+    "message": "waiting for completion of hook batch/Job/join-keycloak-setup"
    },
    "wave": 1
   },
@@ -561,9 +566,9 @@
     "docker.io/tailscale/tailscale:v1.106.5@sha256:9119cc18a8d35d208f30dab95072c4311516c05f2419bc58b6f380008d10b387"
    ],
    "operation": {
-    "phase": "Succeeded",
-    "finished": "2026-12-15T22:07:44Z",
-    "message": null
+    "phase": "Running",
+    "finished": null,
+    "message": "waiting for completion of hook batch/Job/member-reconciler-keycloak"
    },
    "wave": 1
   },
@@ -586,9 +591,9 @@
     "rclone/rclone:1.76@sha256:62dae32d3bf7a5d665b6bdb184ae8a154f94a4ef3481de0172d9f25768166134"
    ],
    "operation": {
-    "phase": "Succeeded",
-    "finished": "2026-12-15T22:07:48Z",
-    "message": null
+    "phase": "Running",
+    "finished": null,
+    "message": "waiting for completion of hook batch/Job/keycloak-client-init"
    },
    "wave": 1
   },
@@ -606,7 +611,7 @@
    ],
    "operation": {
     "phase": "Succeeded",
-    "finished": "2026-12-15T22:06:09Z",
+    "finished": "2026-12-15T22:33:24Z",
     "message": null
    },
    "wave": 1
@@ -631,9 +636,9 @@
     "stalwartlabs/stalwart:v1.2.4@sha256:df7bab393cf4cf35c66358cec777d8329049b523ec0a3846f79741f9136b4518"
    ],
    "operation": {
-    "phase": "Succeeded",
-    "finished": "2026-12-15T22:07:09Z",
-    "message": null
+    "phase": "Running",
+    "finished": null,
+    "message": "waiting for completion of hook batch/Job/stalwart-secret-init"
    },
    "wave": 1
   }
