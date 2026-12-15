@@ -1,19 +1,25 @@
 {
  "schema": 1,
- "updated": "2026-12-15T23:13:06Z",
+ "updated": "2026-12-15T23:19:16Z",
  "repository": "smallworlds-project/smallworlds",
  "branch": "main",
  "head": {
-  "commit": "0f2f0c041ce9c179081a6bcb53db790810123679",
-  "state": "success",
-  "description": "Ring 0: converged, load settled after 3 min, smoke 17 hosts, e2e 56 passed, 9 skipped; data 4/4 apps intact, storage: Garage v2.6.0, rclone\u2026",
-  "date": "2026-12-15T23:12:23Z"
+  "commit": "77d75b937cac6e4c8c22978d338428726c6f3762",
+  "state": null,
+  "description": null,
+  "date": null
  },
  "now": {
   "state": "updating",
-  "commit": "0f2f0c041ce9c179081a6bcb53db790810123679",
-  "pull": null,
-  "step": "merge",
+  "commit": "77d75b937cac6e4c8c22978d338428726c6f3762",
+  "pull": {
+   "number": 283,
+   "title": "Update dependency @playwright/test to v1.66.0 (#283)",
+   "cards": [
+    "canary-follower"
+   ]
+  },
+  "step": "waiting",
   "step_since": null,
   "started": null,
   "queued": [
@@ -26,14 +32,6 @@
     "since": "2026-12-15T18:58:46Z"
    },
    {
-    "number": 283,
-    "title": "Update dependency @playwright/test to v1.66.0",
-    "cards": [
-     "canary-follower"
-    ],
-    "since": "2026-12-15T19:05:50Z"
-   },
-   {
     "number": 287,
     "title": "Update Helm chart kube-prometheus-stack to v96 (Steward-prepared major)",
     "cards": [
@@ -43,8 +41,8 @@
    }
   ],
   "stuck": null,
-  "action": "merged #288",
-  "waiting": "no queued update is ready"
+  "action": "merged #283",
+  "waiting": null
  },
  "applications": [
   {
@@ -625,6 +623,17 @@
  ],
  "commits": [
   {
+   "commit": "77d75b937cac6e4c8c22978d338428726c6f3762",
+   "title": "Update dependency @playwright/test to v1.66.0 (#283)",
+   "author": "renovate[bot]",
+   "date": "2026-12-15T23:17:37Z",
+   "pull": 283,
+   "cards": [
+    "canary-follower"
+   ],
+   "verdict": null
+  },
+  {
    "commit": "0f2f0c041ce9c179081a6bcb53db790810123679",
    "title": "Update Docker image ghcr.io/bulwarkmail/webmail to v1.23.0 (#288)",
    "author": "renovate[bot]",
@@ -991,26 +1000,6 @@
     "description": "Not converged: headscale: Synced/Progressing, member-network: Synced/Degraded, smallworlds-root: Synced/Degraded; touches nextcloud, stalwa\u2026",
     "date": "2026-12-11T12:03:33Z"
    }
-  },
-  {
-   "commit": "0b6665400860723eb25dc27f0d2fc3e192832efb",
-   "title": "security: defense-in-depth hardening (NetworkPolicies, pod securityContexts, edge middlewares, quoting)",
-   "author": "stephan271",
-   "date": "2026-12-11T11:11:00Z",
-   "pull": null,
-   "cards": [
-    "backup-replicator",
-    "bulwark",
-    "dashboard",
-    "headscale",
-    "member-network",
-    "nextcloud",
-    "operator-board",
-    "repository",
-    "smallworlds-root",
-    "stalwart"
-   ],
-   "verdict": null
   }
  ],
  "pulls": [
@@ -1027,21 +1016,6 @@
    ],
    "cards": [
     "keycloak"
-   ]
-  },
-  {
-   "number": 283,
-   "title": "Update dependency @playwright/test to v1.66.0",
-   "author": "renovate[bot]",
-   "created": "2026-12-15T19:05:50Z",
-   "draft": false,
-   "queued": true,
-   "rejected": false,
-   "labels": [
-    "ring0-queue"
-   ],
-   "cards": [
-    "canary-follower"
    ]
   },
   {
