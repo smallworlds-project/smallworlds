@@ -1,37 +1,29 @@
 {
  "schema": 1,
- "updated": "2026-12-15T21:34:11Z",
+ "updated": "2026-12-15T21:38:19Z",
  "repository": "smallworlds-project/smallworlds",
  "branch": "main",
  "head": {
-  "commit": "0a6e1198dd1ee100a3e5619307e00c2d40af142a",
-  "state": "pending",
-  "description": "Ring 0 is syncing and verifying this commit",
-  "date": "2026-12-15T21:20:27Z"
+  "commit": "df8dae561cc1df5811a268d51c62d0e1c954e9fc",
+  "state": null,
+  "description": null,
+  "date": null
  },
  "now": {
   "state": "updating",
-  "commit": "0a6e1198dd1ee100a3e5619307e00c2d40af142a",
+  "commit": "df8dae561cc1df5811a268d51c62d0e1c954e9fc",
   "pull": {
-   "number": 278,
-   "title": "Update immich (#278)",
+   "number": 279,
+   "title": "Update Docker image docker.io/tailscale/tailscale to v1.106.5 (#279)",
    "cards": [
-    "immich"
+    "headscale",
+    "member-network"
    ]
   },
-  "step": "quiet",
-  "step_since": "2026-12-15T21:32:32Z",
-  "started": "2026-12-15T21:20:26Z",
+  "step": "waiting",
+  "step_since": null,
+  "started": null,
   "queued": [
-   {
-    "number": 279,
-    "title": "Update Docker image docker.io/tailscale/tailscale to v1.106.5",
-    "cards": [
-     "headscale",
-     "member-network"
-    ],
-    "since": "2026-12-15T18:58:33Z"
-   },
    {
     "number": 280,
     "title": "Update Docker image quay.io/keycloak/keycloak to v26.8.3",
@@ -66,7 +58,7 @@
    }
   ],
   "stuck": null,
-  "action": "merged #278",
+  "action": "merged #279",
   "waiting": null
  },
  "applications": [
@@ -648,6 +640,18 @@
  ],
  "commits": [
   {
+   "commit": "df8dae561cc1df5811a268d51c62d0e1c954e9fc",
+   "title": "Update Docker image docker.io/tailscale/tailscale to v1.106.5 (#279)",
+   "author": "renovate[bot]",
+   "date": "2026-12-15T21:37:37Z",
+   "pull": 279,
+   "cards": [
+    "headscale",
+    "member-network"
+   ],
+   "verdict": null
+  },
+  {
    "commit": "0a6e1198dd1ee100a3e5619307e00c2d40af142a",
    "title": "Update immich (#278)",
    "author": "renovate[bot]",
@@ -657,9 +661,9 @@
     "immich"
    ],
    "verdict": {
-    "state": "pending",
-    "description": "Ring 0 is syncing and verifying this commit",
-    "date": "2026-12-15T21:20:27Z"
+    "state": "success",
+    "description": "Ring 0: backup 1 databases, converged, load settled after 2 min, smoke 17 hosts, e2e 56 passed, 9 skipped; data 4/4 apps intact, storage: G\u2026",
+    "date": "2026-12-15T21:37:33Z"
    }
   },
   {
@@ -1047,41 +1051,9 @@
     "description": "Ring 0: backup 2 databases, converged, load settled after 2 min, smoke 17 hosts, e2e 56 passed, 9 skipped; data 4/4 apps intact, storage: G\u2026",
     "date": "2026-12-11T09:15:33Z"
    }
-  },
-  {
-   "commit": "d2ea695cd406b4b04d98dfae1d0e6038716d7e9e",
-   "title": "Security: harden pod-gateway, Traefik operators port, bootstrap secrets, and Keycloak/Member Network",
-   "author": "stephan271",
-   "date": "2026-12-11T08:43:56Z",
-   "pull": null,
-   "cards": [
-    "keycloak",
-    "member-network",
-    "pod-gateway",
-    "repository",
-    "stalwart",
-    "traefik"
-   ],
-   "verdict": null
   }
  ],
  "pulls": [
-  {
-   "number": 279,
-   "title": "Update Docker image docker.io/tailscale/tailscale to v1.106.5",
-   "author": "renovate[bot]",
-   "created": "2026-12-15T18:58:33Z",
-   "draft": false,
-   "queued": true,
-   "rejected": false,
-   "labels": [
-    "ring0-queue"
-   ],
-   "cards": [
-    "headscale",
-    "member-network"
-   ]
-  },
   {
    "number": 280,
    "title": "Update Docker image quay.io/keycloak/keycloak to v26.8.3",
