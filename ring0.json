@@ -1,13 +1,13 @@
 {
  "schema": 1,
- "updated": "2026-12-15T20:23:48Z",
+ "updated": "2026-12-15T20:25:53Z",
  "repository": "smallworlds-project/smallworlds",
  "branch": "main",
  "head": {
   "commit": "e076f1e3f9fca46a7cf15bc111bcaf213e6b0e01",
-  "state": null,
-  "description": null,
-  "date": null
+  "state": "pending",
+  "description": "Ring 0 is syncing and verifying this commit",
+  "date": "2026-12-15T20:25:50Z"
  },
  "now": {
   "state": "updating",
@@ -19,9 +19,9 @@
     "cloudnative-pg"
    ]
   },
-  "step": "waiting",
-  "step_since": null,
-  "started": null,
+  "step": "sync",
+  "step_since": "2026-12-15T20:25:51Z",
+  "started": "2026-12-15T20:25:50Z",
   "queued": [
    {
     "number": 278,
@@ -229,7 +229,7 @@
    "source": "base",
    "chart": null,
    "version": null,
-   "revision": "4abadf7e1e420dd69201648b4d1444c51fc1f527",
+   "revision": "e076f1e3f9fca46a7cf15bc111bcaf213e6b0e01",
    "images": [
     "rclone/rclone:1.76@sha256:62dae32d3bf7a5d665b6bdb184ae8a154f94a4ef3481de0172d9f25768166134"
    ],
@@ -672,7 +672,11 @@
    "cards": [
     "cloudnative-pg"
    ],
-   "verdict": null
+   "verdict": {
+    "state": "pending",
+    "description": "Ring 0 is syncing and verifying this commit",
+    "date": "2026-12-15T20:25:50Z"
+   }
   },
   {
    "commit": "4abadf7e1e420dd69201648b4d1444c51fc1f527",
