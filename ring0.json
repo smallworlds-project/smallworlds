@@ -1,30 +1,28 @@
 {
  "schema": 1,
- "updated": "2026-12-15T18:59:57Z",
+ "updated": "2026-12-15T19:04:07Z",
  "repository": "smallworlds-project/smallworlds",
  "branch": "main",
  "head": {
-  "commit": "9dd6e4278d027abf4438cd3d024425037c83b48d",
-  "state": "success",
-  "description": "Ring 0: converged, load settled after 2 min, smoke 17 hosts, e2e 56 passed, 9 skipped; data 4/4 apps intact, storage: Garage v2.6.0, rclone\u2026",
-  "date": "2026-12-14T03:33:17Z"
+  "commit": "7f577ec2bff300029f25efe520a217f9dbab20ba",
+  "state": null,
+  "description": null,
+  "date": null
  },
  "now": {
   "state": "updating",
-  "commit": "9dd6e4278d027abf4438cd3d024425037c83b48d",
-  "pull": null,
-  "step": "merge",
+  "commit": "7f577ec2bff300029f25efe520a217f9dbab20ba",
+  "pull": {
+   "number": 275,
+   "title": "Update Docker image docker.io/redis to 7c001f9 (#275)",
+   "cards": [
+    "forgejo"
+   ]
+  },
+  "step": "waiting",
   "step_since": null,
   "started": null,
   "queued": [
-   {
-    "number": 275,
-    "title": "Update Docker image docker.io/redis to 7c001f9",
-    "cards": [
-     "forgejo"
-    ],
-    "since": "2026-12-15T18:57:54Z"
-   },
    {
     "number": 276,
     "title": "Update Docker image docker.io/redis to 7c001f9",
@@ -88,8 +86,8 @@
    }
   ],
   "stuck": null,
-  "action": "merged #274",
-  "waiting": "no queued update is ready"
+  "action": "merged #275",
+  "waiting": null
  },
  "applications": [
   {
@@ -453,7 +451,7 @@
    "source": "base",
    "chart": null,
    "version": null,
-   "revision": "9dd6e4278d027abf4438cd3d024425037c83b48d",
+   "revision": "7f577ec2bff300029f25efe520a217f9dbab20ba",
    "images": [
     "python:3.15-slim@sha256:08a4c22c92b79ec821a7ad49768480039ee5b7accac3955228e75366e30abc8e"
    ],
@@ -667,6 +665,17 @@
   }
  ],
  "commits": [
+  {
+   "commit": "7f577ec2bff300029f25efe520a217f9dbab20ba",
+   "title": "Update Docker image docker.io/redis to 7c001f9 (#275)",
+   "author": "renovate[bot]",
+   "date": "2026-12-15T19:04:00Z",
+   "pull": 275,
+   "cards": [
+    "forgejo"
+   ],
+   "verdict": null
+  },
   {
    "commit": "9dd6e4278d027abf4438cd3d024425037c83b48d",
    "title": "Lock file maintenance (#274)",
@@ -1058,39 +1067,9 @@
     "description": "Ring 0: converged, load settled after 2 min, smoke 17 hosts, e2e 56 passed, 9 skipped; data 4/4 apps intact, storage: Garage v2.6.0, rclone\u2026",
     "date": "2026-12-11T07:04:28Z"
    }
-  },
-  {
-   "commit": "d2af530834bb2d98a81b56f90584ecfb204a4550",
-   "title": "Update Docker image mcr.microsoft.com/playwright to v1.66.0 (#258)",
-   "author": "renovate[bot]",
-   "date": "2026-12-11T06:27:13Z",
-   "pull": 258,
-   "cards": [
-    "canary-follower"
-   ],
-   "verdict": {
-    "state": "failure",
-    "description": "Checks failed: ; data: check failed",
-    "date": "2026-12-11T06:43:01Z"
-   }
   }
  ],
  "pulls": [
-  {
-   "number": 275,
-   "title": "Update Docker image docker.io/redis to 7c001f9",
-   "author": "renovate[bot]",
-   "created": "2026-12-15T18:57:54Z",
-   "draft": false,
-   "queued": true,
-   "rejected": false,
-   "labels": [
-    "ring0-queue"
-   ],
-   "cards": [
-    "forgejo"
-   ]
-  },
   {
    "number": 276,
    "title": "Update Docker image docker.io/redis to 7c001f9",
