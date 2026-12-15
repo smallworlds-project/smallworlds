@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-15T20:34:12Z",
+ "updated": "2026-12-15T20:36:18Z",
  "repository": "smallworlds-project/smallworlds",
  "branch": "main",
  "head": {
@@ -19,8 +19,8 @@
     "cloudnative-pg"
    ]
   },
-  "step": "converge",
-  "step_since": "2026-12-15T20:27:43Z",
+  "step": "settle",
+  "step_since": "2026-12-15T20:35:51Z",
   "started": "2026-12-15T20:25:50Z",
   "queued": [
    {
@@ -388,7 +388,7 @@
   {
    "name": "smallworlds-root",
    "group": "machinery",
-   "health": "Degraded",
+   "health": "Healthy",
    "sync": "Synced",
    "source": "overlay",
    "chart": null,
@@ -396,9 +396,9 @@
    "revision": "38f53eef95651004a5f6567598f211462d81ec16",
    "images": [],
    "operation": {
-    "phase": "Failed",
-    "finished": "2026-12-15T20:27:07Z",
-    "message": "one or more synchronization tasks completed unsuccessfully"
+    "phase": "Succeeded",
+    "finished": "2026-12-15T20:35:35Z",
+    "message": null
    },
    "wave": 0
   },
@@ -573,7 +573,7 @@
   {
    "name": "member-network",
    "group": "platform",
-   "health": "Degraded",
+   "health": "Healthy",
    "sync": "Synced",
    "source": "overlay",
    "chart": null,
