@@ -1,36 +1,28 @@
 {
  "schema": 1,
- "updated": "2026-12-15T19:22:49Z",
+ "updated": "2026-12-15T19:29:01Z",
  "repository": "smallworlds-project/smallworlds",
  "branch": "main",
  "head": {
-  "commit": "7f577ec2bff300029f25efe520a217f9dbab20ba",
-  "state": "pending",
-  "description": "Ring 0 is syncing and verifying this commit",
-  "date": "2026-12-15T19:09:05Z"
+  "commit": "04ce6ae68512a4e25212cf142f2026fbc2ed0504",
+  "state": null,
+  "description": null,
+  "date": null
  },
  "now": {
   "state": "updating",
-  "commit": "7f577ec2bff300029f25efe520a217f9dbab20ba",
+  "commit": "04ce6ae68512a4e25212cf142f2026fbc2ed0504",
   "pull": {
-   "number": 275,
-   "title": "Update Docker image docker.io/redis to 7c001f9 (#275)",
+   "number": 276,
+   "title": "Update Docker image docker.io/redis to 7c001f9 (#276)",
    "cards": [
-    "forgejo"
+    "nextcloud"
    ]
   },
-  "step": "quiet",
-  "step_since": "2026-12-15T19:22:21Z",
-  "started": "2026-12-15T19:09:05Z",
+  "step": "waiting",
+  "step_since": null,
+  "started": null,
   "queued": [
-   {
-    "number": 276,
-    "title": "Update Docker image docker.io/redis to 7c001f9",
-    "cards": [
-     "nextcloud"
-    ],
-    "since": "2026-12-15T18:58:03Z"
-   },
    {
     "number": 277,
     "title": "Update Docker image python to b70a7fb",
@@ -94,7 +86,7 @@
    }
   ],
   "stuck": null,
-  "action": "merged #275",
+  "action": "merged #276",
   "waiting": null
  },
  "applications": [
@@ -676,6 +668,17 @@
  ],
  "commits": [
   {
+   "commit": "04ce6ae68512a4e25212cf142f2026fbc2ed0504",
+   "title": "Update Docker image docker.io/redis to 7c001f9 (#276)",
+   "author": "renovate[bot]",
+   "date": "2026-12-15T19:27:26Z",
+   "pull": 276,
+   "cards": [
+    "nextcloud"
+   ],
+   "verdict": null
+  },
+  {
    "commit": "7f577ec2bff300029f25efe520a217f9dbab20ba",
    "title": "Update Docker image docker.io/redis to 7c001f9 (#275)",
    "author": "renovate[bot]",
@@ -685,9 +688,9 @@
     "forgejo"
    ],
    "verdict": {
-    "state": "pending",
-    "description": "Ring 0 is syncing and verifying this commit",
-    "date": "2026-12-15T19:09:05Z"
+    "state": "success",
+    "description": "Ring 0: backup 1 databases, converged, load settled after 2 min, smoke 17 hosts, e2e 56 passed, 9 skipped; data 4/4 apps intact, storage: G\u2026",
+    "date": "2026-12-15T19:27:21Z"
    }
   },
   {
@@ -1066,39 +1069,9 @@
     "canary-follower"
    ],
    "verdict": null
-  },
-  {
-   "commit": "3c2c3de2b595d09037505d0761230b0c00cb6f67",
-   "title": "Revert \"Update Docker image mcr.microsoft.com/playwright to v1.66.0\" (#260)",
-   "author": "stephan271",
-   "date": "2026-12-11T06:43:10Z",
-   "pull": 260,
-   "cards": [
-    "canary-follower"
-   ],
-   "verdict": {
-    "state": "success",
-    "description": "Ring 0: converged, load settled after 2 min, smoke 17 hosts, e2e 56 passed, 9 skipped; data 4/4 apps intact, storage: Garage v2.6.0, rclone\u2026",
-    "date": "2026-12-11T07:04:28Z"
-   }
   }
  ],
  "pulls": [
-  {
-   "number": 276,
-   "title": "Update Docker image docker.io/redis to 7c001f9",
-   "author": "renovate[bot]",
-   "created": "2026-12-15T18:58:03Z",
-   "draft": false,
-   "queued": true,
-   "rejected": false,
-   "labels": [
-    "ring0-queue"
-   ],
-   "cards": [
-    "nextcloud"
-   ]
-  },
   {
    "number": 277,
    "title": "Update Docker image python to b70a7fb",
