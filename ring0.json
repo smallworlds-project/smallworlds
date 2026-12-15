@@ -1,13 +1,13 @@
 {
  "schema": 1,
- "updated": "2026-12-15T23:21:21Z",
+ "updated": "2026-12-15T23:23:24Z",
  "repository": "smallworlds-project/smallworlds",
  "branch": "main",
  "head": {
   "commit": "77d75b937cac6e4c8c22978d338428726c6f3762",
-  "state": null,
-  "description": null,
-  "date": null
+  "state": "pending",
+  "description": "Ring 0 is syncing and verifying this commit",
+  "date": "2026-12-15T23:22:41Z"
  },
  "now": {
   "state": "updating",
@@ -19,9 +19,9 @@
     "canary-follower"
    ]
   },
-  "step": "waiting",
-  "step_since": null,
-  "started": null,
+  "step": "sync",
+  "step_since": "2026-12-15T23:22:42Z",
+  "started": "2026-12-15T23:22:41Z",
   "queued": [
    {
     "number": 280,
@@ -139,7 +139,7 @@
    "source": "base",
    "chart": null,
    "version": null,
-   "revision": "0f2f0c041ce9c179081a6bcb53db790810123679",
+   "revision": "77d75b937cac6e4c8c22978d338428726c6f3762",
    "images": [
     "ghcr.io/cloudnative-pg/plugin-barman-cloud:v0.14.0"
    ],
@@ -196,7 +196,7 @@
    "source": "base",
    "chart": null,
    "version": null,
-   "revision": "0f2f0c041ce9c179081a6bcb53db790810123679",
+   "revision": "77d75b937cac6e4c8c22978d338428726c6f3762",
    "images": [
     "rclone/rclone:1.76@sha256:62dae32d3bf7a5d665b6bdb184ae8a154f94a4ef3481de0172d9f25768166134"
    ],
@@ -363,9 +363,9 @@
    "revision": "38f53eef95651004a5f6567598f211462d81ec16",
    "images": [],
    "operation": {
-    "phase": "Succeeded",
-    "finished": "2026-12-15T22:53:34Z",
-    "message": null
+    "phase": "Running",
+    "finished": null,
+    "message": "waiting for healthy state of argoproj.io/Application/garage and 1 more resources"
    },
    "wave": 0
   },
@@ -416,7 +416,7 @@
    "source": "base",
    "chart": null,
    "version": null,
-   "revision": "0f2f0c041ce9c179081a6bcb53db790810123679",
+   "revision": "77d75b937cac6e4c8c22978d338428726c6f3762",
    "images": [
     "python:3.15-slim@sha256:b70a7fb3e60ceaf202ec9643be7d05cfddd334840ec58c54cda64242d743e41d"
    ],
@@ -639,7 +639,11 @@
    "cards": [
     "canary-follower"
    ],
-   "verdict": null
+   "verdict": {
+    "state": "pending",
+    "description": "Ring 0 is syncing and verifying this commit",
+    "date": "2026-12-15T23:22:41Z"
+   }
   },
   {
    "commit": "0f2f0c041ce9c179081a6bcb53db790810123679",
