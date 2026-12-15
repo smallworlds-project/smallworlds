@@ -1,13 +1,13 @@
 {
  "schema": 1,
- "updated": "2026-12-15T19:06:13Z",
+ "updated": "2026-12-15T19:10:22Z",
  "repository": "smallworlds-project/smallworlds",
  "branch": "main",
  "head": {
   "commit": "7f577ec2bff300029f25efe520a217f9dbab20ba",
-  "state": null,
-  "description": null,
-  "date": null
+  "state": "pending",
+  "description": "Ring 0 is syncing and verifying this commit",
+  "date": "2026-12-15T19:09:05Z"
  },
  "now": {
   "state": "updating",
@@ -19,9 +19,9 @@
     "forgejo"
    ]
   },
-  "step": "waiting",
-  "step_since": null,
-  "started": null,
+  "step": "sync",
+  "step_since": "2026-12-15T19:09:21Z",
+  "started": "2026-12-15T19:09:05Z",
   "queued": [
    {
     "number": 276,
@@ -407,7 +407,7 @@
    "images": [],
    "operation": {
     "phase": "Succeeded",
-    "finished": "2026-12-14T03:16:33Z",
+    "finished": "2026-12-15T19:09:53Z",
     "message": null
    },
    "wave": 0
@@ -682,7 +682,11 @@
    "cards": [
     "forgejo"
    ],
-   "verdict": null
+   "verdict": {
+    "state": "pending",
+    "description": "Ring 0 is syncing and verifying this commit",
+    "date": "2026-12-15T19:09:05Z"
+   }
   },
   {
    "commit": "9dd6e4278d027abf4438cd3d024425037c83b48d",
