@@ -1,27 +1,27 @@
 {
  "schema": 1,
- "updated": "2026-12-15T23:41:54Z",
+ "updated": "2026-12-15T23:46:02Z",
  "repository": "smallworlds-project/smallworlds",
  "branch": "main",
  "head": {
-  "commit": "77d75b937cac6e4c8c22978d338428726c6f3762",
-  "state": "pending",
-  "description": "Ring 0 is syncing and verifying this commit",
-  "date": "2026-12-15T23:22:41Z"
+  "commit": "ec5a329253772f676afe8bb31b5f8834e9548c37",
+  "state": null,
+  "description": null,
+  "date": null
  },
  "now": {
   "state": "updating",
-  "commit": "77d75b937cac6e4c8c22978d338428726c6f3762",
+  "commit": "ec5a329253772f676afe8bb31b5f8834e9548c37",
   "pull": {
-   "number": 283,
-   "title": "Update dependency @playwright/test to v1.66.0 (#283)",
+   "number": 289,
+   "title": "Update dependency tsx to v4.23.16 (#289)",
    "cards": [
     "canary-follower"
    ]
   },
-  "step": "quiet",
-  "step_since": "2026-12-15T23:40:21Z",
-  "started": "2026-12-15T23:22:41Z",
+  "step": "waiting",
+  "step_since": null,
+  "started": null,
   "queued": [
    {
     "number": 280,
@@ -38,18 +38,10 @@
      "kube-prometheus-stack"
     ],
     "since": "2026-12-15T22:23:07Z"
-   },
-   {
-    "number": 289,
-    "title": "Update dependency tsx to v4.23.16",
-    "cards": [
-     "canary-follower"
-    ],
-    "since": "2026-12-15T23:19:49Z"
    }
   ],
   "stuck": null,
-  "action": "merged #283",
+  "action": "merged #289",
   "waiting": null
  },
  "applications": [
@@ -321,7 +313,7 @@
    "source": "base",
    "chart": null,
    "version": null,
-   "revision": "77d75b937cac6e4c8c22978d338428726c6f3762",
+   "revision": "ec5a329253772f676afe8bb31b5f8834e9548c37",
    "images": [
     "docker.io/grafana/alloy:v1.22.1@sha256:74a1164f67d9ca7aa08e2d83cbe757bfcc1347376f89b90ac41ab1b668881ee9",
     "docker.io/grafana/loki:3.7.11@sha256:4c86f2ad5003304c8da84d29da2279b04eb999d716f8089c88e4fa4a44b0781e"
@@ -416,7 +408,7 @@
    "source": "base",
    "chart": null,
    "version": null,
-   "revision": "77d75b937cac6e4c8c22978d338428726c6f3762",
+   "revision": "ec5a329253772f676afe8bb31b5f8834e9548c37",
    "images": [
     "python:3.15-slim@sha256:b70a7fb3e60ceaf202ec9643be7d05cfddd334840ec58c54cda64242d743e41d"
    ],
@@ -631,6 +623,17 @@
  ],
  "commits": [
   {
+   "commit": "ec5a329253772f676afe8bb31b5f8834e9548c37",
+   "title": "Update dependency tsx to v4.23.16 (#289)",
+   "author": "renovate[bot]",
+   "date": "2026-12-15T23:45:28Z",
+   "pull": 289,
+   "cards": [
+    "canary-follower"
+   ],
+   "verdict": null
+  },
+  {
    "commit": "77d75b937cac6e4c8c22978d338428726c6f3762",
    "title": "Update dependency @playwright/test to v1.66.0 (#283)",
    "author": "renovate[bot]",
@@ -640,9 +643,9 @@
     "canary-follower"
    ],
    "verdict": {
-    "state": "pending",
-    "description": "Ring 0 is syncing and verifying this commit",
-    "date": "2026-12-15T23:22:41Z"
+    "state": "success",
+    "description": "Ring 0: converged, load settled after 5 min, smoke 17 hosts, e2e 56 passed, 9 skipped; data 4/4 apps intact, storage: Garage v2.6.0, rclone\u2026",
+    "date": "2026-12-15T23:45:22Z"
    }
   },
   {
@@ -988,30 +991,6 @@
     "description": "Follower error: TimeoutError: smallworlds-root did not finish syncing",
     "date": "2026-12-11T12:13:46Z"
    }
-  },
-  {
-   "commit": "bd474c106770b73cc80f2c3a3ced290c3f0e91b4",
-   "title": "security: defense-in-depth hardening (NetworkPolicies, pod securityContexts, edge middlewares)",
-   "author": "stephan271",
-   "date": "2026-12-11T11:13:48Z",
-   "pull": 266,
-   "cards": [
-    "backup-replicator",
-    "bulwark",
-    "dashboard",
-    "headscale",
-    "member-network",
-    "nextcloud",
-    "operator-board",
-    "repository",
-    "smallworlds-root",
-    "stalwart"
-   ],
-   "verdict": {
-    "state": "failure",
-    "description": "Not converged: headscale: Synced/Progressing, member-network: Synced/Degraded, smallworlds-root: Synced/Degraded; touches nextcloud, stalwa\u2026",
-    "date": "2026-12-11T12:03:33Z"
-   }
   }
  ],
  "pulls": [
@@ -1060,21 +1039,6 @@
    ],
    "cards": [
     "kube-prometheus-stack"
-   ]
-  },
-  {
-   "number": 289,
-   "title": "Update dependency tsx to v4.23.16",
-   "author": "renovate[bot]",
-   "created": "2026-12-15T23:19:49Z",
-   "draft": false,
-   "queued": true,
-   "rejected": false,
-   "labels": [
-    "ring0-queue"
-   ],
-   "cards": [
-    "canary-follower"
    ]
   }
  ]
