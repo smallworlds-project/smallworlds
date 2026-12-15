@@ -1,27 +1,21 @@
 {
  "schema": 1,
- "updated": "2026-12-15T19:47:46Z",
+ "updated": "2026-12-15T19:51:54Z",
  "repository": "smallworlds-project/smallworlds",
  "branch": "main",
  "head": {
   "commit": "04ce6ae68512a4e25212cf142f2026fbc2ed0504",
-  "state": "pending",
-  "description": "Ring 0 is syncing and verifying this commit",
-  "date": "2026-12-15T19:32:31Z"
+  "state": "success",
+  "description": "Ring 0: backup 1 databases, converged, load settled after 3 min, smoke 17 hosts, e2e 56 passed, 9 skipped; data 4/4 apps intact, storage: G\u2026",
+  "date": "2026-12-15T19:50:56Z"
  },
  "now": {
   "state": "updating",
   "commit": "04ce6ae68512a4e25212cf142f2026fbc2ed0504",
-  "pull": {
-   "number": 276,
-   "title": "Update Docker image docker.io/redis to 7c001f9 (#276)",
-   "cards": [
-    "nextcloud"
-   ]
-  },
-  "step": "quiet",
-  "step_since": "2026-12-15T19:45:55Z",
-  "started": "2026-12-15T19:32:30Z",
+  "pull": null,
+  "step": "merge",
+  "step_since": null,
+  "started": null,
   "queued": [
    {
     "number": 277,
@@ -87,7 +81,7 @@
   ],
   "stuck": null,
   "action": "merged #276",
-  "waiting": null
+  "waiting": "no queued update is ready"
  },
  "applications": [
   {
@@ -677,9 +671,9 @@
     "nextcloud"
    ],
    "verdict": {
-    "state": "pending",
-    "description": "Ring 0 is syncing and verifying this commit",
-    "date": "2026-12-15T19:32:31Z"
+    "state": "success",
+    "description": "Ring 0: backup 1 databases, converged, load settled after 3 min, smoke 17 hosts, e2e 56 passed, 9 skipped; data 4/4 apps intact, storage: G\u2026",
+    "date": "2026-12-15T19:50:56Z"
    }
   },
   {
