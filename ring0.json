@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-15T18:55:46Z",
+ "updated": "2026-12-15T18:59:57Z",
  "repository": "smallworlds-project/smallworlds",
  "branch": "main",
  "head": {
@@ -10,13 +10,83 @@
   "date": "2026-12-14T03:33:17Z"
  },
  "now": {
-  "state": "up-to-date",
+  "state": "updating",
   "commit": "9dd6e4278d027abf4438cd3d024425037c83b48d",
   "pull": null,
-  "step": null,
+  "step": "merge",
   "step_since": null,
   "started": null,
-  "queued": [],
+  "queued": [
+   {
+    "number": 275,
+    "title": "Update Docker image docker.io/redis to 7c001f9",
+    "cards": [
+     "forgejo"
+    ],
+    "since": "2026-12-15T18:57:54Z"
+   },
+   {
+    "number": 276,
+    "title": "Update Docker image docker.io/redis to 7c001f9",
+    "cards": [
+     "nextcloud"
+    ],
+    "since": "2026-12-15T18:58:03Z"
+   },
+   {
+    "number": 277,
+    "title": "Update Docker image python to b70a7fb",
+    "cards": [
+     "canary-follower",
+     "immich",
+     "join",
+     "operator-board",
+     "pod-gateway"
+    ],
+    "since": "2026-12-15T18:58:13Z"
+   },
+   {
+    "number": 278,
+    "title": "Update immich",
+    "cards": [
+     "immich"
+    ],
+    "since": "2026-12-15T18:58:23Z"
+   },
+   {
+    "number": 279,
+    "title": "Update Docker image docker.io/tailscale/tailscale to v1.106.5",
+    "cards": [
+     "headscale",
+     "member-network"
+    ],
+    "since": "2026-12-15T18:58:33Z"
+   },
+   {
+    "number": 280,
+    "title": "Update Docker image quay.io/keycloak/keycloak to v26.8.3",
+    "cards": [
+     "keycloak"
+    ],
+    "since": "2026-12-15T18:58:46Z"
+   },
+   {
+    "number": 281,
+    "title": "Update Docker image curlimages/curl to v8.24.0",
+    "cards": [
+     "smallworlds-root"
+    ],
+    "since": "2026-12-15T18:58:55Z"
+   },
+   {
+    "number": 282,
+    "title": "Update Helm chart kube-prometheus-stack to v94.7.1",
+    "cards": [
+     "kube-prometheus-stack"
+    ],
+    "since": "2026-12-15T18:59:04Z"
+   }
+  ],
   "stuck": null,
   "action": "merged #274",
   "waiting": "no queued update is ready"
@@ -1005,5 +1075,131 @@
    }
   }
  ],
- "pulls": []
+ "pulls": [
+  {
+   "number": 275,
+   "title": "Update Docker image docker.io/redis to 7c001f9",
+   "author": "renovate[bot]",
+   "created": "2026-12-15T18:57:54Z",
+   "draft": false,
+   "queued": true,
+   "rejected": false,
+   "labels": [
+    "ring0-queue"
+   ],
+   "cards": [
+    "forgejo"
+   ]
+  },
+  {
+   "number": 276,
+   "title": "Update Docker image docker.io/redis to 7c001f9",
+   "author": "renovate[bot]",
+   "created": "2026-12-15T18:58:03Z",
+   "draft": false,
+   "queued": true,
+   "rejected": false,
+   "labels": [
+    "ring0-queue"
+   ],
+   "cards": [
+    "nextcloud"
+   ]
+  },
+  {
+   "number": 277,
+   "title": "Update Docker image python to b70a7fb",
+   "author": "renovate[bot]",
+   "created": "2026-12-15T18:58:13Z",
+   "draft": false,
+   "queued": true,
+   "rejected": false,
+   "labels": [
+    "ring0-queue"
+   ],
+   "cards": [
+    "canary-follower",
+    "immich",
+    "join",
+    "operator-board",
+    "pod-gateway"
+   ]
+  },
+  {
+   "number": 278,
+   "title": "Update immich",
+   "author": "renovate[bot]",
+   "created": "2026-12-15T18:58:23Z",
+   "draft": false,
+   "queued": true,
+   "rejected": false,
+   "labels": [
+    "ring0-queue"
+   ],
+   "cards": [
+    "immich"
+   ]
+  },
+  {
+   "number": 279,
+   "title": "Update Docker image docker.io/tailscale/tailscale to v1.106.5",
+   "author": "renovate[bot]",
+   "created": "2026-12-15T18:58:33Z",
+   "draft": false,
+   "queued": true,
+   "rejected": false,
+   "labels": [
+    "ring0-queue"
+   ],
+   "cards": [
+    "headscale",
+    "member-network"
+   ]
+  },
+  {
+   "number": 280,
+   "title": "Update Docker image quay.io/keycloak/keycloak to v26.8.3",
+   "author": "renovate[bot]",
+   "created": "2026-12-15T18:58:46Z",
+   "draft": false,
+   "queued": true,
+   "rejected": false,
+   "labels": [
+    "ring0-queue"
+   ],
+   "cards": [
+    "keycloak"
+   ]
+  },
+  {
+   "number": 281,
+   "title": "Update Docker image curlimages/curl to v8.24.0",
+   "author": "renovate[bot]",
+   "created": "2026-12-15T18:58:55Z",
+   "draft": false,
+   "queued": true,
+   "rejected": false,
+   "labels": [
+    "ring0-queue"
+   ],
+   "cards": [
+    "smallworlds-root"
+   ]
+  },
+  {
+   "number": 282,
+   "title": "Update Helm chart kube-prometheus-stack to v94.7.1",
+   "author": "renovate[bot]",
+   "created": "2026-12-15T18:59:04Z",
+   "draft": false,
+   "queued": true,
+   "rejected": false,
+   "labels": [
+    "ring0-queue"
+   ],
+   "cards": [
+    "kube-prometheus-stack"
+   ]
+  }
+ ]
 }
