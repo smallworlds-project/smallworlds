@@ -1,27 +1,21 @@
 {
  "schema": 1,
- "updated": "2026-12-15T22:17:30Z",
+ "updated": "2026-12-15T22:21:37Z",
  "repository": "smallworlds-project/smallworlds",
  "branch": "main",
  "head": {
   "commit": "c3d2346a5fe37a6e631561d6897ccf863f37a2a9",
-  "state": "pending",
-  "description": "Ring 0 is syncing and verifying this commit",
-  "date": "2026-12-15T22:04:03Z"
+  "state": "success",
+  "description": "Ring 0: converged, load settled after 3 min, smoke 17 hosts, e2e 56 passed, 9 skipped; data 4/4 apps intact, storage: Garage v2.6.0, rclone\u2026",
+  "date": "2026-12-15T22:20:56Z"
  },
  "now": {
   "state": "updating",
   "commit": "c3d2346a5fe37a6e631561d6897ccf863f37a2a9",
-  "pull": {
-   "number": 281,
-   "title": "Update Docker image curlimages/curl to v8.24.0 (#281)",
-   "cards": [
-    "smallworlds-root"
-   ]
-  },
-  "step": "quiet",
-  "step_since": "2026-12-15T22:15:56Z",
-  "started": "2026-12-15T22:04:02Z",
+  "pull": null,
+  "step": "merge",
+  "step_since": null,
+  "started": null,
   "queued": [
    {
     "number": 280,
@@ -50,7 +44,7 @@
   ],
   "stuck": null,
   "action": "merged #281",
-  "waiting": null
+  "waiting": "no queued update is ready"
  },
  "applications": [
   {
@@ -640,9 +634,9 @@
     "smallworlds-root"
    ],
    "verdict": {
-    "state": "pending",
-    "description": "Ring 0 is syncing and verifying this commit",
-    "date": "2026-12-15T22:04:03Z"
+    "state": "success",
+    "description": "Ring 0: converged, load settled after 3 min, smoke 17 hosts, e2e 56 passed, 9 skipped; data 4/4 apps intact, storage: Garage v2.6.0, rclone\u2026",
+    "date": "2026-12-15T22:20:56Z"
    }
   },
   {
@@ -1098,7 +1092,8 @@
    "queued": false,
    "rejected": false,
    "labels": [
-    "ring0-major"
+    "ring0-major",
+    "steward-prepare-e5e6b19433"
    ],
    "cards": [
     "kube-prometheus-stack"
