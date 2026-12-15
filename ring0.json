@@ -1,13 +1,13 @@
 {
  "schema": 1,
- "updated": "2026-12-15T23:50:10Z",
+ "updated": "2026-12-15T23:52:14Z",
  "repository": "smallworlds-project/smallworlds",
  "branch": "main",
  "head": {
   "commit": "ec5a329253772f676afe8bb31b5f8834e9548c37",
-  "state": null,
-  "description": null,
-  "date": null
+  "state": "pending",
+  "description": "Ring 0 is syncing and verifying this commit",
+  "date": "2026-12-15T23:50:34Z"
  },
  "now": {
   "state": "updating",
@@ -19,9 +19,9 @@
     "canary-follower"
    ]
   },
-  "step": "waiting",
-  "step_since": null,
-  "started": null,
+  "step": "converge",
+  "step_since": "2026-12-15T23:52:07Z",
+  "started": "2026-12-15T23:50:34Z",
   "queued": [
    {
     "number": 280,
@@ -60,8 +60,8 @@
     "quay.io/jetstack/cert-manager-webhook:v1.21.3"
    ],
    "operation": {
-    "phase": "Succeeded",
-    "finished": "2026-12-15T23:25:45Z",
+    "phase": "Running",
+    "finished": null,
     "message": null
    },
    "wave": -10
@@ -79,8 +79,8 @@
     "ghcr.io/cloudnative-pg/cloudnative-pg:1.31.0"
    ],
    "operation": {
-    "phase": "Succeeded",
-    "finished": "2026-12-15T23:24:33Z",
+    "phase": "Running",
+    "finished": null,
     "message": null
    },
    "wave": -10
@@ -117,8 +117,8 @@
     "docker.io/hetzner/cert-manager-webhook-hetzner:v0.9.1"
    ],
    "operation": {
-    "phase": "Succeeded",
-    "finished": "2026-12-15T23:24:32Z",
+    "phase": "Running",
+    "finished": null,
     "message": null
    },
    "wave": -9
@@ -136,8 +136,8 @@
     "ghcr.io/cloudnative-pg/plugin-barman-cloud:v0.14.0"
    ],
    "operation": {
-    "phase": "Succeeded",
-    "finished": "2026-12-15T23:24:34Z",
+    "phase": "Running",
+    "finished": null,
     "message": null
    },
    "wave": -9
@@ -156,7 +156,7 @@
    ],
    "operation": {
     "phase": "Succeeded",
-    "finished": "2026-12-15T23:24:37Z",
+    "finished": "2026-12-15T23:52:13Z",
     "message": null
    },
    "wave": -5
@@ -174,8 +174,8 @@
     "dxflrs/garage:v2.6.0"
    ],
    "operation": {
-    "phase": "Succeeded",
-    "finished": "2026-12-15T23:24:37Z",
+    "phase": "Running",
+    "finished": null,
     "message": null
    },
    "wave": -5
@@ -194,7 +194,7 @@
    ],
    "operation": {
     "phase": "Succeeded",
-    "finished": "2026-12-15T23:24:22Z",
+    "finished": "2026-12-15T23:52:07Z",
     "message": null
    },
    "wave": 0
@@ -203,17 +203,17 @@
    "name": "dashboard",
    "group": "apps",
    "health": "Healthy",
-   "sync": "Synced",
+   "sync": "Unknown",
    "source": "overlay",
    "chart": null,
    "version": null,
-   "revision": "38f53eef95651004a5f6567598f211462d81ec16",
+   "revision": "HEAD",
    "images": [
     "ghcr.io/gethomepage/homepage:v2.10.0@sha256:4bc3722255a9265326a963ec0897fd4281a3431f7506e0b4f72dd51187f2242f"
    ],
    "operation": {
-    "phase": "Succeeded",
-    "finished": "2026-12-15T23:24:33Z",
+    "phase": "Running",
+    "finished": null,
     "message": null
    },
    "wave": 0
@@ -231,9 +231,9 @@
     "ghcr.io/euro-office/documentserver:v9.3.4-hotfix.1@sha256:889e681923d2dcc8bdfb92fe128d10e185fcff880d302b6a0c0c7bf339499290"
    ],
    "operation": {
-    "phase": "Succeeded",
-    "finished": "2026-12-15T23:25:29Z",
-    "message": null
+    "phase": "Running",
+    "finished": null,
+    "message": "waiting for healthy state of /ServiceAccount/euro-office-secret-init and 2 more resources"
    },
    "wave": 0
   },
@@ -251,8 +251,8 @@
     "docker.io/tailscale/tailscale:v1.106.5@sha256:9119cc18a8d35d208f30dab95072c4311516c05f2419bc58b6f380008d10b387"
    ],
    "operation": {
-    "phase": "Succeeded",
-    "finished": "2026-12-15T23:25:28Z",
+    "phase": "Running",
+    "finished": null,
     "message": null
    },
    "wave": 0
@@ -356,7 +356,7 @@
    "images": [],
    "operation": {
     "phase": "Succeeded",
-    "finished": "2026-12-15T23:23:34Z",
+    "finished": "2026-12-15T23:51:17Z",
     "message": null
    },
    "wave": 0
@@ -394,9 +394,9 @@
     "ghcr.io/bulwarkmail/webmail:1.23.0@sha256:de40dcc6949aa2014ed7e8f5c12debca827ef2c317d62c9215d91dead3798d0e"
    ],
    "operation": {
-    "phase": "Succeeded",
-    "finished": "2026-12-15T23:26:35Z",
-    "message": null
+    "phase": "Running",
+    "finished": null,
+    "message": "waiting for healthy state of /ServiceAccount/setup-sa and 2 more resources"
    },
    "wave": 1
   },
@@ -413,8 +413,8 @@
     "python:3.15-slim@sha256:b70a7fb3e60ceaf202ec9643be7d05cfddd334840ec58c54cda64242d743e41d"
    ],
    "operation": {
-    "phase": "Succeeded",
-    "finished": "2026-12-15T23:24:39Z",
+    "phase": "Running",
+    "finished": null,
     "message": null
    },
    "wave": 1
@@ -433,7 +433,7 @@
    ],
    "operation": {
     "phase": "Succeeded",
-    "finished": "2026-12-15T23:24:28Z",
+    "finished": "2026-12-15T23:52:10Z",
     "message": null
    },
    "wave": 1
@@ -456,8 +456,8 @@
     "rclone/rclone:1.76@sha256:62dae32d3bf7a5d665b6bdb184ae8a154f94a4ef3481de0172d9f25768166134"
    ],
    "operation": {
-    "phase": "Succeeded",
-    "finished": "2026-12-15T23:28:32Z",
+    "phase": "Running",
+    "finished": null,
     "message": null
    },
    "wave": 1
@@ -481,8 +481,8 @@
     "rclone/rclone:1.76@sha256:62dae32d3bf7a5d665b6bdb184ae8a154f94a4ef3481de0172d9f25768166134"
    ],
    "operation": {
-    "phase": "Succeeded",
-    "finished": "2026-12-15T23:28:51Z",
+    "phase": "Running",
+    "finished": null,
     "message": null
    },
    "wave": 1
@@ -631,7 +631,11 @@
    "cards": [
     "canary-follower"
    ],
-   "verdict": null
+   "verdict": {
+    "state": "pending",
+    "description": "Ring 0 is syncing and verifying this commit",
+    "date": "2026-12-15T23:50:34Z"
+   }
   },
   {
    "commit": "77d75b937cac6e4c8c22978d338428726c6f3762",
