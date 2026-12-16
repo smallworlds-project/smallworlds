@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-16T05:38:29Z",
+ "updated": "2026-12-16T06:17:01Z",
  "repository": "smallworlds-project/smallworlds",
  "branch": "main",
  "head": {
@@ -609,6 +609,7 @@
    "revision": "38f53eef95651004a5f6567598f211462d81ec16",
    "images": [
     "docker.io/alpine/k8s:1.37.3@sha256:13dc944ef9f90986517337e9145e0f25457a825ff2b5c285e06252542326e5aa",
+    "docker.io/alpine/k8s:1.37.4@sha256:cab28545efcaa712d0493994d01040683f625ee4db65aa43c37d8e666a65a887",
     "ghcr.io/cloudnative-pg/cloudnative-pg:1.31.0",
     "ghcr.io/cloudnative-pg/plugin-barman-cloud-sidecar:v0.14.0",
     "ghcr.io/cloudnative-pg/postgresql:16",
