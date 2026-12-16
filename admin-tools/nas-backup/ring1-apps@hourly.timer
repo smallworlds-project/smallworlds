@@ -1,0 +1,8 @@
+[Unit]
+Description=Ring 1 optional Stalwart archive pull
+[Timer]
+OnCalendar=*-*-* *:20:00
+Persistent=true
+Unit=ring1-apps@hourly.service
+[Install]
+WantedBy=timers.target

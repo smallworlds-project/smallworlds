@@ -1,0 +1,12 @@
+[Unit]
+Description=Ring 1 Gallery backup (%i)
+[Service]
+Type=oneshot
+WorkingDirectory=%h/.local/share/ring1-backup
+ExecStart=%h/.local/share/ring1-backup/venv/bin/python -B -u backup.py %i
+Environment=PATH=/usr/local/bin:/usr/sbin:/usr/bin:/bin
+Environment=AWS_EC2_METADATA_DISABLED=true
+UMask=0077
+Nice=10
+NoNewPrivileges=yes
+TimeoutStartSec=2d

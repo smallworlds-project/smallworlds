@@ -789,3 +789,20 @@ kubectl get jobs -n backup-replicator                   # did last night's repli
 kubectl get backupstoragelocation,schedule,backup -n velero        # Velero health
 df -h /mnt/smallworlds-data                             # actual usage vs the 200 GB volume (on the node)
 ```
+
+## 10. Ring 1 NAS pull
+
+The [Ring 1 NAS tool](../admin-tools/nas-backup/README.md) pulls Gallery media,
+Nextcloud file and configuration backups, the PostgreSQL archives for Gallery,
+Nextcloud and Keycloak, and Velero cluster archives. It stores encrypted file
+revisions and dated manifests. Each new copy is decrypted and checked against
+its SHA-256 digest. Weekly and monthly checks use only NAS data. The systemd
+user timers run outside the cluster. Inspect their reports separately from
+the Operator Board.
+
+The two Headscale volumes need separate SQLite capture to preserve device
+enrollment. Join intentionally treats invitation state as disposable. See the
+[optional app recovery plan](../admin-tools/nas-backup/OPTIONAL-APPS.md) for
+Forgejo and Stalwart.
+
+This additional copy leaves the existing cluster jobs in place. A complete Recovery Point requires a matching database and media Restore Drill. The backup implementation does not remove any Datalix data or prune NAS history.

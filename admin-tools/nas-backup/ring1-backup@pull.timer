@@ -1,0 +1,8 @@
+[Unit]
+Description=Ring 1 Gallery pull
+[Timer]
+OnCalendar=*-*-* 04:00:00
+Persistent=true
+Unit=ring1-backup@pull.service
+[Install]
+WantedBy=timers.target
