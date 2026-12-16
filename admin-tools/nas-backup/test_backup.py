@@ -241,16 +241,14 @@ class Profiles(unittest.TestCase):
 
         for app, prefixes in b.OPTIONAL.items():
             db = prefixes[-1]
-            data = {
-                db + "/base/run/backup.info": b"catalog",
-                db + "/base/run/data.tar": b"archive",
-                db + "/wals/dir/log.gz": b"log",
-            }
+            data = database_fixture(db)
             if app == "forgejo":
                 data[prefixes[0] + "/lfs/object"] = b"binary"
                 data[prefixes[1] + "/repo.git/HEAD"] = b"ref: refs/heads/main"
             records = Fixture(data).listing()
             for missing in data:
+                if "/lfs/" in missing:
+                    continue  # Valid empty live bucket on day one.
                 with self.assertRaises(RuntimeError):
                     source.check_optional_inputs(
                         app, {k: v for k, v in records.items() if k != missing}
@@ -260,3 +258,107 @@ class Profiles(unittest.TestCase):
                 doc = dict(id="20260101T000000Z", kind="empty", current={}, history=[])
                 source.reconcile(vault, Fixture(data), doc, 10**9, False, app)
                 self.assertEqual(b.verify(vault, vault.latest()), len(data))
+
+
+def database_fixture(prefix):
+    segment = "000000010000000000000003"
+    return {
+        prefix
+        + "/base/run/backup.info": f"status=DONE\nbegin_wal={segment}\nend_wal={segment}\n".encode(),
+        prefix + "/base/run/data.tar": b"archive",
+        prefix + "/wals/" + segment[:16] + "/" + segment + ".gz": b"log",
+    }
+
+
+class Discovery(unittest.TestCase):
+    def test_detection(self):
+        from source import Source
+        from unittest.mock import Mock
+        from botocore.exceptions import ClientError
+
+        src = Source.__new__(Source)
+        src.client = Mock()
+        src.client.list_objects_v2.side_effect = ClientError(
+            {"Error": {"Code": "NoSuchBucket"}}, "ListObjectsV2"
+        )
+        self.assertFalse(src.discover("forgejo"))
+        self.assertFalse(src.discover("stalwart"))
+        src.client.list_objects_v2.side_effect = ClientError(
+            {"Error": {"Code": "AccessDenied"}}, "ListObjectsV2"
+        )
+        with self.assertRaises(ClientError):
+            src.discover("forgejo")
+        for checks in (
+            [True, False, True, False],
+            [None, False, False, True],
+            [True, True, True, True],
+            [True, False, None, True],
+        ):
+            src.probe = Mock(side_effect=checks)
+            with self.assertRaises(RuntimeError):
+                src.discover("forgejo")
+        src.probe = Mock(side_effect=[None, True, False, True])
+        self.assertTrue(src.discover("forgejo"))
+        self.assertEqual(
+            src.sources[-1], b.PREFIX + "postgres-backups/forgejo-database"
+        )
+        src.probe = Mock(side_effect=[True, False])
+        self.assertTrue(src.discover("stalwart"))
+        self.assertEqual(src.sources, b.OPTIONAL["stalwart"])
+
+    def test_incomplete(self):
+        from source import inventory
+
+        paths = b.OPTIONAL["stalwart"]
+        for replacement in (
+            b"status=FAILED",
+            b"status=DONE",
+            b"status=DONE\nbegin_wal=" + b"A" * 24,
+        ):
+            data = database_fixture(paths[-1])
+            data[paths[-1] + "/base/run/backup.info"] = replacement
+            with self.assertRaises(RuntimeError):
+                inventory(Fixture(data), "stalwart")
+
+    def test_automatic_enrollment(self):
+        from unittest.mock import patch, Mock
+        from profiles import jobs
+
+        key = b"1" * 64
+        with (
+            tempfile.TemporaryDirectory() as td,
+            patch.object(b, "STATE", Path(td)),
+            patch.object(b, "preflight", return_value=10**9),
+        ):
+            state = Path(td)
+            self.assertEqual(list(jobs("sample", [], state)), [])
+            self.assertEqual(
+                list(jobs("hourly", [], state)), [("stalwart", "discover")]
+            )
+            for app, paths in b.OPTIONAL.items():
+                root = state / app
+                data = database_fixture(paths[-1])
+                if app == "forgejo":
+                    data[paths[1] + "/repo.git/HEAD"] = b"ref"
+                src = Fixture(data)
+                src.sources = paths
+                src.discover = Mock(return_value=False)
+                with patch("source.Source", return_value=src):
+                    self.assertEqual(
+                        b.discover(app, key, root), {"discovery": "absent"}
+                    )
+                    self.assertFalse(root.exists())
+                    src.discover.return_value = True
+                    with patch("source.now", return_value="20990101T000000Z"):
+                        self.assertEqual(
+                            b.discover(app, key, root)["discovery"], "enrolled"
+                        )
+                    self.assertIn((app, "sample"), list(jobs("sample", [], state)))
+                    self.assertIn((app, "full"), list(jobs("full", [], state)))
+                    with patch("source.now", return_value="20990101T000001Z"):
+                        self.assertEqual(b.discover(app, key, root)["changed"], 0)
+                    src.discover.return_value = False
+                    with self.assertRaises(RuntimeError):
+                        b.discover(app, key, root)
+                    v = b.Vault(root, key)
+                    self.assertEqual(b.verify(v, v.latest()), len(data))

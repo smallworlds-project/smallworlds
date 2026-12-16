@@ -33,7 +33,7 @@ SOURCES = (
     PREFIX + "postgres-backups/immich-database-pg18",
     PREFIX + "postgres-backups/immich-database",
 )
-# Dormant by default. These match the current external storage generator.
+# Only these optional applications are eligible for automatic enrollment.
 OPTIONAL = {
     "forgejo": (
         PREFIX + "forgejo",
@@ -362,6 +362,38 @@ def verify(vault, doc, sample=False):
     return len(items)
 
 
+def discover(app, key, root):
+    """Run under the same exclusive NAS lock as manual pulls and verification."""
+    from source import Source, inventory, pull
+
+    require(app in OPTIONAL, "Unsupported discovery profile")
+    marker = STATE / (app + ".enrolled")
+    preflight(vault_path(key, "gallery"), True)
+    require(
+        root.parent.resolve() == root.parent and not root.is_symlink(),
+        "Invalid vault path",
+    )
+    exists = root.exists()
+    require(exists or not marker.exists(), "Enrolled vault missing")
+    source = Source(app)
+    if not source.discover(app):
+        require(not exists, "Previously configured application missing")
+        return {"discovery": "absent"}
+    records = inventory(source, app)
+    if not exists:
+        root.mkdir(mode=0o700)
+    available = preflight(root, True)
+    vault = Vault(root, key)
+    if not exists:
+        vault.publish(dict(id=now(), kind="empty", current={}, history=[]))
+    doc = vault.latest()
+    if doc["kind"] == "empty" and doc["id"] == now():
+        time.sleep(1)
+    result = pull(vault, doc, available, False, app, source, records)
+    marker.touch(mode=0o600)
+    return dict(result, discovery="updated" if doc["current"] else "enrolled")
+
+
 def execute(mode, app="gallery"):
     os.umask(0o077)
     STATE.mkdir(parents=True, exist_ok=True, mode=0o700)
@@ -370,6 +402,8 @@ def execute(mode, app="gallery"):
         key = private(CONFIG / "recovery.key")
         require(re.fullmatch(b"[0-9a-f]{64}", key), "Invalid recovery key")
         root = vault_path(key, app)
+        if mode == "discover":
+            return discover(app, key, root)
         if app != "gallery" and mode == "init":
             require(root.parent.resolve() == root.parent, "Invalid vault parent")
             preflight(vault_path(key, "gallery"), True)
@@ -400,7 +434,8 @@ def execute(mode, app="gallery"):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument(
-        "mode", choices=["baseline", "sample", "full", "plan", "pull", "init"]
+        "mode",
+        choices=["baseline", "sample", "full", "plan", "pull", "init", "discover"],
     )
     parser.add_argument("--app", choices=PROFILES, default="gallery")
     args = parser.parse_args()

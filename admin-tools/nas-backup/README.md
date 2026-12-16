@@ -10,11 +10,11 @@ This installation uses the existing encrypted Gallery seed on nas-server. It use
 
 All operations serialize using one local file lock. A missed persistent timer runs when the user manager resumes. The NAS must have the pool mounted and sufficient space. Checks use a private Unix socket for rclone's local decrypted view. There is no network listener. The monthly and weekly jobs do not load S3 credentials or query S3.
 
-The second timer family runs Nextcloud, Keycloak and Velero in sequence at 05:00 daily, Sunday 15:00 and the first day of the month at 09:00 respectively. These times use the NAS timezone. Each app has a separate catalog. A failed app run returns a failed service result after trying the remaining apps. One global lock serializes storage access. Operations can queue behind a long verification. Inspect both timer families.
+The second timer family runs Nextcloud, Keycloak, Velero and enrolled optional apps in sequence at 05:00 daily, Sunday 15:00 and the first day of the month at 09:00 respectively. The daily pull also checks for Forgejo and Stalwart. A separate hourly timer checks Stalwart at minute 20. These times use the NAS timezone. Each app has a separate catalog. A failed app run returns a failed service result after trying the remaining apps. One global lock serializes storage access. Operations can queue behind a long verification. Inspect both timer families.
 
 ## Ring 1 coverage
 
-See [recovery decisions and optional applications](OPTIONAL-APPS.md) for Headscale, Join, Bulwark and activation and recovery of the dormant Forgejo and Stalwart profiles.
+See [recovery decisions and optional applications](OPTIONAL-APPS.md) for Headscale, Join, Bulwark and automatic discovery and recovery of Forgejo and Stalwart.
 
 | Service | NAS input | Restore dependency |
 |---|---|---|
@@ -64,7 +64,7 @@ systemctl --user start --no-block ring1-backup@full.service
 
 Run only the desired command. A plan uses S3 listings and writes a local report. If the baseline failed before publication, inspect the logs and run `venv/bin/python -B backup.py baseline` once after resolving the error. Never rebaseline damaged data to silence failures. Local reports are under `~/.local/state/ring1-backup/`. No external failure or missing-heartbeat alert is configured by these units.
 
-For the additional apps, select nextcloud, keycloak or velero. Each new vault is initialized exactly once with `venv/bin/python -B backup.py init --app NAME` before its first pull. An empty initialization record is not a backup. Never reinitialize an existing catalog. To check a configured vault or run all additional pulls use
+For the additional apps, select nextcloud, keycloak or velero. Forgejo and Stalwart initialize automatically through discovery. For the three manually provisioned applications each new vault is initialized exactly once with `venv/bin/python -B backup.py init --app NAME` before its first pull. An empty initialization record is not a backup. Never reinitialize an existing catalog. To check a configured vault or run all additional pulls use
 
 ```sh
 venv/bin/python -B backup.py plan --app nextcloud

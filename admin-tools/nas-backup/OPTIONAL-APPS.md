@@ -14,7 +14,7 @@
 
 ## Forgejo
 
-The dormant profile reads the live Forgejo object bucket, the repository mirror in the backup bucket under `pv-backup/data/`, and the Barman archive under `postgres-backups-forgejo/forgejo-database/`. Bucket names here omit the Ring 1 prefix. The repository mirror is scheduled at 00:45 UTC and the database base backup at 02:00 UTC. The NAS pull is scheduled at 05:00 NAS local time after enrollment. Allow for job duration and time-zone changes.
+The automatic profile reads the live Forgejo object bucket, the repository mirror in the backup bucket under `pv-backup/data/`, and the Barman archive under `postgres-backups-forgejo/forgejo-database/`. Bucket names here omit the Ring 1 prefix. The repository mirror is scheduled at 00:45 UTC and the database base backup at 02:00 UTC. The NAS pull is scheduled at 05:00 NAS local time after enrollment. Allow for job duration and time-zone changes.
 
 1. Before accepting important pushes, create a private test repository with a branch, tag, issue, release attachment and LFS file. Confirm the PVC job actually copied the repository, hooks and required keys. Check where package, Actions and other enabled storage features write. Include any additional persistent stores. Preserve configuration, encryption secrets, OAuth client credentials and SSH host keys independently.
 2. Establish a consistent first point by pausing mutations including background writers, completing a fresh repository mirror and capturing the matching object inventory and database target. Confirm archived WAL covers that target. Use that procedure for coordinated points or implement a tested snapshot equivalent. Separate nightly jobs can disagree after a push, deletion or garbage collection.
@@ -22,26 +22,37 @@ The dormant profile reads the live Forgejo object bucket, the repository mirror 
 
 ## Stalwart
 
-The dormant profile copies `postgres-backups-stalwart/stalwart-database/`. The deployed design uses a PostgreSQL store for mail and blobs. Preserve the whole cluster, including `stalwart_v1` and the older `app` database during upgrades. When migrating from v0.16, capture the `stalwart-migrate-state` PVC separately before relying on rollback. It is outside this profile.
+The automatic profile copies `postgres-backups-stalwart/stalwart-database/`. The deployed design uses a PostgreSQL store for mail and blobs. Preserve the whole cluster, including `stalwart_v1` and the older `app` database during upgrades. When migrating from v0.16, capture the `stalwart-migrate-state` PVC separately before relying on rollback. It is outside this profile.
 
 1. Preserve the matching server version, configuration, account integration, DKIM signing material, TLS recovery procedure and DNS records. Keep DNS credentials in separately protected recovery material. Check the live storage configuration for any additional blob or queue store. Record mailbox counts and hashes for test messages and attachments.
-2. The database schedule creates a daily base backup at 02:00 UTC and archives WAL. Enable the optional hourly pull after enrollment. It copies already archived WAL. An hour is a polling interval. The actual loss window includes archive lag, failed transfers and waiting on the NAS lock. Monitor the newest **recoverable transaction**, including WAL continuity, and investigate missed pulls.
+2. The database schedule creates a daily base backup at 02:00 UTC and archives WAL. The hourly NAS task discovers the application and copies already archived WAL. An hour is a polling interval. The actual loss window includes archive lag, failed transfers and waiting on the NAS lock. Monitor the newest **recoverable transaction**, including WAL continuity, and investigate missed pulls.
 3. Restore the full database in isolation. Keep external delivery, inbound mail and DNS updates disabled. Check folders, read flags, message bodies, attachment hashes, aliases and account boundaries through IMAP or JMAP. Test delivery only to a local sink. Review the restored outbound queue for duplicate deliveries before reconnecting a real server.
 
-## Activation after deployment
+## Automatic discovery on the NAS
 
-No optional application is selected by default. The profiles use the current external storage generator's dedicated PostgreSQL buckets. Older Ring 1 deployments can use a shared bucket. Verify the actual ObjectStore destination, server name, database major, live bucket and backup paths first. Adapt the allowlist and tests before activation if they differ. Do not select a canary bucket. Populate each required source with a test fixture. Current profiles expect uncompressed data.tar and backup.info from the same directory plus archived WAL. Presence checks alone cannot prove completions, WAL continuity or a matching recovery time.
+The daily application pull at 05:00 NAS local time checks both services. The hourly timer at minute 20 also checks Stalwart. The checks use the NAS's existing S3 read access and require no Kubernetes credentials. Only the exact production paths for Forgejo and Stalwart are eligible. The NAS cannot observe an installation before its first storage evidence. A matching archive left behind after uninstall can still be detected.
 
-On the NAS, choose one application at a time. Use `init` only for a new vault. Check the plan against space and bandwidth before the first pull. The vault is append-only. Budget for repeated database base backups, repository repacks and retained versions. There is no automatic expiration. Review growth monthly and retain complete base and WAL chains when designing any future pruning.
+- **Absent** means no dedicated buckets and no data in the shared PostgreSQL prefix for that app. The probe records `discovery=absent` in the local report. No vault is created.
+- **Incomplete** means some expected inputs are missing. The run fails, reports the error and retries on schedule. A new Forgejo live bucket may be empty until users upload files. Its repository mirror must have content. Loss of previously populated live storage raises an error.
+- **Ready** requires one database archive layout, a matching nonempty uncompressed data.tar and backup.info with status DONE, and the referenced start and end WAL objects. Both dedicated PostgreSQL buckets and the older shared postgres-backups bucket are supported. Two populated layouts require operator review. These checks do not prove intermediate WAL continuity, freshness or a coordinated application recovery point.
+- **Enrolled** means the first encrypted pull and catalog publication succeeded. The NAS adds an enrollment marker under ~/.local/state/ring1-backup and automatically includes the app in weekly samples and monthly full checks. The next pull reports `discovery=updated`. An interrupted initial pull can leave an empty catalog. The next run retries without overwriting existing history. Treat a missing vault or a previously configured app that disappears as a failure.
+
+For a new NAS installation enable the timers after deploying the code and units with the [operator guide](README.md).
+
+```sh
+systemctl --user enable --now ring1-apps@{pull,hourly,sample,full}.timer
+systemctl --user list-timers "ring1-apps*" --all
+journalctl --user -u "ring1-apps@*" -n 40 --no-pager -o cat
+tail -n 20 ~/.local/state/ring1-backup/runs.jsonl
+```
+
+To run the same discovery and initial backup immediately after installation, use the following on the NAS. Substitute stalwart as appropriate. These commands can start a transfer.
 
 ```sh
 cd ~/.local/share/ring1-backup
-app=forgejo  # or stalwart
-venv/bin/python -B backup.py init --app "$app"
-venv/bin/python -B backup.py plan --app "$app"
-venv/bin/python -B backup.py pull --app "$app"
-venv/bin/python -B backup.py full --app "$app"
-venv/bin/python -B recover.py --app "$app"
+venv/bin/python -B backup.py discover --app forgejo
 ```
 
-After verification and the isolated drill, add the selected name on its own line in `~/.config/ring1-backup/enabled-apps`, owned by the NAS backup user with mode 0600. Preserve any existing selection. The daily, weekly sample and monthly full timers then include that app. For Stalwart also run `systemctl --user enable --now ring1-apps@hourly.timer` to poll at minute 20 each hour. Removing a name stops future scheduled copies without deleting any archives. Check the journal and runs.jsonl after the first two scheduled runs and after upgrades. Repeat isolated recovery at least quarterly and after storage changes.
+Existing manual selections in the private enabled-apps file continue to use explicit pulls against initialized vaults. Removing a name returns that app to automatic discovery. Never remove catalogs or markers to silence failures. Plan a deliberate change to the allowlist when retiring an application.
+
+Check the first two scheduled runs and repeat isolated recovery at least quarterly and after storage changes. No external notifications are configured. Inspect failed units and the NAS journal. Budget for repeated database base backups, repository repacks and retained versions. There is no automatic expiration. Review growth monthly and retain complete base and WAL chains when designing any future pruning.

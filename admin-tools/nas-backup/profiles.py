@@ -5,7 +5,7 @@ import subprocess
 import sys
 from pathlib import Path
 
-from backup import CONFIG, OPTIONAL, PROFILES, private, require
+from backup import CONFIG, OPTIONAL, PROFILES, STATE, private, require
 
 
 def scheduled(config=CONFIG):
@@ -16,6 +16,20 @@ def scheduled(config=CONFIG):
         require(set(selected) <= OPTIONAL.keys(), "Unknown optional backup profile")
         apps.extend(dict.fromkeys(selected))
     return apps
+
+
+def jobs(mode, apps, state=STATE):
+    if mode != "hourly":
+        for app in apps:
+            if app not in OPTIONAL:
+                yield app, mode
+    for app in OPTIONAL:
+        if mode == "hourly" and app != "stalwart":
+            continue
+        if mode in ("hourly", "pull"):
+            yield app, "pull" if app in apps else "discover"
+        elif app in apps or (state / (app + ".enrolled")).exists():
+            yield app, mode
 
 
 if __name__ == "__main__":
@@ -29,15 +43,13 @@ if __name__ == "__main__":
         print("Check enabled-apps:", type(error).__name__, file=sys.stderr)
         failed.append("enabled-apps")
         apps = [a for a in PROFILES if a not in OPTIONAL and a != "gallery"]
-    if args.mode == "hourly":
-        apps = [app for app in apps if app == "stalwart"]
-    for app in apps:
+    for app, mode in jobs(args.mode, apps):
         result = subprocess.run(
             [
                 sys.executable,
                 "-Bu",
                 str(Path(__file__).with_name("backup.py")),
-                "pull" if args.mode == "hourly" else args.mode,
+                mode,
                 "--app",
                 app,
             ]

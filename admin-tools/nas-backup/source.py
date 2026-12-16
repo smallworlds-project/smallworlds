@@ -3,11 +3,13 @@
 import contextlib
 import hashlib
 import json
+import re
 import subprocess
 import threading
 import time
 
 from backup import (
+    PREFIX,
     CONFIG,
     MIB,
     OPTIONAL,
@@ -44,6 +46,37 @@ class Source:
         self.lock = threading.Lock()
         self.next_read = 0
 
+    def probe(self, path):
+        """Return None only for a missing bucket, False for an empty prefix."""
+        from botocore.exceptions import ClientError
+
+        bucket, sep, prefix = path.partition("/")
+        try:
+            page = self.client.list_objects_v2(
+                Bucket=bucket, Prefix=prefix + sep, MaxKeys=1
+            )
+        except ClientError as error:
+            if error.response["Error"]["Code"] == "NoSuchBucket":
+                return None
+            raise
+        return bool(page.get("Contents"))
+
+    def discover(self, app):
+        paths = OPTIONAL[app]
+        shared = PREFIX + "postgres-backups/" + app + "-database"
+        main = self.probe(paths[-1])
+        legacy = self.probe(shared)
+        other = [self.probe(path) for path in paths[:-1]]
+        if main is None and not legacy and all(item is None for item in other):
+            return False
+        require(not (main and legacy), "Ambiguous database archives")
+        require(main or legacy, "Missing database archive")
+        if app == "forgejo":
+            require(other[0] is not None, "Missing Forgejo object bucket")
+            require(other[1], "Missing Forgejo repository mirror")
+        self.sources = paths[:-1] + (shared if legacy else paths[-1],)
+        return True
+
     def listing(self):
         records = {}
         for source in self.sources:
@@ -69,7 +102,10 @@ class Source:
                         etag=obj["ETag"].strip('"'),
                         modified=obj["LastModified"].isoformat(),
                     )
-            require(len(records) > start, "Empty source prefix")
+            require(
+                len(records) > start or source == OPTIONAL["forgejo"][0],
+                "Empty source prefix",
+            )
             print(now(), source, len(records) - start, flush=True)
         return records
 
@@ -230,39 +266,88 @@ def seed_matches(vault, source, current, records, candidates):
     return matched
 
 
-def check_optional_inputs(app, records):
+def check_optional_inputs(app, records, sources=None):
     if app not in OPTIONAL:
         return
-    for prefix in OPTIONAL[app]:
+    paths = sources or OPTIONAL[app]
+    if app == "forgejo":
         require(
             any(
-                k.startswith(prefix + "/") and v["size"] > 0 for k, v in records.items()
+                k.startswith(paths[1] + "/") and v["size"] > 0
+                for k, v in records.items()
             ),
-            "Missing app data",
+            "Empty Forgejo repository mirror",
         )
-    pg = OPTIONAL[app][-1] + "/"
+    pg = paths[-1] + "/"
     require(
         any(k.startswith(pg + "wals/") and v["size"] > 0 for k, v in records.items()),
         "Missing WAL archive",
     )
-    require(
-        any(
-            k.startswith(pg + "base/")
+    catalogs = sorted(
+        (
+            k
+            for k, v in records.items()
+            if k.startswith(pg + "base/")
             and k.endswith("/backup.info")
-            and v["size"] > 0
+            and 0 < v["size"] <= MIB
             and records.get(k.removesuffix("backup.info") + "data.tar", {}).get(
                 "size", 0
             )
             > 0
-            for k, v in records.items()
         ),
-        "Missing uncompressed Barman base backup",
+        reverse=True,
     )
+    require(catalogs, "Missing uncompressed Barman base backup")
+    return catalogs
 
 
-def reconcile(vault, source, doc, available, dry, app="gallery"):
+def check_catalog(source, records, catalogs, pg):
+    for name in catalogs:
+        obj = source.read(name, records[name])
+        with contextlib.closing(obj["Body"]) as body:
+            info = dict(
+                line.split("=", 1)
+                for line in body.read(MIB).decode().splitlines()
+                if "=" in line
+            )
+        if info.get("status") != "DONE":
+            continue
+        for field in ("begin_wal", "end_wal"):
+            segment = info.get(field, "")
+            require(
+                re.fullmatch("[0-9A-F]{24}", segment), "Invalid Barman WAL reference"
+            )
+            key = pg + "/wals/" + segment[:16] + "/" + segment
+            require(
+                any(
+                    records.get(key + suffix, {}).get("size", 0) > 0
+                    for suffix in ("", ".gz")
+                ),
+                "Missing Barman boundary WAL",
+            )
+        return
+    raise RuntimeError("No completed Barman base backup")
+
+
+def inventory(source, app):
     records = source.listing()
-    check_optional_inputs(app, records)
+    if app in OPTIONAL:
+        paths = getattr(source, "sources", OPTIONAL[app])
+        catalogs = check_optional_inputs(app, records, paths)
+        check_catalog(source, records, catalogs, paths[-1])
+    return records
+
+
+def reconcile(vault, source, doc, available, dry, app="gallery", records=None):
+    if records is None:
+        records = inventory(source, app)
+    if app == "forgejo":
+        prefix = OPTIONAL[app][0] + "/"
+        require(
+            any(k.startswith(prefix) for k in records)
+            or not any(k.startswith(prefix) for k in doc["current"]),
+            "Forgejo object bucket unexpectedly empty",
+        )
     current = doc["current"]
     removed = current.keys() - records.keys()
     changed = [
@@ -322,9 +407,20 @@ def reconcile(vault, source, doc, available, dry, app="gallery"):
     return dict(report, manifest=stamp, verified=len(changed))
 
 
-def pull(vault, doc, available, dry, app="gallery"):
+def pull(vault, doc, available, dry, app="gallery", source=None, records=None):
+    allowed = PROFILES[app]
+    if app in OPTIONAL:
+        allowed += (PREFIX + "postgres-backups/" + app + "-database",)
     require(
-        all(any(k.startswith(p + "/") for p in PROFILES[app]) for k in doc["current"]),
+        all(any(k.startswith(p + "/") for p in allowed) for k in doc["current"]),
         "Cross-app manifest",
     )
-    return reconcile(vault, Source(app), doc, available, dry, app)
+    if source is None:
+        source = Source(app)
+        if app in OPTIONAL:
+            require(source.discover(app), "Missing configured application")
+    require(
+        all(any(k.startswith(p + "/") for p in source.sources) for k in doc["current"]),
+        "Cross-app manifest or database layout changed",
+    )
+    return reconcile(vault, source, doc, available, dry, app, records)
