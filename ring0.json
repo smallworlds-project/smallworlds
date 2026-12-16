@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-16T22:09:14Z",
+ "updated": "2026-12-16T22:13:20Z",
  "repository": "smallworlds-project/smallworlds",
  "branch": "main",
  "head": {
@@ -40,6 +40,14 @@
      "keycloak"
     ],
     "since": "2026-12-16T10:06:42Z"
+   },
+   {
+    "number": 295,
+    "title": "Update gallery to v5.11.2",
+    "cards": [
+     "immich"
+    ],
+    "since": "2026-12-16T22:12:39Z"
    }
   ],
   "stuck": null,
@@ -1058,6 +1066,21 @@
    ],
    "cards": [
     "keycloak"
+   ]
+  },
+  {
+   "number": 295,
+   "title": "Update gallery to v5.11.2",
+   "author": "renovate[bot]",
+   "created": "2026-12-16T22:12:39Z",
+   "draft": false,
+   "queued": true,
+   "rejected": false,
+   "labels": [
+    "ring0-queue"
+   ],
+   "cards": [
+    "immich"
    ]
   }
  ]
