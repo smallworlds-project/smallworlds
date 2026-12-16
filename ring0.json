@@ -1,19 +1,37 @@
 {
  "schema": 1,
- "updated": "2026-12-16T05:11:52Z",
+ "updated": "2026-12-16T05:15:57Z",
  "repository": "smallworlds-project/smallworlds",
  "branch": "main",
  "head": {
-  "commit": "e0a7f0487bb31408a41e89ebadc67d322714016d",
-  "state": "success",
-  "description": "Ring 0: converged, load settled after 2 min, smoke 17 hosts, e2e 56 passed, 9 skipped; data 4/4 apps intact, storage: Garage v2.6.0, rclone\u2026",
-  "date": "2026-12-16T00:23:12Z"
+  "commit": "cdb42db30fbb3c27140355957d30c1ea00931a7f",
+  "state": null,
+  "description": null,
+  "date": null
  },
  "now": {
   "state": "updating",
-  "commit": "e0a7f0487bb31408a41e89ebadc67d322714016d",
-  "pull": null,
-  "step": "merge",
+  "commit": "cdb42db30fbb3c27140355957d30c1ea00931a7f",
+  "pull": {
+   "number": 293,
+   "title": "Update Docker image docker.io/alpine/k8s to v1.37.4 (#293)",
+   "cards": [
+    "bulwark",
+    "canary-follower",
+    "euro-office",
+    "forgejo",
+    "headscale",
+    "immich",
+    "jitsi",
+    "join",
+    "keycloak",
+    "member-network",
+    "nextcloud",
+    "smallworlds-root",
+    "stalwart"
+   ]
+  },
+  "step": "waiting",
   "step_since": null,
   "started": null,
   "queued": [
@@ -40,31 +58,11 @@
      "canary-follower"
     ],
     "since": "2026-12-16T00:03:23Z"
-   },
-   {
-    "number": 293,
-    "title": "Update Docker image docker.io/alpine/k8s to v1.37.4",
-    "cards": [
-     "bulwark",
-     "canary-follower",
-     "euro-office",
-     "forgejo",
-     "headscale",
-     "immich",
-     "jitsi",
-     "join",
-     "keycloak",
-     "member-network",
-     "nextcloud",
-     "smallworlds-root",
-     "stalwart"
-    ],
-    "since": "2026-12-16T05:09:57Z"
    }
   ],
   "stuck": null,
-  "action": "reverted by #290",
-  "waiting": "no queued update is ready"
+  "action": "merged #293",
+  "waiting": null
  },
  "applications": [
   {
@@ -645,6 +643,29 @@
  ],
  "commits": [
   {
+   "commit": "cdb42db30fbb3c27140355957d30c1ea00931a7f",
+   "title": "Update Docker image docker.io/alpine/k8s to v1.37.4 (#293)",
+   "author": "renovate[bot]",
+   "date": "2026-12-16T05:14:56Z",
+   "pull": 293,
+   "cards": [
+    "bulwark",
+    "canary-follower",
+    "euro-office",
+    "forgejo",
+    "headscale",
+    "immich",
+    "jitsi",
+    "join",
+    "keycloak",
+    "member-network",
+    "nextcloud",
+    "smallworlds-root",
+    "stalwart"
+   ],
+   "verdict": null
+  },
+  {
    "commit": "e0a7f0487bb31408a41e89ebadc67d322714016d",
    "title": "Revert \"Update dependency tsx to v4.23.16\" (#290)",
    "author": "stephan271",
@@ -1004,19 +1025,6 @@
     "description": "Not converged: smallworlds-root: Synced/Degraded, stalwart: Synced/Degraded",
     "date": "2026-12-11T14:20:45Z"
    }
-  },
-  {
-   "commit": "dbd66a1cb1bbc765d022d618db88383992f6baf6",
-   "title": "Headscale: give the CLI socket a writable directory",
-   "author": "smallworlds-steward[bot]",
-   "date": "2026-12-11T12:16:14Z",
-   "pull": null,
-   "cards": [
-    "headscale",
-    "member-network",
-    "repository"
-   ],
-   "verdict": null
   }
  ],
  "pulls": [
@@ -1080,33 +1088,6 @@
    ],
    "cards": [
     "canary-follower"
-   ]
-  },
-  {
-   "number": 293,
-   "title": "Update Docker image docker.io/alpine/k8s to v1.37.4",
-   "author": "renovate[bot]",
-   "created": "2026-12-16T05:09:57Z",
-   "draft": false,
-   "queued": true,
-   "rejected": false,
-   "labels": [
-    "ring0-queue"
-   ],
-   "cards": [
-    "bulwark",
-    "canary-follower",
-    "euro-office",
-    "forgejo",
-    "headscale",
-    "immich",
-    "jitsi",
-    "join",
-    "keycloak",
-    "member-network",
-    "nextcloud",
-    "smallworlds-root",
-    "stalwart"
    ]
   }
  ]
