@@ -1,19 +1,25 @@
 {
  "schema": 1,
- "updated": "2026-12-16T12:10:12Z",
+ "updated": "2026-12-16T12:38:39Z",
  "repository": "smallworlds-project/smallworlds",
  "branch": "main",
  "head": {
-  "commit": "cdb42db30fbb3c27140355957d30c1ea00931a7f",
-  "state": "success",
-  "description": "Ring 0: backup 5 databases, converged, load settled after 3 min, smoke 17 hosts, e2e 56 passed, 9 skipped; data 4/4 apps intact, storage: G\u2026",
-  "date": "2026-12-16T05:37:24Z"
+  "commit": "e86d07733a9c9694e8e0410d729d9214790b88a3",
+  "state": null,
+  "description": null,
+  "date": null
  },
  "now": {
   "state": "updating",
-  "commit": "cdb42db30fbb3c27140355957d30c1ea00931a7f",
-  "pull": null,
-  "step": "merge",
+  "commit": "e86d07733a9c9694e8e0410d729d9214790b88a3",
+  "pull": {
+   "number": 287,
+   "title": "Update Helm chart kube-prometheus-stack to v96 (Steward-prepared major) (#287)",
+   "cards": [
+    "kube-prometheus-stack"
+   ]
+  },
+  "step": "waiting",
   "step_since": null,
   "started": null,
   "queued": [
@@ -24,14 +30,6 @@
      "keycloak"
     ],
     "since": "2026-12-15T18:58:46Z"
-   },
-   {
-    "number": 287,
-    "title": "Update Helm chart kube-prometheus-stack to v96 (Steward-prepared major)",
-    "cards": [
-     "kube-prometheus-stack"
-    ],
-    "since": "2026-12-15T22:23:07Z"
    },
    {
     "number": 291,
@@ -51,8 +49,8 @@
    }
   ],
   "stuck": null,
-  "action": "merge queue failed: RemoteDisconnected: Remote end closed connection without response",
-  "waiting": "no queued update is ready"
+  "action": "merged #287",
+  "waiting": null
  },
  "applications": [
   {
@@ -635,6 +633,17 @@
  ],
  "commits": [
   {
+   "commit": "e86d07733a9c9694e8e0410d729d9214790b88a3",
+   "title": "Update Helm chart kube-prometheus-stack to v96 (Steward-prepared major) (#287)",
+   "author": "smallworlds-steward[bot]",
+   "date": "2026-12-16T12:38:32Z",
+   "pull": 287,
+   "cards": [
+    "kube-prometheus-stack"
+   ],
+   "verdict": null
+  },
+  {
    "commit": "cdb42db30fbb3c27140355957d30c1ea00931a7f",
    "title": "Update Docker image docker.io/alpine/k8s to v1.37.4 (#293)",
    "author": "renovate[bot]",
@@ -1004,23 +1013,6 @@
     "stalwart"
    ],
    "verdict": null
-  },
-  {
-   "commit": "b126ef521ba5aa335a4262618fcfc7a5de66f010",
-   "title": "Headscale: give the CLI socket a writable directory",
-   "author": "stephan271",
-   "date": "2026-12-11T12:27:02Z",
-   "pull": 267,
-   "cards": [
-    "headscale",
-    "member-network",
-    "repository"
-   ],
-   "verdict": {
-    "state": "failure",
-    "description": "Not converged: smallworlds-root: Synced/Degraded, stalwart: Synced/Degraded",
-    "date": "2026-12-11T14:20:45Z"
-   }
   }
  ],
  "pulls": [
@@ -1050,22 +1042,6 @@
    "labels": [
     "ring0-major",
     "steward-prepare-e5e6b19433"
-   ],
-   "cards": [
-    "kube-prometheus-stack"
-   ]
-  },
-  {
-   "number": 287,
-   "title": "Update Helm chart kube-prometheus-stack to v96 (Steward-prepared major)",
-   "author": "smallworlds-steward[bot]",
-   "created": "2026-12-15T22:23:07Z",
-   "draft": false,
-   "queued": true,
-   "rejected": false,
-   "labels": [
-    "ring0-queue",
-    "steward"
    ],
    "cards": [
     "kube-prometheus-stack"
