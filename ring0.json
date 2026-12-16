@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-16T00:02:30Z",
+ "updated": "2026-12-16T00:04:34Z",
  "repository": "smallworlds-project/smallworlds",
  "branch": "main",
  "head": {
@@ -38,6 +38,14 @@
      "kube-prometheus-stack"
     ],
     "since": "2026-12-15T22:23:07Z"
+   },
+   {
+    "number": 291,
+    "title": "Update dependency tsx to v4.23.16",
+    "cards": [
+     "canary-follower"
+    ],
+    "since": "2026-12-16T00:03:23Z"
    }
   ],
   "stuck": null,
@@ -131,7 +139,7 @@
    "source": "base",
    "chart": null,
    "version": null,
-   "revision": "ec5a329253772f676afe8bb31b5f8834e9548c37",
+   "revision": "e0a7f0487bb31408a41e89ebadc67d322714016d",
    "images": [
     "ghcr.io/cloudnative-pg/plugin-barman-cloud:v0.14.0"
    ],
@@ -369,7 +377,7 @@
    "source": "base",
    "chart": null,
    "version": null,
-   "revision": "ec5a329253772f676afe8bb31b5f8834e9548c37",
+   "revision": "e0a7f0487bb31408a41e89ebadc67d322714016d",
    "images": [
     "docker.io/velero/velero:v1.18.2",
     "velero/velero-plugin-for-aws:v1.15.0@sha256:cb8fdbefc54e2d99b124f6611bc8cad31a1e546689dfb2a32c9307339c492750"
@@ -1039,6 +1047,36 @@
    ],
    "cards": [
     "kube-prometheus-stack"
+   ]
+  },
+  {
+   "number": 291,
+   "title": "Update dependency tsx to v4.23.16",
+   "author": "renovate[bot]",
+   "created": "2026-12-16T00:03:23Z",
+   "draft": false,
+   "queued": true,
+   "rejected": false,
+   "labels": [
+    "ring0-queue"
+   ],
+   "cards": [
+    "canary-follower"
+   ]
+  },
+  {
+   "number": 292,
+   "title": "Re-apply tsx 4.23.16 for the e2e runner (Steward)",
+   "author": "smallworlds-steward[bot]",
+   "created": "2026-12-16T00:03:42Z",
+   "draft": false,
+   "queued": false,
+   "rejected": false,
+   "labels": [
+    "steward"
+   ],
+   "cards": [
+    "canary-follower"
    ]
   }
  ]
