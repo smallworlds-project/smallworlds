@@ -1,19 +1,25 @@
 {
  "schema": 1,
- "updated": "2026-12-16T22:35:47Z",
+ "updated": "2026-12-16T22:41:53Z",
  "repository": "smallworlds-project/smallworlds",
  "branch": "main",
  "head": {
-  "commit": "7e0ebf9ea2c93528a9c4cd4baa83dca0e6f019f0",
-  "state": "success",
-  "description": "Ring 0: backup 1 databases, converged, load settled after 1 min, smoke 17 hosts, e2e 56 passed, 9 skipped; data 4/4 apps intact, storage: G\u2026",
-  "date": "2026-12-16T22:34:39Z"
+  "commit": "525a50351d1b2194c45dac7c8729f93d817647fa",
+  "state": null,
+  "description": null,
+  "date": null
  },
  "now": {
   "state": "updating",
-  "commit": "7e0ebf9ea2c93528a9c4cd4baa83dca0e6f019f0",
-  "pull": null,
-  "step": "merge",
+  "commit": "525a50351d1b2194c45dac7c8729f93d817647fa",
+  "pull": {
+   "number": 295,
+   "title": "Update gallery to v5.11.2 (#295)",
+   "cards": [
+    "immich"
+   ]
+  },
+  "step": "waiting",
   "step_since": null,
   "started": null,
   "queued": [
@@ -24,19 +30,11 @@
      "canary-follower"
     ],
     "since": "2026-12-16T00:03:23Z"
-   },
-   {
-    "number": 295,
-    "title": "Update gallery to v5.11.2",
-    "cards": [
-     "immich"
-    ],
-    "since": "2026-12-16T22:12:39Z"
    }
   ],
   "stuck": null,
-  "action": "merged #294",
-  "waiting": "no queued update is ready"
+  "action": "merged #295",
+  "waiting": null
  },
  "applications": [
   {
@@ -125,7 +123,7 @@
    "source": "base",
    "chart": null,
    "version": null,
-   "revision": "7e0ebf9ea2c93528a9c4cd4baa83dca0e6f019f0",
+   "revision": "525a50351d1b2194c45dac7c8729f93d817647fa",
    "images": [
     "ghcr.io/cloudnative-pg/plugin-barman-cloud:v0.14.0"
    ],
@@ -619,6 +617,17 @@
  ],
  "commits": [
   {
+   "commit": "525a50351d1b2194c45dac7c8729f93d817647fa",
+   "title": "Update gallery to v5.11.2 (#295)",
+   "author": "renovate[bot]",
+   "date": "2026-12-16T22:39:51Z",
+   "pull": 295,
+   "cards": [
+    "immich"
+   ],
+   "verdict": null
+  },
+  {
    "commit": "7e0ebf9ea2c93528a9c4cd4baa83dca0e6f019f0",
    "title": "Update Keycloak to 26.8.3 (supersedes #280) (#294)",
    "author": "smallworlds-steward[bot]",
@@ -992,21 +1001,6 @@
     "description": "Ring 0: converged, load settled after 2 min, smoke 17 hosts, e2e 56 passed, 9 skipped; data 4/4 apps intact, storage: Garage v2.6.0, rclone\u2026",
     "date": "2026-12-11T19:13:52Z"
    }
-  },
-  {
-   "commit": "f81559257bc58109f2dcb08eb272dc675539037b",
-   "title": "Stalwart TLS sync: retry the JMAP call a new pod makes first",
-   "author": "stephan271",
-   "date": "2026-12-11T14:17:26Z",
-   "pull": 270,
-   "cards": [
-    "stalwart"
-   ],
-   "verdict": {
-    "state": "success",
-    "description": "Ring 0: backup 1 databases, converged, load settled after 2 min, smoke 17 hosts, e2e 56 passed, 9 skipped; data 4/4 apps intact, storage: G\u2026",
-    "date": "2026-12-11T18:46:46Z"
-   }
   }
  ],
  "pulls": [
@@ -1023,21 +1017,6 @@
    ],
    "cards": [
     "canary-follower"
-   ]
-  },
-  {
-   "number": 295,
-   "title": "Update gallery to v5.11.2",
-   "author": "renovate[bot]",
-   "created": "2026-12-16T22:12:39Z",
-   "draft": false,
-   "queued": true,
-   "rejected": false,
-   "labels": [
-    "ring0-queue"
-   ],
-   "cards": [
-    "immich"
    ]
   }
  ]
