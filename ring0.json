@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-16T09:21:43Z",
+ "updated": "2026-12-16T09:44:04Z",
  "repository": "smallworlds-project/smallworlds",
  "branch": "main",
  "head": {
@@ -43,7 +43,7 @@
    }
   ],
   "stuck": null,
-  "action": "merged #293",
+  "action": "merge queue failed: RemoteDisconnected: Remote end closed connection without response",
   "waiting": "no queued update is ready"
  },
  "applications": [
