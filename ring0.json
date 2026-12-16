@@ -1,27 +1,21 @@
 {
  "schema": 1,
- "updated": "2026-12-16T22:29:42Z",
+ "updated": "2026-12-16T22:35:47Z",
  "repository": "smallworlds-project/smallworlds",
  "branch": "main",
  "head": {
   "commit": "7e0ebf9ea2c93528a9c4cd4baa83dca0e6f019f0",
-  "state": "pending",
-  "description": "Ring 0 is syncing and verifying this commit",
-  "date": "2026-12-16T22:19:49Z"
+  "state": "success",
+  "description": "Ring 0: backup 1 databases, converged, load settled after 1 min, smoke 17 hosts, e2e 56 passed, 9 skipped; data 4/4 apps intact, storage: G\u2026",
+  "date": "2026-12-16T22:34:39Z"
  },
  "now": {
   "state": "updating",
   "commit": "7e0ebf9ea2c93528a9c4cd4baa83dca0e6f019f0",
-  "pull": {
-   "number": 294,
-   "title": "Update Keycloak to 26.8.3 (supersedes #280) (#294)",
-   "cards": [
-    "keycloak"
-   ]
-  },
-  "step": "quiet",
-  "step_since": "2026-12-16T22:29:38Z",
-  "started": "2026-12-16T22:19:49Z",
+  "pull": null,
+  "step": "merge",
+  "step_since": null,
+  "started": null,
   "queued": [
    {
     "number": 291,
@@ -42,7 +36,7 @@
   ],
   "stuck": null,
   "action": "merged #294",
-  "waiting": null
+  "waiting": "no queued update is ready"
  },
  "applications": [
   {
@@ -634,9 +628,9 @@
     "keycloak"
    ],
    "verdict": {
-    "state": "pending",
-    "description": "Ring 0 is syncing and verifying this commit",
-    "date": "2026-12-16T22:19:49Z"
+    "state": "success",
+    "description": "Ring 0: backup 1 databases, converged, load settled after 1 min, smoke 17 hosts, e2e 56 passed, 9 skipped; data 4/4 apps intact, storage: G\u2026",
+    "date": "2026-12-16T22:34:39Z"
    }
   },
   {
