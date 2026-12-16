@@ -1,13 +1,13 @@
 {
  "schema": 1,
- "updated": "2026-12-16T12:40:42Z",
+ "updated": "2026-12-16T12:44:46Z",
  "repository": "smallworlds-project/smallworlds",
  "branch": "main",
  "head": {
   "commit": "e86d07733a9c9694e8e0410d729d9214790b88a3",
-  "state": null,
-  "description": null,
-  "date": null
+  "state": "pending",
+  "description": "Ring 0 is syncing and verifying this commit",
+  "date": "2026-12-16T12:43:38Z"
  },
  "now": {
   "state": "updating",
@@ -19,9 +19,9 @@
     "kube-prometheus-stack"
    ]
   },
-  "step": "waiting",
-  "step_since": null,
-  "started": null,
+  "step": "sync",
+  "step_since": "2026-12-16T12:43:39Z",
+  "started": "2026-12-16T12:43:38Z",
   "queued": [
    {
     "number": 280,
@@ -290,26 +290,27 @@
   {
    "name": "kube-prometheus-stack",
    "group": "platform",
-   "health": "Healthy",
-   "sync": "Synced",
+   "health": "Progressing",
+   "sync": "OutOfSync",
    "source": "chart",
    "chart": "kube-prometheus-stack",
-   "version": "94.7.1",
+   "version": "96.2.1",
    "revision": null,
    "images": [
     "docker.io/grafana/grafana:13.4.0-distroless",
+    "ghcr.io/jkroepke/kube-webhook-certgen:1.11.2",
     "quay.io/kiwigrid/k8s-sidecar:2.14.3",
     "quay.io/prometheus-operator/prometheus-config-reloader:v0.95.2",
     "quay.io/prometheus-operator/prometheus-operator:v0.95.2",
-    "quay.io/prometheus/alertmanager:v0.35.1",
+    "quay.io/prometheus/alertmanager:v0.35.1-distroless",
     "quay.io/prometheus/node-exporter:v1.13.1-distroless",
     "quay.io/prometheus/prometheus:v3.16.0-distroless",
     "registry.k8s.io/kube-state-metrics/kube-state-metrics:v2.21.0"
    ],
    "operation": {
-    "phase": "Succeeded",
-    "finished": "2026-12-16T05:23:46Z",
-    "message": null
+    "phase": "Running",
+    "finished": null,
+    "message": "waiting for healthy state of apps/Deployment/kube-prometheus-stack-grafana"
    },
    "wave": 0
   },
@@ -355,7 +356,7 @@
   {
    "name": "smallworlds-root",
    "group": "machinery",
-   "health": "Healthy",
+   "health": "Progressing",
    "sync": "Synced",
    "source": "overlay",
    "chart": null,
@@ -364,7 +365,7 @@
    "images": [],
    "operation": {
     "phase": "Succeeded",
-    "finished": "2026-12-16T05:21:15Z",
+    "finished": "2026-12-16T12:44:19Z",
     "message": null
    },
    "wave": 0
@@ -641,7 +642,11 @@
    "cards": [
     "kube-prometheus-stack"
    ],
-   "verdict": null
+   "verdict": {
+    "state": "pending",
+    "description": "Ring 0 is syncing and verifying this commit",
+    "date": "2026-12-16T12:43:38Z"
+   }
   },
   {
    "commit": "cdb42db30fbb3c27140355957d30c1ea00931a7f",
