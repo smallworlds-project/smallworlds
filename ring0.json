@@ -1,13 +1,13 @@
 {
  "schema": 1,
- "updated": "2026-12-16T05:18:00Z",
+ "updated": "2026-12-16T05:20:04Z",
  "repository": "smallworlds-project/smallworlds",
  "branch": "main",
  "head": {
   "commit": "cdb42db30fbb3c27140355957d30c1ea00931a7f",
-  "state": null,
-  "description": null,
-  "date": null
+  "state": "pending",
+  "description": "Ring 0 is syncing and verifying this commit",
+  "date": "2026-12-16T05:20:01Z"
  },
  "now": {
   "state": "updating",
@@ -31,9 +31,9 @@
     "stalwart"
    ]
   },
-  "step": "waiting",
-  "step_since": null,
-  "started": null,
+  "step": "backup",
+  "step_since": "2026-12-16T05:20:01Z",
+  "started": "2026-12-16T05:20:00Z",
   "queued": [
    {
     "number": 280,
@@ -208,7 +208,7 @@
    "source": "base",
    "chart": null,
    "version": null,
-   "revision": "e0a7f0487bb31408a41e89ebadc67d322714016d",
+   "revision": "cdb42db30fbb3c27140355957d30c1ea00931a7f",
    "images": [
     "rclone/rclone:1.76@sha256:62dae32d3bf7a5d665b6bdb184ae8a154f94a4ef3481de0172d9f25768166134"
    ],
@@ -663,7 +663,11 @@
     "smallworlds-root",
     "stalwart"
    ],
-   "verdict": null
+   "verdict": {
+    "state": "pending",
+    "description": "Ring 0 is syncing and verifying this commit",
+    "date": "2026-12-16T05:20:01Z"
+   }
   },
   {
    "commit": "e0a7f0487bb31408a41e89ebadc67d322714016d",
