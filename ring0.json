@@ -1,39 +1,21 @@
 {
  "schema": 1,
- "updated": "2026-12-16T05:34:24Z",
+ "updated": "2026-12-16T05:38:29Z",
  "repository": "smallworlds-project/smallworlds",
  "branch": "main",
  "head": {
   "commit": "cdb42db30fbb3c27140355957d30c1ea00931a7f",
-  "state": "pending",
-  "description": "Ring 0 is syncing and verifying this commit",
-  "date": "2026-12-16T05:20:01Z"
+  "state": "success",
+  "description": "Ring 0: backup 5 databases, converged, load settled after 3 min, smoke 17 hosts, e2e 56 passed, 9 skipped; data 4/4 apps intact, storage: G\u2026",
+  "date": "2026-12-16T05:37:24Z"
  },
  "now": {
   "state": "updating",
   "commit": "cdb42db30fbb3c27140355957d30c1ea00931a7f",
-  "pull": {
-   "number": 293,
-   "title": "Update Docker image docker.io/alpine/k8s to v1.37.4 (#293)",
-   "cards": [
-    "bulwark",
-    "canary-follower",
-    "euro-office",
-    "forgejo",
-    "headscale",
-    "immich",
-    "jitsi",
-    "join",
-    "keycloak",
-    "member-network",
-    "nextcloud",
-    "smallworlds-root",
-    "stalwart"
-   ]
-  },
-  "step": "quiet",
-  "step_since": "2026-12-16T05:32:24Z",
-  "started": "2026-12-16T05:20:00Z",
+  "pull": null,
+  "step": "merge",
+  "step_since": null,
+  "started": null,
   "queued": [
    {
     "number": 280,
@@ -62,7 +44,7 @@
   ],
   "stuck": null,
   "action": "merged #293",
-  "waiting": null
+  "waiting": "no queued update is ready"
  },
  "applications": [
   {
@@ -666,9 +648,9 @@
     "stalwart"
    ],
    "verdict": {
-    "state": "pending",
-    "description": "Ring 0 is syncing and verifying this commit",
-    "date": "2026-12-16T05:20:01Z"
+    "state": "success",
+    "description": "Ring 0: backup 5 databases, converged, load settled after 3 min, smoke 17 hosts, e2e 56 passed, 9 skipped; data 4/4 apps intact, storage: G\u2026",
+    "date": "2026-12-16T05:37:24Z"
    }
   },
   {
