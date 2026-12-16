@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-16T22:17:26Z",
+ "updated": "2026-12-16T22:19:29Z",
  "repository": "smallworlds-project/smallworlds",
  "branch": "main",
  "head": {
@@ -313,7 +313,7 @@
    "source": "base",
    "chart": null,
    "version": null,
-   "revision": "e86d07733a9c9694e8e0410d729d9214790b88a3",
+   "revision": "7e0ebf9ea2c93528a9c4cd4baa83dca0e6f019f0",
    "images": [
     "docker.io/grafana/alloy:v1.22.1@sha256:74a1164f67d9ca7aa08e2d83cbe757bfcc1347376f89b90ac41ab1b668881ee9",
     "docker.io/grafana/loki:3.7.11@sha256:4c86f2ad5003304c8da84d29da2279b04eb999d716f8089c88e4fa4a44b0781e"
