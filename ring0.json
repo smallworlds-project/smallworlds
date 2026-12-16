@@ -1,30 +1,28 @@
 {
  "schema": 1,
- "updated": "2026-12-16T22:13:20Z",
+ "updated": "2026-12-16T22:15:23Z",
  "repository": "smallworlds-project/smallworlds",
  "branch": "main",
  "head": {
-  "commit": "e86d07733a9c9694e8e0410d729d9214790b88a3",
-  "state": "success",
-  "description": "Ring 0: converged, load settled after 2 min, smoke 17 hosts, e2e 56 passed, 9 skipped; data 4/4 apps intact, storage: Garage v2.6.0, rclone\u2026",
-  "date": "2026-12-16T12:59:49Z"
+  "commit": "7e0ebf9ea2c93528a9c4cd4baa83dca0e6f019f0",
+  "state": null,
+  "description": null,
+  "date": null
  },
  "now": {
   "state": "updating",
-  "commit": "e86d07733a9c9694e8e0410d729d9214790b88a3",
-  "pull": null,
-  "step": "merge",
+  "commit": "7e0ebf9ea2c93528a9c4cd4baa83dca0e6f019f0",
+  "pull": {
+   "number": 294,
+   "title": "Update Keycloak to 26.8.3 (supersedes #280) (#294)",
+   "cards": [
+    "keycloak"
+   ]
+  },
+  "step": "waiting",
   "step_since": null,
   "started": null,
   "queued": [
-   {
-    "number": 280,
-    "title": "Update Docker image quay.io/keycloak/keycloak to v26.8.3",
-    "cards": [
-     "keycloak"
-    ],
-    "since": "2026-12-15T18:58:46Z"
-   },
    {
     "number": 291,
     "title": "Update dependency tsx to v4.23.16",
@@ -32,14 +30,6 @@
      "canary-follower"
     ],
     "since": "2026-12-16T00:03:23Z"
-   },
-   {
-    "number": 294,
-    "title": "Update Keycloak to 26.8.3 (supersedes #280)",
-    "cards": [
-     "keycloak"
-    ],
-    "since": "2026-12-16T10:06:42Z"
    },
    {
     "number": 295,
@@ -51,8 +41,8 @@
    }
   ],
   "stuck": null,
-  "action": "merged #287",
-  "waiting": "no queued update is ready"
+  "action": "merged #294",
+  "waiting": null
  },
  "applications": [
   {
@@ -635,6 +625,17 @@
  ],
  "commits": [
   {
+   "commit": "7e0ebf9ea2c93528a9c4cd4baa83dca0e6f019f0",
+   "title": "Update Keycloak to 26.8.3 (supersedes #280) (#294)",
+   "author": "smallworlds-steward[bot]",
+   "date": "2026-12-16T22:14:42Z",
+   "pull": 294,
+   "cards": [
+    "keycloak"
+   ],
+   "verdict": null
+  },
+  {
    "commit": "e86d07733a9c9694e8e0410d729d9214790b88a3",
    "title": "Update Helm chart kube-prometheus-stack to v96 (Steward-prepared major) (#287)",
    "author": "smallworlds-steward[bot]",
@@ -1008,35 +1009,9 @@
     "description": "Ring 0: backup 1 databases, converged, load settled after 2 min, smoke 17 hosts, e2e 56 passed, 9 skipped; data 4/4 apps intact, storage: G\u2026",
     "date": "2026-12-11T18:46:46Z"
    }
-  },
-  {
-   "commit": "1abce74fd3106d35f10aa48ed5355b9034074c1b",
-   "title": "Stalwart TLS sync: retry the JMAP call a new pod makes first",
-   "author": "smallworlds-steward[bot]",
-   "date": "2026-12-11T12:38:00Z",
-   "pull": null,
-   "cards": [
-    "stalwart"
-   ],
-   "verdict": null
   }
  ],
  "pulls": [
-  {
-   "number": 280,
-   "title": "Update Docker image quay.io/keycloak/keycloak to v26.8.3",
-   "author": "renovate[bot]",
-   "created": "2026-12-15T18:58:46Z",
-   "draft": false,
-   "queued": true,
-   "rejected": false,
-   "labels": [
-    "ring0-queue"
-   ],
-   "cards": [
-    "keycloak"
-   ]
-  },
   {
    "number": 291,
    "title": "Update dependency tsx to v4.23.16",
@@ -1050,22 +1025,6 @@
    ],
    "cards": [
     "canary-follower"
-   ]
-  },
-  {
-   "number": 294,
-   "title": "Update Keycloak to 26.8.3 (supersedes #280)",
-   "author": "smallworlds-steward[bot]",
-   "created": "2026-12-16T10:06:42Z",
-   "draft": false,
-   "queued": true,
-   "rejected": false,
-   "labels": [
-    "ring0-queue",
-    "steward"
-   ],
-   "cards": [
-    "keycloak"
    ]
   },
   {
