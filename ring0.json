@@ -1,27 +1,21 @@
 {
  "schema": 1,
- "updated": "2026-12-16T00:18:57Z",
+ "updated": "2026-12-16T00:25:05Z",
  "repository": "smallworlds-project/smallworlds",
  "branch": "main",
  "head": {
   "commit": "e0a7f0487bb31408a41e89ebadc67d322714016d",
-  "state": "pending",
-  "description": "Ring 0 is syncing and verifying this commit",
-  "date": "2026-12-16T00:07:00Z"
+  "state": "success",
+  "description": "Ring 0: converged, load settled after 2 min, smoke 17 hosts, e2e 56 passed, 9 skipped; data 4/4 apps intact, storage: Garage v2.6.0, rclone\u2026",
+  "date": "2026-12-16T00:23:12Z"
  },
  "now": {
   "state": "updating",
   "commit": "e0a7f0487bb31408a41e89ebadc67d322714016d",
-  "pull": {
-   "number": 290,
-   "title": "Revert \"Update dependency tsx to v4.23.16\" (#290)",
-   "cards": [
-    "canary-follower"
-   ]
-  },
-  "step": "quiet",
-  "step_since": "2026-12-16T00:18:11Z",
-  "started": "2026-12-16T00:07:00Z",
+  "pull": null,
+  "step": "merge",
+  "step_since": null,
+  "started": null,
   "queued": [
    {
     "number": 280,
@@ -50,7 +44,7 @@
   ],
   "stuck": null,
   "action": "reverted by #290",
-  "waiting": null
+  "waiting": "no queued update is ready"
  },
  "applications": [
   {
@@ -640,9 +634,9 @@
     "canary-follower"
    ],
    "verdict": {
-    "state": "pending",
-    "description": "Ring 0 is syncing and verifying this commit",
-    "date": "2026-12-16T00:07:00Z"
+    "state": "success",
+    "description": "Ring 0: converged, load settled after 2 min, smoke 17 hosts, e2e 56 passed, 9 skipped; data 4/4 apps intact, storage: Garage v2.6.0, rclone\u2026",
+    "date": "2026-12-16T00:23:12Z"
    }
   },
   {
