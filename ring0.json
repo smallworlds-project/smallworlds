@@ -1,19 +1,25 @@
 {
  "schema": 1,
- "updated": "2026-12-17T19:38:23Z",
+ "updated": "2026-12-17T19:40:26Z",
  "repository": "smallworlds-project/smallworlds",
  "branch": "main",
  "head": {
-  "commit": "525a50351d1b2194c45dac7c8729f93d817647fa",
-  "state": "success",
-  "description": "Ring 0: backup 1 databases, converged, load settled after 2 min, smoke 17 hosts, e2e 56 passed, 9 skipped; data 4/4 apps intact, storage: G\u2026",
-  "date": "2026-12-16T23:00:38Z"
+  "commit": "4524078c20944de2b6a86ef1c245788577a7928c",
+  "state": null,
+  "description": null,
+  "date": null
  },
  "now": {
   "state": "updating",
-  "commit": "525a50351d1b2194c45dac7c8729f93d817647fa",
-  "pull": null,
-  "step": "merge",
+  "commit": "4524078c20944de2b6a86ef1c245788577a7928c",
+  "pull": {
+   "number": 296,
+   "title": "Update Docker image docker.io/postgres to 6b82e2d (#296)",
+   "cards": [
+    "immich"
+   ]
+  },
+  "step": "waiting",
   "step_since": null,
   "started": null,
   "queued": [
@@ -24,14 +30,6 @@
      "canary-follower"
     ],
     "since": "2026-12-16T00:03:23Z"
-   },
-   {
-    "number": 296,
-    "title": "Update Docker image docker.io/postgres to 6b82e2d",
-    "cards": [
-     "immich"
-    ],
-    "since": "2026-12-17T19:36:08Z"
    },
    {
     "number": 297,
@@ -59,8 +57,8 @@
    }
   ],
   "stuck": null,
-  "action": "merged #295",
-  "waiting": "no queued update is ready"
+  "action": "merged #296",
+  "waiting": null
  },
  "applications": [
   {
@@ -206,7 +204,7 @@
    "source": "base",
    "chart": null,
    "version": null,
-   "revision": "525a50351d1b2194c45dac7c8729f93d817647fa",
+   "revision": "4524078c20944de2b6a86ef1c245788577a7928c",
    "images": [
     "rclone/rclone:1.76@sha256:62dae32d3bf7a5d665b6bdb184ae8a154f94a4ef3481de0172d9f25768166134"
    ],
@@ -387,7 +385,7 @@
    "source": "base",
    "chart": null,
    "version": null,
-   "revision": "525a50351d1b2194c45dac7c8729f93d817647fa",
+   "revision": "4524078c20944de2b6a86ef1c245788577a7928c",
    "images": [
     "docker.io/velero/velero:v1.18.2",
     "velero/velero-plugin-for-aws:v1.15.0@sha256:cb8fdbefc54e2d99b124f6611bc8cad31a1e546689dfb2a32c9307339c492750"
@@ -426,7 +424,7 @@
    "source": "base",
    "chart": null,
    "version": null,
-   "revision": "525a50351d1b2194c45dac7c8729f93d817647fa",
+   "revision": "4524078c20944de2b6a86ef1c245788577a7928c",
    "images": [
     "python:3.15-slim@sha256:b70a7fb3e60ceaf202ec9643be7d05cfddd334840ec58c54cda64242d743e41d"
    ],
@@ -642,6 +640,17 @@
   }
  ],
  "commits": [
+  {
+   "commit": "4524078c20944de2b6a86ef1c245788577a7928c",
+   "title": "Update Docker image docker.io/postgres to 6b82e2d (#296)",
+   "author": "renovate[bot]",
+   "date": "2026-12-17T19:39:31Z",
+   "pull": 296,
+   "cards": [
+    "immich"
+   ],
+   "verdict": null
+  },
   {
    "commit": "525a50351d1b2194c45dac7c8729f93d817647fa",
    "title": "Update gallery to v5.11.2 (#295)",
@@ -1016,21 +1025,6 @@
     "description": "Ring 0: backup 1 databases, converged, load settled after 3 min, smoke 17 hosts, e2e 56 passed, 9 skipped; data 4/4 apps intact, storage: G\u2026",
     "date": "2026-12-11T19:37:03Z"
    }
-  },
-  {
-   "commit": "d0f9d816d1a9a4f5e95b3518e58dc9bffda478aa",
-   "title": "Update Docker image rclone/rclone to 62dae32 (#268)",
-   "author": "renovate[bot]",
-   "date": "2026-12-11T18:52:09Z",
-   "pull": 268,
-   "cards": [
-    "smallworlds-root"
-   ],
-   "verdict": {
-    "state": "success",
-    "description": "Ring 0: converged, load settled after 2 min, smoke 17 hosts, e2e 56 passed, 9 skipped; data 4/4 apps intact, storage: Garage v2.6.0, rclone\u2026",
-    "date": "2026-12-11T19:13:52Z"
-   }
   }
  ],
  "pulls": [
@@ -1047,21 +1041,6 @@
    ],
    "cards": [
     "canary-follower"
-   ]
-  },
-  {
-   "number": 296,
-   "title": "Update Docker image docker.io/postgres to 6b82e2d",
-   "author": "renovate[bot]",
-   "created": "2026-12-17T19:36:08Z",
-   "draft": false,
-   "queued": true,
-   "rejected": false,
-   "labels": [
-    "ring0-queue"
-   ],
-   "cards": [
-    "immich"
    ]
   },
   {
