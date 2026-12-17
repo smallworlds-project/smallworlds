@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-17T19:36:18Z",
+ "updated": "2026-12-17T19:38:23Z",
  "repository": "smallworlds-project/smallworlds",
  "branch": "main",
  "head": {
@@ -32,6 +32,30 @@
      "immich"
     ],
     "since": "2026-12-17T19:36:08Z"
+   },
+   {
+    "number": 297,
+    "title": "Update Docker image docker.io/grafana/alloy to v1.23.0",
+    "cards": [
+     "logging"
+    ],
+    "since": "2026-12-17T19:36:22Z"
+   },
+   {
+    "number": 298,
+    "title": "Update Docker image stalwartlabs/stalwart to v1.3.0",
+    "cards": [
+     "stalwart"
+    ],
+    "since": "2026-12-17T19:36:36Z"
+   },
+   {
+    "number": 299,
+    "title": "Update Helm chart traefik to v43.3.0",
+    "cards": [
+     "traefik"
+    ],
+    "since": "2026-12-17T19:36:45Z"
    }
   ],
   "stuck": null,
@@ -1038,6 +1062,51 @@
    ],
    "cards": [
     "immich"
+   ]
+  },
+  {
+   "number": 297,
+   "title": "Update Docker image docker.io/grafana/alloy to v1.23.0",
+   "author": "renovate[bot]",
+   "created": "2026-12-17T19:36:22Z",
+   "draft": false,
+   "queued": true,
+   "rejected": false,
+   "labels": [
+    "ring0-queue"
+   ],
+   "cards": [
+    "logging"
+   ]
+  },
+  {
+   "number": 298,
+   "title": "Update Docker image stalwartlabs/stalwart to v1.3.0",
+   "author": "renovate[bot]",
+   "created": "2026-12-17T19:36:36Z",
+   "draft": false,
+   "queued": true,
+   "rejected": false,
+   "labels": [
+    "ring0-queue"
+   ],
+   "cards": [
+    "stalwart"
+   ]
+  },
+  {
+   "number": 299,
+   "title": "Update Helm chart traefik to v43.3.0",
+   "author": "renovate[bot]",
+   "created": "2026-12-17T19:36:45Z",
+   "draft": false,
+   "queued": true,
+   "rejected": false,
+   "labels": [
+    "ring0-queue"
+   ],
+   "cards": [
+    "traefik"
    ]
   }
  ]
