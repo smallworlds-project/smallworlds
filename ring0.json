@@ -1,27 +1,21 @@
 {
  "schema": 1,
- "updated": "2026-12-17T19:58:49Z",
+ "updated": "2026-12-17T20:02:53Z",
  "repository": "smallworlds-project/smallworlds",
  "branch": "main",
  "head": {
   "commit": "4524078c20944de2b6a86ef1c245788577a7928c",
-  "state": "pending",
-  "description": "Ring 0 is syncing and verifying this commit",
-  "date": "2026-12-17T19:44:35Z"
+  "state": "success",
+  "description": "Ring 0: backup 1 databases, converged, load settled after 3 min, smoke 17 hosts, e2e 56 passed, 9 skipped; data 4/4 apps intact, storage: G\u2026",
+  "date": "2026-12-17T20:02:42Z"
  },
  "now": {
   "state": "updating",
   "commit": "4524078c20944de2b6a86ef1c245788577a7928c",
-  "pull": {
-   "number": 296,
-   "title": "Update Docker image docker.io/postgres to 6b82e2d (#296)",
-   "cards": [
-    "immich"
-   ]
-  },
-  "step": "quiet",
-  "step_since": "2026-12-17T19:57:41Z",
-  "started": "2026-12-17T19:44:35Z",
+  "pull": null,
+  "step": "merge",
+  "step_since": null,
+  "started": null,
   "queued": [
    {
     "number": 291,
@@ -58,7 +52,7 @@
   ],
   "stuck": null,
   "action": "merged #296",
-  "waiting": null
+  "waiting": "no queued update is ready"
  },
  "applications": [
   {
@@ -650,9 +644,9 @@
     "immich"
    ],
    "verdict": {
-    "state": "pending",
-    "description": "Ring 0 is syncing and verifying this commit",
-    "date": "2026-12-17T19:44:35Z"
+    "state": "success",
+    "description": "Ring 0: backup 1 databases, converged, load settled after 3 min, smoke 17 hosts, e2e 56 passed, 9 skipped; data 4/4 apps intact, storage: G\u2026",
+    "date": "2026-12-17T20:02:42Z"
    }
   },
   {
