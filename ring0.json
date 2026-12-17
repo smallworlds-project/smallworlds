@@ -1,19 +1,25 @@
 {
  "schema": 1,
- "updated": "2026-12-17T20:02:53Z",
+ "updated": "2026-12-17T20:08:58Z",
  "repository": "smallworlds-project/smallworlds",
  "branch": "main",
  "head": {
-  "commit": "4524078c20944de2b6a86ef1c245788577a7928c",
-  "state": "success",
-  "description": "Ring 0: backup 1 databases, converged, load settled after 3 min, smoke 17 hosts, e2e 56 passed, 9 skipped; data 4/4 apps intact, storage: G\u2026",
-  "date": "2026-12-17T20:02:42Z"
+  "commit": "97df7a4bed455abb0c738daec4ad42ce654cc826",
+  "state": null,
+  "description": null,
+  "date": null
  },
  "now": {
   "state": "updating",
-  "commit": "4524078c20944de2b6a86ef1c245788577a7928c",
-  "pull": null,
-  "step": "merge",
+  "commit": "97df7a4bed455abb0c738daec4ad42ce654cc826",
+  "pull": {
+   "number": 297,
+   "title": "Update Docker image docker.io/grafana/alloy to v1.23.0 (#297)",
+   "cards": [
+    "logging"
+   ]
+  },
+  "step": "waiting",
   "step_since": null,
   "started": null,
   "queued": [
@@ -24,14 +30,6 @@
      "canary-follower"
     ],
     "since": "2026-12-16T00:03:23Z"
-   },
-   {
-    "number": 297,
-    "title": "Update Docker image docker.io/grafana/alloy to v1.23.0",
-    "cards": [
-     "logging"
-    ],
-    "since": "2026-12-17T19:36:22Z"
    },
    {
     "number": 298,
@@ -51,8 +49,8 @@
    }
   ],
   "stuck": null,
-  "action": "merged #296",
-  "waiting": "no queued update is ready"
+  "action": "merged #297",
+  "waiting": null
  },
  "applications": [
   {
@@ -635,6 +633,17 @@
  ],
  "commits": [
   {
+   "commit": "97df7a4bed455abb0c738daec4ad42ce654cc826",
+   "title": "Update Docker image docker.io/grafana/alloy to v1.23.0 (#297)",
+   "author": "renovate[bot]",
+   "date": "2026-12-17T20:07:55Z",
+   "pull": 297,
+   "cards": [
+    "logging"
+   ],
+   "verdict": null
+  },
+  {
    "commit": "4524078c20944de2b6a86ef1c245788577a7928c",
    "title": "Update Docker image docker.io/postgres to 6b82e2d (#296)",
    "author": "renovate[bot]",
@@ -1008,21 +1017,6 @@
     "description": "Ring 0: converged, load settled after 2 min, smoke 17 hosts, e2e 56 passed, 9 skipped; data 4/4 apps intact, storage: Garage v2.6.0, rclone\u2026",
     "date": "2026-12-11T20:03:38Z"
    }
-  },
-  {
-   "commit": "d546a8e3e5e5d025ac3c8337a0ab6db05feb69cc",
-   "title": "Update Docker image stalwartlabs/stalwart to v1.2.4 (#255)",
-   "author": "renovate[bot]",
-   "date": "2026-12-11T19:13:56Z",
-   "pull": 255,
-   "cards": [
-    "stalwart"
-   ],
-   "verdict": {
-    "state": "success",
-    "description": "Ring 0: backup 1 databases, converged, load settled after 3 min, smoke 17 hosts, e2e 56 passed, 9 skipped; data 4/4 apps intact, storage: G\u2026",
-    "date": "2026-12-11T19:37:03Z"
-   }
   }
  ],
  "pulls": [
@@ -1039,21 +1033,6 @@
    ],
    "cards": [
     "canary-follower"
-   ]
-  },
-  {
-   "number": 297,
-   "title": "Update Docker image docker.io/grafana/alloy to v1.23.0",
-   "author": "renovate[bot]",
-   "created": "2026-12-17T19:36:22Z",
-   "draft": false,
-   "queued": true,
-   "rejected": false,
-   "labels": [
-    "ring0-queue"
-   ],
-   "cards": [
-    "logging"
    ]
   },
   {
