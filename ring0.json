@@ -1,19 +1,25 @@
 {
  "schema": 1,
- "updated": "2026-12-17T20:57:57Z",
+ "updated": "2026-12-17T21:04:03Z",
  "repository": "smallworlds-project/smallworlds",
  "branch": "main",
  "head": {
-  "commit": "b985ae65fba470cf241855dded8689dc131fc0b8",
-  "state": "success",
-  "description": "Ring 0: backup 1 databases, converged, load settled after 2 min, smoke 17 hosts, e2e 56 passed, 9 skipped; data 4/4 apps intact, storage: G\u2026",
-  "date": "2026-12-17T20:57:28Z"
+  "commit": "f599d28c5a2a7c139d5a32d7bfcd55fa253b30a4",
+  "state": null,
+  "description": null,
+  "date": null
  },
  "now": {
   "state": "updating",
-  "commit": "b985ae65fba470cf241855dded8689dc131fc0b8",
-  "pull": null,
-  "step": "merge",
+  "commit": "f599d28c5a2a7c139d5a32d7bfcd55fa253b30a4",
+  "pull": {
+   "number": 299,
+   "title": "Update Helm chart traefik to v43.3.0 (#299)",
+   "cards": [
+    "traefik"
+   ]
+  },
+  "step": "waiting",
   "step_since": null,
   "started": null,
   "queued": [
@@ -24,19 +30,11 @@
      "canary-follower"
     ],
     "since": "2026-12-16T00:03:23Z"
-   },
-   {
-    "number": 299,
-    "title": "Update Helm chart traefik to v43.3.0",
-    "cards": [
-     "traefik"
-    ],
-    "since": "2026-12-17T19:36:45Z"
    }
   ],
   "stuck": null,
-  "action": "merged #298",
-  "waiting": "no queued update is ready"
+  "action": "merged #299",
+  "waiting": null
  },
  "applications": [
   {
@@ -125,7 +123,7 @@
    "source": "base",
    "chart": null,
    "version": null,
-   "revision": "b985ae65fba470cf241855dded8689dc131fc0b8",
+   "revision": "f599d28c5a2a7c139d5a32d7bfcd55fa253b30a4",
    "images": [
     "ghcr.io/cloudnative-pg/plugin-barman-cloud:v0.14.0"
    ],
@@ -619,6 +617,17 @@
  ],
  "commits": [
   {
+   "commit": "f599d28c5a2a7c139d5a32d7bfcd55fa253b30a4",
+   "title": "Update Helm chart traefik to v43.3.0 (#299)",
+   "author": "renovate[bot]",
+   "date": "2026-12-17T21:02:39Z",
+   "pull": 299,
+   "cards": [
+    "traefik"
+   ],
+   "verdict": null
+  },
+  {
    "commit": "b985ae65fba470cf241855dded8689dc131fc0b8",
    "title": "Update Docker image stalwartlabs/stalwart to v1.3.0 (#298)",
    "author": "renovate[bot]",
@@ -992,21 +1001,6 @@
     "description": "Ring 0: converged, load settled after 2 min, smoke 17 hosts, e2e 56 passed, 9 skipped; data 4/4 apps intact, storage: Garage v2.6.0, rclone\u2026",
     "date": "2026-12-12T07:19:54Z"
    }
-  },
-  {
-   "commit": "69111449fb508982756119044c80febf906e4e11",
-   "title": "Update Helm chart kube-prometheus-stack to v94.6.0 (#271)",
-   "author": "renovate[bot]",
-   "date": "2026-12-11T20:08:48Z",
-   "pull": 271,
-   "cards": [
-    "kube-prometheus-stack"
-   ],
-   "verdict": {
-    "state": "success",
-    "description": "Ring 0: converged, load settled after 2 min, smoke 17 hosts, e2e 56 passed, 9 skipped; data 4/4 apps intact, storage: Garage v2.6.0, rclone\u2026",
-    "date": "2026-12-11T20:32:10Z"
-   }
   }
  ],
  "pulls": [
@@ -1023,21 +1017,6 @@
    ],
    "cards": [
     "canary-follower"
-   ]
-  },
-  {
-   "number": 299,
-   "title": "Update Helm chart traefik to v43.3.0",
-   "author": "renovate[bot]",
-   "created": "2026-12-17T19:36:45Z",
-   "draft": false,
-   "queued": true,
-   "rejected": false,
-   "labels": [
-    "ring0-queue"
-   ],
-   "cards": [
-    "traefik"
    ]
   }
  ]
