@@ -1,27 +1,21 @@
 {
  "schema": 1,
- "updated": "2026-12-18T15:45:47Z",
+ "updated": "2026-12-18T15:49:51Z",
  "repository": "smallworlds-project/smallworlds",
  "branch": "main",
  "head": {
   "commit": "88f0f887dc70fc98e7f28541aca2a3df69ec0c35",
-  "state": "pending",
-  "description": "Ring 0 is syncing and verifying this commit",
-  "date": "2026-12-18T15:34:24Z"
+  "state": "success",
+  "description": "Ring 0: converged, load settled after 2 min, smoke 17 hosts, e2e 56 passed, 9 skipped; data 4/4 apps intact, storage: Garage v2.6.0, rclone\u2026",
+  "date": "2026-12-18T15:49:46Z"
  },
  "now": {
   "state": "updating",
   "commit": "88f0f887dc70fc98e7f28541aca2a3df69ec0c35",
-  "pull": {
-   "number": 302,
-   "title": "Update Helm chart velero to v12.2.6 (#302)",
-   "cards": [
-    "velero"
-   ]
-  },
-  "step": "quiet",
-  "step_since": "2026-12-18T15:44:46Z",
-  "started": "2026-12-18T15:34:24Z",
+  "pull": null,
+  "step": "merge",
+  "step_since": null,
+  "started": null,
   "queued": [
    {
     "number": 291,
@@ -34,7 +28,7 @@
   ],
   "stuck": null,
   "action": "merged #302",
-  "waiting": null
+  "waiting": "no queued update is ready"
  },
  "applications": [
   {
@@ -626,9 +620,9 @@
     "velero"
    ],
    "verdict": {
-    "state": "pending",
-    "description": "Ring 0 is syncing and verifying this commit",
-    "date": "2026-12-18T15:34:24Z"
+    "state": "success",
+    "description": "Ring 0: converged, load settled after 2 min, smoke 17 hosts, e2e 56 passed, 9 skipped; data 4/4 apps intact, storage: Garage v2.6.0, rclone\u2026",
+    "date": "2026-12-18T15:49:46Z"
    }
   },
   {
