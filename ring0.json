@@ -1,19 +1,26 @@
 {
  "schema": 1,
- "updated": "2026-12-18T14:58:48Z",
+ "updated": "2026-12-18T15:02:53Z",
  "repository": "smallworlds-project/smallworlds",
  "branch": "main",
  "head": {
-  "commit": "bf8e8b64e3f4cca37092391a1947764b4894c47f",
-  "state": "success",
-  "description": "Ring 0: converged, load settled after 2 min, smoke 17 hosts, e2e 56 passed, 9 skipped; data 4/4 apps intact, storage: Garage v2.6.0, rclone\u2026",
-  "date": "2026-12-18T05:18:30Z"
+  "commit": "7aa42669e105aac2a523778ff6eb86b55d6dd4a9",
+  "state": null,
+  "description": null,
+  "date": null
  },
  "now": {
   "state": "updating",
-  "commit": "bf8e8b64e3f4cca37092391a1947764b4894c47f",
-  "pull": null,
-  "step": "merge",
+  "commit": "7aa42669e105aac2a523778ff6eb86b55d6dd4a9",
+  "pull": {
+   "number": 301,
+   "title": "Update Docker image docker.io/tailscale/tailscale to v1.106.6 (#301)",
+   "cards": [
+    "headscale",
+    "member-network"
+   ]
+  },
+  "step": "waiting",
   "step_since": null,
   "started": null,
   "queued": [
@@ -26,15 +33,6 @@
     "since": "2026-12-16T00:03:23Z"
    },
    {
-    "number": 301,
-    "title": "Update Docker image docker.io/tailscale/tailscale to v1.106.6",
-    "cards": [
-     "headscale",
-     "member-network"
-    ],
-    "since": "2026-12-18T14:57:34Z"
-   },
-   {
     "number": 302,
     "title": "Update Helm chart velero to v12.2.6",
     "cards": [
@@ -44,8 +42,8 @@
    }
   ],
   "stuck": null,
-  "action": "merged #300",
-  "waiting": "no queued update is ready"
+  "action": "merged #301",
+  "waiting": null
  },
  "applications": [
   {
@@ -628,6 +626,18 @@
  ],
  "commits": [
   {
+   "commit": "7aa42669e105aac2a523778ff6eb86b55d6dd4a9",
+   "title": "Update Docker image docker.io/tailscale/tailscale to v1.106.6 (#301)",
+   "author": "renovate[bot]",
+   "date": "2026-12-18T15:02:25Z",
+   "pull": 301,
+   "cards": [
+    "headscale",
+    "member-network"
+   ],
+   "verdict": null
+  },
+  {
    "commit": "bf8e8b64e3f4cca37092391a1947764b4894c47f",
    "title": "Update Helm chart kube-prometheus-stack to v96.2.2 (#300)",
    "author": "renovate[bot]",
@@ -1001,21 +1011,6 @@
     "description": "Ring 0: converged, load settled after 2 min, smoke 17 hosts, e2e 56 passed, 9 skipped; data 4/4 apps intact, storage: Garage v2.6.0, rclone\u2026",
     "date": "2026-12-14T03:33:17Z"
    }
-  },
-  {
-   "commit": "7c3d2ac93dd02703cc2e11f980e8bd09da46242d",
-   "title": "Lock file maintenance (#273)",
-   "author": "renovate[bot]",
-   "date": "2026-12-14T02:48:09Z",
-   "pull": 273,
-   "cards": [
-    "repository"
-   ],
-   "verdict": {
-    "state": "success",
-    "description": "Ring 0: converged, load settled after 2 min, smoke 17 hosts, e2e 56 passed, 9 skipped; data 4/4 apps intact, storage: Garage v2.6.0, rclone\u2026",
-    "date": "2026-12-14T03:10:48Z"
-   }
   }
  ],
  "pulls": [
@@ -1032,22 +1027,6 @@
    ],
    "cards": [
     "canary-follower"
-   ]
-  },
-  {
-   "number": 301,
-   "title": "Update Docker image docker.io/tailscale/tailscale to v1.106.6",
-   "author": "renovate[bot]",
-   "created": "2026-12-18T14:57:34Z",
-   "draft": false,
-   "queued": true,
-   "rejected": false,
-   "labels": [
-    "ring0-queue"
-   ],
-   "cards": [
-    "headscale",
-    "member-network"
    ]
   },
   {
