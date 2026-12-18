@@ -1,27 +1,21 @@
 {
  "schema": 1,
- "updated": "2026-12-18T04:47:41Z",
+ "updated": "2026-12-18T04:53:46Z",
  "repository": "smallworlds-project/smallworlds",
  "branch": "main",
  "head": {
   "commit": "f782a45f9de1befd2a76f364b839c74b33db7778",
-  "state": "pending",
-  "description": "Ring 0 is syncing and verifying this commit",
-  "date": "2026-12-18T04:34:33Z"
+  "state": "success",
+  "description": "Ring 0: converged, load settled after 2 min, smoke 17 hosts, e2e 56 passed, 9 skipped; data 4/4 apps intact, storage: Garage v2.6.0, rclone\u2026",
+  "date": "2026-12-18T04:52:22Z"
  },
  "now": {
   "state": "updating",
   "commit": "f782a45f9de1befd2a76f364b839c74b33db7778",
-  "pull": {
-   "number": 262,
-   "title": "Update Docker image mcr.microsoft.com/playwright to v1.66.1 (#262)",
-   "cards": [
-    "canary-follower"
-   ]
-  },
-  "step": "quiet",
-  "step_since": "2026-12-18T04:47:22Z",
-  "started": "2026-12-18T04:34:33Z",
+  "pull": null,
+  "step": "merge",
+  "step_since": null,
+  "started": null,
   "queued": [
    {
     "number": 291,
@@ -42,7 +36,7 @@
   ],
   "stuck": null,
   "action": "merged #262",
-  "waiting": null
+  "waiting": "no queued update is ready"
  },
  "applications": [
   {
@@ -634,9 +628,9 @@
     "canary-follower"
    ],
    "verdict": {
-    "state": "pending",
-    "description": "Ring 0 is syncing and verifying this commit",
-    "date": "2026-12-18T04:34:33Z"
+    "state": "success",
+    "description": "Ring 0: converged, load settled after 2 min, smoke 17 hosts, e2e 56 passed, 9 skipped; data 4/4 apps intact, storage: Garage v2.6.0, rclone\u2026",
+    "date": "2026-12-18T04:52:22Z"
    }
   },
   {
