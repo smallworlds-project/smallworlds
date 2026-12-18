@@ -1,30 +1,28 @@
 {
  "schema": 1,
- "updated": "2026-12-18T04:27:17Z",
+ "updated": "2026-12-18T04:31:21Z",
  "repository": "smallworlds-project/smallworlds",
  "branch": "main",
  "head": {
-  "commit": "f599d28c5a2a7c139d5a32d7bfcd55fa253b30a4",
-  "state": "success",
-  "description": "Ring 0: converged, load settled after 2 min, smoke 17 hosts, e2e 56 passed, 9 skipped; data 4/4 apps intact, storage: Garage v2.6.0, rclone\u2026",
-  "date": "2026-12-17T21:23:06Z"
+  "commit": "f782a45f9de1befd2a76f364b839c74b33db7778",
+  "state": null,
+  "description": null,
+  "date": null
  },
  "now": {
   "state": "updating",
-  "commit": "f599d28c5a2a7c139d5a32d7bfcd55fa253b30a4",
-  "pull": null,
-  "step": "merge",
+  "commit": "f782a45f9de1befd2a76f364b839c74b33db7778",
+  "pull": {
+   "number": 262,
+   "title": "Update Docker image mcr.microsoft.com/playwright to v1.66.1 (#262)",
+   "cards": [
+    "canary-follower"
+   ]
+  },
+  "step": "waiting",
   "step_since": null,
   "started": null,
   "queued": [
-   {
-    "number": 262,
-    "title": "Update Docker image mcr.microsoft.com/playwright to v1.66.1",
-    "cards": [
-     "canary-follower"
-    ],
-    "since": "2026-12-11T07:11:13Z"
-   },
    {
     "number": 291,
     "title": "Update dependency tsx to v4.23.16",
@@ -43,8 +41,8 @@
    }
   ],
   "stuck": null,
-  "action": "merged #299",
-  "waiting": "no queued update is ready"
+  "action": "merged #262",
+  "waiting": null
  },
  "applications": [
   {
@@ -627,6 +625,17 @@
  ],
  "commits": [
   {
+   "commit": "f782a45f9de1befd2a76f364b839c74b33db7778",
+   "title": "Update Docker image mcr.microsoft.com/playwright to v1.66.1 (#262)",
+   "author": "renovate[bot]",
+   "date": "2026-12-18T04:29:29Z",
+   "pull": 262,
+   "cards": [
+    "canary-follower"
+   ],
+   "verdict": null
+  },
+  {
    "commit": "f599d28c5a2a7c139d5a32d7bfcd55fa253b30a4",
    "title": "Update Helm chart traefik to v43.3.0 (#299)",
    "author": "renovate[bot]",
@@ -1000,39 +1009,9 @@
     "description": "Ring 0: converged, load settled after 3 min, smoke 17 hosts, e2e 56 passed, 9 skipped; data 4/4 apps intact, storage: Garage v2.6.0, rclone\u2026",
     "date": "2026-12-12T10:56:38Z"
    }
-  },
-  {
-   "commit": "87a2605a574951a7dc8c9fc0996c040ff0280c2d",
-   "title": "doc: member guide \u2014 PlatformException after photo app sign-in",
-   "author": "stephan271",
-   "date": "2026-12-12T07:01:26Z",
-   "pull": null,
-   "cards": [
-    "repository"
-   ],
-   "verdict": {
-    "state": "success",
-    "description": "Ring 0: converged, load settled after 2 min, smoke 17 hosts, e2e 56 passed, 9 skipped; data 4/4 apps intact, storage: Garage v2.6.0, rclone\u2026",
-    "date": "2026-12-12T07:19:54Z"
-   }
   }
  ],
  "pulls": [
-  {
-   "number": 262,
-   "title": "Update Docker image mcr.microsoft.com/playwright to v1.66.1",
-   "author": "renovate[bot]",
-   "created": "2026-12-11T07:11:13Z",
-   "draft": false,
-   "queued": true,
-   "rejected": false,
-   "labels": [
-    "ring0-queue"
-   ],
-   "cards": [
-    "canary-follower"
-   ]
-  },
   {
    "number": 291,
    "title": "Update dependency tsx to v4.23.16",
