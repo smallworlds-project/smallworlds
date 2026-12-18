@@ -1,27 +1,21 @@
 {
  "schema": 1,
- "updated": "2026-12-18T05:14:08Z",
+ "updated": "2026-12-18T05:20:13Z",
  "repository": "smallworlds-project/smallworlds",
  "branch": "main",
  "head": {
   "commit": "bf8e8b64e3f4cca37092391a1947764b4894c47f",
-  "state": "pending",
-  "description": "Ring 0 is syncing and verifying this commit",
-  "date": "2026-12-18T05:02:36Z"
+  "state": "success",
+  "description": "Ring 0: converged, load settled after 2 min, smoke 17 hosts, e2e 56 passed, 9 skipped; data 4/4 apps intact, storage: Garage v2.6.0, rclone\u2026",
+  "date": "2026-12-18T05:18:30Z"
  },
  "now": {
   "state": "updating",
   "commit": "bf8e8b64e3f4cca37092391a1947764b4894c47f",
-  "pull": {
-   "number": 300,
-   "title": "Update Helm chart kube-prometheus-stack to v96.2.2 (#300)",
-   "cards": [
-    "kube-prometheus-stack"
-   ]
-  },
-  "step": "quiet",
-  "step_since": "2026-12-18T05:13:29Z",
-  "started": "2026-12-18T05:02:36Z",
+  "pull": null,
+  "step": "merge",
+  "step_since": null,
+  "started": null,
   "queued": [
    {
     "number": 291,
@@ -34,7 +28,7 @@
   ],
   "stuck": null,
   "action": "merged #300",
-  "waiting": null
+  "waiting": "no queued update is ready"
  },
  "applications": [
   {
@@ -626,9 +620,9 @@
     "kube-prometheus-stack"
    ],
    "verdict": {
-    "state": "pending",
-    "description": "Ring 0 is syncing and verifying this commit",
-    "date": "2026-12-18T05:02:36Z"
+    "state": "success",
+    "description": "Ring 0: converged, load settled after 2 min, smoke 17 hosts, e2e 56 passed, 9 skipped; data 4/4 apps intact, storage: Garage v2.6.0, rclone\u2026",
+    "date": "2026-12-18T05:18:30Z"
    }
   },
   {
