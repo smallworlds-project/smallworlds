@@ -1,19 +1,25 @@
 {
  "schema": 1,
- "updated": "2026-12-18T04:53:46Z",
+ "updated": "2026-12-18T04:57:50Z",
  "repository": "smallworlds-project/smallworlds",
  "branch": "main",
  "head": {
-  "commit": "f782a45f9de1befd2a76f364b839c74b33db7778",
-  "state": "success",
-  "description": "Ring 0: converged, load settled after 2 min, smoke 17 hosts, e2e 56 passed, 9 skipped; data 4/4 apps intact, storage: Garage v2.6.0, rclone\u2026",
-  "date": "2026-12-18T04:52:22Z"
+  "commit": "bf8e8b64e3f4cca37092391a1947764b4894c47f",
+  "state": null,
+  "description": null,
+  "date": null
  },
  "now": {
   "state": "updating",
-  "commit": "f782a45f9de1befd2a76f364b839c74b33db7778",
-  "pull": null,
-  "step": "merge",
+  "commit": "bf8e8b64e3f4cca37092391a1947764b4894c47f",
+  "pull": {
+   "number": 300,
+   "title": "Update Helm chart kube-prometheus-stack to v96.2.2 (#300)",
+   "cards": [
+    "kube-prometheus-stack"
+   ]
+  },
+  "step": "waiting",
   "step_since": null,
   "started": null,
   "queued": [
@@ -24,19 +30,11 @@
      "canary-follower"
     ],
     "since": "2026-12-16T00:03:23Z"
-   },
-   {
-    "number": 300,
-    "title": "Update Helm chart kube-prometheus-stack to v96.2.2",
-    "cards": [
-     "kube-prometheus-stack"
-    ],
-    "since": "2026-12-18T04:26:44Z"
    }
   ],
   "stuck": null,
-  "action": "merged #262",
-  "waiting": "no queued update is ready"
+  "action": "merged #300",
+  "waiting": null
  },
  "applications": [
   {
@@ -619,6 +617,17 @@
  ],
  "commits": [
   {
+   "commit": "bf8e8b64e3f4cca37092391a1947764b4894c47f",
+   "title": "Update Helm chart kube-prometheus-stack to v96.2.2 (#300)",
+   "author": "renovate[bot]",
+   "date": "2026-12-18T04:57:32Z",
+   "pull": 300,
+   "cards": [
+    "kube-prometheus-stack"
+   ],
+   "verdict": null
+  },
+  {
    "commit": "f782a45f9de1befd2a76f364b839c74b33db7778",
    "title": "Update Docker image mcr.microsoft.com/playwright to v1.66.1 (#262)",
    "author": "renovate[bot]",
@@ -992,21 +1001,6 @@
     "description": "Ring 0: converged, load settled after 2 min, smoke 17 hosts, e2e 56 passed, 9 skipped; data 4/4 apps intact, storage: Garage v2.6.0, rclone\u2026",
     "date": "2026-12-14T03:10:48Z"
    }
-  },
-  {
-   "commit": "80d966d469e3e863b4099139ced211f250846f98",
-   "title": "Update dependency sherpa-onnx-node to v2.0.4 (#272)",
-   "author": "renovate[bot]",
-   "date": "2026-12-12T10:32:03Z",
-   "pull": 272,
-   "cards": [
-    "repository"
-   ],
-   "verdict": {
-    "state": "success",
-    "description": "Ring 0: converged, load settled after 3 min, smoke 17 hosts, e2e 56 passed, 9 skipped; data 4/4 apps intact, storage: Garage v2.6.0, rclone\u2026",
-    "date": "2026-12-12T10:56:38Z"
-   }
   }
  ],
  "pulls": [
@@ -1023,21 +1017,6 @@
    ],
    "cards": [
     "canary-follower"
-   ]
-  },
-  {
-   "number": 300,
-   "title": "Update Helm chart kube-prometheus-stack to v96.2.2",
-   "author": "renovate[bot]",
-   "created": "2026-12-18T04:26:44Z",
-   "draft": false,
-   "queued": true,
-   "rejected": false,
-   "labels": [
-    "ring0-queue"
-   ],
-   "cards": [
-    "kube-prometheus-stack"
    ]
   }
  ]
