@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-18T05:20:13Z",
+ "updated": "2026-12-18T06:00:38Z",
  "repository": "smallworlds-project/smallworlds",
  "branch": "main",
  "head": {
@@ -246,7 +246,7 @@
   {
    "name": "keycloak",
    "group": "platform",
-   "health": "Healthy",
+   "health": "Unknown",
    "sync": "Synced",
    "source": "overlay",
    "chart": null,
@@ -451,7 +451,7 @@
   {
    "name": "immich",
    "group": "apps",
-   "health": "Healthy",
+   "health": "Unknown",
    "sync": "Synced",
    "source": "overlay",
    "chart": null,
@@ -540,7 +540,7 @@
   {
    "name": "nextcloud",
    "group": "apps",
-   "health": "Healthy",
+   "health": "Unknown",
    "sync": "Synced",
    "source": "overlay",
    "chart": null,
@@ -585,7 +585,7 @@
   {
    "name": "stalwart",
    "group": "apps",
-   "health": "Healthy",
+   "health": "Unknown",
    "sync": "Synced",
    "source": "overlay",
    "chart": null,
