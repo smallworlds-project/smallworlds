@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-18T15:39:41Z",
+ "updated": "2026-12-18T15:41:43Z",
  "repository": "smallworlds-project/smallworlds",
  "branch": "main",
  "head": {
@@ -19,8 +19,8 @@
     "velero"
    ]
   },
-  "step": "settle",
-  "step_since": "2026-12-18T15:38:14Z",
+  "step": "checks",
+  "step_since": "2026-12-18T15:39:46Z",
   "started": "2026-12-18T15:34:24Z",
   "queued": [
    {
