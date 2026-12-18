@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-18T04:59:52Z",
+ "updated": "2026-12-18T05:01:55Z",
  "repository": "smallworlds-project/smallworlds",
  "branch": "main",
  "head": {
@@ -123,7 +123,7 @@
    "source": "base",
    "chart": null,
    "version": null,
-   "revision": "f782a45f9de1befd2a76f364b839c74b33db7778",
+   "revision": "bf8e8b64e3f4cca37092391a1947764b4894c47f",
    "images": [
     "ghcr.io/cloudnative-pg/plugin-barman-cloud:v0.14.0"
    ],
@@ -180,7 +180,7 @@
    "source": "base",
    "chart": null,
    "version": null,
-   "revision": "f782a45f9de1befd2a76f364b839c74b33db7778",
+   "revision": "bf8e8b64e3f4cca37092391a1947764b4894c47f",
    "images": [
     "rclone/rclone:1.76@sha256:62dae32d3bf7a5d665b6bdb184ae8a154f94a4ef3481de0172d9f25768166134"
    ],
