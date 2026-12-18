@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-18T03:28:33Z",
+ "updated": "2026-12-18T04:27:17Z",
  "repository": "smallworlds-project/smallworlds",
  "branch": "main",
  "head": {
@@ -18,12 +18,28 @@
   "started": null,
   "queued": [
    {
+    "number": 262,
+    "title": "Update Docker image mcr.microsoft.com/playwright to v1.66.1",
+    "cards": [
+     "canary-follower"
+    ],
+    "since": "2026-12-11T07:11:13Z"
+   },
+   {
     "number": 291,
     "title": "Update dependency tsx to v4.23.16",
     "cards": [
      "canary-follower"
     ],
     "since": "2026-12-16T00:03:23Z"
+   },
+   {
+    "number": 300,
+    "title": "Update Helm chart kube-prometheus-stack to v96.2.2",
+    "cards": [
+     "kube-prometheus-stack"
+    ],
+    "since": "2026-12-18T04:26:44Z"
    }
   ],
   "stuck": null,
@@ -1003,6 +1019,21 @@
  ],
  "pulls": [
   {
+   "number": 262,
+   "title": "Update Docker image mcr.microsoft.com/playwright to v1.66.1",
+   "author": "renovate[bot]",
+   "created": "2026-12-11T07:11:13Z",
+   "draft": false,
+   "queued": true,
+   "rejected": false,
+   "labels": [
+    "ring0-queue"
+   ],
+   "cards": [
+    "canary-follower"
+   ]
+  },
+  {
    "number": 291,
    "title": "Update dependency tsx to v4.23.16",
    "author": "renovate[bot]",
@@ -1015,6 +1046,21 @@
    ],
    "cards": [
     "canary-follower"
+   ]
+  },
+  {
+   "number": 300,
+   "title": "Update Helm chart kube-prometheus-stack to v96.2.2",
+   "author": "renovate[bot]",
+   "created": "2026-12-18T04:26:44Z",
+   "draft": false,
+   "queued": true,
+   "rejected": false,
+   "labels": [
+    "ring0-queue"
+   ],
+   "cards": [
+    "kube-prometheus-stack"
    ]
   }
  ]
