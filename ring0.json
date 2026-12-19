@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-19T14:32:16Z",
+ "updated": "2026-12-19T15:02:37Z",
  "repository": "smallworlds-project/smallworlds",
  "branch": "main",
  "head": {
@@ -1014,6 +1014,21 @@
    ],
    "cards": [
     "canary-follower"
+   ]
+  },
+  {
+   "number": 309,
+   "title": "join: advice for members already on Tailscale and for Windows without Windows Hello",
+   "author": "stephan271",
+   "created": "2026-12-19T15:00:57Z",
+   "draft": false,
+   "queued": false,
+   "rejected": false,
+   "labels": [],
+   "cards": [
+    "join",
+    "keycloak",
+    "repository"
    ]
   }
  ]
