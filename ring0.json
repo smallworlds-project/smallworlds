@@ -1,19 +1,25 @@
 {
  "schema": 1,
- "updated": "2026-12-19T21:55:33Z",
+ "updated": "2026-12-19T21:59:40Z",
  "repository": "smallworlds-project/smallworlds",
  "branch": "main",
  "head": {
-  "commit": "e13e1476dc0e53586c9a5af91e8eb2873bc3c3a2",
-  "state": "success",
-  "description": "Ring 0: backup 1 databases, converged, load settled after 2 min, smoke 17 hosts, e2e 55 passed, 1 flaky, 9 skipped; data 4/4 apps intact, s\u2026",
-  "date": "2026-12-19T21:54:00Z"
+  "commit": "58f654a122c0b49987838e3731994504aa784f5b",
+  "state": null,
+  "description": null,
+  "date": null
  },
  "now": {
   "state": "updating",
-  "commit": "e13e1476dc0e53586c9a5af91e8eb2873bc3c3a2",
-  "pull": null,
-  "step": "merge",
+  "commit": "58f654a122c0b49987838e3731994504aa784f5b",
+  "pull": {
+   "number": 314,
+   "title": "Update Helm chart immich to v0.14.0 (#314)",
+   "cards": [
+    "immich"
+   ]
+  },
+  "step": "waiting",
   "step_since": null,
   "started": null,
   "queued": [
@@ -26,14 +32,6 @@
     "since": "2026-12-16T00:03:23Z"
    },
    {
-    "number": 314,
-    "title": "Update Helm chart immich to v0.14.0",
-    "cards": [
-     "immich"
-    ],
-    "since": "2026-12-19T21:12:05Z"
-   },
-   {
     "number": 315,
     "title": "Update Helm chart kube-prometheus-stack to v96.4.0",
     "cards": [
@@ -43,8 +41,8 @@
    }
   ],
   "stuck": null,
-  "action": "merged #313",
-  "waiting": "no queued update is ready"
+  "action": "merged #314",
+  "waiting": null
  },
  "applications": [
   {
@@ -628,6 +626,17 @@
  ],
  "commits": [
   {
+   "commit": "58f654a122c0b49987838e3731994504aa784f5b",
+   "title": "Update Helm chart immich to v0.14.0 (#314)",
+   "author": "renovate[bot]",
+   "date": "2026-12-19T21:59:11Z",
+   "pull": 314,
+   "cards": [
+    "immich"
+   ],
+   "verdict": null
+  },
+  {
    "commit": "e13e1476dc0e53586c9a5af91e8eb2873bc3c3a2",
    "title": "Update Docker image stalwartlabs/stalwart to v1.3.1 (#313)",
    "author": "renovate[bot]",
@@ -975,21 +984,6 @@
     "description": "Ring 0: backup 1 databases, converged, load settled after 1 min, smoke 17 hosts, e2e 56 passed, 9 skipped; data 4/4 apps intact, storage: G\u2026",
     "date": "2026-12-16T22:34:39Z"
    }
-  },
-  {
-   "commit": "e86d07733a9c9694e8e0410d729d9214790b88a3",
-   "title": "Update Helm chart kube-prometheus-stack to v96 (Steward-prepared major) (#287)",
-   "author": "smallworlds-steward[bot]",
-   "date": "2026-12-16T12:38:32Z",
-   "pull": 287,
-   "cards": [
-    "kube-prometheus-stack"
-   ],
-   "verdict": {
-    "state": "success",
-    "description": "Ring 0: converged, load settled after 2 min, smoke 17 hosts, e2e 56 passed, 9 skipped; data 4/4 apps intact, storage: Garage v2.6.0, rclone\u2026",
-    "date": "2026-12-16T12:59:49Z"
-   }
   }
  ],
  "pulls": [
@@ -1006,21 +1000,6 @@
    ],
    "cards": [
     "canary-follower"
-   ]
-  },
-  {
-   "number": 314,
-   "title": "Update Helm chart immich to v0.14.0",
-   "author": "renovate[bot]",
-   "created": "2026-12-19T21:12:05Z",
-   "draft": false,
-   "queued": true,
-   "rejected": false,
-   "labels": [
-    "ring0-queue"
-   ],
-   "cards": [
-    "immich"
    ]
   },
   {
