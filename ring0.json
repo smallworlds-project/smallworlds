@@ -1,19 +1,25 @@
 {
  "schema": 1,
- "updated": "2026-12-19T22:42:58Z",
+ "updated": "2026-12-19T22:47:06Z",
  "repository": "smallworlds-project/smallworlds",
  "branch": "main",
  "head": {
-  "commit": "b2980111b4a08151f12d38bc8883a2ddc129f585",
-  "state": "success",
-  "description": "Ring 0: converged, load settled after 3 min, smoke 17 hosts, e2e 56 passed, 9 skipped; data 4/4 apps intact, storage: Garage v2.6.0, rclone\u2026",
-  "date": "2026-12-19T22:41:20Z"
+  "commit": "7f9dfab7c9d1cfd626a17827a809ede2bcaa6c52",
+  "state": null,
+  "description": null,
+  "date": null
  },
  "now": {
   "state": "updating",
-  "commit": "b2980111b4a08151f12d38bc8883a2ddc129f585",
-  "pull": null,
-  "step": "merge",
+  "commit": "7f9dfab7c9d1cfd626a17827a809ede2bcaa6c52",
+  "pull": {
+   "number": 315,
+   "title": "Update Helm chart kube-prometheus-stack to v96.4.0 (#315)",
+   "cards": [
+    "kube-prometheus-stack"
+   ]
+  },
+  "step": "waiting",
   "step_since": null,
   "started": null,
   "queued": [
@@ -24,19 +30,11 @@
      "canary-follower"
     ],
     "since": "2026-12-16T00:03:23Z"
-   },
-   {
-    "number": 315,
-    "title": "Update Helm chart kube-prometheus-stack to v96.4.0",
-    "cards": [
-     "kube-prometheus-stack"
-    ],
-    "since": "2026-12-19T21:12:14Z"
    }
   ],
   "stuck": null,
-  "action": "merged #316",
-  "waiting": "no queued update is ready"
+  "action": "merged #315",
+  "waiting": null
  },
  "applications": [
   {
@@ -308,7 +306,7 @@
    "source": "base",
    "chart": null,
    "version": null,
-   "revision": "b2980111b4a08151f12d38bc8883a2ddc129f585",
+   "revision": "7f9dfab7c9d1cfd626a17827a809ede2bcaa6c52",
    "images": [
     "docker.io/grafana/alloy:v1.23.0@sha256:b209f37fad4426ba7ce4bc9911a5b4db3d369502543558845c7d3699fd48fb74",
     "docker.io/grafana/loki:3.7.11@sha256:4c86f2ad5003304c8da84d29da2279b04eb999d716f8089c88e4fa4a44b0781e"
@@ -364,7 +362,7 @@
    "source": "base",
    "chart": null,
    "version": null,
-   "revision": "b2980111b4a08151f12d38bc8883a2ddc129f585",
+   "revision": "7f9dfab7c9d1cfd626a17827a809ede2bcaa6c52",
    "images": [
     "docker.io/velero/velero:v1.18.2",
     "velero/velero-plugin-for-aws:v1.15.0@sha256:cb8fdbefc54e2d99b124f6611bc8cad31a1e546689dfb2a32c9307339c492750"
@@ -619,6 +617,17 @@
   }
  ],
  "commits": [
+  {
+   "commit": "7f9dfab7c9d1cfd626a17827a809ede2bcaa6c52",
+   "title": "Update Helm chart kube-prometheus-stack to v96.4.0 (#315)",
+   "author": "renovate[bot]",
+   "date": "2026-12-19T22:46:30Z",
+   "pull": 315,
+   "cards": [
+    "kube-prometheus-stack"
+   ],
+   "verdict": null
+  },
   {
    "commit": "b2980111b4a08151f12d38bc8883a2ddc129f585",
    "title": "Update Docker image ghcr.io/bulwarkmail/webmail to v1.24.0 (#316)",
@@ -967,21 +976,6 @@
     "description": "Ring 0: backup 1 databases, converged, load settled after 3 min, smoke 17 hosts, e2e 56 passed, 9 skipped; data 4/4 apps intact, storage: G\u2026",
     "date": "2026-12-17T20:02:42Z"
    }
-  },
-  {
-   "commit": "525a50351d1b2194c45dac7c8729f93d817647fa",
-   "title": "Update gallery to v5.11.2 (#295)",
-   "author": "renovate[bot]",
-   "date": "2026-12-16T22:39:51Z",
-   "pull": 295,
-   "cards": [
-    "immich"
-   ],
-   "verdict": {
-    "state": "success",
-    "description": "Ring 0: backup 1 databases, converged, load settled after 2 min, smoke 17 hosts, e2e 56 passed, 9 skipped; data 4/4 apps intact, storage: G\u2026",
-    "date": "2026-12-16T23:00:38Z"
-   }
   }
  ],
  "pulls": [
@@ -998,21 +992,6 @@
    ],
    "cards": [
     "canary-follower"
-   ]
-  },
-  {
-   "number": 315,
-   "title": "Update Helm chart kube-prometheus-stack to v96.4.0",
-   "author": "renovate[bot]",
-   "created": "2026-12-19T21:12:14Z",
-   "draft": false,
-   "queued": true,
-   "rejected": false,
-   "labels": [
-    "ring0-queue"
-   ],
-   "cards": [
-    "kube-prometheus-stack"
    ]
   }
  ]
