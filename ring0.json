@@ -1,19 +1,25 @@
 {
  "schema": 1,
- "updated": "2026-12-19T07:38:43Z",
+ "updated": "2026-12-19T07:42:47Z",
  "repository": "smallworlds-project/smallworlds",
  "branch": "main",
  "head": {
-  "commit": "fde05952b97db590d394b280f61648a299f78d40",
-  "state": "success",
-  "description": "Ring 0: converged, load settled after 1 min, smoke 17 hosts, e2e 56 passed, 9 skipped; data 4/4 apps intact, storage: Garage v2.6.0, rclone\u2026",
-  "date": "2026-12-19T01:54:29Z"
+  "commit": "38b86cdc13e18ec1aae2639e2fce061303f721cb",
+  "state": null,
+  "description": null,
+  "date": null
  },
  "now": {
   "state": "updating",
-  "commit": "fde05952b97db590d394b280f61648a299f78d40",
-  "pull": null,
-  "step": "merge",
+  "commit": "38b86cdc13e18ec1aae2639e2fce061303f721cb",
+  "pull": {
+   "number": 306,
+   "title": "Update Docker image alpine to deacde4 (#306)",
+   "cards": [
+    "stalwart"
+   ]
+  },
+  "step": "waiting",
   "step_since": null,
   "started": null,
   "queued": [
@@ -34,14 +40,6 @@
     "since": "2026-12-19T01:03:01Z"
    },
    {
-    "number": 306,
-    "title": "Update Docker image alpine to deacde4",
-    "cards": [
-     "stalwart"
-    ],
-    "since": "2026-12-19T07:37:45Z"
-   },
-   {
     "number": 307,
     "title": "Update Helm chart kube-prometheus-stack to v96.3.0",
     "cards": [
@@ -51,8 +49,8 @@
    }
   ],
   "stuck": null,
-  "action": "merged #304",
-  "waiting": "no queued update is ready"
+  "action": "merged #306",
+  "waiting": null
  },
  "applications": [
   {
@@ -141,7 +139,7 @@
    "source": "base",
    "chart": null,
    "version": null,
-   "revision": "fde05952b97db590d394b280f61648a299f78d40",
+   "revision": "38b86cdc13e18ec1aae2639e2fce061303f721cb",
    "images": [
     "ghcr.io/cloudnative-pg/plugin-barman-cloud:v0.14.0"
    ],
@@ -198,7 +196,7 @@
    "source": "base",
    "chart": null,
    "version": null,
-   "revision": "fde05952b97db590d394b280f61648a299f78d40",
+   "revision": "38b86cdc13e18ec1aae2639e2fce061303f721cb",
    "images": [
     "rclone/rclone:1.76@sha256:62dae32d3bf7a5d665b6bdb184ae8a154f94a4ef3481de0172d9f25768166134"
    ],
@@ -379,7 +377,7 @@
    "source": "base",
    "chart": null,
    "version": null,
-   "revision": "fde05952b97db590d394b280f61648a299f78d40",
+   "revision": "38b86cdc13e18ec1aae2639e2fce061303f721cb",
    "images": [
     "docker.io/velero/velero:v1.18.2",
     "velero/velero-plugin-for-aws:v1.15.0@sha256:cb8fdbefc54e2d99b124f6611bc8cad31a1e546689dfb2a32c9307339c492750"
@@ -418,7 +416,7 @@
    "source": "base",
    "chart": null,
    "version": null,
-   "revision": "fde05952b97db590d394b280f61648a299f78d40",
+   "revision": "38b86cdc13e18ec1aae2639e2fce061303f721cb",
    "images": [
     "python:3.15-slim@sha256:b70a7fb3e60ceaf202ec9643be7d05cfddd334840ec58c54cda64242d743e41d"
    ],
@@ -634,6 +632,17 @@
   }
  ],
  "commits": [
+  {
+   "commit": "38b86cdc13e18ec1aae2639e2fce061303f721cb",
+   "title": "Update Docker image alpine to deacde4 (#306)",
+   "author": "renovate[bot]",
+   "date": "2026-12-19T07:41:00Z",
+   "pull": 306,
+   "cards": [
+    "stalwart"
+   ],
+   "verdict": null
+  },
   {
    "commit": "fde05952b97db590d394b280f61648a299f78d40",
    "title": "Update keycloak to v26.8.3 (#304)",
@@ -1007,25 +1016,6 @@
     "description": "Ring 0: converged, load settled after 1 min, smoke 17 hosts, e2e 56 passed, 9 skipped; data 4/4 apps intact, storage: Garage v2.6.0, rclone\u2026",
     "date": "2026-12-15T20:47:54Z"
    }
-  },
-  {
-   "commit": "4abadf7e1e420dd69201648b4d1444c51fc1f527",
-   "title": "Update Docker image python to b70a7fb (#277)",
-   "author": "renovate[bot]",
-   "date": "2026-12-15T19:56:11Z",
-   "pull": 277,
-   "cards": [
-    "canary-follower",
-    "immich",
-    "join",
-    "operator-board",
-    "pod-gateway"
-   ],
-   "verdict": {
-    "state": "success",
-    "description": "Ring 0: backup 1 databases, converged, load settled after 2 min, smoke 17 hosts, e2e 56 passed, 9 skipped; data 4/4 apps intact, storage: G\u2026",
-    "date": "2026-12-15T20:20:36Z"
-   }
   }
  ],
  "pulls": [
@@ -1057,21 +1047,6 @@
    ],
    "cards": [
     "immich"
-   ]
-  },
-  {
-   "number": 306,
-   "title": "Update Docker image alpine to deacde4",
-   "author": "renovate[bot]",
-   "created": "2026-12-19T07:37:45Z",
-   "draft": false,
-   "queued": true,
-   "rejected": false,
-   "labels": [
-    "ring0-queue"
-   ],
-   "cards": [
-    "stalwart"
    ]
   },
   {
