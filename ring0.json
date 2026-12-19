@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-19T22:59:29Z",
+ "updated": "2026-12-19T23:03:35Z",
  "repository": "smallworlds-project/smallworlds",
  "branch": "main",
  "head": {
@@ -19,8 +19,8 @@
     "kube-prometheus-stack"
    ]
   },
-  "step": "checks",
-  "step_since": "2026-12-19T22:57:26Z",
+  "step": "quiet",
+  "step_since": "2026-12-19T23:02:57Z",
   "started": "2026-12-19T22:51:33Z",
   "queued": [
    {
