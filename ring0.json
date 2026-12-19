@@ -1,27 +1,27 @@
 {
  "schema": 1,
- "updated": "2026-12-19T21:28:49Z",
+ "updated": "2026-12-19T21:32:56Z",
  "repository": "smallworlds-project/smallworlds",
  "branch": "main",
  "head": {
-  "commit": "70341c9852e7e924d7c588df628fe0c0bb3ecba0",
-  "state": "pending",
-  "description": "Ring 0 is syncing and verifying this commit",
-  "date": "2026-12-19T21:14:16Z"
+  "commit": "e13e1476dc0e53586c9a5af91e8eb2873bc3c3a2",
+  "state": null,
+  "description": null,
+  "date": null
  },
  "now": {
   "state": "updating",
-  "commit": "70341c9852e7e924d7c588df628fe0c0bb3ecba0",
+  "commit": "e13e1476dc0e53586c9a5af91e8eb2873bc3c3a2",
   "pull": {
-   "number": 312,
-   "title": "ADR 0071 accepted: proven on Ring 0",
+   "number": 313,
+   "title": "Update Docker image stalwartlabs/stalwart to v1.3.1 (#313)",
    "cards": [
-    "repository"
+    "stalwart"
    ]
   },
-  "step": "quiet",
-  "step_since": "2026-12-19T21:27:24Z",
-  "started": "2026-12-19T21:14:16Z",
+  "step": "waiting",
+  "step_since": null,
+  "started": null,
   "queued": [
    {
     "number": 291,
@@ -30,14 +30,6 @@
      "canary-follower"
     ],
     "since": "2026-12-16T00:03:23Z"
-   },
-   {
-    "number": 313,
-    "title": "Update Docker image stalwartlabs/stalwart to v1.3.1",
-    "cards": [
-     "stalwart"
-    ],
-    "since": "2026-12-19T21:11:57Z"
    },
    {
     "number": 314,
@@ -57,8 +49,8 @@
    }
   ],
   "stuck": null,
-  "action": "merged #308",
-  "waiting": "no queued update is ready"
+  "action": "merged #313",
+  "waiting": null
  },
  "applications": [
   {
@@ -642,6 +634,17 @@
  ],
  "commits": [
   {
+   "commit": "e13e1476dc0e53586c9a5af91e8eb2873bc3c3a2",
+   "title": "Update Docker image stalwartlabs/stalwart to v1.3.1 (#313)",
+   "author": "renovate[bot]",
+   "date": "2026-12-19T21:32:30Z",
+   "pull": 313,
+   "cards": [
+    "stalwart"
+   ],
+   "verdict": null
+  },
+  {
    "commit": "70341c9852e7e924d7c588df628fe0c0bb3ecba0",
    "title": "ADR 0071 accepted: proven on Ring 0",
    "author": "stephan271",
@@ -651,9 +654,9 @@
     "repository"
    ],
    "verdict": {
-    "state": "pending",
-    "description": "Ring 0 is syncing and verifying this commit",
-    "date": "2026-12-19T21:14:16Z"
+    "state": "success",
+    "description": "Ring 0: converged, load settled after 3 min, smoke 17 hosts, e2e 56 passed, 9 skipped; data 4/4 apps intact, storage: Garage v2.6.0, rclone\u2026",
+    "date": "2026-12-19T21:32:25Z"
    }
   },
   {
@@ -989,33 +992,6 @@
     "description": "Ring 0: converged, load settled after 2 min, smoke 17 hosts, e2e 56 passed, 9 skipped; data 4/4 apps intact, storage: Garage v2.6.0, rclone\u2026",
     "date": "2026-12-16T12:59:49Z"
    }
-  },
-  {
-   "commit": "cdb42db30fbb3c27140355957d30c1ea00931a7f",
-   "title": "Update Docker image docker.io/alpine/k8s to v1.37.4 (#293)",
-   "author": "renovate[bot]",
-   "date": "2026-12-16T05:14:56Z",
-   "pull": 293,
-   "cards": [
-    "bulwark",
-    "canary-follower",
-    "euro-office",
-    "forgejo",
-    "headscale",
-    "immich",
-    "jitsi",
-    "join",
-    "keycloak",
-    "member-network",
-    "nextcloud",
-    "smallworlds-root",
-    "stalwart"
-   ],
-   "verdict": {
-    "state": "success",
-    "description": "Ring 0: backup 5 databases, converged, load settled after 3 min, smoke 17 hosts, e2e 56 passed, 9 skipped; data 4/4 apps intact, storage: G\u2026",
-    "date": "2026-12-16T05:37:24Z"
-   }
   }
  ],
  "pulls": [
@@ -1032,21 +1008,6 @@
    ],
    "cards": [
     "canary-follower"
-   ]
-  },
-  {
-   "number": 313,
-   "title": "Update Docker image stalwartlabs/stalwart to v1.3.1",
-   "author": "renovate[bot]",
-   "created": "2026-12-19T21:11:57Z",
-   "draft": false,
-   "queued": true,
-   "rejected": false,
-   "labels": [
-    "ring0-queue"
-   ],
-   "cards": [
-    "stalwart"
    ]
   },
   {
