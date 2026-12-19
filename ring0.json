@@ -1,19 +1,25 @@
 {
  "schema": 1,
- "updated": "2026-12-19T01:04:09Z",
+ "updated": "2026-12-19T01:10:15Z",
  "repository": "smallworlds-project/smallworlds",
  "branch": "main",
  "head": {
-  "commit": "88f0f887dc70fc98e7f28541aca2a3df69ec0c35",
-  "state": "success",
-  "description": "Ring 0: converged, load settled after 2 min, smoke 17 hosts, e2e 56 passed, 9 skipped; data 4/4 apps intact, storage: Garage v2.6.0, rclone\u2026",
-  "date": "2026-12-18T15:49:46Z"
+  "commit": "5b427cd65c80da80c8a817b21ec5da35b914005f",
+  "state": null,
+  "description": null,
+  "date": null
  },
  "now": {
   "state": "updating",
-  "commit": "88f0f887dc70fc98e7f28541aca2a3df69ec0c35",
-  "pull": null,
-  "step": "merge",
+  "commit": "5b427cd65c80da80c8a817b21ec5da35b914005f",
+  "pull": {
+   "number": 303,
+   "title": "Update Helm chart forgejo to v17.3.5 (#303)",
+   "cards": [
+    "forgejo"
+   ]
+  },
+  "step": "waiting",
   "step_since": null,
   "started": null,
   "queued": [
@@ -24,14 +30,6 @@
      "canary-follower"
     ],
     "since": "2026-12-16T00:03:23Z"
-   },
-   {
-    "number": 303,
-    "title": "Update Helm chart forgejo to v17.3.5",
-    "cards": [
-     "forgejo"
-    ],
-    "since": "2026-12-19T01:02:42Z"
    },
    {
     "number": 304,
@@ -51,8 +49,8 @@
    }
   ],
   "stuck": null,
-  "action": "merged #302",
-  "waiting": "no queued update is ready"
+  "action": "merged #303",
+  "waiting": null
  },
  "applications": [
   {
@@ -635,6 +633,17 @@
  ],
  "commits": [
   {
+   "commit": "5b427cd65c80da80c8a817b21ec5da35b914005f",
+   "title": "Update Helm chart forgejo to v17.3.5 (#303)",
+   "author": "renovate[bot]",
+   "date": "2026-12-19T01:08:25Z",
+   "pull": 303,
+   "cards": [
+    "forgejo"
+   ],
+   "verdict": null
+  },
+  {
    "commit": "88f0f887dc70fc98e7f28541aca2a3df69ec0c35",
    "title": "Update Helm chart velero to v12.2.6 (#302)",
    "author": "renovate[bot]",
@@ -1011,21 +1020,6 @@
     "description": "Ring 0: backup 1 databases, converged, load settled after 3 min, smoke 17 hosts, e2e 56 passed, 9 skipped; data 4/4 apps intact, storage: G\u2026",
     "date": "2026-12-15T19:50:56Z"
    }
-  },
-  {
-   "commit": "7f577ec2bff300029f25efe520a217f9dbab20ba",
-   "title": "Update Docker image docker.io/redis to 7c001f9 (#275)",
-   "author": "renovate[bot]",
-   "date": "2026-12-15T19:04:00Z",
-   "pull": 275,
-   "cards": [
-    "forgejo"
-   ],
-   "verdict": {
-    "state": "success",
-    "description": "Ring 0: backup 1 databases, converged, load settled after 2 min, smoke 17 hosts, e2e 56 passed, 9 skipped; data 4/4 apps intact, storage: G\u2026",
-    "date": "2026-12-15T19:27:21Z"
-   }
   }
  ],
  "pulls": [
@@ -1042,21 +1036,6 @@
    ],
    "cards": [
     "canary-follower"
-   ]
-  },
-  {
-   "number": 303,
-   "title": "Update Helm chart forgejo to v17.3.5",
-   "author": "renovate[bot]",
-   "created": "2026-12-19T01:02:42Z",
-   "draft": false,
-   "queued": true,
-   "rejected": false,
-   "labels": [
-    "ring0-queue"
-   ],
-   "cards": [
-    "forgejo"
    ]
   },
   {
