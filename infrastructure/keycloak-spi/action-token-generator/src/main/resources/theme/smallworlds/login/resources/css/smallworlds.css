@@ -230,6 +230,11 @@
 .sw-account-label { color: var(--sw-muted); font-size: 0.95rem; }
 .sw-account-name { font-size: 1.15rem; font-weight: 700; overflow-wrap: anywhere; }
 .sw-explain { color: var(--sw-muted); margin: 0; line-height: 1.5; }
+/* Windows without Windows Hello (webauthn-register.ftl): advice, styled as
+   the join page's notices. */
+.sw-windows { margin-top: 12px; padding: 12px 14px; border-radius: 10px;
+  background: var(--sw-warn-soft); border: 1px solid var(--sw-warn-line); }
+.sw-windows[hidden] { display: none; }
 body[data-page-id="login-webauthn-register"] .pf-v5-c-form { gap: 16px; }
 body[data-page-id="login-webauthn-register"] #register .pf-v5-c-form__group { margin: 0; }
 

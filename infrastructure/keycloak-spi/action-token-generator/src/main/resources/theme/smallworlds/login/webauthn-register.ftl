@@ -1,6 +1,6 @@
 <#--
   Copied from Keycloak 26.6.4, theme/keycloak.v2/login/webauthn-register.ftl
-  (Apache License 2.0), with three SmallWorlds changes (docs/adr/0059):
+  (Apache License 2.0), with four SmallWorlds changes (docs/adr/0059):
   - the page names the account the passkey is for, and says what happens next.
     Invitations skip Keycloak's confirmation page, so this is where a member
     sees whose account they are acting on;
@@ -8,6 +8,10 @@
     sessions, and the Invitation Desk ends them when it removes passkeys;
   - resources/js/webauthnRegister.js is this theme's copy, which asks no
     question for the passkey's name.
+  - on Windows without Windows Hello, a note to set up a Windows PIN first:
+    Windows then offers only a USB security key, and Windows 10 never the
+    phone by QR code (a member on Windows 10 with Firefox, 2026-12-19). The
+    join page says the same before the member gets here.
   Diff against the new keycloak.v2 file on every Keycloak upgrade.
 -->
 <#import "template.ftl" as layout>
@@ -25,6 +29,17 @@
             <strong class="sw-account-name">${username}</strong>
         </div>
         <p class="sw-explain">${msg("swPasskeyExplain")}</p>
+        <p class="sw-explain sw-windows" id="sw-windows" hidden>${msg("swPasskeyWindows")}</p>
+        <script>
+            // Windows 11 also reports "Windows NT 10.0", so the note goes to
+            // every Windows without a built-in passkey.
+            if (/Windows/.test(navigator.userAgent) && window.PublicKeyCredential &&
+                PublicKeyCredential.isUserVerifyingPlatformAuthenticatorAvailable) {
+                PublicKeyCredential.isUserVerifyingPlatformAuthenticatorAvailable()
+                    .then(function (available) { document.getElementById("sw-windows").hidden = available; })
+                    .catch(function () { /* unknown: say nothing */ });
+            }
+        </script>
         <form id="register" action="${url.loginAction}" method="post" >
             <div class="${properties.kcFormGroupClass!}">
                 <input type="hidden" id="clientDataJSON" name="clientDataJSON"/>

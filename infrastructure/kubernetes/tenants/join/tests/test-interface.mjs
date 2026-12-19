@@ -199,6 +199,9 @@ console.log("done page with the Member Network");
           "tailscale login --login-server=https://network.example.test");
   check("the server's guides are linked",
         (await page.getAttribute("#guide-windows", "href")) === "https://network.example.test/windows");
+  check("a member already using Tailscale is told not to tap Connect",
+        (await page.textContent("#mn-existing")).includes("Already using Tailscale") &&
+        (await page.textContent("#mn-existing")).includes("Do not tap “Connect”"));
   check("the dashboard button says it needs a connected device",
         (await page.textContent("#dashboard")).includes("once this device is connected"));
   await page.click('[data-lang="de"]');
@@ -235,6 +238,33 @@ console.log("done page with the Member Network");
             steps.findIndex((s) => s.includes("Connect")) < steps.findIndex((s) => s.includes("alternate server")) &&
             steps.some((s) => s.includes("Add account")), steps.join(" / "));
     }
+    await context.close();
+  }
+}
+
+// ---------------------------------------------------------------------------
+console.log("device hint without a built-in passkey");
+{
+  // Windows without Windows Hello offers only a USB key, and Windows 10 never
+  // the phone by QR code, so Windows gets its own advice (a member on Windows
+  // 10 with Firefox, 2026-12-19). Everyone else keeps the general hint.
+  for (const [name, agent, expected, unexpected] of [
+    ["Windows", "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:133.0) Gecko/20100101 Firefox/133.0",
+     "set up a Windows PIN first", "That is fine"],
+    ["Linux", "Mozilla/5.0 (X11; Linux x86_64; rv:133.0) Gecko/20100101 Firefox/133.0",
+     "That is fine", "Windows"],
+  ]) {
+    const context = await browser.newContext({ locale: "en-US", userAgent: agent });
+    await context.addInitScript(() => {
+      PublicKeyCredential.isUserVerifyingPlatformAuthenticatorAvailable = async () => false;
+    });
+    const page = await context.newPage();
+    page.on("pageerror", (error) => problems.push("pageerror: " + error.message));
+    await page.goto(`${url}/#${codes.open_en}`);
+    await waitView(page, "welcome");
+    await page.waitForSelector("#device-hint:not([hidden])");
+    const hint = await page.textContent("#device-hint");
+    check(`${name}: its own hint`, hint.includes(expected) && !hint.includes(unexpected), hint);
     await context.close();
   }
 }

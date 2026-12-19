@@ -35,6 +35,13 @@ same steps to every new member, with the community's address filled in. Below,
 The server address is `https://network.<domain>`. Enter it exactly as written,
 with `https://`.
 
+**Already using Tailscale with another account** (your own, or one from work)?
+Then the app opens on that account, with a **Connect** button. Do not tap it:
+it connects your own network, not your community's. Add a second account with
+the steps below, skipping step 2 on Android, which is only needed in an app
+with no account yet. The app keeps both accounts, and only one is active at a
+time (see below).
+
 ### Android
 
 1. Install **Tailscale** from Google Play.

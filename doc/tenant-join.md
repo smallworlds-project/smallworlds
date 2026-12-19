@@ -52,6 +52,19 @@ against a local Keycloak; the recovery codes are from that throwaway instance.
    <img src="../docs/join-flow-de-3-passkey.png" alt="Keycloak's passkey page in the smallworlds theme" width="320">
    <img src="../docs/join-flow-en-3-passkey-dark.png" alt="The same page in English and dark mode" width="320">
 
+   **Windows without Windows Hello.** Firefox on Windows leaves passkeys to
+   Windows itself. Without a Windows PIN, fingerprint or face sign-in, Windows
+   offers only a USB security key. Windows 10 never offers the phone by QR
+   code; Windows 11 does since its 2023 updates. A member on Windows 10 with
+   Firefox hit this (2026-12-19). Both the welcome page and this page then tell
+   the member to set up a Windows PIN first, or to open the invitation on the
+   phone. Both test `isUserVerifyingPlatformAuthenticatorAvailable()` and a
+   Windows user agent; Windows 11 also reports `Windows NT 10.0`, so the advice
+   reaches every Windows without Windows Hello. On Windows 10 a passkey on the
+   phone cannot sign in on the computer, or the other way round. A member who
+   uses both needs a second passkey: **New passkey for a member** with "remove
+   the old passkeys" unticked adds one.
+
 4. **Recovery codes**, in Keycloak: twelve numbered codes to print, download
    or copy. **Done** unlocks once the member ticks that the codes are stored.
 
@@ -73,6 +86,13 @@ against a local Keycloak; the recovery codes are from that throwaway instance.
    `admin-tools/generate_member_network_patches.py` sets; empty means off.
    `join-config` is generated from `join-config.properties`, so a changed value
    restarts join: it reads its settings only at start.
+   Above the steps, an "Already using Tailscale?" note tells a member whose app
+   already holds an account (on tailscale.com or a work server) not to tap that
+   account's **Connect**, which joins their own network, and to add a second
+   account instead. The app keeps both, and only one is active at a time. A
+   member hit this on a real phone (2026-12-19).
+   No Tailscale account is needed: a member's devices sign in to the community's
+   own Headscale with the passkey.
    The Invitation Desk learns the same setting from `/desk/api/me`
    (`memberNetwork`), and its message and printed card then announce the
    Tailscale step and about ten minutes instead of three, so the member is not

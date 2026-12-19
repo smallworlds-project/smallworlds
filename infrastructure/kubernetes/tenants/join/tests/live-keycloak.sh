@@ -101,7 +101,7 @@ join_pid=$!
 for _ in $(seq 1 40); do curl -sf "http://localhost:$join_port/healthz" >/dev/null && break; sleep 0.25; done
 
 new_code() { python3 "$tenant/src/manage.py" create --locale "$1" --label "$2" | sed -n 's/^Code: //p'; }
-codes="{\"de\":\"$(new_code de Anna)\",\"en\":\"$(new_code en Ben)\"}"
+codes="{\"de\":\"$(new_code de Anna)\",\"en\":\"$(new_code en Ben)\",\"win\":\"$(new_code de David)\"}"
 
 echo ""
 status=0
