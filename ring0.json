@@ -1,27 +1,21 @@
 {
  "schema": 1,
- "updated": "2026-12-19T07:59:07Z",
+ "updated": "2026-12-19T08:03:11Z",
  "repository": "smallworlds-project/smallworlds",
  "branch": "main",
  "head": {
   "commit": "38b86cdc13e18ec1aae2639e2fce061303f721cb",
-  "state": "pending",
-  "description": "Ring 0 is syncing and verifying this commit",
-  "date": "2026-12-19T07:46:04Z"
+  "state": "success",
+  "description": "Ring 0: backup 1 databases, converged, load settled after 2 min, smoke 17 hosts, e2e 56 passed, 9 skipped; data 4/4 apps intact, storage: G\u2026",
+  "date": "2026-12-19T08:02:28Z"
  },
  "now": {
   "state": "updating",
   "commit": "38b86cdc13e18ec1aae2639e2fce061303f721cb",
-  "pull": {
-   "number": 306,
-   "title": "Update Docker image alpine to deacde4 (#306)",
-   "cards": [
-    "stalwart"
-   ]
-  },
-  "step": "quiet",
-  "step_since": "2026-12-19T07:57:27Z",
-  "started": "2026-12-19T07:46:03Z",
+  "pull": null,
+  "step": "merge",
+  "step_since": null,
+  "started": null,
   "queued": [
    {
     "number": 291,
@@ -50,7 +44,7 @@
   ],
   "stuck": null,
   "action": "merged #306",
-  "waiting": null
+  "waiting": "no queued update is ready"
  },
  "applications": [
   {
@@ -642,9 +636,9 @@
     "stalwart"
    ],
    "verdict": {
-    "state": "pending",
-    "description": "Ring 0 is syncing and verifying this commit",
-    "date": "2026-12-19T07:46:04Z"
+    "state": "success",
+    "description": "Ring 0: backup 1 databases, converged, load settled after 2 min, smoke 17 hosts, e2e 56 passed, 9 skipped; data 4/4 apps intact, storage: G\u2026",
+    "date": "2026-12-19T08:02:28Z"
    }
   },
   {
