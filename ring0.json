@@ -1,13 +1,13 @@
 {
  "schema": 1,
- "updated": "2026-12-19T15:24:56Z",
+ "updated": "2026-12-19T15:26:58Z",
  "repository": "smallworlds-project/smallworlds",
  "branch": "main",
  "head": {
   "commit": "1c9084ce85292da9d972b13f20bcc460a8c0e244",
-  "state": null,
-  "description": null,
-  "date": null
+  "state": "pending",
+  "description": "Ring 0 is syncing and verifying this commit",
+  "date": "2026-12-19T15:26:26Z"
  },
  "now": {
   "state": "updating",
@@ -21,9 +21,9 @@
     "repository"
    ]
   },
-  "step": "waiting",
-  "step_since": null,
-  "started": null,
+  "step": "sync",
+  "step_since": "2026-12-19T15:26:42Z",
+  "started": "2026-12-19T15:26:26Z",
   "queued": [
    {
     "number": 291,
@@ -125,7 +125,7 @@
    "source": "base",
    "chart": null,
    "version": null,
-   "revision": "94ce621b85ce5c77884e7aa9b296c0e62564fc10",
+   "revision": "1c9084ce85292da9d972b13f20bcc460a8c0e244",
    "images": [
     "ghcr.io/cloudnative-pg/plugin-barman-cloud:v0.14.0"
    ],
@@ -349,8 +349,8 @@
    "revision": "38f53eef95651004a5f6567598f211462d81ec16",
    "images": [],
    "operation": {
-    "phase": "Succeeded",
-    "finished": "2026-12-19T14:12:36Z",
+    "phase": "Running",
+    "finished": null,
     "message": null
    },
    "wave": 0
@@ -402,7 +402,7 @@
    "source": "base",
    "chart": null,
    "version": null,
-   "revision": "94ce621b85ce5c77884e7aa9b296c0e62564fc10",
+   "revision": "1c9084ce85292da9d972b13f20bcc460a8c0e244",
    "images": [
     "python:3.15-slim@sha256:b70a7fb3e60ceaf202ec9643be7d05cfddd334840ec58c54cda64242d743e41d"
    ],
@@ -629,7 +629,11 @@
     "keycloak",
     "repository"
    ],
-   "verdict": null
+   "verdict": {
+    "state": "pending",
+    "description": "Ring 0 is syncing and verifying this commit",
+    "date": "2026-12-19T15:26:26Z"
+   }
   },
   {
    "commit": "49731f67583025edfb454bc89fb958ad2ef443df",
