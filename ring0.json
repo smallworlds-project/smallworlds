@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-19T16:16:07Z",
+ "updated": "2026-12-19T16:28:25Z",
  "repository": "smallworlds-project/smallworlds",
  "branch": "main",
  "head": {
@@ -1006,6 +1006,19 @@
    ],
    "cards": [
     "canary-follower"
+   ]
+  },
+  {
+   "number": 312,
+   "title": "ADR 0071 accepted: proven on Ring 0",
+   "author": "stephan271",
+   "created": "2026-12-19T16:28:08Z",
+   "draft": false,
+   "queued": false,
+   "rejected": false,
+   "labels": [],
+   "cards": [
+    "repository"
    ]
   }
  ]
