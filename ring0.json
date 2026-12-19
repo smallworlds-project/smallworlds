@@ -1,27 +1,21 @@
 {
  "schema": 1,
- "updated": "2026-12-19T16:12:01Z",
+ "updated": "2026-12-19T16:16:07Z",
  "repository": "smallworlds-project/smallworlds",
  "branch": "main",
  "head": {
   "commit": "9f95cc7450e9d60b37c6da9484068527d3071778",
-  "state": "pending",
-  "description": "Ring 0 is syncing and verifying this commit",
-  "date": "2026-12-19T15:58:56Z"
+  "state": "success",
+  "description": "Ring 0: converged, load settled after 2 min, smoke 17 hosts, e2e 56 passed, 9 skipped; data 4/4 apps intact, storage: Garage v2.6.0, rclone\u2026",
+  "date": "2026-12-19T16:14:58Z"
  },
  "now": {
   "state": "updating",
   "commit": "9f95cc7450e9d60b37c6da9484068527d3071778",
-  "pull": {
-   "number": 311,
-   "title": "operator-steps: the node refuses the Private Network's DNS; delete the hosts line",
-   "cards": [
-    "smallworlds-root"
-   ]
-  },
-  "step": "quiet",
-  "step_since": "2026-12-19T16:09:58Z",
-  "started": "2026-12-19T15:58:55Z",
+  "pull": null,
+  "step": "merge",
+  "step_since": null,
+  "started": null,
   "queued": [
    {
     "number": 291,
@@ -627,9 +621,9 @@
     "smallworlds-root"
    ],
    "verdict": {
-    "state": "pending",
-    "description": "Ring 0 is syncing and verifying this commit",
-    "date": "2026-12-19T15:58:56Z"
+    "state": "success",
+    "description": "Ring 0: converged, load settled after 2 min, smoke 17 hosts, e2e 56 passed, 9 skipped; data 4/4 apps intact, storage: Garage v2.6.0, rclone\u2026",
+    "date": "2026-12-19T16:14:58Z"
    }
   },
   {
