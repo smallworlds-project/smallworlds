@@ -1,19 +1,27 @@
 {
  "schema": 1,
- "updated": "2026-12-19T15:02:37Z",
+ "updated": "2026-12-19T15:24:56Z",
  "repository": "smallworlds-project/smallworlds",
  "branch": "main",
  "head": {
-  "commit": "94ce621b85ce5c77884e7aa9b296c0e62564fc10",
-  "state": "success",
-  "description": "Ring 0: backup 1 databases, converged, load settled after 3 min, smoke 17 hosts, e2e 56 passed, 9 skipped; data 4/4 apps intact, storage: G\u2026",
-  "date": "2026-12-19T14:30:34Z"
+  "commit": "1c9084ce85292da9d972b13f20bcc460a8c0e244",
+  "state": null,
+  "description": null,
+  "date": null
  },
  "now": {
   "state": "updating",
-  "commit": "94ce621b85ce5c77884e7aa9b296c0e62564fc10",
-  "pull": null,
-  "step": "merge",
+  "commit": "1c9084ce85292da9d972b13f20bcc460a8c0e244",
+  "pull": {
+   "number": 309,
+   "title": "join: advice for members already on Tailscale and for Windows without Windows Hello",
+   "cards": [
+    "join",
+    "keycloak",
+    "repository"
+   ]
+  },
+  "step": "waiting",
   "step_since": null,
   "started": null,
   "queued": [
@@ -611,6 +619,32 @@
  ],
  "commits": [
   {
+   "commit": "1c9084ce85292da9d972b13f20bcc460a8c0e244",
+   "title": "join: advice for members already on Tailscale and for Windows without Windows Hello",
+   "author": "stephan271",
+   "date": "2026-12-19T15:23:39Z",
+   "pull": 309,
+   "cards": [
+    "join",
+    "keycloak",
+    "repository"
+   ],
+   "verdict": null
+  },
+  {
+   "commit": "49731f67583025edfb454bc89fb958ad2ef443df",
+   "title": "join: advice for members already on Tailscale and for Windows without Windows Hello",
+   "author": "stephan271",
+   "date": "2026-12-19T15:00:42Z",
+   "pull": null,
+   "cards": [
+    "join",
+    "keycloak",
+    "repository"
+   ],
+   "verdict": null
+  },
+  {
    "commit": "94ce621b85ce5c77884e7aa9b296c0e62564fc10",
    "title": "Update gallery to v5.12.0 (#308)",
    "author": "smallworlds-steward[bot]",
@@ -967,37 +1001,6 @@
     "description": "Ring 0: converged, load settled after 3 min, smoke 17 hosts, e2e 56 passed, 9 skipped; data 4/4 apps intact, storage: Garage v2.6.0, rclone\u2026",
     "date": "2026-12-15T22:20:56Z"
    }
-  },
-  {
-   "commit": "df8dae561cc1df5811a268d51c62d0e1c954e9fc",
-   "title": "Update Docker image docker.io/tailscale/tailscale to v1.106.5 (#279)",
-   "author": "renovate[bot]",
-   "date": "2026-12-15T21:37:37Z",
-   "pull": 279,
-   "cards": [
-    "headscale",
-    "member-network"
-   ],
-   "verdict": {
-    "state": "success",
-    "description": "Ring 0: converged, load settled after 2 min, smoke 17 hosts, e2e 56 passed, 9 skipped; data 4/4 apps intact, storage: Garage v2.6.0, rclone\u2026",
-    "date": "2026-12-15T21:58:51Z"
-   }
-  },
-  {
-   "commit": "0a6e1198dd1ee100a3e5619307e00c2d40af142a",
-   "title": "Update immich (#278)",
-   "author": "renovate[bot]",
-   "date": "2026-12-15T21:15:22Z",
-   "pull": 278,
-   "cards": [
-    "immich"
-   ],
-   "verdict": {
-    "state": "success",
-    "description": "Ring 0: backup 1 databases, converged, load settled after 2 min, smoke 17 hosts, e2e 56 passed, 9 skipped; data 4/4 apps intact, storage: G\u2026",
-    "date": "2026-12-15T21:37:33Z"
-   }
   }
  ],
  "pulls": [
@@ -1014,21 +1017,6 @@
    ],
    "cards": [
     "canary-follower"
-   ]
-  },
-  {
-   "number": 309,
-   "title": "join: advice for members already on Tailscale and for Windows without Windows Hello",
-   "author": "stephan271",
-   "created": "2026-12-19T15:00:57Z",
-   "draft": false,
-   "queued": false,
-   "rejected": false,
-   "labels": [],
-   "cards": [
-    "join",
-    "keycloak",
-    "repository"
    ]
   }
  ]
