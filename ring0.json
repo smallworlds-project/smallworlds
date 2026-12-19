@@ -1,27 +1,21 @@
 {
  "schema": 1,
- "updated": "2026-12-19T14:26:11Z",
+ "updated": "2026-12-19T14:32:16Z",
  "repository": "smallworlds-project/smallworlds",
  "branch": "main",
  "head": {
   "commit": "94ce621b85ce5c77884e7aa9b296c0e62564fc10",
-  "state": "pending",
-  "description": "Ring 0 is syncing and verifying this commit",
-  "date": "2026-12-19T14:11:47Z"
+  "state": "success",
+  "description": "Ring 0: backup 1 databases, converged, load settled after 3 min, smoke 17 hosts, e2e 56 passed, 9 skipped; data 4/4 apps intact, storage: G\u2026",
+  "date": "2026-12-19T14:30:34Z"
  },
  "now": {
   "state": "updating",
   "commit": "94ce621b85ce5c77884e7aa9b296c0e62564fc10",
-  "pull": {
-   "number": 308,
-   "title": "Update gallery to v5.12.0 (#308)",
-   "cards": [
-    "immich"
-   ]
-  },
-  "step": "quiet",
-  "step_since": "2026-12-19T14:25:34Z",
-  "started": "2026-12-19T14:11:46Z",
+  "pull": null,
+  "step": "merge",
+  "step_since": null,
+  "started": null,
   "queued": [
    {
     "number": 291,
@@ -34,7 +28,7 @@
   ],
   "stuck": null,
   "action": "merged #308",
-  "waiting": null
+  "waiting": "no queued update is ready"
  },
  "applications": [
   {
@@ -626,9 +620,9 @@
     "immich"
    ],
    "verdict": {
-    "state": "pending",
-    "description": "Ring 0 is syncing and verifying this commit",
-    "date": "2026-12-19T14:11:47Z"
+    "state": "success",
+    "description": "Ring 0: backup 1 databases, converged, load settled after 3 min, smoke 17 hosts, e2e 56 passed, 9 skipped; data 4/4 apps intact, storage: G\u2026",
+    "date": "2026-12-19T14:30:34Z"
    }
   },
   {
