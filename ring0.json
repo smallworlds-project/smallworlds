@@ -1,19 +1,25 @@
 {
  "schema": 1,
- "updated": "2026-12-19T14:05:46Z",
+ "updated": "2026-12-19T14:07:49Z",
  "repository": "smallworlds-project/smallworlds",
  "branch": "main",
  "head": {
-  "commit": "5555d4cc3b0d9123cda848e614d7967aaae3b69a",
-  "state": "success",
-  "description": "Ring 0: converged, load settled after 2 min, smoke 17 hosts, e2e 56 passed, 9 skipped; data 4/4 apps intact, storage: Garage v2.6.0, rclone\u2026",
-  "date": "2026-12-19T08:30:08Z"
+  "commit": "94ce621b85ce5c77884e7aa9b296c0e62564fc10",
+  "state": null,
+  "description": null,
+  "date": null
  },
  "now": {
   "state": "updating",
-  "commit": "5555d4cc3b0d9123cda848e614d7967aaae3b69a",
-  "pull": null,
-  "step": "merge",
+  "commit": "94ce621b85ce5c77884e7aa9b296c0e62564fc10",
+  "pull": {
+   "number": 308,
+   "title": "Update gallery to v5.12.0 (#308)",
+   "cards": [
+    "immich"
+   ]
+  },
+  "step": "waiting",
   "step_since": null,
   "started": null,
   "queued": [
@@ -32,19 +38,11 @@
      "immich"
     ],
     "since": "2026-12-19T01:03:01Z"
-   },
-   {
-    "number": 308,
-    "title": "Update gallery to v5.12.0",
-    "cards": [
-     "immich"
-    ],
-    "since": "2026-12-19T14:03:57Z"
    }
   ],
   "stuck": null,
-  "action": "merged #307",
-  "waiting": "no queued update is ready"
+  "action": "merged #308",
+  "waiting": null
  },
  "applications": [
   {
@@ -627,6 +625,17 @@
  ],
  "commits": [
   {
+   "commit": "94ce621b85ce5c77884e7aa9b296c0e62564fc10",
+   "title": "Update gallery to v5.12.0 (#308)",
+   "author": "smallworlds-steward[bot]",
+   "date": "2026-12-19T14:06:41Z",
+   "pull": 308,
+   "cards": [
+    "immich"
+   ],
+   "verdict": null
+  },
+  {
    "commit": "5555d4cc3b0d9123cda848e614d7967aaae3b69a",
    "title": "Update Helm chart kube-prometheus-stack to v96.3.0 (#307)",
    "author": "renovate[bot]",
@@ -999,21 +1008,6 @@
     "description": "Ring 0: backup 1 databases, converged, load settled after 2 min, smoke 17 hosts, e2e 56 passed, 9 skipped; data 4/4 apps intact, storage: G\u2026",
     "date": "2026-12-15T21:37:33Z"
    }
-  },
-  {
-   "commit": "0eab59d0d5a0ea6ad4e0ff788ef2995c6f1ac5ee",
-   "title": "Update Helm chart traefik to v43.2.0 (#285)",
-   "author": "renovate[bot]",
-   "date": "2026-12-15T20:48:04Z",
-   "pull": 285,
-   "cards": [
-    "traefik"
-   ],
-   "verdict": {
-    "state": "success",
-    "description": "Ring 0: converged, load settled after 2 min, smoke 17 hosts, e2e 56 passed, 9 skipped; data 4/4 apps intact, storage: Garage v2.6.0, rclone\u2026",
-    "date": "2026-12-15T21:10:08Z"
-   }
   }
  ],
  "pulls": [
@@ -1042,22 +1036,6 @@
    "rejected": false,
    "labels": [
     "ring0-queue"
-   ],
-   "cards": [
-    "immich"
-   ]
-  },
-  {
-   "number": 308,
-   "title": "Update gallery to v5.12.0",
-   "author": "smallworlds-steward[bot]",
-   "created": "2026-12-19T14:03:57Z",
-   "draft": false,
-   "queued": true,
-   "rejected": false,
-   "labels": [
-    "ring0-queue",
-    "steward"
    ],
    "cards": [
     "immich"
