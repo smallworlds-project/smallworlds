@@ -1,5 +1,5 @@
 ---
-status: proposed
+status: accepted
 ---
 
 # Operator hostnames resolve through the Private Network's own DNS
@@ -58,6 +58,17 @@ already sets, so no overlay needs a new patch.
 ## Verification
 
 Tests: `tenants/headscale/tests/test-dns-records.sh` runs the Job's and the init
-container's scripts against a stubbed cluster. Not yet proven on a real device:
-on Ring 0, with the hosts line removed, the operator pages must open on the
-Private Network, and sign-in must work with the Member Network active.
+container's scripts against a stubbed cluster.
+
+Proven on Ring 0 (2026-12-19, `9f95cc7`, `ring0/verified` green), from a Linux
+laptop with Tailscale 1.104.7 under `systemd-resolved`:
+
+- The enroll Job put both annotations on Headscale's template (gateway
+  `100.64.0.1`, the five `canary` names), the `dns-records` init container wrote
+  them, and the Private Gateway kept running through Headscale's restart.
+- With the Private Network active, all five names resolved over `tailscale0` to
+  the gateway with `/etc/hosts` skipped. With the hosts line removed, Argo CD's
+  sign-in opened in the browser, and so did the Invitation Desk's.
+- With the Member Network active, the names resolved to the public address:
+  the operator paths answered `403`, and a member invited on the Desk for the
+  test opened Files, signed out and signed in again, which hung before.
