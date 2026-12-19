@@ -1,19 +1,27 @@
 {
  "schema": 1,
- "updated": "2026-12-19T15:51:27Z",
+ "updated": "2026-12-19T15:55:33Z",
  "repository": "smallworlds-project/smallworlds",
  "branch": "main",
  "head": {
-  "commit": "1c9084ce85292da9d972b13f20bcc460a8c0e244",
-  "state": "success",
-  "description": "Ring 0: backup 1 databases, converged, load settled after 2 min, smoke 17 hosts, e2e 56 passed, 9 skipped; data 4/4 apps intact, storage: G\u2026",
-  "date": "2026-12-19T15:43:42Z"
+  "commit": "96415fcc0e51eed2a7182e53fdd4b7042d3d8920",
+  "state": null,
+  "description": null,
+  "date": null
  },
  "now": {
   "state": "updating",
-  "commit": "1c9084ce85292da9d972b13f20bcc460a8c0e244",
-  "pull": null,
-  "step": "merge",
+  "commit": "96415fcc0e51eed2a7182e53fdd4b7042d3d8920",
+  "pull": {
+   "number": 310,
+   "title": "headscale: operator hostnames resolve through the Private Network's own DNS",
+   "cards": [
+    "headscale",
+    "repository",
+    "traefik"
+   ]
+  },
+  "step": "waiting",
   "step_since": null,
   "started": null,
   "queued": [
@@ -611,6 +619,32 @@
  ],
  "commits": [
   {
+   "commit": "96415fcc0e51eed2a7182e53fdd4b7042d3d8920",
+   "title": "headscale: operator hostnames resolve through the Private Network's own DNS",
+   "author": "stephan271",
+   "date": "2026-12-19T15:55:22Z",
+   "pull": 310,
+   "cards": [
+    "headscale",
+    "repository",
+    "traefik"
+   ],
+   "verdict": null
+  },
+  {
+   "commit": "6968bc530d2c2c40920044e02d06dcd574868cd7",
+   "title": "headscale: operator hostnames resolve through the Private Network's own DNS",
+   "author": "stephan271",
+   "date": "2026-12-19T15:49:37Z",
+   "pull": null,
+   "cards": [
+    "headscale",
+    "repository",
+    "traefik"
+   ],
+   "verdict": null
+  },
+  {
    "commit": "1c9084ce85292da9d972b13f20bcc460a8c0e244",
    "title": "join: advice for members already on Tailscale and for Windows without Windows Hello",
    "author": "stephan271",
@@ -967,36 +1001,6 @@
     "description": "Ring 0: converged, load settled after 3 min, smoke 17 hosts, e2e 56 passed, 9 skipped; data 4/4 apps intact, storage: Garage v2.6.0, rclone\u2026",
     "date": "2026-12-15T23:12:23Z"
    }
-  },
-  {
-   "commit": "8d11d2b1ba2a22988b0007522fe47a25f9bccca2",
-   "title": "Update Helm chart kube-prometheus-stack to v94.7.1 (#282)",
-   "author": "renovate[bot]",
-   "date": "2026-12-15T22:26:15Z",
-   "pull": 282,
-   "cards": [
-    "kube-prometheus-stack"
-   ],
-   "verdict": {
-    "state": "success",
-    "description": "Ring 0: converged, load settled after 2 min, smoke 17 hosts, e2e 56 passed, 9 skipped; data 4/4 apps intact, storage: Garage v2.6.0, rclone\u2026",
-    "date": "2026-12-15T22:47:47Z"
-   }
-  },
-  {
-   "commit": "c3d2346a5fe37a6e631561d6897ccf863f37a2a9",
-   "title": "Update Docker image curlimages/curl to v8.24.0 (#281)",
-   "author": "renovate[bot]",
-   "date": "2026-12-15T21:58:57Z",
-   "pull": 281,
-   "cards": [
-    "smallworlds-root"
-   ],
-   "verdict": {
-    "state": "success",
-    "description": "Ring 0: converged, load settled after 3 min, smoke 17 hosts, e2e 56 passed, 9 skipped; data 4/4 apps intact, storage: Garage v2.6.0, rclone\u2026",
-    "date": "2026-12-15T22:20:56Z"
-   }
   }
  ],
  "pulls": [
@@ -1013,21 +1017,6 @@
    ],
    "cards": [
     "canary-follower"
-   ]
-  },
-  {
-   "number": 310,
-   "title": "headscale: operator hostnames resolve through the Private Network's own DNS",
-   "author": "stephan271",
-   "created": "2026-12-19T15:49:58Z",
-   "draft": false,
-   "queued": false,
-   "rejected": false,
-   "labels": [],
-   "cards": [
-    "headscale",
-    "repository",
-    "traefik"
    ]
   }
  ]
