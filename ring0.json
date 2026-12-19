@@ -1,13 +1,13 @@
 {
  "schema": 1,
- "updated": "2026-12-19T21:12:18Z",
+ "updated": "2026-12-19T21:14:22Z",
  "repository": "smallworlds-project/smallworlds",
  "branch": "main",
  "head": {
   "commit": "70341c9852e7e924d7c588df628fe0c0bb3ecba0",
-  "state": null,
-  "description": null,
-  "date": null
+  "state": "pending",
+  "description": "Ring 0 is syncing and verifying this commit",
+  "date": "2026-12-19T21:14:16Z"
  },
  "now": {
   "state": "updating",
@@ -19,9 +19,9 @@
     "repository"
    ]
   },
-  "step": "waiting",
-  "step_since": null,
-  "started": null,
+  "step": "sync",
+  "step_since": "2026-12-19T21:14:17Z",
+  "started": "2026-12-19T21:14:16Z",
   "queued": [
    {
     "number": 291,
@@ -330,7 +330,7 @@
    "source": "base",
    "chart": null,
    "version": null,
-   "revision": "9f95cc7450e9d60b37c6da9484068527d3071778",
+   "revision": "70341c9852e7e924d7c588df628fe0c0bb3ecba0",
    "images": [
     "docker.io/grafana/alloy:v1.23.0@sha256:b209f37fad4426ba7ce4bc9911a5b4db3d369502543558845c7d3699fd48fb74",
     "docker.io/grafana/loki:3.7.11@sha256:4c86f2ad5003304c8da84d29da2279b04eb999d716f8089c88e4fa4a44b0781e"
@@ -650,7 +650,11 @@
    "cards": [
     "repository"
    ],
-   "verdict": null
+   "verdict": {
+    "state": "pending",
+    "description": "Ring 0 is syncing and verifying this commit",
+    "date": "2026-12-19T21:14:16Z"
+   }
   },
   {
    "commit": "ebda66d97759546f96de356e322b20c8d3904151",
