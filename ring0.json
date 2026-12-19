@@ -1,19 +1,25 @@
 {
  "schema": 1,
- "updated": "2026-12-19T20:33:28Z",
+ "updated": "2026-12-19T21:12:18Z",
  "repository": "smallworlds-project/smallworlds",
  "branch": "main",
  "head": {
-  "commit": "9f95cc7450e9d60b37c6da9484068527d3071778",
-  "state": "success",
-  "description": "Ring 0: converged, load settled after 2 min, smoke 17 hosts, e2e 56 passed, 9 skipped; data 4/4 apps intact, storage: Garage v2.6.0, rclone\u2026",
-  "date": "2026-12-19T16:14:58Z"
+  "commit": "70341c9852e7e924d7c588df628fe0c0bb3ecba0",
+  "state": null,
+  "description": null,
+  "date": null
  },
  "now": {
   "state": "updating",
-  "commit": "9f95cc7450e9d60b37c6da9484068527d3071778",
-  "pull": null,
-  "step": "merge",
+  "commit": "70341c9852e7e924d7c588df628fe0c0bb3ecba0",
+  "pull": {
+   "number": 312,
+   "title": "ADR 0071 accepted: proven on Ring 0",
+   "cards": [
+    "repository"
+   ]
+  },
+  "step": "waiting",
   "step_since": null,
   "started": null,
   "queued": [
@@ -24,6 +30,30 @@
      "canary-follower"
     ],
     "since": "2026-12-16T00:03:23Z"
+   },
+   {
+    "number": 313,
+    "title": "Update Docker image stalwartlabs/stalwart to v1.3.1",
+    "cards": [
+     "stalwart"
+    ],
+    "since": "2026-12-19T21:11:57Z"
+   },
+   {
+    "number": 314,
+    "title": "Update Helm chart immich to v0.14.0",
+    "cards": [
+     "immich"
+    ],
+    "since": "2026-12-19T21:12:05Z"
+   },
+   {
+    "number": 315,
+    "title": "Update Helm chart kube-prometheus-stack to v96.4.0",
+    "cards": [
+     "kube-prometheus-stack"
+    ],
+    "since": "2026-12-19T21:12:14Z"
    }
   ],
   "stuck": null,
@@ -612,6 +642,28 @@
  ],
  "commits": [
   {
+   "commit": "70341c9852e7e924d7c588df628fe0c0bb3ecba0",
+   "title": "ADR 0071 accepted: proven on Ring 0",
+   "author": "stephan271",
+   "date": "2026-12-19T21:11:02Z",
+   "pull": 312,
+   "cards": [
+    "repository"
+   ],
+   "verdict": null
+  },
+  {
+   "commit": "ebda66d97759546f96de356e322b20c8d3904151",
+   "title": "ADR 0071 accepted: proven on Ring 0",
+   "author": "stephan271",
+   "date": "2026-12-19T16:28:04Z",
+   "pull": null,
+   "cards": [
+    "repository"
+   ],
+   "verdict": null
+  },
+  {
    "commit": "9f95cc7450e9d60b37c6da9484068527d3071778",
    "title": "operator-steps: the node refuses the Private Network's DNS; delete the hosts line",
    "author": "stephan271",
@@ -960,36 +1012,6 @@
     "description": "Ring 0: backup 5 databases, converged, load settled after 3 min, smoke 17 hosts, e2e 56 passed, 9 skipped; data 4/4 apps intact, storage: G\u2026",
     "date": "2026-12-16T05:37:24Z"
    }
-  },
-  {
-   "commit": "e0a7f0487bb31408a41e89ebadc67d322714016d",
-   "title": "Revert \"Update dependency tsx to v4.23.16\" (#290)",
-   "author": "stephan271",
-   "date": "2026-12-16T00:01:52Z",
-   "pull": 290,
-   "cards": [
-    "canary-follower"
-   ],
-   "verdict": {
-    "state": "success",
-    "description": "Ring 0: converged, load settled after 2 min, smoke 17 hosts, e2e 56 passed, 9 skipped; data 4/4 apps intact, storage: Garage v2.6.0, rclone\u2026",
-    "date": "2026-12-16T00:23:12Z"
-   }
-  },
-  {
-   "commit": "ec5a329253772f676afe8bb31b5f8834e9548c37",
-   "title": "Update dependency tsx to v4.23.16 (#289)",
-   "author": "renovate[bot]",
-   "date": "2026-12-15T23:45:28Z",
-   "pull": 289,
-   "cards": [
-    "canary-follower"
-   ],
-   "verdict": {
-    "state": "failure",
-    "description": "Checks failed: e2e 56 passed, 9 skipped; data: nextcloud: ben cannot read anna's shared Projekte (HTTP 503)",
-    "date": "2026-12-16T00:01:43Z"
-   }
   }
  ],
  "pulls": [
@@ -1009,16 +1031,48 @@
    ]
   },
   {
-   "number": 312,
-   "title": "ADR 0071 accepted: proven on Ring 0",
-   "author": "stephan271",
-   "created": "2026-12-19T16:28:08Z",
+   "number": 313,
+   "title": "Update Docker image stalwartlabs/stalwart to v1.3.1",
+   "author": "renovate[bot]",
+   "created": "2026-12-19T21:11:57Z",
    "draft": false,
-   "queued": false,
+   "queued": true,
    "rejected": false,
-   "labels": [],
+   "labels": [
+    "ring0-queue"
+   ],
    "cards": [
-    "repository"
+    "stalwart"
+   ]
+  },
+  {
+   "number": 314,
+   "title": "Update Helm chart immich to v0.14.0",
+   "author": "renovate[bot]",
+   "created": "2026-12-19T21:12:05Z",
+   "draft": false,
+   "queued": true,
+   "rejected": false,
+   "labels": [
+    "ring0-queue"
+   ],
+   "cards": [
+    "immich"
+   ]
+  },
+  {
+   "number": 315,
+   "title": "Update Helm chart kube-prometheus-stack to v96.4.0",
+   "author": "renovate[bot]",
+   "created": "2026-12-19T21:12:14Z",
+   "draft": false,
+   "queued": true,
+   "rejected": false,
+   "labels": [
+    "ring0-queue"
+   ],
+   "cards": [
+    "kube-prometheus-stack"
    ]
   }
  ]
