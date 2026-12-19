@@ -1,13 +1,13 @@
 {
  "schema": 1,
- "updated": "2026-12-19T07:44:50Z",
+ "updated": "2026-12-19T07:46:52Z",
  "repository": "smallworlds-project/smallworlds",
  "branch": "main",
  "head": {
   "commit": "38b86cdc13e18ec1aae2639e2fce061303f721cb",
-  "state": null,
-  "description": null,
-  "date": null
+  "state": "pending",
+  "description": "Ring 0 is syncing and verifying this commit",
+  "date": "2026-12-19T07:46:04Z"
  },
  "now": {
   "state": "updating",
@@ -19,9 +19,9 @@
     "stalwart"
    ]
   },
-  "step": "waiting",
-  "step_since": null,
-  "started": null,
+  "step": "sync",
+  "step_since": "2026-12-19T07:46:19Z",
+  "started": "2026-12-19T07:46:03Z",
   "queued": [
    {
     "number": 291,
@@ -363,9 +363,9 @@
    "revision": "38f53eef95651004a5f6567598f211462d81ec16",
    "images": [],
    "operation": {
-    "phase": "Succeeded",
-    "finished": "2026-12-19T01:41:07Z",
-    "message": null
+    "phase": "Running",
+    "finished": null,
+    "message": "waiting for healthy state of /Namespace/bulwark and 39 more resources"
    },
    "wave": 0
   },
@@ -641,7 +641,11 @@
    "cards": [
     "stalwart"
    ],
-   "verdict": null
+   "verdict": {
+    "state": "pending",
+    "description": "Ring 0 is syncing and verifying this commit",
+    "date": "2026-12-19T07:46:04Z"
+   }
   },
   {
    "commit": "fde05952b97db590d394b280f61648a299f78d40",
