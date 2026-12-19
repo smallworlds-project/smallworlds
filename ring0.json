@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-19T15:45:20Z",
+ "updated": "2026-12-19T15:51:27Z",
  "repository": "smallworlds-project/smallworlds",
  "branch": "main",
  "head": {
@@ -1013,6 +1013,21 @@
    ],
    "cards": [
     "canary-follower"
+   ]
+  },
+  {
+   "number": 310,
+   "title": "headscale: operator hostnames resolve through the Private Network's own DNS",
+   "author": "stephan271",
+   "created": "2026-12-19T15:49:58Z",
+   "draft": false,
+   "queued": false,
+   "rejected": false,
+   "labels": [],
+   "cards": [
+    "headscale",
+    "repository",
+    "traefik"
    ]
   }
  ]
