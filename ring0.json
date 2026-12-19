@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-19T06:58:16Z",
+ "updated": "2026-12-19T07:38:43Z",
  "repository": "smallworlds-project/smallworlds",
  "branch": "main",
  "head": {
@@ -32,6 +32,22 @@
      "immich"
     ],
     "since": "2026-12-19T01:03:01Z"
+   },
+   {
+    "number": 306,
+    "title": "Update Docker image alpine to deacde4",
+    "cards": [
+     "stalwart"
+    ],
+    "since": "2026-12-19T07:37:45Z"
+   },
+   {
+    "number": 307,
+    "title": "Update Helm chart kube-prometheus-stack to v96.3.0",
+    "cards": [
+     "kube-prometheus-stack"
+    ],
+    "since": "2026-12-19T07:37:55Z"
    }
   ],
   "stuck": null,
@@ -1041,6 +1057,36 @@
    ],
    "cards": [
     "immich"
+   ]
+  },
+  {
+   "number": 306,
+   "title": "Update Docker image alpine to deacde4",
+   "author": "renovate[bot]",
+   "created": "2026-12-19T07:37:45Z",
+   "draft": false,
+   "queued": true,
+   "rejected": false,
+   "labels": [
+    "ring0-queue"
+   ],
+   "cards": [
+    "stalwart"
+   ]
+  },
+  {
+   "number": 307,
+   "title": "Update Helm chart kube-prometheus-stack to v96.3.0",
+   "author": "renovate[bot]",
+   "created": "2026-12-19T07:37:55Z",
+   "draft": false,
+   "queued": true,
+   "rejected": false,
+   "labels": [
+    "ring0-queue"
+   ],
+   "cards": [
+    "kube-prometheus-stack"
    ]
   }
  ]
