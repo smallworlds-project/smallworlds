@@ -47,8 +47,8 @@ spec:
           # namespace forwards the Private Network's :443 to it. Operator-only
           # routers name `operators` alone, so they cannot be reached through
           # the public entrypoint. Routers that name no entrypoint (most
-          # member apps) attach here too, so an operator whose /etc/hosts
-          # points at the gateway can still sign in and use the apps.
+          # member apps) attach here too, so an operator whose identity.<domain>
+          # resolves to the gateway can still sign in and use the apps.
           operators:
             port: 9443
             exposedPort: 9443

@@ -116,7 +116,8 @@ a confirmation page, a pop-up asking for the passkey's name, and a final
 ## Everyday use
 
 **Inviting.** Open `https://join.<domain>/desk` from a device on the tailnet. It
-needs the `/etc/hosts` line for operator pages, which lists `join.<domain>`.
+needs the Private Network to be the device's active one: its DNS sends
+`join.<domain>` to the Private Gateway (`docs/adr/0071`).
 - Enter a name, choose the language, and create the invitation.
 - Hand it over: copy the message (or share it), show the QR code, or print a
   card.
@@ -233,7 +234,7 @@ commit; self-heal alone never runs them ([chapter 4](gitops.md), §6).
 | Join page says "The service cannot be reached" | Keycloak down, or the NetworkPolicy blocks it | `kubectl -n join logs deploy/join` |
 | The link opens Keycloak with "invalid link" | Issuer or redirect mismatch | Check `PUBLIC_IDENTITY_URL` and `JOIN_URL` in `join-config`, and the `join` client's redirect URIs |
 | Desk: "This account may not issue invitations" | Signed in with a master account without `admin` | Sign in as `operator` |
-| Desk answers `403` from your computer | Not on the tailnet, or no hosts line for `join.<domain>` | As for `deploy.<domain>` |
+| Desk answers `403` from your computer | The Private Network is not the active one, or an old `/etc/hosts` line for `join.<domain>` | As for `deploy.<domain>` |
 | `join-keycloak-setup` keeps failing | The `join` client does not exist yet | It waits for `keycloak-client-init`; check that job's log |
 
 ## Tests

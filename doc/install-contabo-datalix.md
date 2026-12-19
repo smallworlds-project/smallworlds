@@ -341,9 +341,8 @@ It stops three times:
    also covers the new name. Answer `y`; the applications keep running.
 
 At the end it prints the commands for steps 10 to 12 with your login and SSH
-port filled in, and the `/etc/hosts` line for step 11 with the **Private
-Gateway's** address — a second tailnet address, not the server's, which the
-cluster enrolled by itself. Use those where they differ from the ones below.
+port filled in, and the operator pages' names for step 11. Use those where they
+differ from the ones below.
 
 ## 10. Join your own computer
 
@@ -389,28 +388,17 @@ Do not skip this: step 12 closes the way you have been using so far.
    kubectl get nodes
    ```
 
-3. **The operator pages.** Their names resolve to the server's public address,
-   where they answer `403`. Tell your computer to use the Private Gateway's
-   address instead (step 9 printed the line), by adding it to `/etc/hosts`:
+3. **The operator pages.** On the cluster's network, its own DNS sends their
+   names (`deploy`, `monitoring`, `identity`, `join`, `ops`) to the **Private
+   Gateway**, a second tailnet address the cluster enrolled by itself. Off it,
+   they resolve to the server's public address, where they answer `403`. This
+   needs Tailscale 1.104 or later (`tailscale version`) and no line for these
+   names in `/etc/hosts`; remove one if an earlier guide had you add it.
 
-   ```
-   <gateway-address>  deploy.<your-domain> monitoring.<your-domain> identity.<your-domain> join.<your-domain>
-   ```
-
-   It is not the server's tailnet address from the `admin` record: through that
-   one the operator pages answer `403` too. If step 9 could not show the
-   gateway's address yet, ask for it once the cluster has had a few minutes:
-
-   ```bash
-   kubectl -n headscale get secret private-gateway-state \
-     -o jsonpath='{.data.device_ips}' | base64 -d
-   ```
-
-   Then open `https://deploy.<your-domain>` and sign in as `admin` with the
-   Argo CD password. The line only works while your computer is on the
-   cluster's network; if you switch to another one (step 10), put a `#` in
-   front of it, or `identity.<your-domain>` stops answering on this computer
-   and no application lets you sign in.
+   Open `https://deploy.<your-domain>` and sign in as `admin` with the Argo CD
+   password. If it answers `403`, restart the browser fully: it may still use
+   a connection to the public address. If you switch your computer to another
+   network (step 10), the names follow by themselves.
 
 ## 12. Close SSH and the Kubernetes API to the internet
 
@@ -440,8 +428,7 @@ command there.
 Members are invited: each gets a one-time code, registers a passkey with it,
 and never has a password. No mail is sent. You issue the invitations on the
 Invitation Desk, which, like the other operator pages, answers only while your
-computer is on the cluster's network with the `/etc/hosts` line from step 11
-in place.
+computer is on the cluster's network (step 11.3).
 
 1. Open `https://join.<your-domain>/desk` and sign in as `operator`.
 2. Invite yourself first: enter your name, choose the language, and press
@@ -541,7 +528,7 @@ Your Operator Board (`https://ops.<your-domain>`) shows the same command under
 | Cannot SSH after the install | The firewall missed your SSH port | Contabo web console, then `smallworlds-firewall open`; report the port your `sshd` uses |
 | The browser gets no answer at all for an address | Your computer remembers an older address for the name | `sudo resolvectl flush-caches`, restart the browser (step 8.3) |
 | "Invalid username or email" at every sign-in | No member accounts exist yet; `admin` and `operator` are not members | Step 13 |
-| An operator page answers `403` from your own computer | You are not on the cluster's network, or the `/etc/hosts` line is missing or names the server's tailnet address instead of the gateway's | Steps 10 and 11.3 |
+| An operator page answers `403` from your own computer | Your computer is not on the cluster's network, its Tailscale is older than 1.104, or an old `/etc/hosts` line names another address | Steps 10 and 11.3 |
 | The Invitation Desk answers `403` | Same cause: it is an operator page | Steps 10 and 11.3 |
 | A member's invitation says it has expired or was used | Invitations last 14 days and work once | On the Desk, **New code** for that row, and send it again |
 | `setup-vpn.sh` says it cannot run commands as root | Your login needs `sudo` without a password | "If you log in as another user than root" in step 2 |

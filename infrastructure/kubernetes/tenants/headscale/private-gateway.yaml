@@ -6,9 +6,11 @@
 # gateway is the only way onto it from outside the cluster; operator-only
 # routers name it alone.
 #
-# The Operator points the operator hostnames at the gateway's tailnet address
-# (`/etc/hosts`, printed by admin-tools/setup-vpn.sh). The address is in this
-# Secret, key `device_ips`, once the gateway has enrolled.
+# Headscale's own DNS points the operator hostnames at the gateway's tailnet
+# address (`extra_records`, written from annotations the enroll Job sets;
+# docs/adr/0071), so they reach it only while this tailnet is the device's
+# active one. The address is in this Secret, key `device_ips`, once the gateway
+# has enrolled.
 #
 # Userspace networking: no NET_ADMIN, no /dev/net/tun, runs as non-root. TLS is
 # not terminated here — the TCP stream goes through untouched and Traefik

@@ -138,29 +138,25 @@ from the Tailscale app.
   the Keycloak admin console, and `member-reconciler` takes the devices off the
   Member Network within five minutes (`docs/adr/0066`). Disabling the account
   keeps the devices.
-- **Joining the Member Network yourself.** On your own computer, your
-  `/etc/hosts` line from `setup-vpn.sh` points `identity.<domain>` (and the
-  other operator hostnames) at the Private Gateway. The Private Gateway is on the
-  Private Network, and a device on the Member Network cannot reach it. While the
-  Member Network is active, that line sends every sign-in nowhere: the
-  `tailscale login` above never gets past the sign-in page, and the applications
-  cannot sign you in either. Staying on the Private Network does not help:
-  with the Member Network on, the member applications answer only on the
-  Member Network, so you get `404` from the Private Gateway too. Switch both
-  together:
+- **Joining the Member Network yourself.** Your computer can hold both
+  networks as two accounts in Tailscale; only one is active at a time. The
+  operator hostnames (`identity.<domain>`, `deploy.<domain>`, …) follow the
+  active one by themselves (`docs/adr/0071`): on the Private Network they go to
+  the Private Gateway, and on the Member Network they resolve like any member's,
+  so signing in and out works on both. On the Member Network the operator pages
+  answer `403`, and the member applications answer only there. Switch with:
 
   ```bash
-  # to the Member Network: put a # in front of the hosts line first, then
   sudo tailscale login --login-server=https://network.<domain>   # first time
   sudo tailscale switch network.<domain>                          # afterwards
-
-  # back to the Private Network: switch first, then remove the # again
-  sudo tailscale switch vpn.<domain>
+  sudo tailscale switch vpn.<domain>                              # back
   ```
 
-  `tailscale switch --list` shows the names. Restart the browser fully after
-  each switch, or it keeps its connection to the old address and answers
-  `404` or `403`. Your passkey can stay on your phone: on the sign-in page,
-  choose to use another device and scan the QR code with the phone. The
-  computer needs Bluetooth for that.
+  `tailscale switch --list` shows the names. This needs Tailscale 1.104 or
+  later, and **no** operator line in `/etc/hosts`: an old one wins over the
+  network's DNS and makes every sign-in hang on the Member Network. Restart the
+  browser fully after each switch, or it keeps its connection to the old
+  address and answers `404` or `403`. Your passkey can stay on your phone: on
+  the sign-in page, choose to use another device and scan the QR code with the
+  phone. The computer needs Bluetooth for that.
 - **How it is built:** `docs/adr/0066` and `doc/hardening.md` §1.

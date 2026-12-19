@@ -143,16 +143,30 @@ behind it is not.
 
 | Member of the tailnet | Joins how | Used for |
 |---|---|---|
-| The node | `admin-tools/setup-vpn.sh`: creates the Headscale user `infra`, a one-hour single-use pre-auth key, runs `tailscale up` on the node, and points `admin.<domain>` at the node's tailnet address | SSH and `kubectl` via `admin.<domain>` |
+| The node | `admin-tools/setup-vpn.sh`: creates the Headscale user `infra`, a one-hour single-use pre-auth key, runs `tailscale up --accept-dns=false` on the node (it needs none of the network's DNS records), and points `admin.<domain>` at the node's tailnet address | SSH and `kubectl` via `admin.<domain>` |
 | The Private Gateway | a tailscale pod in namespace `headscale`, enrolled by a PostSync Job that writes a one-time key into its state Secret | forwards its tailnet address's `:443` to Traefik's `operators` entrypoint |
 | Operator Devices | `tailscale login --login-server=https://vpn.<domain>`, then the node registers the shown id: `headscale auth register --auth-id <id> --user infra` (`setup-vpn.sh` prints the commands) | everything above |
 
 The Private Gateway runs in userspace networking (no `NET_ADMIN`, no
 `/dev/net/tun`, non-root) and does not terminate TLS: the TCP stream reaches
 Traefik untouched, which answers with the hostname's own certificate. Its
-tailnet address is in its state Secret (key `device_ips`). The Operator points
-the operator hostnames (`deploy`, `monitoring`, `ops`, `identity`, `join`, …)
-at that address in `/etc/hosts`; `setup-vpn.sh` prints the line.
+tailnet address is in its state Secret (key `device_ips`).
+
+The operator hostnames (`ops`, `deploy`, `monitoring`, `identity`, `join`)
+resolve to that address through the Private Network's own DNS
+(`docs/adr/0071`). The enroll Job puts the address and the names, derived from
+`HEADSCALE_SERVER_URL`, on Headscale's pod template as annotations
+(`smallworlds.network/private-gateway-ip`, `smallworlds.network/operator-hosts`).
+Headscale's `dns-records` init container writes them as `extra_records`, as the
+member Headscale does (§7). The Tailscale client (1.104 or later) sends exactly
+those names to Headscale's resolver, and only while the Private Network is the
+active one. On the Member Network or no tailnet, they resolve publicly: the
+members' sign-in on `identity.<domain>` works, and the operator paths answer
+`403`. An Operator Device needs no `/etc/hosts` line, and an old one wins over
+the DNS, so it has to go. A new operator interface adds its name to
+`OPERATOR_NAMES` in `private-gateway-enroll-job.yaml`;
+`tenants/headscale/tests/test-dns-records.sh` checks the list against the
+Ingresses on the `operators` entrypoint.
 
 **Closing the public admin ports.** After an install, SSH (22) and the
 Kubernetes API (6443) are still open, because nothing else reaches the machine
