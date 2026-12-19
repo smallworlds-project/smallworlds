@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-19T00:56:01Z",
+ "updated": "2026-12-19T01:04:09Z",
  "repository": "smallworlds-project/smallworlds",
  "branch": "main",
  "head": {
@@ -24,6 +24,30 @@
      "canary-follower"
     ],
     "since": "2026-12-16T00:03:23Z"
+   },
+   {
+    "number": 303,
+    "title": "Update Helm chart forgejo to v17.3.5",
+    "cards": [
+     "forgejo"
+    ],
+    "since": "2026-12-19T01:02:42Z"
+   },
+   {
+    "number": 304,
+    "title": "Update keycloak to v26.8.3",
+    "cards": [
+     "repository"
+    ],
+    "since": "2026-12-19T01:02:52Z"
+   },
+   {
+    "number": 305,
+    "title": "Update gallery to v5.12.0",
+    "cards": [
+     "immich"
+    ],
+    "since": "2026-12-19T01:03:01Z"
    }
   ],
   "stuck": null,
@@ -1018,6 +1042,51 @@
    ],
    "cards": [
     "canary-follower"
+   ]
+  },
+  {
+   "number": 303,
+   "title": "Update Helm chart forgejo to v17.3.5",
+   "author": "renovate[bot]",
+   "created": "2026-12-19T01:02:42Z",
+   "draft": false,
+   "queued": true,
+   "rejected": false,
+   "labels": [
+    "ring0-queue"
+   ],
+   "cards": [
+    "forgejo"
+   ]
+  },
+  {
+   "number": 304,
+   "title": "Update keycloak to v26.8.3",
+   "author": "renovate[bot]",
+   "created": "2026-12-19T01:02:52Z",
+   "draft": false,
+   "queued": true,
+   "rejected": false,
+   "labels": [
+    "ring0-queue"
+   ],
+   "cards": [
+    "repository"
+   ]
+  },
+  {
+   "number": 305,
+   "title": "Update gallery to v5.12.0",
+   "author": "renovate[bot]",
+   "created": "2026-12-19T01:03:01Z",
+   "draft": false,
+   "queued": true,
+   "rejected": false,
+   "labels": [
+    "ring0-queue"
+   ],
+   "cards": [
+    "immich"
    ]
   }
  ]
