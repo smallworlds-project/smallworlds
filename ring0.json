@@ -1,13 +1,13 @@
 {
  "schema": 1,
- "updated": "2026-12-19T22:49:11Z",
+ "updated": "2026-12-19T22:53:17Z",
  "repository": "smallworlds-project/smallworlds",
  "branch": "main",
  "head": {
   "commit": "7f9dfab7c9d1cfd626a17827a809ede2bcaa6c52",
-  "state": null,
-  "description": null,
-  "date": null
+  "state": "pending",
+  "description": "Ring 0 is syncing and verifying this commit",
+  "date": "2026-12-19T22:51:33Z"
  },
  "now": {
   "state": "updating",
@@ -19,9 +19,9 @@
     "kube-prometheus-stack"
    ]
   },
-  "step": "waiting",
-  "step_since": null,
-  "started": null,
+  "step": "converge",
+  "step_since": "2026-12-19T22:52:42Z",
+  "started": "2026-12-19T22:51:33Z",
   "queued": [
    {
     "number": 291,
@@ -49,12 +49,13 @@
    "images": [
     "quay.io/jetstack/cert-manager-cainjector:v1.21.3",
     "quay.io/jetstack/cert-manager-controller:v1.21.3",
+    "quay.io/jetstack/cert-manager-startupapicheck:v1.21.3",
     "quay.io/jetstack/cert-manager-webhook:v1.21.3"
    ],
    "operation": {
-    "phase": "Succeeded",
-    "finished": "2026-12-19T22:26:43Z",
-    "message": null
+    "phase": "Running",
+    "finished": null,
+    "message": "waiting for completion of hook batch/Job/cert-manager-startupapicheck"
    },
    "wave": -10
   },
@@ -72,7 +73,7 @@
    ],
    "operation": {
     "phase": "Succeeded",
-    "finished": "2026-12-19T22:26:13Z",
+    "finished": "2026-12-19T22:52:48Z",
     "message": null
    },
    "wave": -10
@@ -91,7 +92,7 @@
    ],
    "operation": {
     "phase": "Succeeded",
-    "finished": "2026-12-19T22:26:29Z",
+    "finished": "2026-12-19T22:53:06Z",
     "message": null
    },
    "wave": -10
@@ -110,7 +111,7 @@
    ],
    "operation": {
     "phase": "Succeeded",
-    "finished": "2026-12-19T22:26:12Z",
+    "finished": "2026-12-19T22:52:47Z",
     "message": null
    },
    "wave": -9
@@ -129,7 +130,7 @@
    ],
    "operation": {
     "phase": "Succeeded",
-    "finished": "2026-12-19T22:26:11Z",
+    "finished": "2026-12-19T22:52:48Z",
     "message": null
    },
    "wave": -9
@@ -148,7 +149,7 @@
    ],
    "operation": {
     "phase": "Succeeded",
-    "finished": "2026-12-19T22:26:14Z",
+    "finished": "2026-12-19T22:52:50Z",
     "message": null
    },
    "wave": -5
@@ -167,7 +168,7 @@
    ],
    "operation": {
     "phase": "Succeeded",
-    "finished": "2026-12-19T22:26:16Z",
+    "finished": "2026-12-19T22:52:52Z",
     "message": null
    },
    "wave": -5
@@ -186,7 +187,7 @@
    ],
    "operation": {
     "phase": "Succeeded",
-    "finished": "2026-12-19T22:26:03Z",
+    "finished": "2026-12-19T22:52:41Z",
     "message": null
    },
    "wave": 0
@@ -205,7 +206,7 @@
    ],
    "operation": {
     "phase": "Succeeded",
-    "finished": "2026-12-19T22:26:11Z",
+    "finished": "2026-12-19T22:52:48Z",
     "message": null
    },
    "wave": 0
@@ -224,7 +225,7 @@
    ],
    "operation": {
     "phase": "Succeeded",
-    "finished": "2026-12-19T22:26:39Z",
+    "finished": "2026-12-19T22:53:14Z",
     "message": null
    },
    "wave": 0
@@ -245,7 +246,7 @@
    ],
    "operation": {
     "phase": "Succeeded",
-    "finished": "2026-12-19T22:26:37Z",
+    "finished": "2026-12-19T22:53:14Z",
     "message": null
    },
    "wave": 0
@@ -266,9 +267,9 @@
     "quay.io/keycloak/keycloak@sha256:d4b6ba7b426d96b94d4b47d631d6eaa435c86a4857785491522aec92c51bc222"
    ],
    "operation": {
-    "phase": "Succeeded",
-    "finished": "2026-12-19T22:28:27Z",
-    "message": null
+    "phase": "Running",
+    "finished": null,
+    "message": "waiting for deletion of hook /ServiceAccount/pre-update-backup and 2 more hooks"
    },
    "wave": 0
   },
@@ -279,7 +280,7 @@
    "sync": "Synced",
    "source": "chart",
    "chart": "kube-prometheus-stack",
-   "version": "96.3.0",
+   "version": "96.4.0",
    "revision": null,
    "images": [
     "docker.io/grafana/grafana:13.4.0-distroless",
@@ -292,8 +293,8 @@
     "registry.k8s.io/kube-state-metrics/kube-state-metrics:v2.21.0"
    ],
    "operation": {
-    "phase": "Succeeded",
-    "finished": "2026-12-19T22:27:48Z",
+    "phase": "Running",
+    "finished": null,
     "message": null
    },
    "wave": 0
@@ -313,7 +314,7 @@
    ],
    "operation": {
     "phase": "Succeeded",
-    "finished": "2026-12-19T22:26:23Z",
+    "finished": "2026-12-19T22:52:57Z",
     "message": null
    },
    "wave": 0
@@ -332,7 +333,7 @@
    ],
    "operation": {
     "phase": "Succeeded",
-    "finished": "2026-12-19T22:26:24Z",
+    "finished": "2026-12-19T22:53:00Z",
     "message": null
    },
    "wave": 0
@@ -349,7 +350,7 @@
    "images": [],
    "operation": {
     "phase": "Succeeded",
-    "finished": "2026-12-19T22:25:35Z",
+    "finished": "2026-12-19T22:52:11Z",
     "message": null
    },
    "wave": 0
@@ -368,9 +369,9 @@
     "velero/velero-plugin-for-aws:v1.15.0@sha256:cb8fdbefc54e2d99b124f6611bc8cad31a1e546689dfb2a32c9307339c492750"
    ],
    "operation": {
-    "phase": "Succeeded",
-    "finished": "2026-12-19T22:27:20Z",
-    "message": null
+    "phase": "Running",
+    "finished": null,
+    "message": "waiting for completion of hook /ServiceAccount/velero-server-upgrade-crds"
    },
    "wave": 0
   },
@@ -384,12 +385,13 @@
    "version": null,
    "revision": "38f53eef95651004a5f6567598f211462d81ec16",
    "images": [
+    "docker.io/alpine/k8s:1.37.4@sha256:cab28545efcaa712d0493994d01040683f625ee4db65aa43c37d8e666a65a887",
     "ghcr.io/bulwarkmail/webmail:1.24.0@sha256:2c5bac7b20e0480090997c20145b693b5f9e4e4bab58609b3532f143c65f5399"
    ],
    "operation": {
-    "phase": "Succeeded",
-    "finished": "2026-12-19T22:27:12Z",
-    "message": null
+    "phase": "Running",
+    "finished": null,
+    "message": "waiting for completion of hook batch/Job/keycloak-client-init"
    },
    "wave": 1
   },
@@ -407,7 +409,7 @@
    ],
    "operation": {
     "phase": "Succeeded",
-    "finished": "2026-12-19T22:26:16Z",
+    "finished": "2026-12-19T22:52:52Z",
     "message": null
    },
    "wave": 1
@@ -426,7 +428,7 @@
    ],
    "operation": {
     "phase": "Succeeded",
-    "finished": "2026-12-19T22:26:06Z",
+    "finished": "2026-12-19T22:52:45Z",
     "message": null
    },
    "wave": 1
@@ -449,9 +451,9 @@
     "rclone/rclone:1.76@sha256:62dae32d3bf7a5d665b6bdb184ae8a154f94a4ef3481de0172d9f25768166134"
    ],
    "operation": {
-    "phase": "Succeeded",
-    "finished": "2026-12-19T22:28:22Z",
-    "message": null
+    "phase": "Running",
+    "finished": null,
+    "message": "waiting for deletion of hook /ServiceAccount/pre-update-backup and 2 more hooks"
    },
    "wave": 1
   },
@@ -474,9 +476,9 @@
     "rclone/rclone:1.76@sha256:62dae32d3bf7a5d665b6bdb184ae8a154f94a4ef3481de0172d9f25768166134"
    ],
    "operation": {
-    "phase": "Succeeded",
-    "finished": "2026-12-19T22:28:28Z",
-    "message": null
+    "phase": "Running",
+    "finished": null,
+    "message": "waiting for deletion of hook /ServiceAccount/pre-update-backup and 2 more hooks"
    },
    "wave": 1
   },
@@ -490,6 +492,7 @@
    "version": null,
    "revision": "38f53eef95651004a5f6567598f211462d81ec16",
    "images": [
+    "docker.io/alpine/k8s:1.37.4@sha256:cab28545efcaa712d0493994d01040683f625ee4db65aa43c37d8e666a65a887",
     "ghcr.io/jitsi-contrib/jitsi-oidc-adapter:v20260328@sha256:c4a28b215f5ea4893e308cd3f15b1f1c6954231ab784cac6362f420e6648a745",
     "ghcr.io/jitsi/jicofo:stable-11509-2",
     "ghcr.io/jitsi/jvb:stable-11509-2",
@@ -497,9 +500,9 @@
     "ghcr.io/jitsi/web:stable-11509-2"
    ],
    "operation": {
-    "phase": "Succeeded",
-    "finished": "2026-12-19T22:27:16Z",
-    "message": null
+    "phase": "Running",
+    "finished": null,
+    "message": "waiting for completion of hook batch/Job/keycloak-client-init"
    },
    "wave": 1
   },
@@ -513,12 +516,13 @@
    "version": null,
    "revision": "38f53eef95651004a5f6567598f211462d81ec16",
    "images": [
+    "docker.io/alpine/k8s:1.37.4@sha256:cab28545efcaa712d0493994d01040683f625ee4db65aa43c37d8e666a65a887",
     "python:3.15-slim@sha256:b70a7fb3e60ceaf202ec9643be7d05cfddd334840ec58c54cda64242d743e41d"
    ],
    "operation": {
-    "phase": "Succeeded",
-    "finished": "2026-12-19T22:28:21Z",
-    "message": null
+    "phase": "Running",
+    "finished": null,
+    "message": "waiting for completion of hook batch/Job/keycloak-client-init"
    },
    "wave": 1
   },
@@ -538,9 +542,9 @@
     "docker.io/tailscale/tailscale:v1.106.6@sha256:b6f00ab1c0a8423591e587847c58ac21f64c043fc644a161a7f85791dbd94f45"
    ],
    "operation": {
-    "phase": "Succeeded",
-    "finished": "2026-12-19T22:28:24Z",
-    "message": null
+    "phase": "Running",
+    "finished": null,
+    "message": "waiting for completion of hook batch/Job/keycloak-client-init"
    },
    "wave": 1
   },
@@ -564,9 +568,9 @@
     "rclone/rclone:1.76@sha256:62dae32d3bf7a5d665b6bdb184ae8a154f94a4ef3481de0172d9f25768166134"
    ],
    "operation": {
-    "phase": "Succeeded",
-    "finished": "2026-12-19T22:28:35Z",
-    "message": null
+    "phase": "Running",
+    "finished": null,
+    "message": "waiting for deletion of hook /ServiceAccount/pre-update-backup and 2 more hooks"
    },
    "wave": 1
   },
@@ -580,12 +584,13 @@
    "version": null,
    "revision": "38f53eef95651004a5f6567598f211462d81ec16",
    "images": [
+    "docker.io/alpine/k8s:1.37.4@sha256:cab28545efcaa712d0493994d01040683f625ee4db65aa43c37d8e666a65a887",
     "python:3.15-slim@sha256:b70a7fb3e60ceaf202ec9643be7d05cfddd334840ec58c54cda64242d743e41d"
    ],
    "operation": {
-    "phase": "Succeeded",
-    "finished": "2026-12-19T22:26:58Z",
-    "message": null
+    "phase": "Running",
+    "finished": null,
+    "message": "waiting for completion of hook batch/Job/garage-init"
    },
    "wave": 1
   },
@@ -609,9 +614,9 @@
     "stalwartlabs/stalwart:v1.3.1@sha256:da0483a0799aee8ceba5233e85c89ca7aff26ad07c4b14aeab4c56a2e37d402a"
    ],
    "operation": {
-    "phase": "Succeeded",
-    "finished": "2026-12-19T22:27:58Z",
-    "message": null
+    "phase": "Running",
+    "finished": null,
+    "message": "waiting for deletion of hook /ServiceAccount/pre-update-backup and 2 more hooks"
    },
    "wave": 1
   }
@@ -626,7 +631,11 @@
    "cards": [
     "kube-prometheus-stack"
    ],
-   "verdict": null
+   "verdict": {
+    "state": "pending",
+    "description": "Ring 0 is syncing and verifying this commit",
+    "date": "2026-12-19T22:51:33Z"
+   }
   },
   {
    "commit": "b2980111b4a08151f12d38bc8883a2ddc129f585",
