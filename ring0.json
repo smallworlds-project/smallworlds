@@ -1,29 +1,21 @@
 {
  "schema": 1,
- "updated": "2026-12-19T15:39:14Z",
+ "updated": "2026-12-19T15:45:20Z",
  "repository": "smallworlds-project/smallworlds",
  "branch": "main",
  "head": {
   "commit": "1c9084ce85292da9d972b13f20bcc460a8c0e244",
-  "state": "pending",
-  "description": "Ring 0 is syncing and verifying this commit",
-  "date": "2026-12-19T15:26:26Z"
+  "state": "success",
+  "description": "Ring 0: backup 1 databases, converged, load settled after 2 min, smoke 17 hosts, e2e 56 passed, 9 skipped; data 4/4 apps intact, storage: G\u2026",
+  "date": "2026-12-19T15:43:42Z"
  },
  "now": {
   "state": "updating",
   "commit": "1c9084ce85292da9d972b13f20bcc460a8c0e244",
-  "pull": {
-   "number": 309,
-   "title": "join: advice for members already on Tailscale and for Windows without Windows Hello",
-   "cards": [
-    "join",
-    "keycloak",
-    "repository"
-   ]
-  },
-  "step": "quiet",
-  "step_since": "2026-12-19T15:38:41Z",
-  "started": "2026-12-19T15:26:26Z",
+  "pull": null,
+  "step": "merge",
+  "step_since": null,
+  "started": null,
   "queued": [
    {
     "number": 291,
@@ -630,9 +622,9 @@
     "repository"
    ],
    "verdict": {
-    "state": "pending",
-    "description": "Ring 0 is syncing and verifying this commit",
-    "date": "2026-12-19T15:26:26Z"
+    "state": "success",
+    "description": "Ring 0: backup 1 databases, converged, load settled after 2 min, smoke 17 hosts, e2e 56 passed, 9 skipped; data 4/4 apps intact, storage: G\u2026",
+    "date": "2026-12-19T15:43:42Z"
    }
   },
   {
