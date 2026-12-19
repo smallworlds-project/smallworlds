@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-19T15:55:33Z",
+ "updated": "2026-12-19T15:57:36Z",
  "repository": "smallworlds-project/smallworlds",
  "branch": "main",
  "head": {
@@ -307,7 +307,7 @@
    "source": "base",
    "chart": null,
    "version": null,
-   "revision": "1c9084ce85292da9d972b13f20bcc460a8c0e244",
+   "revision": "96415fcc0e51eed2a7182e53fdd4b7042d3d8920",
    "images": [
     "docker.io/grafana/alloy:v1.23.0@sha256:b209f37fad4426ba7ce4bc9911a5b4db3d369502543558845c7d3699fd48fb74",
     "docker.io/grafana/loki:3.7.11@sha256:4c86f2ad5003304c8da84d29da2279b04eb999d716f8089c88e4fa4a44b0781e"
@@ -402,7 +402,7 @@
    "source": "base",
    "chart": null,
    "version": null,
-   "revision": "1c9084ce85292da9d972b13f20bcc460a8c0e244",
+   "revision": "96415fcc0e51eed2a7182e53fdd4b7042d3d8920",
    "images": [
     "python:3.15-slim@sha256:b70a7fb3e60ceaf202ec9643be7d05cfddd334840ec58c54cda64242d743e41d"
    ],
@@ -1017,6 +1017,19 @@
    ],
    "cards": [
     "canary-follower"
+   ]
+  },
+  {
+   "number": 311,
+   "title": "operator-steps: the node refuses the Private Network's DNS; delete the hosts line",
+   "author": "stephan271",
+   "created": "2026-12-19T15:56:41Z",
+   "draft": false,
+   "queued": false,
+   "rejected": false,
+   "labels": [],
+   "cards": [
+    "smallworlds-root"
    ]
   }
  ]
