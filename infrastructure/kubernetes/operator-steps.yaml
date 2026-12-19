@@ -143,3 +143,39 @@ steps:
       logs from the data source Loki, delete it:
         kubectl -n monitoring delete pvc storage-loki-stack-0
       The new Loki starts empty and keeps logs for 30 days.
+
+  - commit: 96415fcc0e51eed2a7182e53fdd4b7042d3d8920
+    when: before
+    title: Stop the node from taking the Private Network's DNS
+    detail: |
+      The Private Network's own DNS now answers the operator hostnames with
+      the Private Gateway's address (docs/adr/0071). Operator Devices want
+      that; the node does not, and without systemd-resolved accepting it can
+      hand the node's whole resolv.conf to Tailscale. If you ran
+      admin-tools/setup-vpn.sh (the node is on the Private Network), run on
+      the node before this step:
+        sudo tailscale set --accept-dns=false
+      Nodes enrolled from now on get this setting from setup-vpn.sh. A
+      LAN-only node without the Private Network has nothing to do.
+
+  - commit: 96415fcc0e51eed2a7182e53fdd4b7042d3d8920
+    when: after
+    title: Delete the operator line from /etc/hosts on your devices
+    detail: |
+      The operator hostnames (ops, deploy, monitoring, identity, join) now
+      resolve through the Private Network's own DNS, and only while that
+      network is the device's active one (docs/adr/0071). An Operator who is
+      also a member can then stay on the Member Network: signing in and out
+      works there, and the operator pages answer 403. Once this step is
+      Healthy, on every device you administer from:
+        1. Check that kubectl -n headscale get deploy headscale -o
+           jsonpath='{.spec.template.metadata.annotations}' shows
+           smallworlds.network/operator-hosts with your names.
+        2. tailscale version must say 1.104 or later; update the app if not.
+        3. Delete the line in /etc/hosts that points deploy.<domain>,
+           identity.<domain> and the rest at the Private Gateway (100.64.x).
+           Keep any other lines.
+        4. With the Private Network active, restart the browser fully and
+           open https://deploy.<domain>. If it answers 403, the name went to
+           the public address: check tailscale status and that the network's
+           DNS is accepted (tailscale set --accept-dns=true).
