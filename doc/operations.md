@@ -21,10 +21,12 @@ that have happened before. Members are [chapter 8](tenant-join.md); restores are
 | SSH, `kubectl` after the ports are closed | `admin.<domain>`, the node's tailnet address |
 
 Every operator interface answers only on the Private Network (or from the node's
-LAN). An Operator Device needs to be enrolled in it and needs the `/etc/hosts`
-line that points the operator hostnames at the Private Gateway; `setup-vpn.sh`
-prints both ([chapter 5](networking.md), §6). `403` from an operator page means
-the request did not come through the gateway.
+LAN). An Operator Device needs to be enrolled in it, with Tailscale 1.104 or
+later: the Private Network's own DNS then sends the operator hostnames to the
+Private Gateway while that network is active (`docs/adr/0071`; `setup-vpn.sh`
+prints the steps, [chapter 5](networking.md), §6). `403` from an operator page
+means the request did not come through the gateway: another network is active,
+or an old `/etc/hosts` line names a wrong address.
 
 **Closing and reopening the admin ports.** Once SSH and `kubectl` work over the
 tailnet:

@@ -18,11 +18,67 @@ spec:
     metadata:
       labels:
         app.kubernetes.io/name: headscale
+      # private-gateway-enroll-job.yaml sets the annotations
+      # `smallworlds.network/private-gateway-ip` and
+      # `smallworlds.network/operator-hosts` here, and changes them only when
+      # they change. Each change restarts Headscale, which writes the records
+      # again.
     spec:
       automountServiceAccountToken: false
       securityContext:
         seccompProfile:
           type: RuntimeDefault
+      # The operator hostnames' DNS records on this tailnet (docs/adr/0071),
+      # as the member Headscale does for member applications
+      # (tenants/member-network/headscale.yaml).
+      initContainers:
+        - name: dns-records
+          image: docker.io/alpine/k8s:1.37.4@sha256:cab28545efcaa712d0493994d01040683f625ee4db65aa43c37d8e666a65a887
+          env:
+            - name: GATEWAY_IP
+              valueFrom:
+                fieldRef:
+                  fieldPath: metadata.annotations['smallworlds.network/private-gateway-ip']
+            # Separated by spaces. The enroll Job derives them from
+            # HEADSCALE_SERVER_URL below, so an overlay needs no patch here.
+            - name: OPERATOR_HOSTS
+              valueFrom:
+                fieldRef:
+                  fieldPath: metadata.annotations['smallworlds.network/operator-hosts']
+          command:
+            - /bin/sh
+            - -c
+            - |
+              set -eu
+              out=/etc/headscale-records/extra-records.json
+              # Before the gateway has enrolled there is nothing to point at.
+              # Headscale still needs the file to exist.
+              if [ -z "${GATEWAY_IP:-}" ] || [ -z "${OPERATOR_HOSTS:-}" ]; then
+                echo '[]' > "$out"
+                echo "No Private Gateway address yet; no records."
+                exit 0
+              fi
+              for host in $OPERATOR_HOSTS; do
+                jq -n --arg name "$host" --arg ip "$GATEWAY_IP" \
+                  '{name: $name, type: "A", value: $ip}'
+              done | jq -s . > "$out"
+              echo "Records for $OPERATOR_HOSTS -> $GATEWAY_IP"
+          securityContext:
+            runAsNonRoot: true
+            runAsUser: 65534
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            capabilities:
+              drop: ["ALL"]
+          resources:
+            requests:
+              cpu: 10m
+              memory: 16Mi
+            limits:
+              memory: 64Mi
+          volumeMounts:
+            - name: records
+              mountPath: /etc/headscale-records
       containers:
         - name: headscale
           securityContext:
@@ -54,6 +110,9 @@ spec:
             # capability dropped root cannot create a directory in it.
             - name: run
               mountPath: /var/run/headscale
+            - name: records
+              mountPath: /etc/headscale-records
+              readOnly: true
           resources:
             requests:
               cpu: 20m
@@ -69,6 +128,10 @@ spec:
           persistentVolumeClaim:
             claimName: headscale-data
         - name: run
+          emptyDir:
+            medium: Memory
+            sizeLimit: 1Mi
+        - name: records
           emptyDir:
             medium: Memory
             sizeLimit: 1Mi

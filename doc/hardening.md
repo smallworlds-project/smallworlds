@@ -44,8 +44,10 @@ comes as a pair of routers:
   LoadBalancer does not expose that entrypoint; only the ClusterIP Service
   `traefik-internal` carries it, and the **Private Gateway** — a tailscale pod in
   the `headscale` namespace with a tailnet address of its own, enrolled by a
-  PostSync Job — forwards its `:443` there. The Operator's `/etc/hosts` points the
-  operator hostnames at the gateway's address (`setup-vpn.sh` prints the line).
+  PostSync Job — forwards its `:443` there. The Private Network's Headscale
+  answers the operator hostnames with the gateway's address (`extra_records`,
+  `docs/adr/0071`), so they reach it only while that network is the device's
+  active one.
   These routers carry no allow-list: the entrypoint is the restriction.
 - **On the public entrypoint**, with an `ipAllowList` admitting the node's LAN
   only — private ranges *minus* the pod and service networks (`10.42.0.0/15`),
@@ -53,8 +55,8 @@ comes as a pair of routers:
   no tailnet still reaches them.
 
 Routers that name no entrypoint (most member applications) attach to
-`operators` as well, so an operator whose hosts line points at the gateway can
-still sign in and use the applications. An operator-only router must name
+`operators` as well, so an operator whose `identity.<domain>` resolves to the
+gateway can still sign in and use the applications. An operator-only router must name
 `operators` alone, and its public partner must name `websecure` — otherwise both
 land on `operators` for the same rule. Where an operator path shares a host
 with a public route (`identity/admin`, `join/desk`), the public partner also

@@ -1,12 +1,20 @@
 # Enrolls the Private Gateway (private-gateway.yaml) in this Headscale, so that
-# every install has it without an operator step. Runs after every sync of the
-# headscale Application and does nothing once the gateway has enrolled
-# (containerboot writes `device_ips` into the state Secret when it is up).
+# every install has it without an operator step, and tells Headscale its
+# address. Runs after every sync of the headscale Application.
 #
-# Otherwise it creates the `infra` user if needed (as admin-tools/setup-vpn.sh
-# does), mints a one-time key valid for an hour, writes it into the state
-# Secret's `authkey` field — containerboot reads it from there and deletes it
-# after logging in — and restarts the gateway so that it picks the key up.
+# 1. If the gateway has no address yet (containerboot writes `device_ips` into
+#    the state Secret once it is up): create the `infra` user if needed (as
+#    admin-tools/setup-vpn.sh does), mint a one-time key valid for an hour,
+#    write it into the state Secret's `authkey` field (containerboot reads it
+#    from there and deletes it after logging in), restart the gateway so that
+#    it picks the key up, and wait for the address.
+# 2. Put the address and the operator hostnames on Headscale's pod template as
+#    the annotations `smallworlds.network/private-gateway-ip` and
+#    `smallworlds.network/operator-hosts`, if they are not already there. That
+#    restarts Headscale, whose `dns-records` init container then points every
+#    operator hostname at the gateway (docs/adr/0071). Unchanged values change
+#    nothing. The hostnames come from HEADSCALE_SERVER_URL
+#    (https://vpn<ext>.<domain>), which every overlay already sets.
 #
 # PostSync, so Headscale is already healthy when it runs.
 apiVersion: v1
@@ -21,11 +29,11 @@ metadata:
   name: private-gateway-enroll
   namespace: headscale
 rules:
-  # `kubectl exec deploy/headscale -- headscale ...`
+  # `kubectl exec deploy/headscale -- headscale ...` and the annotations.
   - apiGroups: ["apps"]
     resources: ["deployments"]
     resourceNames: ["headscale"]
-    verbs: ["get"]
+    verbs: ["get", "patch"]
   - apiGroups: [""]
     resources: ["pods"]
     verbs: ["get", "list"]
@@ -84,30 +92,69 @@ spec:
               set -euo pipefail
               NS=headscale
               SECRET=private-gateway-state
+              # The operator interfaces: every Ingress that names the
+              # `operators` entrypoint answers on one of these.
+              OPERATOR_NAMES="ops deploy monitoring identity join"
 
-              ips=$(kubectl -n $NS get secret $SECRET -o jsonpath='{.data.device_ips}' 2>/dev/null || true)
-              if [[ -n "$ips" ]]; then
-                echo "Private Gateway already enrolled: $(echo "$ips" | base64 -d)"
-                exit 0
+              gateway_ip() {
+                kubectl -n $NS get secret $SECRET -o jsonpath='{.data.device_ips}' 2>/dev/null \
+                  | base64 -d 2>/dev/null \
+                  | jq -r '[.[] | select(test("^[0-9.]+$"))][0] // empty' 2>/dev/null || true
+              }
+
+              ip=$(gateway_ip)
+              if [[ -z "$ip" ]]; then
+                hs() { kubectl -n $NS exec deploy/headscale -- headscale "$@"; }
+                hs users create infra >/dev/null 2>&1 || true
+                # Current Headscale (0.29) wants the user's numeric id; older
+                # releases the name (same fallback as admin-tools/setup-vpn.sh).
+                user=$(hs users list -o json | jq -r '[.[] | select(.name == "infra") | .id][0] // empty')
+                user=${user:-infra}
+                key=$(hs preauthkeys create --user "$user" --expiration 1h --reusable=false | tr -d '[:space:]')
+                if [[ -z "$key" ]]; then
+                  echo "Headscale returned no preauth key" >&2
+                  exit 1
+                fi
+
+                if kubectl -n $NS get secret $SECRET >/dev/null 2>&1; then
+                  kubectl -n $NS patch secret $SECRET --type merge \
+                    -p "{\"stringData\":{\"authkey\":\"$key\"}}" >/dev/null
+                else
+                  kubectl -n $NS create secret generic $SECRET --from-literal=authkey="$key" >/dev/null
+                fi
+                kubectl -n $NS rollout restart deploy/private-gateway
+                echo "Private Gateway given a one-time key and restarted; waiting for its address."
+                for _ in $(seq 60); do
+                  ip=$(gateway_ip)
+                  [[ -n "$ip" ]] && break
+                  sleep 5
+                done
+                if [[ -z "$ip" ]]; then
+                  echo "The Private Gateway did not enroll within five minutes." >&2
+                  exit 1
+                fi
               fi
+              echo "Private Gateway address: $ip"
 
-              hs() { kubectl -n $NS exec deploy/headscale -- headscale "$@"; }
-              hs users create infra >/dev/null 2>&1 || true
-              # Current Headscale (0.29) wants the user's numeric id; older
-              # releases the name (same fallback as admin-tools/setup-vpn.sh).
-              user=$(hs users list -o json | jq -r '[.[] | select(.name == "infra") | .id][0] // empty')
-              user=${user:-infra}
-              key=$(hs preauthkeys create --user "$user" --expiration 1h --reusable=false | tr -d '[:space:]')
-              if [[ -z "$key" ]]; then
-                echo "Headscale returned no preauth key" >&2
+              url=$(kubectl -n $NS get deploy headscale \
+                -o jsonpath='{.spec.template.spec.containers[?(@.name=="headscale")].env[?(@.name=="HEADSCALE_SERVER_URL")].value}')
+              suffix=${url#https://vpn}
+              if [[ "$suffix" == "$url" || "$suffix" != .* ]]; then
+                echo "HEADSCALE_SERVER_URL is '$url', not https://vpn<ext>.<domain>; no operator records." >&2
                 exit 1
               fi
+              hosts=""
+              for name in $OPERATOR_NAMES; do hosts="$hosts $name$suffix"; done
+              hosts=${hosts# }
 
-              if kubectl -n $NS get secret $SECRET >/dev/null 2>&1; then
-                kubectl -n $NS patch secret $SECRET --type merge \
-                  -p "{\"stringData\":{\"authkey\":\"$key\"}}" >/dev/null
-              else
-                kubectl -n $NS create secret generic $SECRET --from-literal=authkey="$key" >/dev/null
+              annotations=$(kubectl -n $NS get deploy headscale -o json | jq -c '.spec.template.metadata.annotations // {}')
+              if [[ "$(jq -r '."smallworlds.network/private-gateway-ip" // ""' <<<"$annotations")" == "$ip" &&
+                    "$(jq -r '."smallworlds.network/operator-hosts" // ""' <<<"$annotations")" == "$hosts" ]]; then
+                echo "Headscale already points $hosts at it."
+                exit 0
               fi
-              kubectl -n $NS rollout restart deploy/private-gateway
-              echo "Private Gateway given a one-time key and restarted."
+              patch=$(jq -cn --arg ip "$ip" --arg hosts "$hosts" '{spec: {template: {metadata: {annotations: {
+                "smallworlds.network/private-gateway-ip": $ip,
+                "smallworlds.network/operator-hosts": $hosts}}}}}')
+              kubectl -n $NS patch deploy headscale --type merge -p "$patch"
+              echo "Headscale restarted to point $hosts at $ip."

@@ -62,6 +62,13 @@ data:
       override_local_dns: false
       nameservers:
         global: []
+      # Written by the `dns-records` init container: one A record per operator
+      # hostname, pointing at the Private Gateway (docs/adr/0071). The client
+      # routes exactly these names to Tailscale's resolver (Tailscale 1.104 or
+      # later), so they follow whichever network is active on the device, and
+      # an Operator Device needs no /etc/hosts line. On any other network the
+      # names resolve publicly, where the operator paths answer 403.
+      extra_records_path: /etc/headscale-records/extra-records.json
 
     noise:
       private_key_path: /var/lib/headscale/noise_private.key

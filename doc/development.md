@@ -65,7 +65,7 @@ plans-and-walkthroughs/ designs and walkthroughs
 | the cloud-init template | `bootstrap-local-node.sh`, and the other way round |
 | a port in `hcloud_firewall` | `FIREWALL_TCP_PORTS`/`FIREWALL_UDP_PORTS` in `smallworlds-init.sh` (the host firewall) |
 | an application's subdomain | the four maps ([chapter 5](networking.md), §5); a core subdomain also both CoreDNS lists and the hosts snippet |
-| an operator interface | a router pair (`operators` alone; `websecure` with the LAN allow-list) and a host patch per Ingress in `generate_domain_patches.py` ([chapter 6](hardening.md), §1) |
+| an operator interface | a router pair (`operators` alone; `websecure` with the LAN allow-list), a host patch per Ingress in `generate_domain_patches.py` ([chapter 6](hardening.md), §1), and a new hostname in `OPERATOR_NAMES` in `tenants/headscale/private-gateway-enroll-job.yaml` (`docs/adr/0071`) |
 | anything that writes a DNS record | an answer for DNS kept by hand: print the record |
 | something the Operator must do by hand on update | an entry in `operator-steps.yaml`, in the same PR |
 | `tenants/immich` | render `tenants/gallery` too: Gallery is Immich plus patches (ADR 0054) |
