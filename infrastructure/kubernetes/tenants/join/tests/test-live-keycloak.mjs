@@ -17,11 +17,21 @@ const check = (label, condition, detail = "") => {
 const browser = await chromium.launch();
 const problems = [];
 
-async function walk(lang, code, username, colorScheme) {
-  console.log(`invitation in ${lang} (${colorScheme})`);
+// windows: a Windows browser without Windows Hello, which Windows offers only
+// a USB key (and Windows 10 not the phone either). The virtual passkey still
+// completes the ceremony; only the page's question is answered "no".
+async function walk(lang, code, username, colorScheme, { windows = false } = {}) {
+  console.log(`invitation in ${lang} (${colorScheme}${windows ? ", Windows without Windows Hello" : ""})`);
+  const shot = windows ? `${lang}-windows` : lang;
   const context = await browser.newContext({
     locale: lang === "de" ? "de-DE" : "en-GB", colorScheme, viewport: { width: 430, height: 900 },
+    ...(windows ? { userAgent: "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:133.0) Gecko/20100101 Firefox/133.0" } : {}),
   });
+  if (windows) {
+    await context.addInitScript(() => {
+      PublicKeyCredential.isUserVerifyingPlatformAuthenticatorAvailable = async () => false;
+    });
+  }
   const page = await context.newPage();
   page.on("pageerror", (error) => problems.push(`${lang} pageerror: ${error.message}`));
   page.on("dialog", (dialog) => { problems.push(`${lang} dialog: ${dialog.message()}`); dialog.dismiss(); });
@@ -36,14 +46,14 @@ async function walk(lang, code, username, colorScheme) {
 
   await page.goto(`${join}/#${code}`);
   await page.waitForSelector('[data-view="welcome"]:not([hidden])');
-  await page.screenshot({ path: `${screenshots}/${lang}-1-welcome.png`, fullPage: true });
+  await page.screenshot({ path: `${screenshots}/${shot}-1-welcome.png`, fullPage: true });
   await page.click("#start");
   await page.fill("#username", username);
   await page.waitForSelector("#username-status:not(:empty)");
   await page.fill("#firstName", "Test");
   await page.fill("#lastName", "Member");
   await page.fill("#email", `${username}@example.org`);
-  await page.screenshot({ path: `${screenshots}/${lang}-2-form.png`, fullPage: true });
+  await page.screenshot({ path: `${screenshots}/${shot}-2-form.png`, fullPage: true });
 
   await Promise.all([page.waitForURL(`${keycloak}/**`), page.click("#profile-submit")]);
   await page.waitForSelector("#registerWebAuthn");
@@ -52,7 +62,14 @@ async function walk(lang, code, username, colorScheme) {
   check("Keycloak speaks the member's language", (await page.getAttribute("html", "lang")) === lang);
   check("the passkey page names the account", (await page.textContent(".sw-account-name")).trim() === username);
   check("no sessions checkbox on the passkey page", (await page.locator("#logout-sessions").count()) === 0);
-  await page.screenshot({ path: `${screenshots}/${lang}-3-passkey.png`, fullPage: true });
+  if (windows) {
+    await page.waitForSelector("#sw-windows:not([hidden])");
+    check("Windows without Windows Hello: the page says to set up a Windows PIN",
+          (await page.textContent("#sw-windows")).includes("Windows-PIN"));
+  } else {
+    check("with a built-in passkey, no Windows note", await page.locator("#sw-windows").isHidden());
+  }
+  await page.screenshot({ path: `${screenshots}/${shot}-3-passkey.png`, fullPage: true });
 
   await page.click("#registerWebAuthn");
   await page.waitForSelector("#kc-recovery-codes-list");
@@ -60,14 +77,14 @@ async function walk(lang, code, username, colorScheme) {
   check("a passkey was registered", credentials.length === 1);
   check("twelve recovery codes", (await page.locator("#kc-recovery-codes-list li").count()) === 12);
   check("no sessions checkbox on the codes page", !(await page.isVisible("#logout-sessions")));
-  await page.screenshot({ path: `${screenshots}/${lang}-4-codes.png`, fullPage: true });
+  await page.screenshot({ path: `${screenshots}/${shot}-4-codes.png`, fullPage: true });
 
   await page.check("#kcRecoveryCodesConfirmationCheck");
   await Promise.all([page.waitForURL(`${join}/done/${lang}**`), page.click("#saveRecoveryAuthnCodesBtn")]);
   await page.waitForFunction(() => document.querySelector("h1").textContent.length > 0);
   check("ends on join's done page", ["Geschafft!", "All done!"].includes(await page.textContent("h1")));
   check("the authorization code is wiped from the address bar", !page.url().includes("code="), page.url());
-  await page.screenshot({ path: `${screenshots}/${lang}-5-done.png`, fullPage: true });
+  await page.screenshot({ path: `${screenshots}/${shot}-5-done.png`, fullPage: true });
 
   // Signed in already: a silent authorization request succeeds.
   const silent = `${keycloak}/realms/smallworlds/protocol/openid-connect/auth?client_id=join&response_type=code`
@@ -99,6 +116,7 @@ async function signInPage(lang, colorScheme) {
 
 await walk("de", codes.de, "anna", "light");
 await walk("en", codes.en, "ben", "dark");
+await walk("de", codes.win, "david", "light", { windows: true });
 console.log("sign-in page");
 await signInPage("de", "light");
 await signInPage("en", "dark");

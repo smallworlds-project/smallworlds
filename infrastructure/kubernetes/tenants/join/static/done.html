@@ -29,6 +29,11 @@
     <section class="member-network" id="member-network" hidden>
       <h2 data-t="mn.title"></h2>
       <p data-t="mn.intro"></p>
+      <!-- A member whose Tailscale app already holds an account (on tailscale.com
+           or a work server) sees that account's Connect button, which joins
+           their own network, not the community's. -->
+      <p class="notice" id="mn-existing"><strong data-t="mn.existing.title"></strong>
+        <span data-t="mn.existing"></span></p>
       <details data-platform="android">
         <summary data-t="mn.android"></summary>
         <ol class="steps">

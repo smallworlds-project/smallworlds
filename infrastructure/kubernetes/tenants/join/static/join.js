@@ -64,7 +64,11 @@
     } else if (PublicKeyCredential.isUserVerifyingPlatformAuthenticatorAvailable) {
       try {
         if (!(await PublicKeyCredential.isUserVerifyingPlatformAuthenticatorAvailable())) {
-          key = "device.no_platform";
+          // Windows without Windows Hello offers only a USB security key, and
+          // Windows 10 never offers the phone by QR code (Windows 11 does,
+          // since its 2023 updates). Firefox leaves the choice to Windows.
+          // Windows 11 also reports "Windows NT 10.0", so this goes to both.
+          key = /Windows/.test(navigator.userAgent) ? "device.no_platform_windows" : "device.no_platform";
         }
       } catch (_) { /* unknown: say nothing */ }
     }

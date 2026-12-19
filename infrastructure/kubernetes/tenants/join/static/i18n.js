@@ -20,6 +20,7 @@ window.JOIN_TEXT = {
     "welcome.step3": "Du bekommst Wiederherstellungs-Codes. Halte Papier und Stift bereit: Mit diesen Codes kommst du wieder hinein, falls du dein Gerät verlierst.",
     "welcome.start": "Los geht’s",
     "device.no_platform": "Dieses Gerät hat anscheinend keinen eingebauten Passkey. Das ist kein Problem: Du kannst gleich dein Handy (per QR-Code) oder einen Sicherheitsschlüssel verwenden.",
+    "device.no_platform_windows": "Auf diesem Computer ist Windows Hello anscheinend nicht eingerichtet. Dann bietet Windows nur einen USB-Sicherheitsschlüssel an, und unter Windows 10 auch nicht dein Handy per QR-Code. Richte deshalb zuerst eine Windows-PIN ein (Einstellungen → Konten → Anmeldeoptionen → PIN (Windows Hello)) und lade diese Seite neu. Oder öffne die Einladung auf deinem Handy.",
     "device.unsupported": "Dieser Browser kann keine Passkeys anlegen. Öffne den Link am besten in einem aktuellen Safari, Chrome, Edge oder Firefox.",
 
     "form.title": "Über dich",
@@ -72,6 +73,8 @@ window.JOIN_TEXT = {
 
     "mn.title": "Noch ein Schritt: deine Geräte",
     "mn.intro": "Dateien, Fotos und die anderen Anwendungen öffnen sich nur auf Geräten, die mit dem Mitgliedernetz von {host} verbunden sind. Das machst du einmal auf jedem Handy und Computer, den du benutzt.",
+    "mn.existing.title": "Du nutzt Tailscale schon mit einem anderen Konto?",
+    "mn.existing": "Tippe nicht auf „Connect“: Das verbindet dein eigenes Netz, nicht dieses. Füge mit den Schritten unten ein zweites Konto hinzu. Die App behält beide, aber nur eins ist gerade aktiv; du wechselst in der Kontoliste der App.",
     "mn.android": "Android",
     "mn.ios": "iPhone und iPad",
     "mn.computer": "Computer (macOS, Windows, Linux)",
@@ -108,6 +111,7 @@ window.JOIN_TEXT = {
     "welcome.step3": "You get recovery codes. Have pen and paper ready: these codes get you back in if you lose your device.",
     "welcome.start": "Let’s start",
     "device.no_platform": "This device does not seem to have a built-in passkey. That is fine: you can use your phone (by QR code) or a security key in a moment.",
+    "device.no_platform_windows": "Windows Hello does not seem to be set up on this computer. Windows then offers only a USB security key, and on Windows 10 not your phone by QR code either. So set up a Windows PIN first (Settings → Accounts → Sign-in options → PIN (Windows Hello)) and reload this page. Or open the invitation on your phone.",
     "device.unsupported": "This browser cannot create passkeys. Please open the link in an up-to-date Safari, Chrome, Edge or Firefox.",
 
     "form.title": "About you",
@@ -160,6 +164,8 @@ window.JOIN_TEXT = {
 
     "mn.title": "One more step: your devices",
     "mn.intro": "Files, Photos and the other applications open only on devices connected to the member network of {host}. Do this once on each phone and computer you use.",
+    "mn.existing.title": "Already using Tailscale with another account?",
+    "mn.existing": "Do not tap “Connect”: that connects your own network, not this one. Add a second account with the steps below. The app keeps both, but only one is active at a time; you switch in the app's account list.",
     "mn.android": "Android",
     "mn.ios": "iPhone and iPad",
     "mn.computer": "Computer (macOS, Windows, Linux)",
