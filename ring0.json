@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-19T15:33:08Z",
+ "updated": "2026-12-19T15:39:14Z",
  "repository": "smallworlds-project/smallworlds",
  "branch": "main",
  "head": {
@@ -21,8 +21,8 @@
     "repository"
    ]
   },
-  "step": "checks",
-  "step_since": "2026-12-19T15:32:41Z",
+  "step": "quiet",
+  "step_since": "2026-12-19T15:38:41Z",
   "started": "2026-12-19T15:26:26Z",
   "queued": [
    {
