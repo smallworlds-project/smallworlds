@@ -1,29 +1,27 @@
 {
  "schema": 1,
- "updated": "2026-12-19T15:57:36Z",
+ "updated": "2026-12-19T15:59:40Z",
  "repository": "smallworlds-project/smallworlds",
  "branch": "main",
  "head": {
-  "commit": "96415fcc0e51eed2a7182e53fdd4b7042d3d8920",
-  "state": null,
-  "description": null,
-  "date": null
+  "commit": "9f95cc7450e9d60b37c6da9484068527d3071778",
+  "state": "pending",
+  "description": "Ring 0 is syncing and verifying this commit",
+  "date": "2026-12-19T15:58:56Z"
  },
  "now": {
   "state": "updating",
-  "commit": "96415fcc0e51eed2a7182e53fdd4b7042d3d8920",
+  "commit": "9f95cc7450e9d60b37c6da9484068527d3071778",
   "pull": {
-   "number": 310,
-   "title": "headscale: operator hostnames resolve through the Private Network's own DNS",
+   "number": 311,
+   "title": "operator-steps: the node refuses the Private Network's DNS; delete the hosts line",
    "cards": [
-    "headscale",
-    "repository",
-    "traefik"
+    "smallworlds-root"
    ]
   },
-  "step": "waiting",
-  "step_since": null,
-  "started": null,
+  "step": "sync",
+  "step_since": "2026-12-19T15:58:56Z",
+  "started": "2026-12-19T15:58:55Z",
   "queued": [
    {
     "number": 291,
@@ -125,7 +123,7 @@
    "source": "base",
    "chart": null,
    "version": null,
-   "revision": "1c9084ce85292da9d972b13f20bcc460a8c0e244",
+   "revision": "9f95cc7450e9d60b37c6da9484068527d3071778",
    "images": [
     "ghcr.io/cloudnative-pg/plugin-barman-cloud:v0.14.0"
    ],
@@ -182,7 +180,7 @@
    "source": "base",
    "chart": null,
    "version": null,
-   "revision": "1c9084ce85292da9d972b13f20bcc460a8c0e244",
+   "revision": "9f95cc7450e9d60b37c6da9484068527d3071778",
    "images": [
     "rclone/rclone:1.76@sha256:62dae32d3bf7a5d665b6bdb184ae8a154f94a4ef3481de0172d9f25768166134"
    ],
@@ -307,7 +305,7 @@
    "source": "base",
    "chart": null,
    "version": null,
-   "revision": "96415fcc0e51eed2a7182e53fdd4b7042d3d8920",
+   "revision": "9f95cc7450e9d60b37c6da9484068527d3071778",
    "images": [
     "docker.io/grafana/alloy:v1.23.0@sha256:b209f37fad4426ba7ce4bc9911a5b4db3d369502543558845c7d3699fd48fb74",
     "docker.io/grafana/loki:3.7.11@sha256:4c86f2ad5003304c8da84d29da2279b04eb999d716f8089c88e4fa4a44b0781e"
@@ -350,7 +348,7 @@
    "images": [],
    "operation": {
     "phase": "Succeeded",
-    "finished": "2026-12-19T15:27:16Z",
+    "finished": "2026-12-19T15:59:28Z",
     "message": null
    },
    "wave": 0
@@ -363,7 +361,7 @@
    "source": "base",
    "chart": null,
    "version": null,
-   "revision": "1c9084ce85292da9d972b13f20bcc460a8c0e244",
+   "revision": "9f95cc7450e9d60b37c6da9484068527d3071778",
    "images": [
     "docker.io/velero/velero:v1.18.2",
     "velero/velero-plugin-for-aws:v1.15.0@sha256:cb8fdbefc54e2d99b124f6611bc8cad31a1e546689dfb2a32c9307339c492750"
@@ -402,7 +400,7 @@
    "source": "base",
    "chart": null,
    "version": null,
-   "revision": "96415fcc0e51eed2a7182e53fdd4b7042d3d8920",
+   "revision": "9f95cc7450e9d60b37c6da9484068527d3071778",
    "images": [
     "python:3.15-slim@sha256:b70a7fb3e60ceaf202ec9643be7d05cfddd334840ec58c54cda64242d743e41d"
    ],
@@ -618,6 +616,32 @@
   }
  ],
  "commits": [
+  {
+   "commit": "9f95cc7450e9d60b37c6da9484068527d3071778",
+   "title": "operator-steps: the node refuses the Private Network's DNS; delete the hosts line",
+   "author": "stephan271",
+   "date": "2026-12-19T15:58:19Z",
+   "pull": 311,
+   "cards": [
+    "smallworlds-root"
+   ],
+   "verdict": {
+    "state": "pending",
+    "description": "Ring 0 is syncing and verifying this commit",
+    "date": "2026-12-19T15:58:56Z"
+   }
+  },
+  {
+   "commit": "b1ff5eedb0f65572b7d45b8cf6181f15200bcff0",
+   "title": "operator-steps: the node refuses the Private Network's DNS; delete the hosts line",
+   "author": "stephan271",
+   "date": "2026-12-19T15:56:37Z",
+   "pull": null,
+   "cards": [
+    "smallworlds-root"
+   ],
+   "verdict": null
+  },
   {
    "commit": "96415fcc0e51eed2a7182e53fdd4b7042d3d8920",
    "title": "headscale: operator hostnames resolve through the Private Network's own DNS",
@@ -971,36 +995,6 @@
     "description": "Checks failed: e2e 56 passed, 9 skipped; data: nextcloud: ben cannot read anna's shared Projekte (HTTP 503)",
     "date": "2026-12-16T00:01:43Z"
    }
-  },
-  {
-   "commit": "77d75b937cac6e4c8c22978d338428726c6f3762",
-   "title": "Update dependency @playwright/test to v1.66.0 (#283)",
-   "author": "renovate[bot]",
-   "date": "2026-12-15T23:17:37Z",
-   "pull": 283,
-   "cards": [
-    "canary-follower"
-   ],
-   "verdict": {
-    "state": "success",
-    "description": "Ring 0: converged, load settled after 5 min, smoke 17 hosts, e2e 56 passed, 9 skipped; data 4/4 apps intact, storage: Garage v2.6.0, rclone\u2026",
-    "date": "2026-12-15T23:45:22Z"
-   }
-  },
-  {
-   "commit": "0f2f0c041ce9c179081a6bcb53db790810123679",
-   "title": "Update Docker image ghcr.io/bulwarkmail/webmail to v1.23.0 (#288)",
-   "author": "renovate[bot]",
-   "date": "2026-12-15T22:47:55Z",
-   "pull": 288,
-   "cards": [
-    "bulwark"
-   ],
-   "verdict": {
-    "state": "success",
-    "description": "Ring 0: converged, load settled after 3 min, smoke 17 hosts, e2e 56 passed, 9 skipped; data 4/4 apps intact, storage: Garage v2.6.0, rclone\u2026",
-    "date": "2026-12-15T23:12:23Z"
-   }
   }
  ],
  "pulls": [
@@ -1017,19 +1011,6 @@
    ],
    "cards": [
     "canary-follower"
-   ]
-  },
-  {
-   "number": 311,
-   "title": "operator-steps: the node refuses the Private Network's DNS; delete the hosts line",
-   "author": "stephan271",
-   "created": "2026-12-19T15:56:41Z",
-   "draft": false,
-   "queued": false,
-   "rejected": false,
-   "labels": [],
-   "cards": [
-    "smallworlds-root"
    ]
   }
  ]
