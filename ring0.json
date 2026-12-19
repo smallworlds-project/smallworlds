@@ -1,27 +1,27 @@
 {
  "schema": 1,
- "updated": "2026-12-19T22:16:14Z",
+ "updated": "2026-12-19T22:20:21Z",
  "repository": "smallworlds-project/smallworlds",
  "branch": "main",
  "head": {
-  "commit": "58f654a122c0b49987838e3731994504aa784f5b",
-  "state": "pending",
-  "description": "Ring 0 is syncing and verifying this commit",
-  "date": "2026-12-19T22:04:15Z"
+  "commit": "b2980111b4a08151f12d38bc8883a2ddc129f585",
+  "state": null,
+  "description": null,
+  "date": null
  },
  "now": {
   "state": "updating",
-  "commit": "58f654a122c0b49987838e3731994504aa784f5b",
+  "commit": "b2980111b4a08151f12d38bc8883a2ddc129f585",
   "pull": {
-   "number": 314,
-   "title": "Update Helm chart immich to v0.14.0 (#314)",
+   "number": 316,
+   "title": "Update Docker image ghcr.io/bulwarkmail/webmail to v1.24.0 (#316)",
    "cards": [
-    "immich"
+    "bulwark"
    ]
   },
-  "step": "quiet",
-  "step_since": "2026-12-19T22:14:50Z",
-  "started": "2026-12-19T22:04:15Z",
+  "step": "waiting",
+  "step_since": null,
+  "started": null,
   "queued": [
    {
     "number": 291,
@@ -38,18 +38,10 @@
      "kube-prometheus-stack"
     ],
     "since": "2026-12-19T21:12:14Z"
-   },
-   {
-    "number": 316,
-    "title": "Update Docker image ghcr.io/bulwarkmail/webmail to v1.24.0",
-    "cards": [
-     "bulwark"
-    ],
-    "since": "2026-12-19T22:00:22Z"
    }
   ],
   "stuck": null,
-  "action": "merged #314",
+  "action": "merged #316",
   "waiting": null
  },
  "applications": [
@@ -634,6 +626,17 @@
  ],
  "commits": [
   {
+   "commit": "b2980111b4a08151f12d38bc8883a2ddc129f585",
+   "title": "Update Docker image ghcr.io/bulwarkmail/webmail to v1.24.0 (#316)",
+   "author": "renovate[bot]",
+   "date": "2026-12-19T22:19:56Z",
+   "pull": 316,
+   "cards": [
+    "bulwark"
+   ],
+   "verdict": null
+  },
+  {
    "commit": "58f654a122c0b49987838e3731994504aa784f5b",
    "title": "Update Helm chart immich to v0.14.0 (#314)",
    "author": "renovate[bot]",
@@ -643,9 +646,9 @@
     "immich"
    ],
    "verdict": {
-    "state": "pending",
-    "description": "Ring 0 is syncing and verifying this commit",
-    "date": "2026-12-19T22:04:15Z"
+    "state": "success",
+    "description": "Ring 0: backup 1 databases, converged, load settled after 2 min, smoke 17 hosts, e2e 56 passed, 9 skipped; data 4/4 apps intact, storage: G\u2026",
+    "date": "2026-12-19T22:19:51Z"
    }
   },
   {
@@ -981,21 +984,6 @@
     "description": "Ring 0: backup 1 databases, converged, load settled after 2 min, smoke 17 hosts, e2e 56 passed, 9 skipped; data 4/4 apps intact, storage: G\u2026",
     "date": "2026-12-16T23:00:38Z"
    }
-  },
-  {
-   "commit": "7e0ebf9ea2c93528a9c4cd4baa83dca0e6f019f0",
-   "title": "Update Keycloak to 26.8.3 (supersedes #280) (#294)",
-   "author": "smallworlds-steward[bot]",
-   "date": "2026-12-16T22:14:42Z",
-   "pull": 294,
-   "cards": [
-    "keycloak"
-   ],
-   "verdict": {
-    "state": "success",
-    "description": "Ring 0: backup 1 databases, converged, load settled after 1 min, smoke 17 hosts, e2e 56 passed, 9 skipped; data 4/4 apps intact, storage: G\u2026",
-    "date": "2026-12-16T22:34:39Z"
-   }
   }
  ],
  "pulls": [
@@ -1027,21 +1015,6 @@
    ],
    "cards": [
     "kube-prometheus-stack"
-   ]
-  },
-  {
-   "number": 316,
-   "title": "Update Docker image ghcr.io/bulwarkmail/webmail to v1.24.0",
-   "author": "renovate[bot]",
-   "created": "2026-12-19T22:00:22Z",
-   "draft": false,
-   "queued": true,
-   "rejected": false,
-   "labels": [
-    "ring0-queue"
-   ],
-   "cards": [
-    "bulwark"
    ]
   }
  ]
