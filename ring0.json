@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-20T10:26:47Z",
+ "updated": "2026-12-20T11:32:14Z",
  "repository": "smallworlds-project/smallworlds",
  "branch": "main",
  "head": {
@@ -27,7 +27,7 @@
    }
   ],
   "stuck": null,
-  "action": "merged #317",
+  "action": "merge queue failed: HTTPError: HTTP Error 503: Service Unavailable",
   "waiting": "no queued update is ready"
  },
  "applications": [
