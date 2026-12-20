@@ -1,19 +1,25 @@
 {
  "schema": 1,
- "updated": "2026-12-20T06:57:59Z",
+ "updated": "2026-12-20T07:00:05Z",
  "repository": "smallworlds-project/smallworlds",
  "branch": "main",
  "head": {
-  "commit": "7f9dfab7c9d1cfd626a17827a809ede2bcaa6c52",
-  "state": "success",
-  "description": "Ring 0: converged, load settled after 2 min, smoke 17 hosts, e2e 56 passed, 9 skipped; data 4/4 apps intact, storage: Garage v2.6.0, rclone\u2026",
-  "date": "2026-12-19T23:07:57Z"
+  "commit": "69b856f77cb1f78dffa9fbe5c4ec7240625927bc",
+  "state": null,
+  "description": null,
+  "date": null
  },
  "now": {
   "state": "updating",
-  "commit": "7f9dfab7c9d1cfd626a17827a809ede2bcaa6c52",
-  "pull": null,
-  "step": "merge",
+  "commit": "69b856f77cb1f78dffa9fbe5c4ec7240625927bc",
+  "pull": {
+   "number": 317,
+   "title": "Update Helm chart kube-prometheus-stack to v96.5.0 (#317)",
+   "cards": [
+    "kube-prometheus-stack"
+   ]
+  },
+  "step": "waiting",
   "step_since": null,
   "started": null,
   "queued": [
@@ -24,19 +30,11 @@
      "canary-follower"
     ],
     "since": "2026-12-16T00:03:23Z"
-   },
-   {
-    "number": 317,
-    "title": "Update Helm chart kube-prometheus-stack to v96.5.0",
-    "cards": [
-     "kube-prometheus-stack"
-    ],
-    "since": "2026-12-20T06:57:01Z"
    }
   ],
   "stuck": null,
-  "action": "merged #315",
-  "waiting": "no queued update is ready"
+  "action": "merged #317",
+  "waiting": null
  },
  "applications": [
   {
@@ -620,6 +618,17 @@
  ],
  "commits": [
   {
+   "commit": "69b856f77cb1f78dffa9fbe5c4ec7240625927bc",
+   "title": "Update Helm chart kube-prometheus-stack to v96.5.0 (#317)",
+   "author": "renovate[bot]",
+   "date": "2026-12-20T06:59:37Z",
+   "pull": 317,
+   "cards": [
+    "kube-prometheus-stack"
+   ],
+   "verdict": null
+  },
+  {
    "commit": "7f9dfab7c9d1cfd626a17827a809ede2bcaa6c52",
    "title": "Update Helm chart kube-prometheus-stack to v96.4.0 (#315)",
    "author": "renovate[bot]",
@@ -967,21 +976,6 @@
     "description": "Ring 0: converged, load settled after 3 min, smoke 17 hosts, e2e 56 passed, 9 skipped; data 4/4 apps intact, storage: Garage v2.6.0, rclone\u2026",
     "date": "2026-12-17T20:30:13Z"
    }
-  },
-  {
-   "commit": "4524078c20944de2b6a86ef1c245788577a7928c",
-   "title": "Update Docker image docker.io/postgres to 6b82e2d (#296)",
-   "author": "renovate[bot]",
-   "date": "2026-12-17T19:39:31Z",
-   "pull": 296,
-   "cards": [
-    "immich"
-   ],
-   "verdict": {
-    "state": "success",
-    "description": "Ring 0: backup 1 databases, converged, load settled after 3 min, smoke 17 hosts, e2e 56 passed, 9 skipped; data 4/4 apps intact, storage: G\u2026",
-    "date": "2026-12-17T20:02:42Z"
-   }
   }
  ],
  "pulls": [
@@ -998,21 +992,6 @@
    ],
    "cards": [
     "canary-follower"
-   ]
-  },
-  {
-   "number": 317,
-   "title": "Update Helm chart kube-prometheus-stack to v96.5.0",
-   "author": "renovate[bot]",
-   "created": "2026-12-20T06:57:01Z",
-   "draft": false,
-   "queued": true,
-   "rejected": false,
-   "labels": [
-    "ring0-queue"
-   ],
-   "cards": [
-    "kube-prometheus-stack"
    ]
   }
  ]
