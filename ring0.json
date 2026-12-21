@@ -1,27 +1,27 @@
 {
  "schema": 1,
- "updated": "2026-12-21T14:04:42Z",
+ "updated": "2026-12-21T14:10:52Z",
  "repository": "smallworlds-project/smallworlds",
  "branch": "main",
  "head": {
-  "commit": "a3988dd4e7f35a13f8b8fd0bf7ba666cd62c862a",
-  "state": "pending",
-  "description": "Ring 0 is syncing and verifying this commit",
-  "date": "2026-12-21T13:53:22Z"
+  "commit": "74b5551a6897f6c6c92b15924b72868ec31e2a04",
+  "state": null,
+  "description": null,
+  "date": null
  },
  "now": {
   "state": "updating",
-  "commit": "a3988dd4e7f35a13f8b8fd0bf7ba666cd62c862a",
+  "commit": "74b5551a6897f6c6c92b15924b72868ec31e2a04",
   "pull": {
-   "number": 291,
-   "title": "Update e2e tests (#291)",
+   "number": 326,
+   "title": "Update Terraform hcloud to v1.72.0 (#326)",
    "cards": [
-    "canary-follower"
+    "repository"
    ]
   },
-  "step": "quiet",
-  "step_since": "2026-12-21T14:04:39Z",
-  "started": "2026-12-21T13:53:22Z",
+  "step": "waiting",
+  "step_since": null,
+  "started": null,
   "queued": [
    {
     "number": 319,
@@ -79,18 +79,10 @@
      "kube-prometheus-stack"
     ],
     "since": "2026-12-21T13:44:24Z"
-   },
-   {
-    "number": 326,
-    "title": "Update Terraform hcloud to v1.72.0",
-    "cards": [
-     "repository"
-    ],
-    "since": "2026-12-21T13:50:32Z"
    }
   ],
   "stuck": null,
-  "action": "merged #291",
+  "action": "merged #326",
   "waiting": null
  },
  "applications": [
@@ -675,6 +667,17 @@
  ],
  "commits": [
   {
+   "commit": "74b5551a6897f6c6c92b15924b72868ec31e2a04",
+   "title": "Update Terraform hcloud to v1.72.0 (#326)",
+   "author": "renovate[bot]",
+   "date": "2026-12-21T14:09:49Z",
+   "pull": 326,
+   "cards": [
+    "repository"
+   ],
+   "verdict": null
+  },
+  {
    "commit": "a3988dd4e7f35a13f8b8fd0bf7ba666cd62c862a",
    "title": "Update e2e tests (#291)",
    "author": "renovate[bot]",
@@ -684,9 +687,9 @@
     "canary-follower"
    ],
    "verdict": {
-    "state": "pending",
-    "description": "Ring 0 is syncing and verifying this commit",
-    "date": "2026-12-21T13:53:22Z"
+    "state": "success",
+    "description": "Ring 0: converged, load settled after 2 min, smoke 17 hosts, e2e 56 passed, 9 skipped; data 4/4 apps intact, storage: Garage v2.6.0, rclone\u2026",
+    "date": "2026-12-21T14:09:39Z"
    }
   },
   {
@@ -1022,21 +1025,6 @@
     "description": "Ring 0: converged, load settled after 2 min, smoke 17 hosts, e2e 56 passed, 9 skipped; data 4/4 apps intact, storage: Garage v2.6.0, rclone\u2026",
     "date": "2026-12-17T21:23:06Z"
    }
-  },
-  {
-   "commit": "b985ae65fba470cf241855dded8689dc131fc0b8",
-   "title": "Update Docker image stalwartlabs/stalwart to v1.3.0 (#298)",
-   "author": "renovate[bot]",
-   "date": "2026-12-17T20:35:28Z",
-   "pull": 298,
-   "cards": [
-    "stalwart"
-   ],
-   "verdict": {
-    "state": "success",
-    "description": "Ring 0: backup 1 databases, converged, load settled after 2 min, smoke 17 hosts, e2e 56 passed, 9 skipped; data 4/4 apps intact, storage: G\u2026",
-    "date": "2026-12-17T20:57:28Z"
-   }
   }
  ],
  "pulls": [
@@ -1157,21 +1145,6 @@
    ],
    "cards": [
     "kube-prometheus-stack"
-   ]
-  },
-  {
-   "number": 326,
-   "title": "Update Terraform hcloud to v1.72.0",
-   "author": "renovate[bot]",
-   "created": "2026-12-21T13:50:32Z",
-   "draft": false,
-   "queued": true,
-   "rejected": false,
-   "labels": [
-    "ring0-queue"
-   ],
-   "cards": [
-    "repository"
    ]
   }
  ]
