@@ -1,30 +1,28 @@
 {
  "schema": 1,
- "updated": "2026-12-21T15:50:10Z",
+ "updated": "2026-12-21T15:56:21Z",
  "repository": "smallworlds-project/smallworlds",
  "branch": "main",
  "head": {
-  "commit": "40e05ac0769e417f68276ca705e08c5c6e1e1f46",
-  "state": "success",
-  "description": "Ring 0: backup 1 databases, converged, load settled after 1 min, smoke 17 hosts, e2e 56 passed, 9 skipped; data 4/4 apps intact, storage: G\u2026",
-  "date": "2026-12-21T15:49:55Z"
+  "commit": "ae0eec926e62bd1bda315194204c8ba4b0a2509d",
+  "state": null,
+  "description": null,
+  "date": null
  },
  "now": {
   "state": "updating",
-  "commit": "40e05ac0769e417f68276ca705e08c5c6e1e1f46",
-  "pull": null,
-  "step": "merge",
+  "commit": "ae0eec926e62bd1bda315194204c8ba4b0a2509d",
+  "pull": {
+   "number": 322,
+   "title": "Update Helm chart traefik to v43.3.1 (#322)",
+   "cards": [
+    "traefik"
+   ]
+  },
+  "step": "waiting",
   "step_since": null,
   "started": null,
   "queued": [
-   {
-    "number": 322,
-    "title": "Update Helm chart traefik to v43.3.1",
-    "cards": [
-     "traefik"
-    ],
-    "since": "2026-12-21T13:43:51Z"
-   },
    {
     "number": 323,
     "title": "Update keycloak",
@@ -51,8 +49,8 @@
    }
   ],
   "stuck": null,
-  "action": "merged #321",
-  "waiting": "no queued update is ready"
+  "action": "merged #322",
+  "waiting": null
  },
  "applications": [
   {
@@ -324,7 +322,7 @@
    "source": "base",
    "chart": null,
    "version": null,
-   "revision": "40e05ac0769e417f68276ca705e08c5c6e1e1f46",
+   "revision": "ae0eec926e62bd1bda315194204c8ba4b0a2509d",
    "images": [
     "docker.io/grafana/alloy:v1.23.0@sha256:b209f37fad4426ba7ce4bc9911a5b4db3d369502543558845c7d3699fd48fb74",
     "docker.io/grafana/loki:3.7.11@sha256:4c86f2ad5003304c8da84d29da2279b04eb999d716f8089c88e4fa4a44b0781e"
@@ -419,7 +417,7 @@
    "source": "base",
    "chart": null,
    "version": null,
-   "revision": "40e05ac0769e417f68276ca705e08c5c6e1e1f46",
+   "revision": "ae0eec926e62bd1bda315194204c8ba4b0a2509d",
    "images": [
     "python:3.15-slim@sha256:b70a7fb3e60ceaf202ec9643be7d05cfddd334840ec58c54cda64242d743e41d"
    ],
@@ -635,6 +633,17 @@
   }
  ],
  "commits": [
+  {
+   "commit": "ae0eec926e62bd1bda315194204c8ba4b0a2509d",
+   "title": "Update Helm chart traefik to v43.3.1 (#322)",
+   "author": "renovate[bot]",
+   "date": "2026-12-21T15:55:08Z",
+   "pull": 322,
+   "cards": [
+    "traefik"
+   ],
+   "verdict": null
+  },
   {
    "commit": "40e05ac0769e417f68276ca705e08c5c6e1e1f46",
    "title": "Update Helm chart nextcloud to v9.4.7 (#321)",
@@ -983,22 +992,6 @@
     "description": "Ring 0: converged, load settled after 2 min, smoke 17 hosts, e2e 56 passed, 9 skipped; data 4/4 apps intact, storage: Garage v2.6.0, rclone\u2026",
     "date": "2026-12-18T15:49:46Z"
    }
-  },
-  {
-   "commit": "7aa42669e105aac2a523778ff6eb86b55d6dd4a9",
-   "title": "Update Docker image docker.io/tailscale/tailscale to v1.106.6 (#301)",
-   "author": "renovate[bot]",
-   "date": "2026-12-18T15:02:25Z",
-   "pull": 301,
-   "cards": [
-    "headscale",
-    "member-network"
-   ],
-   "verdict": {
-    "state": "success",
-    "description": "Ring 0: converged, load settled after 2 min, smoke 17 hosts, e2e 56 passed, 9 skipped; data 4/4 apps intact, storage: Garage v2.6.0, rclone\u2026",
-    "date": "2026-12-18T15:24:08Z"
-   }
   }
  ],
  "pulls": [
@@ -1013,21 +1006,6 @@
    "labels": [],
    "cards": [
     "repository"
-   ]
-  },
-  {
-   "number": 322,
-   "title": "Update Helm chart traefik to v43.3.1",
-   "author": "renovate[bot]",
-   "created": "2026-12-21T13:43:51Z",
-   "draft": false,
-   "queued": true,
-   "rejected": false,
-   "labels": [
-    "ring0-queue"
-   ],
-   "cards": [
-    "traefik"
    ]
   },
   {
