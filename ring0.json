@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-21T14:31:35Z",
+ "updated": "2026-12-21T14:33:40Z",
  "repository": "smallworlds-project/smallworlds",
  "branch": "main",
  "head": {
@@ -77,7 +77,7 @@
   ],
   "stuck": null,
   "action": "merged #326",
-  "waiting": null
+  "waiting": "no queued update is ready"
  },
  "applications": [
   {
