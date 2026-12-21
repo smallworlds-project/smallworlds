@@ -1,13 +1,13 @@
 {
  "schema": 1,
- "updated": "2026-12-21T15:06:46Z",
+ "updated": "2026-12-21T15:08:50Z",
  "repository": "smallworlds-project/smallworlds",
  "branch": "main",
  "head": {
   "commit": "674b141324d148934f773b30275f53b6e37a5596",
-  "state": null,
-  "description": null,
-  "date": null
+  "state": "pending",
+  "description": "Ring 0 is syncing and verifying this commit",
+  "date": "2026-12-21T15:08:21Z"
  },
  "now": {
   "state": "updating",
@@ -19,9 +19,9 @@
     "repository"
    ]
   },
-  "step": "waiting",
-  "step_since": null,
-  "started": null,
+  "step": "sync",
+  "step_since": "2026-12-21T15:08:21Z",
+  "started": "2026-12-21T15:08:21Z",
   "queued": [
    {
     "number": 321,
@@ -380,9 +380,9 @@
    "revision": "38f53eef95651004a5f6567598f211462d81ec16",
    "images": [],
    "operation": {
-    "phase": "Succeeded",
-    "finished": "2026-12-21T14:42:56Z",
-    "message": null
+    "phase": "Running",
+    "finished": null,
+    "message": "waiting for healthy state of argoproj.io/Application/garage and 1 more resources"
    },
    "wave": 0
   },
@@ -658,7 +658,11 @@
    "cards": [
     "repository"
    ],
-   "verdict": null
+   "verdict": {
+    "state": "pending",
+    "description": "Ring 0 is syncing and verifying this commit",
+    "date": "2026-12-21T15:08:21Z"
+   }
   },
   {
    "commit": "04e17251906fb342be6d09709037ef71e930f520",
