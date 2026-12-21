@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-21T13:43:52Z",
+ "updated": "2026-12-21T13:46:01Z",
  "repository": "smallworlds-project/smallworlds",
  "branch": "main",
  "head": {
@@ -49,6 +49,38 @@
      "nextcloud"
     ],
     "since": "2026-12-21T13:43:40Z"
+   },
+   {
+    "number": 322,
+    "title": "Update Helm chart traefik to v43.3.1",
+    "cards": [
+     "traefik"
+    ],
+    "since": "2026-12-21T13:43:51Z"
+   },
+   {
+    "number": 323,
+    "title": "Update keycloak",
+    "cards": [
+     "keycloak"
+    ],
+    "since": "2026-12-21T13:44:05Z"
+   },
+   {
+    "number": 324,
+    "title": "Update Helm chart cert-manager to v1.22.0",
+    "cards": [
+     "cert-manager"
+    ],
+    "since": "2026-12-21T13:44:15Z"
+   },
+   {
+    "number": 325,
+    "title": "Update Helm chart kube-prometheus-stack to v96.8.1",
+    "cards": [
+     "kube-prometheus-stack"
+    ],
+    "since": "2026-12-21T13:44:24Z"
    }
   ],
   "stuck": null,
@@ -1072,6 +1104,66 @@
    ],
    "cards": [
     "nextcloud"
+   ]
+  },
+  {
+   "number": 322,
+   "title": "Update Helm chart traefik to v43.3.1",
+   "author": "renovate[bot]",
+   "created": "2026-12-21T13:43:51Z",
+   "draft": false,
+   "queued": true,
+   "rejected": false,
+   "labels": [
+    "ring0-queue"
+   ],
+   "cards": [
+    "traefik"
+   ]
+  },
+  {
+   "number": 323,
+   "title": "Update keycloak",
+   "author": "renovate[bot]",
+   "created": "2026-12-21T13:44:05Z",
+   "draft": false,
+   "queued": true,
+   "rejected": false,
+   "labels": [
+    "ring0-queue"
+   ],
+   "cards": [
+    "keycloak"
+   ]
+  },
+  {
+   "number": 324,
+   "title": "Update Helm chart cert-manager to v1.22.0",
+   "author": "renovate[bot]",
+   "created": "2026-12-21T13:44:15Z",
+   "draft": false,
+   "queued": true,
+   "rejected": false,
+   "labels": [
+    "ring0-queue"
+   ],
+   "cards": [
+    "cert-manager"
+   ]
+  },
+  {
+   "number": 325,
+   "title": "Update Helm chart kube-prometheus-stack to v96.8.1",
+   "author": "renovate[bot]",
+   "created": "2026-12-21T13:44:24Z",
+   "draft": false,
+   "queued": true,
+   "rejected": false,
+   "labels": [
+    "ring0-queue"
+   ],
+   "cards": [
+    "kube-prometheus-stack"
    ]
   }
  ]
