@@ -408,7 +408,15 @@ def reconcile(vault, source, doc, available, dry, app="gallery", records=None):
 
 
 def pull(vault, doc, available, dry, app="gallery", source=None, records=None):
-    allowed = PROFILES[app]
+    # Only the previous authenticated catalog may reference the old mirrors.
+    # Reconciliation retires these paths into history and fetches live keys anew.
+    legacy = ()
+    if app == "nextcloud":
+        legacy = (
+            PREFIX + "nextcloud-backup/current",
+            PREFIX + "nextcloud-backup/versions",
+        )
+    allowed = PROFILES[app] + legacy
     if app in OPTIONAL:
         allowed += (PREFIX + "postgres-backups/" + app + "-database",)
     require(
@@ -420,7 +428,10 @@ def pull(vault, doc, available, dry, app="gallery", source=None, records=None):
         if app in OPTIONAL:
             require(source.discover(app), "Missing configured application")
     require(
-        all(any(k.startswith(p + "/") for p in source.sources) for k in doc["current"]),
+        all(
+            any(k.startswith(p + "/") for p in source.sources + legacy)
+            for k in doc["current"]
+        ),
         "Cross-app manifest or database layout changed",
     )
     return reconcile(vault, source, doc, available, dry, app, records)

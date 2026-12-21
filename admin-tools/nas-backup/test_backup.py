@@ -362,3 +362,48 @@ class Discovery(unittest.TestCase):
                         b.discover(app, key, root)
                     v = b.Vault(root, key)
                     self.assertEqual(b.verify(v, v.latest()), len(data))
+
+
+class NextcloudDirect(unittest.TestCase):
+    def test_direct_pull_preserves_mirror_and_history(self):
+        import source
+        from unittest.mock import patch
+
+        old = b.PREFIX + "nextcloud-backup/"
+        live = b.PREFIX + "nextcloud/urn:oid:123"
+        config = old + "pv-backup/html/config/config.php"
+        pg = b.PREFIX + "postgres-backups/nextcloud-database/base/run/backup.info"
+        mirror = old + "current/urn:oid:123"
+        prior = old + "versions/2026-01-01/urn:oid:123"
+        data = {mirror: b"file", prior: b"older", config: b"config", pg: b"catalog"}
+        with tempfile.TemporaryDirectory() as td:
+            vault = b.Vault(Path(td), b"1" * 64)
+            doc = dict(id="20260101T000000Z", kind="empty", current={}, history=[])
+            with patch("source.now", return_value="20260101T000001Z"):
+                source.reconcile(vault, Fixture(data), doc, 10**9, False, "nextcloud")
+            first = vault.latest()
+            src = Fixture({live: b"file", config: b"config", pg: b"catalog"})
+            src.sources = b.PROFILES["nextcloud"]
+            self.assertIn(b.PREFIX + "nextcloud", src.sources)
+            self.assertFalse(
+                any(k.startswith(p + "/") for k in (mirror, prior) for p in src.sources)
+            )
+            with patch("source.now", return_value="20260101T000002Z"):
+                source.pull(vault, first, 10**9, False, "nextcloud", src)
+            self.assertEqual(src.fetches, [live])
+            doc = vault.latest()
+            self.assertEqual(set(doc["current"]), {live, config, pg})
+            self.assertEqual({r["name"] for r in doc["history"]}, {mirror, prior})
+            self.assertEqual(b.verify(vault, doc), 5)
+            with patch("source.now", return_value="20260101T000003Z"):
+                result = source.pull(vault, doc, 10**9, False, "nextcloud", src)
+            self.assertEqual(result["changed"], 0)
+            self.assertEqual(vault.latest()["history"], doc["history"])
+
+    def test_no_access_to_old_mirror(self):
+        import source
+
+        client = source.Source.__new__(source.Source)
+        client.sources = b.PROFILES["nextcloud"]
+        with self.assertRaises(RuntimeError):
+            client.read(b.PREFIX + "nextcloud-backup/current/urn:oid:123", {})

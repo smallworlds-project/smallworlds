@@ -48,8 +48,7 @@ PROFILES = {
     "nextcloud": tuple(
         PREFIX + name
         for name in (
-            "nextcloud-backup/current",
-            "nextcloud-backup/versions",
+            "nextcloud",
             "nextcloud-backup/pv-backup/html/config",
             "nextcloud-backup/pv-backup/html/custom_apps",
             "nextcloud-backup/pv-backup/html/themes",

@@ -792,8 +792,9 @@ df -h /mnt/smallworlds-data                             # actual usage vs the 20
 
 ## 10. Ring 1 NAS pull
 
-The [Ring 1 NAS tool](../admin-tools/nas-backup/README.md) pulls Gallery media,
-Nextcloud file and configuration backups, the PostgreSQL archives for Gallery,
+The [Ring 1 NAS tool](../admin-tools/nas-backup/README.md) pulls Gallery media and
+Nextcloud files directly from their live buckets. It also pulls Nextcloud PVC
+configuration backups, the PostgreSQL archives for Gallery,
 Nextcloud and Keycloak, and Velero cluster archives. It stores encrypted file
 revisions and dated manifests. Each new copy is decrypted and checked against
 its SHA-256 digest. Weekly and monthly checks use only NAS data. The systemd
@@ -805,4 +806,4 @@ enrollment. Join intentionally treats invitation state as disposable. See the
 [optional app recovery plan](../admin-tools/nas-backup/OPTIONAL-APPS.md) for
 Forgejo and Stalwart.
 
-This additional copy leaves the existing cluster jobs in place. A complete Recovery Point requires a matching database and media Restore Drill. The backup implementation does not remove any Datalix data or prune NAS history.
+On Ring 1 the Gallery and Nextcloud file mirror jobs are suspended. Keep the Nextcloud PVC job and all PostgreSQL backups running. A complete Recovery Point requires a matching database and media Restore Drill. The backup implementation does not remove any Datalix data or prune NAS history.

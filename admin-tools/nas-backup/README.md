@@ -19,11 +19,19 @@ See [recovery decisions and optional applications](OPTIONAL-APPS.md) for Headsca
 | Service | NAS input | Restore dependency |
 |---|---|---|
 | Gallery | Live object bucket and both database archive generations | Current PostgreSQL 18, original object keys, matching server image |
-| Nextcloud | Existing backup bucket current and versions, PVC config, custom apps, themes, root and data, plus the Nextcloud prefix in the shared PostgreSQL bucket | Matching PostgreSQL 16, configuration, file objects, app image and identity integration |
+| Nextcloud | Live Nextcloud object bucket, PVC config, custom apps, themes, root and data, plus the Nextcloud prefix in the shared PostgreSQL bucket | Matching PostgreSQL 16, configuration, file objects, app image and identity integration |
 | Keycloak | Dedicated keycloak-db archive with WAL | Matching database image, realm configuration, signing material and client secrets |
 | Velero | Cluster backup archives under backups/ | Trusted rebuild environment, compatible CRDs, deployment manifests, distinct application data restores |
 
-The NAS reads existing Nextcloud backups from Datalix. Among active services, Gallery media is pulled directly from operational objects. The optional Forgejo profile also reads its live object bucket. Nextcloud's current and versions prefixes remain necessary. The duplicated REPLACE_ME_IN_PATCH prefix, the reproducible html application tree and Nextcloud operational logs are excluded. The latter are excluded only in the PVC data directory. Retain the verified offline application images. The current Ring 1 deployment uses the shared postgres-backups bucket for both Gallery and Nextcloud. Empty tenant-specific buckets are not recovery sources.
+The NAS pulls Gallery media and Nextcloud file objects directly from their operational buckets. The optional Forgejo profile also reads its live object bucket. The Ring 1 overlay suspends only the Nextcloud file mirror. Keep the PVC configuration job and PostgreSQL backups enabled. Both still use Datalix. Never delete the entire Nextcloud backup bucket.
+
+### Nextcloud file recovery
+
+New manifests use the live bucket name followed by the original object key. Preserve every key when restoring into an empty isolated bucket. Restore the matching database and configuration before starting Nextcloud. Filenames, owners and folder structure depend on PostgreSQL. Verify the recovery with WebDAV and access checks. A daily pull captures changes visible at the time of the scan. Separate file and database schedules cannot guarantee a common point during concurrent writes.
+
+During the transition, the first direct pull re-reads live files and moves the previous catalog entries for `nextcloud-backup/current/` and `nextcloud-backup/versions/` into NAS history. The report's `removed` count includes those retired names. Earlier manifests retain their original paths. Use the earlier manifest ID with `recover.py --app nextcloud` to retrieve a file under those names. No source deletion occurs. To resume the old mirror, revert its Ring 1 suspension and check the next run. The NAS continues to read the live bucket independently.
+
+The duplicated REPLACE_ME_IN_PATCH prefix, the reproducible html application tree and Nextcloud operational logs are excluded. The latter are excluded only in the PVC data directory. Retain the verified offline application images. The current Ring 1 deployment uses the shared postgres-backups bucket for both Gallery and Nextcloud. Empty tenant-specific buckets are not recovery sources.
 
 Velero covers Kubernetes resources outside kube-system and can include sensitive Secrets. It does not supply these SQLite volumes or replace any file or database backup. In a disaster, first recover the NAS key and independent operator access, then rebuild the cluster from the pinned release, restore selected configuration, identity and network services, then application databases and matching objects. Start with writes and outgoing integrations disabled. Verify user access and content before reopening services.
 
