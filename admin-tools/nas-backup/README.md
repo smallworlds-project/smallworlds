@@ -70,7 +70,7 @@ systemctl --user start --no-block ring1-backup@sample.service
 systemctl --user start --no-block ring1-backup@full.service
 ```
 
-Run only the desired command. A plan uses S3 listings and writes a local report. If the baseline failed before publication, inspect the logs and run `venv/bin/python -B backup.py baseline` once after resolving the error. Never rebaseline damaged data to silence failures. Local reports are under `~/.local/state/ring1-backup/`. No external failure or missing-heartbeat alert is configured by these units.
+Run only the desired command. A plan uses S3 listings and writes a local report. If the baseline failed before publication, inspect the logs and run `venv/bin/python -B backup.py baseline` once after resolving the error. Never rebaseline damaged data to silence failures. Local reports are under `~/.local/state/ring1-backup/`.
 
 For the additional apps, select nextcloud, keycloak or velero. Forgejo and Stalwart initialize automatically through discovery. For the three manually provisioned applications each new vault is initialized exactly once with `venv/bin/python -B backup.py init --app NAME` before its first pull. An empty initialization record is not a backup. Never reinitialize an existing catalog. To check a configured vault or run all additional pulls use
 
@@ -79,6 +79,33 @@ venv/bin/python -B backup.py plan --app nextcloud
 venv/bin/python -B backup.py sample --app keycloak
 systemctl --user start --no-block ring1-apps@pull.service
 ```
+
+## Alerts
+
+Every unit run ends with `heartbeat.py`, which reports the systemd result to one healthchecks.io check per unit instance. A failed, killed or timed-out run pings the check's `/fail` URL. A NAS that is off, asleep or offline sends nothing, and healthchecks.io alerts when a check is late. The ping body carries only the systemd result codes. Use the Operator's existing healthchecks.io account and its notification channel, the same one as the cluster heartbeat in the [alerting chapter](../../doc/alerting.md).
+
+Create these checks in the project with **Cron** schedules in the NAS timezone. Each slug must match exactly; a ping to a missing check is lost.
+
+| Check slug | Cron | Grace |
+|---|---|---|
+| `ring1-backup-pull` | `0 4 * * *` | 12 hours |
+| `ring1-backup-sample` | `0 14 * * 0` | 1 day |
+| `ring1-backup-full` | `0 8 1 * *` | 2 days |
+| `ring1-apps-pull` | `0 5 * * *` | 12 hours |
+| `ring1-apps-hourly` | `20 * * * *` | 12 hours |
+| `ring1-apps-sample` | `0 15 * * 0` | 1 day |
+| `ring1-apps-full` | `0 9 1 * *` | 2 days |
+
+A run can wait for the shared lock behind a long verification, so grace covers queueing as well as transfer time. Compare the grace periods with the longest durations in `runs.jsonl` after the first monthly check. The hourly Stalwart grace is a compromise: a shorter grace raises false alerts while a full check holds the lock.
+
+Install the ping URL once from the workstation. It is typed at a prompt, travels on stdin, and is refused if a different URL is already installed:
+
+```sh
+python3 -B admin-tools/nas-backup/deploy.py code timers heartbeat
+ssh nas-server.fritz.box systemctl --user daemon-reload
+```
+
+Enter `https://hc-ping.com/<ping-key>` using the project's ping key from its settings. Without `~/.config/ring1-backup/heartbeat` the units still run and log "No heartbeat configured" to the journal. Test the path with `systemctl --user start --no-block ring1-apps@hourly.service` and confirm that the check turns green.
 
 ## Recover a single file
 

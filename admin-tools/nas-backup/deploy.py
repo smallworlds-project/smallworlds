@@ -7,6 +7,7 @@ import shlex
 import json
 
 import base64
+import getpass
 import re
 from backup import PREFIX, URL, private
 
@@ -83,6 +84,8 @@ if __name__ == "__main__":
                 "probe.py",
                 "recover.py",
                 "profiles.py",
+                "heartbeat.py",
+                "test_heartbeat.py",
             ):
                 send(".local/share/ring1-backup/" + name, (HERE / name).read_bytes())
         elif kind == "timers":
@@ -107,5 +110,11 @@ if __name__ == "__main__":
                 json.dumps(dict(access=access, secret=secret, region=region)).encode(),
                 True,
             )
+        elif kind == "heartbeat":
+            # Typed, not passed as an argument: the ping key is a credential.
+            url = getpass.getpass("healthchecks.io ping URL (https://hc-ping.com/<ping-key>): ")
+            if not re.fullmatch(r"https://\S+", url.strip()):
+                raise SystemExit("Expected one https:// address")
+            send(".config/ring1-backup/heartbeat", url.strip().encode() + b"\n", True)
         else:
             raise SystemExit("Unknown installation component")

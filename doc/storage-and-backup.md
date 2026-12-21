@@ -798,8 +798,9 @@ configuration backups, the PostgreSQL archives for Gallery,
 Nextcloud and Keycloak, and Velero cluster archives. It stores encrypted file
 revisions and dated manifests. Each new copy is decrypted and checked against
 its SHA-256 digest. Weekly and monthly checks use only NAS data. The systemd
-user timers run outside the cluster. Inspect their reports separately from
-the Operator Board.
+user timers run outside the cluster and are not on the Operator Board. Each
+run reports its result to its own healthchecks.io check, so a failed run and a
+NAS that stops running both reach the Operator (`doc/alerting.md`).
 
 The two Headscale volumes need separate SQLite capture to preserve device
 enrollment. Join intentionally treats invitation state as disposable. See the
