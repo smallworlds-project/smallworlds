@@ -1,36 +1,28 @@
 {
  "schema": 1,
- "updated": "2026-12-21T16:37:42Z",
+ "updated": "2026-12-21T16:41:50Z",
  "repository": "smallworlds-project/smallworlds",
  "branch": "main",
  "head": {
-  "commit": "7b398ef695b050e762795ccde13043367ba325ca",
-  "state": "pending",
-  "description": "Ring 0 is syncing and verifying this commit",
-  "date": "2026-12-21T16:25:25Z"
+  "commit": "7f936dc7644b864f08ee3611e8fe92392a850e9e",
+  "state": null,
+  "description": null,
+  "date": null
  },
  "now": {
   "state": "updating",
-  "commit": "7b398ef695b050e762795ccde13043367ba325ca",
+  "commit": "7f936dc7644b864f08ee3611e8fe92392a850e9e",
   "pull": {
-   "number": 323,
-   "title": "Update keycloak (#323)",
+   "number": 324,
+   "title": "Update Helm chart cert-manager to v1.22.0 (#324)",
    "cards": [
-    "keycloak"
+    "cert-manager"
    ]
   },
-  "step": "quiet",
-  "step_since": "2026-12-21T16:36:17Z",
-  "started": "2026-12-21T16:25:25Z",
+  "step": "waiting",
+  "step_since": null,
+  "started": null,
   "queued": [
-   {
-    "number": 324,
-    "title": "Update Helm chart cert-manager to v1.22.0",
-    "cards": [
-     "cert-manager"
-    ],
-    "since": "2026-12-21T13:44:15Z"
-   },
    {
     "number": 325,
     "title": "Update Helm chart kube-prometheus-stack to v96.8.1",
@@ -41,7 +33,7 @@
    }
   ],
   "stuck": null,
-  "action": "merged #323",
+  "action": "merged #324",
   "waiting": null
  },
  "applications": [
@@ -626,6 +618,17 @@
  ],
  "commits": [
   {
+   "commit": "7f936dc7644b864f08ee3611e8fe92392a850e9e",
+   "title": "Update Helm chart cert-manager to v1.22.0 (#324)",
+   "author": "renovate[bot]",
+   "date": "2026-12-21T16:41:23Z",
+   "pull": 324,
+   "cards": [
+    "cert-manager"
+   ],
+   "verdict": null
+  },
+  {
    "commit": "7b398ef695b050e762795ccde13043367ba325ca",
    "title": "Update keycloak (#323)",
    "author": "renovate[bot]",
@@ -635,9 +638,9 @@
     "keycloak"
    ],
    "verdict": {
-    "state": "pending",
-    "description": "Ring 0 is syncing and verifying this commit",
-    "date": "2026-12-21T16:25:25Z"
+    "state": "success",
+    "description": "Ring 0: backup 1 databases, converged, load settled after 2 min, smoke 17 hosts, e2e 56 passed, 9 skipped; data 4/4 apps intact, storage: G\u2026",
+    "date": "2026-12-21T16:41:18Z"
    }
   },
   {
@@ -973,21 +976,6 @@
     "description": "Ring 0: converged, load settled after 1 min, smoke 17 hosts, e2e 56 passed, 9 skipped; data 4/4 apps intact, storage: Garage v2.6.0, rclone\u2026",
     "date": "2026-12-19T01:54:29Z"
    }
-  },
-  {
-   "commit": "5b427cd65c80da80c8a817b21ec5da35b914005f",
-   "title": "Update Helm chart forgejo to v17.3.5 (#303)",
-   "author": "renovate[bot]",
-   "date": "2026-12-19T01:08:25Z",
-   "pull": 303,
-   "cards": [
-    "forgejo"
-   ],
-   "verdict": {
-    "state": "success",
-    "description": "Ring 0: backup 1 databases, converged, load settled after 2 min, smoke 17 hosts, e2e 56 passed, 9 skipped; data 4/4 apps intact, storage: G\u2026",
-    "date": "2026-12-19T01:30:17Z"
-   }
   }
  ],
  "pulls": [
@@ -1002,21 +990,6 @@
    "labels": [],
    "cards": [
     "repository"
-   ]
-  },
-  {
-   "number": 324,
-   "title": "Update Helm chart cert-manager to v1.22.0",
-   "author": "renovate[bot]",
-   "created": "2026-12-21T13:44:15Z",
-   "draft": false,
-   "queued": true,
-   "rejected": false,
-   "labels": [
-    "ring0-queue"
-   ],
-   "cards": [
-    "cert-manager"
    ]
   },
   {
