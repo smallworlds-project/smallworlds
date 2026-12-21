@@ -1,30 +1,28 @@
 {
  "schema": 1,
- "updated": "2026-12-21T16:16:58Z",
+ "updated": "2026-12-21T16:21:06Z",
  "repository": "smallworlds-project/smallworlds",
  "branch": "main",
  "head": {
-  "commit": "ae0eec926e62bd1bda315194204c8ba4b0a2509d",
-  "state": "success",
-  "description": "Ring 0: converged, load settled after 2 min, smoke 17 hosts, e2e 56 passed, 9 skipped; data 4/4 apps intact, storage: Garage v2.6.0, rclone\u2026",
-  "date": "2026-12-21T16:15:08Z"
+  "commit": "7b398ef695b050e762795ccde13043367ba325ca",
+  "state": null,
+  "description": null,
+  "date": null
  },
  "now": {
   "state": "updating",
-  "commit": "ae0eec926e62bd1bda315194204c8ba4b0a2509d",
-  "pull": null,
-  "step": "merge",
+  "commit": "7b398ef695b050e762795ccde13043367ba325ca",
+  "pull": {
+   "number": 323,
+   "title": "Update keycloak (#323)",
+   "cards": [
+    "keycloak"
+   ]
+  },
+  "step": "waiting",
   "step_since": null,
   "started": null,
   "queued": [
-   {
-    "number": 323,
-    "title": "Update keycloak",
-    "cards": [
-     "keycloak"
-    ],
-    "since": "2026-12-21T13:44:05Z"
-   },
    {
     "number": 324,
     "title": "Update Helm chart cert-manager to v1.22.0",
@@ -43,8 +41,8 @@
    }
   ],
   "stuck": null,
-  "action": "merged #322",
-  "waiting": "no queued update is ready"
+  "action": "merged #323",
+  "waiting": null
  },
  "applications": [
   {
@@ -628,6 +626,17 @@
  ],
  "commits": [
   {
+   "commit": "7b398ef695b050e762795ccde13043367ba325ca",
+   "title": "Update keycloak (#323)",
+   "author": "renovate[bot]",
+   "date": "2026-12-21T16:20:21Z",
+   "pull": 323,
+   "cards": [
+    "keycloak"
+   ],
+   "verdict": null
+  },
+  {
    "commit": "ae0eec926e62bd1bda315194204c8ba4b0a2509d",
    "title": "Update Helm chart traefik to v43.3.1 (#322)",
    "author": "renovate[bot]",
@@ -975,21 +984,6 @@
     "description": "Ring 0: backup 1 databases, converged, load settled after 2 min, smoke 17 hosts, e2e 56 passed, 9 skipped; data 4/4 apps intact, storage: G\u2026",
     "date": "2026-12-19T01:30:17Z"
    }
-  },
-  {
-   "commit": "88f0f887dc70fc98e7f28541aca2a3df69ec0c35",
-   "title": "Update Helm chart velero to v12.2.6 (#302)",
-   "author": "renovate[bot]",
-   "date": "2026-12-18T15:29:19Z",
-   "pull": 302,
-   "cards": [
-    "velero"
-   ],
-   "verdict": {
-    "state": "success",
-    "description": "Ring 0: converged, load settled after 2 min, smoke 17 hosts, e2e 56 passed, 9 skipped; data 4/4 apps intact, storage: Garage v2.6.0, rclone\u2026",
-    "date": "2026-12-18T15:49:46Z"
-   }
   }
  ],
  "pulls": [
@@ -1004,21 +998,6 @@
    "labels": [],
    "cards": [
     "repository"
-   ]
-  },
-  {
-   "number": 323,
-   "title": "Update keycloak",
-   "author": "renovate[bot]",
-   "created": "2026-12-21T13:44:05Z",
-   "draft": false,
-   "queued": true,
-   "rejected": false,
-   "labels": [
-    "ring0-queue"
-   ],
-   "cards": [
-    "keycloak"
    ]
   },
   {
