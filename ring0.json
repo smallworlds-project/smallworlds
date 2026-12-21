@@ -1,40 +1,31 @@
 {
  "schema": 1,
- "updated": "2026-12-21T20:07:56Z",
+ "updated": "2026-12-21T20:14:13Z",
  "repository": "smallworlds-project/smallworlds",
  "branch": "main",
  "head": {
-  "commit": "c308543d3640ca869cd81babef5424488d5cabfe",
-  "state": "pending",
-  "description": "Ring 0 is syncing and verifying this commit",
-  "date": "2026-12-21T19:54:41Z"
+  "commit": "05d505844f6357a5d4fa3d8789e22537379c1eab",
+  "state": null,
+  "description": null,
+  "date": null
  },
  "now": {
   "state": "updating",
-  "commit": "c308543d3640ca869cd81babef5424488d5cabfe",
+  "commit": "05d505844f6357a5d4fa3d8789e22537379c1eab",
   "pull": {
-   "number": 318,
-   "title": "NAS pull: encrypted offsite copy for external object storage (ADR 0072)",
+   "number": 327,
+   "title": "Update dependency python to 3.15 (#327)",
    "cards": [
     "repository"
    ]
   },
-  "step": "quiet",
-  "step_since": "2026-12-21T20:07:35Z",
-  "started": "2026-12-21T19:54:41Z",
-  "queued": [
-   {
-    "number": 327,
-    "title": "Update dependency python to 3.15",
-    "cards": [
-     "repository"
-    ],
-    "since": "2026-12-21T19:55:32Z"
-   }
-  ],
+  "step": "waiting",
+  "step_since": null,
+  "started": null,
+  "queued": [],
   "stuck": null,
-  "action": "merged #325",
-  "waiting": "no queued update is ready"
+  "action": "merged #327",
+  "waiting": null
  },
  "applications": [
   {
@@ -618,6 +609,17 @@
  ],
  "commits": [
   {
+   "commit": "05d505844f6357a5d4fa3d8789e22537379c1eab",
+   "title": "Update dependency python to 3.15 (#327)",
+   "author": "renovate[bot]",
+   "date": "2026-12-21T20:12:40Z",
+   "pull": 327,
+   "cards": [
+    "repository"
+   ],
+   "verdict": null
+  },
+  {
    "commit": "c308543d3640ca869cd81babef5424488d5cabfe",
    "title": "NAS pull: encrypted offsite copy for external object storage (ADR 0072)",
    "author": "stephan271",
@@ -627,9 +629,9 @@
     "repository"
    ],
    "verdict": {
-    "state": "pending",
-    "description": "Ring 0 is syncing and verifying this commit",
-    "date": "2026-12-21T19:54:41Z"
+    "state": "success",
+    "description": "Ring 0: converged, load settled after 3 min, smoke 17 hosts, e2e 56 passed, 9 skipped; data 4/4 apps intact, storage: Garage v2.6.0, rclone\u2026",
+    "date": "2026-12-21T20:12:35Z"
    }
   },
   {
@@ -929,38 +931,7 @@
     "description": "Ring 0: converged, load settled after 2 min, smoke 17 hosts, e2e 56 passed, 9 skipped; data 4/4 apps intact, storage: Garage v2.6.0, rclone\u2026",
     "date": "2026-12-19T23:07:57Z"
    }
-  },
-  {
-   "commit": "b2980111b4a08151f12d38bc8883a2ddc129f585",
-   "title": "Update Docker image ghcr.io/bulwarkmail/webmail to v1.24.0 (#316)",
-   "author": "renovate[bot]",
-   "date": "2026-12-19T22:19:56Z",
-   "pull": 316,
-   "cards": [
-    "bulwark"
-   ],
-   "verdict": {
-    "state": "success",
-    "description": "Ring 0: converged, load settled after 3 min, smoke 17 hosts, e2e 56 passed, 9 skipped; data 4/4 apps intact, storage: Garage v2.6.0, rclone\u2026",
-    "date": "2026-12-19T22:41:20Z"
-   }
   }
  ],
- "pulls": [
-  {
-   "number": 327,
-   "title": "Update dependency python to 3.15",
-   "author": "renovate[bot]",
-   "created": "2026-12-21T19:55:32Z",
-   "draft": false,
-   "queued": true,
-   "rejected": false,
-   "labels": [
-    "ring0-queue"
-   ],
-   "cards": [
-    "repository"
-   ]
-  }
- ]
+ "pulls": []
 }
