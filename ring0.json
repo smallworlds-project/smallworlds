@@ -1,30 +1,28 @@
 {
  "schema": 1,
- "updated": "2026-12-21T15:25:23Z",
+ "updated": "2026-12-21T15:29:30Z",
  "repository": "smallworlds-project/smallworlds",
  "branch": "main",
  "head": {
-  "commit": "674b141324d148934f773b30275f53b6e37a5596",
-  "state": "success",
-  "description": "Ring 0: converged, load settled after 2 min, smoke 17 hosts, e2e 56 passed, 9 skipped; data 4/4 apps intact, storage: Garage v2.6.0, rclone\u2026",
-  "date": "2026-12-21T15:24:02Z"
+  "commit": "40e05ac0769e417f68276ca705e08c5c6e1e1f46",
+  "state": null,
+  "description": null,
+  "date": null
  },
  "now": {
   "state": "updating",
-  "commit": "674b141324d148934f773b30275f53b6e37a5596",
-  "pull": null,
-  "step": "merge",
+  "commit": "40e05ac0769e417f68276ca705e08c5c6e1e1f46",
+  "pull": {
+   "number": 321,
+   "title": "Update Helm chart nextcloud to v9.4.7 (#321)",
+   "cards": [
+    "nextcloud"
+   ]
+  },
+  "step": "waiting",
   "step_since": null,
   "started": null,
   "queued": [
-   {
-    "number": 321,
-    "title": "Update Helm chart nextcloud to v9.4.7",
-    "cards": [
-     "nextcloud"
-    ],
-    "since": "2026-12-21T13:43:40Z"
-   },
    {
     "number": 322,
     "title": "Update Helm chart traefik to v43.3.1",
@@ -59,8 +57,8 @@
    }
   ],
   "stuck": null,
-  "action": "merged #320",
-  "waiting": "no queued update is ready"
+  "action": "merged #321",
+  "waiting": null
  },
  "applications": [
   {
@@ -644,6 +642,17 @@
  ],
  "commits": [
   {
+   "commit": "40e05ac0769e417f68276ca705e08c5c6e1e1f46",
+   "title": "Update Helm chart nextcloud to v9.4.7 (#321)",
+   "author": "renovate[bot]",
+   "date": "2026-12-21T15:29:14Z",
+   "pull": 321,
+   "cards": [
+    "nextcloud"
+   ],
+   "verdict": null
+  },
+  {
    "commit": "674b141324d148934f773b30275f53b6e37a5596",
    "title": "Update github actions (#320)",
    "author": "renovate[bot]",
@@ -992,21 +1001,6 @@
     "description": "Ring 0: converged, load settled after 2 min, smoke 17 hosts, e2e 56 passed, 9 skipped; data 4/4 apps intact, storage: Garage v2.6.0, rclone\u2026",
     "date": "2026-12-18T15:24:08Z"
    }
-  },
-  {
-   "commit": "bf8e8b64e3f4cca37092391a1947764b4894c47f",
-   "title": "Update Helm chart kube-prometheus-stack to v96.2.2 (#300)",
-   "author": "renovate[bot]",
-   "date": "2026-12-18T04:57:32Z",
-   "pull": 300,
-   "cards": [
-    "kube-prometheus-stack"
-   ],
-   "verdict": {
-    "state": "success",
-    "description": "Ring 0: converged, load settled after 2 min, smoke 17 hosts, e2e 56 passed, 9 skipped; data 4/4 apps intact, storage: Garage v2.6.0, rclone\u2026",
-    "date": "2026-12-18T05:18:30Z"
-   }
   }
  ],
  "pulls": [
@@ -1021,21 +1015,6 @@
    "labels": [],
    "cards": [
     "repository"
-   ]
-  },
-  {
-   "number": 321,
-   "title": "Update Helm chart nextcloud to v9.4.7",
-   "author": "renovate[bot]",
-   "created": "2026-12-21T13:43:40Z",
-   "draft": false,
-   "queued": true,
-   "rejected": false,
-   "labels": [
-    "ring0-queue"
-   ],
-   "cards": [
-    "nextcloud"
    ]
   },
   {
