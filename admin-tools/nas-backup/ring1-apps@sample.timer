@@ -1,0 +1,8 @@
+[Unit]
+Description=Ring 1 applications sample
+[Timer]
+OnCalendar=Sun *-*-* 15:00:00
+Persistent=true
+Unit=ring1-apps@sample.service
+[Install]
+WantedBy=timers.target

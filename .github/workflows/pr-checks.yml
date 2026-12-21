@@ -63,6 +63,36 @@ jobs:
       - name: Canary Follower unit tests
         run: python3 -m unittest discover -s infrastructure/kubernetes/tenants/canary-follower/tests
 
+  nas-backup:
+    # admin-tools/nas-backup runs on the Operator's NAS, not in the cluster
+    # (docs/adr/0072). Tested with the NAS's Python and rclone: the vault reads
+    # through `rclone serve http` on a Unix socket, which older rclone releases,
+    # as distributions package them, may lack.
+    name: NAS pull tests
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7
+        with:
+          python-version: "3.11"
+      - name: boto3
+        run: python3 -m pip install --disable-pip-version-check boto3==1.42.45
+      - name: rclone, verified against its published SHA-256
+        # Not RCLONE_*: rclone reads every such variable as one of its flags.
+        env:
+          PINNED_RCLONE_VERSION: v1.73.0
+          PINNED_RCLONE_SHA256: 2a69bf23b6e937b03f4b6f71e97154543d81610b2e5d209e9a2b96b1f9c2d803
+        run: |
+          zip="rclone-${PINNED_RCLONE_VERSION}-linux-amd64.zip"
+          curl -fsSL -o "$RUNNER_TEMP/$zip" "https://downloads.rclone.org/${PINNED_RCLONE_VERSION}/$zip"
+          echo "${PINNED_RCLONE_SHA256}  $RUNNER_TEMP/$zip" | sha256sum -c -
+          unzip -q -d "$RUNNER_TEMP" "$RUNNER_TEMP/$zip"
+          sudo install -m 0755 "$RUNNER_TEMP/rclone-${PINNED_RCLONE_VERSION}-linux-amd64/rclone" /usr/local/bin/rclone
+          rclone version
+      - name: python3 -m unittest
+        working-directory: admin-tools/nas-backup
+        run: python3 -B -m unittest -v
+
   script-tests:
     name: Script tests (no cloud)
     runs-on: ubuntu-latest
