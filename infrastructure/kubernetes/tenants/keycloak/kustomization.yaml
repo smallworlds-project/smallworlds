@@ -69,7 +69,7 @@ helmCharts:
   - name: keycloakx
     repo: https://codecentric.github.io/helm-charts
     releaseName: keycloak
-    version: 7.4.0
+    version: 7.4.1
     valuesFile: values.yaml
 
 replacements:
