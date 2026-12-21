@@ -1,27 +1,21 @@
 {
  "schema": 1,
- "updated": "2026-12-21T14:27:29Z",
+ "updated": "2026-12-21T14:31:35Z",
  "repository": "smallworlds-project/smallworlds",
  "branch": "main",
  "head": {
   "commit": "74b5551a6897f6c6c92b15924b72868ec31e2a04",
-  "state": "pending",
-  "description": "Ring 0 is syncing and verifying this commit",
-  "date": "2026-12-21T14:14:54Z"
+  "state": "success",
+  "description": "Ring 0: converged, load settled after 2 min, smoke 17 hosts, e2e 56 passed, 9 skipped; data 4/4 apps intact, storage: Garage v2.6.0, rclone\u2026",
+  "date": "2026-12-21T14:31:32Z"
  },
  "now": {
   "state": "updating",
   "commit": "74b5551a6897f6c6c92b15924b72868ec31e2a04",
-  "pull": {
-   "number": 326,
-   "title": "Update Terraform hcloud to v1.72.0 (#326)",
-   "cards": [
-    "repository"
-   ]
-  },
-  "step": "quiet",
-  "step_since": "2026-12-21T14:26:32Z",
-  "started": "2026-12-21T14:14:54Z",
+  "pull": null,
+  "step": "merge",
+  "step_since": null,
+  "started": null,
   "queued": [
    {
     "number": 319,
@@ -676,9 +670,9 @@
     "repository"
    ],
    "verdict": {
-    "state": "pending",
-    "description": "Ring 0 is syncing and verifying this commit",
-    "date": "2026-12-21T14:14:54Z"
+    "state": "success",
+    "description": "Ring 0: converged, load settled after 2 min, smoke 17 hosts, e2e 56 passed, 9 skipped; data 4/4 apps intact, storage: Garage v2.6.0, rclone\u2026",
+    "date": "2026-12-21T14:31:32Z"
    }
   },
   {
