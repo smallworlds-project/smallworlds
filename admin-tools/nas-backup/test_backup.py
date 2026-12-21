@@ -141,7 +141,8 @@ class Profiles(unittest.TestCase):
             )
             for other, sources in b.PROFILES.items():
                 if app != other:
-                    for p in sources:
+                    shared = tuple(b.SHARED[p] for p in sources if p in b.SHARED)
+                    for p in sources + shared:
                         with self.assertRaises(RuntimeError):
                             source.pull(
                                 None, {"current": {p + "/file": {}}}, 10**9, True, app
@@ -230,12 +231,15 @@ class Profiles(unittest.TestCase):
 
         with tempfile.TemporaryDirectory() as td:
             cfg = Path(td)
-            default = ["nextcloud", "keycloak", "velero"]
+            # Nextcloud is discovered, like Forgejo and Stalwart.
+            default = ["keycloak", "velero"]
             self.assertEqual(scheduled(cfg), default)
             path = cfg / "enabled-apps"
             path.write_text("forgejo\nstalwart\nforgejo\n")
             path.chmod(0o600)
             self.assertEqual(scheduled(cfg), default + ["forgejo", "stalwart"])
+            path.write_text("nextcloud\n")
+            self.assertEqual(scheduled(cfg), default + ["nextcloud"])
             path.write_text("canary-forgejo")
             with self.assertRaises(RuntimeError):
                 scheduled(cfg)
@@ -246,12 +250,12 @@ class Profiles(unittest.TestCase):
         for app, prefixes in b.OPTIONAL.items():
             db = prefixes[-1]
             data = database_fixture(db)
-            if app == "forgejo":
+            if app in ("forgejo", "nextcloud"):
                 data[prefixes[0] + "/lfs/object"] = b"binary"
                 data[prefixes[1] + "/repo.git/HEAD"] = b"ref: refs/heads/main"
             records = Fixture(data).listing()
             for missing in data:
-                if "/lfs/" in missing:
+                if "/lfs/" in missing or "/repo.git/" in missing and app != "forgejo":
                     continue  # Valid empty live bucket on day one.
                 with self.assertRaises(RuntimeError):
                     source.check_optional_inputs(
@@ -344,7 +348,7 @@ class Discovery(unittest.TestCase):
             for app, paths in b.OPTIONAL.items():
                 root = state / "vault" / app
                 data = database_fixture(paths[-1])
-                if app == "forgejo":
+                if app in ("forgejo", "nextcloud"):
                     data[paths[1] + "/repo.git/HEAD"] = b"ref"
                 src = Fixture(data)
                 src.sources = paths
@@ -378,29 +382,38 @@ class NextcloudDirect(unittest.TestCase):
         old = b.PREFIX + "nextcloud-backup/"
         live = b.PREFIX + "nextcloud/urn:oid:123"
         config = old + "pv-backup/html/config/config.php"
-        pg = b.PREFIX + "postgres-backups/nextcloud-database/base/run/backup.info"
+        db = database_fixture(b.PREFIX + "postgres-backups/nextcloud-database")
+        sources = b.PROFILES["nextcloud"][:-1] + (
+            b.SHARED[b.PROFILES["nextcloud"][-1]],
+        )
         mirror = old + "current/urn:oid:123"
         prior = old + "versions/2026-01-01/urn:oid:123"
-        data = {mirror: b"file", prior: b"older", config: b"config", pg: b"catalog"}
+        data = {mirror: b"file", prior: b"older", config: b"config", **db}
         with tempfile.TemporaryDirectory() as td:
             vault = b.Vault(Path(td), b"1" * 64)
             doc = dict(id="20260101T000000Z", kind="empty", current={}, history=[])
+            first_src = Fixture(data)
+            first_src.sources = sources
             with patch("source.now", return_value="20260101T000001Z"):
-                source.reconcile(vault, Fixture(data), doc, 10**9, False, "nextcloud")
+                source.reconcile(vault, first_src, doc, 10**9, False, "nextcloud")
             first = vault.latest()
-            src = Fixture({live: b"file", config: b"config", pg: b"catalog"})
-            src.sources = b.PROFILES["nextcloud"]
+            src = Fixture({live: b"file", config: b"config", **db})
+            src.sources = sources
             self.assertIn(b.PREFIX + "nextcloud", src.sources)
             self.assertFalse(
                 any(k.startswith(p + "/") for k in (mirror, prior) for p in src.sources)
             )
             with patch("source.now", return_value="20260101T000002Z"):
                 source.pull(vault, first, 10**9, False, "nextcloud", src)
-            self.assertEqual(src.fetches, [live])
+            # Apart from the Barman catalog the readiness check reads, only the
+            # live object is fetched: the mirrored copy is already on the NAS.
+            self.assertEqual(
+                [f for f in src.fetches if not f.endswith("/backup.info")], [live]
+            )
             doc = vault.latest()
-            self.assertEqual(set(doc["current"]), {live, config, pg})
+            self.assertEqual(set(doc["current"]), {live, config, *db})
             self.assertEqual({r["name"] for r in doc["history"]}, {mirror, prior})
-            self.assertEqual(b.verify(vault, doc), 5)
+            self.assertEqual(b.verify(vault, doc), 7)
             with patch("source.now", return_value="20260101T000003Z"):
                 result = source.pull(vault, doc, 10**9, False, "nextcloud", src)
             self.assertEqual(result["changed"], 0)
@@ -456,9 +469,13 @@ class EmptyStart(unittest.TestCase):
             b.execute("init", "gallery")
 
         media = b.PREFIX + "immich/upload/a/photo.jpg"
-        db = b.PREFIX + "postgres-backups/immich-database-pg18/base/run/backup.info"
+        db = (
+            b.PREFIX
+            + "postgres-backups-immich/immich-database-pg18/base/run/backup.info"
+        )
+        self.assertTrue(db.startswith(b.SOURCES[1] + "/"))
         src = Fixture({media: b"pixels", db: b"catalog"})
-        src.sources = b.PROFILES["gallery"]
+        src.sources = b.SOURCES[:2]  # resolve() leaves out the absent older archive
         with patch("source.now", return_value="20990101T000000Z"):
             result = source.pull(vault, vault.latest(), 10**9, False, "gallery", src)
         self.assertEqual(result["seed_matches"], 0)
@@ -478,3 +495,98 @@ class EmptyStart(unittest.TestCase):
     def test_baseline_needs_expected_totals(self):
         with self.assertRaisesRegex(RuntimeError, "expect-objects"):
             b.execute("baseline", "gallery")
+
+
+class Layouts(unittest.TestCase):
+    """Database archives in their own buckets (new) or the shared one (older)."""
+
+    def source(self, app, data):
+        from source import Source
+
+        src = Source.__new__(Source)
+        src.sources = b.PROFILES[app]
+        src.probe = lambda path: data.get(path)
+        return src
+
+    def test_new_community(self):
+        own = {b.SOURCES[1]: True}
+        src = self.source("gallery", own)
+        src.resolve()
+        self.assertEqual(src.sources, b.SOURCES[:2])
+        own[b.SOURCES[2]] = True
+        src = self.source("gallery", own)
+        src.resolve()
+        self.assertEqual(src.sources, b.SOURCES)
+
+    def test_older_installation(self):
+        src = self.source("gallery", {b.SHARED[p]: True for p in b.SOURCES[1:]})
+        src.resolve()
+        self.assertEqual(
+            src.sources, (b.SOURCES[0], *(b.SHARED[p] for p in b.SOURCES[1:]))
+        )
+        # An empty per-tenant bucket beside the shared archive is no conflict.
+        data = {b.SHARED[b.SOURCES[1]]: True, b.SOURCES[1]: False}
+        src = self.source("gallery", data)
+        src.resolve()
+        self.assertEqual(src.sources, (b.SOURCES[0], b.SHARED[b.SOURCES[1]]))
+
+    def test_both_or_none(self):
+        both = {b.SOURCES[1]: True, b.SHARED[b.SOURCES[1]]: True}
+        with self.assertRaisesRegex(RuntimeError, "Ambiguous"):
+            self.source("gallery", both).resolve()
+        src = self.source("gallery", {})
+        src.resolve()  # The required archive stays, so listing it fails loudly.
+        self.assertEqual(src.sources, b.SOURCES[:2])
+        src = self.source("keycloak", {})
+        src.resolve()
+        self.assertEqual(src.sources, b.PROFILES["keycloak"])
+
+    def test_pull_accepts_older_catalog(self):
+        import source
+
+        shared = b.SHARED[b.SOURCES[1]]
+        doc = dict(current={shared + "/base/x": {}}, history=[])
+        src = self.source("gallery", {shared: True})
+        src.resolve()
+        with __import__("unittest.mock").mock.patch(
+            "source.reconcile", return_value="ok"
+        ):
+            self.assertEqual(source.pull(None, doc, 1, True, "gallery", src), "ok")
+        src = self.source("gallery", {b.SOURCES[1]: True})
+        src.resolve()
+        with self.assertRaisesRegex(RuntimeError, "layout changed"):
+            source.pull(None, doc, 1, True, "gallery", src)
+
+
+class NoNextcloud(unittest.TestCase):
+    def test_daily_run_without_nextcloud(self):
+        from profiles import jobs, scheduled
+
+        with tempfile.TemporaryDirectory() as td:
+            apps = scheduled(Path(td))
+            self.assertNotIn("nextcloud", apps)
+            run = list(jobs("pull", apps, Path(td)))
+        self.assertIn(("nextcloud", "discover"), run)
+        self.assertIn(("keycloak", "pull"), run)
+
+    def test_detection(self):
+        from source import Source
+        from unittest.mock import Mock
+
+        src = Source.__new__(Source)
+        paths = b.OPTIONAL["nextcloud"]
+        src.probe = Mock(return_value=None)
+        self.assertFalse(src.discover("nextcloud"))
+        # Order: own archive, shared archive, then each other prefix.
+        src.probe = Mock(side_effect=[False, True, False, True, True, True, True, True])
+        self.assertTrue(src.discover("nextcloud"))
+        self.assertEqual(src.sources[-1], b.SHARED[paths[-1]])
+        self.assertEqual(src.sources[0], paths[0])
+        src.probe = Mock(side_effect=[True, False, None, True, True, True, True, True])
+        with self.assertRaisesRegex(RuntimeError, "Nextcloud object bucket"):
+            src.discover("nextcloud")
+        src.probe = Mock(
+            side_effect=[True, False, False, False, True, True, True, True]
+        )
+        with self.assertRaisesRegex(RuntimeError, "Nextcloud volume copy"):
+            src.discover("nextcloud")

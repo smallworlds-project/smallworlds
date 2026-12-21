@@ -1,5 +1,3 @@
-import contextlib
-import io
 import json
 import os
 import subprocess
@@ -93,11 +91,23 @@ class SiteConfig(unittest.TestCase):
         self.write(bucket_prefix="other", dataset="pool2/set", root="/pool2/set")
         code = "import backup as b; print(b.PREFIX, b.DATASET, b.ZPOOL, b.POOL, b.PROFILES['velero'][0])"
         out = subprocess.run(
-            [sys.executable, "-B", "-c", code], cwd=HERE, check=True, text=True,
-            capture_output=True, env={**os.environ, "NAS_BACKUP_SITE": str(self.path)},
+            [sys.executable, "-B", "-c", code],
+            cwd=HERE,
+            check=True,
+            text=True,
+            capture_output=True,
+            env={**os.environ, "NAS_BACKUP_SITE": str(self.path)},
         ).stdout.split()
-        self.assertEqual(out, ["other-", "pool2/set", "pool2", "/pool2/set",
-                               "other-velero-backups/backups"])
+        self.assertEqual(
+            out,
+            [
+                "other-",
+                "pool2/set",
+                "pool2",
+                "/pool2/set",
+                "other-velero-backups/backups",
+            ],
+        )
 
 
 if __name__ == "__main__":

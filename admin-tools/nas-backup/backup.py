@@ -1,4 +1,4 @@
-"""Ring 1 NAS pull with separate encrypted application catalogs."""
+"""NAS pull with separate encrypted application catalogs."""
 
 import argparse
 import concurrent.futures
@@ -24,7 +24,7 @@ from urllib.parse import quote
 from siteconfig import CONFIG, load, prefix, private, require
 
 HOME = Path.home()
-STATE = HOME / ".local/state/ring1-backup"
+STATE = HOME / ".local/state/nas-backup"
 SITE = load()
 POOL = Path(SITE["root"])
 DATASET = SITE["dataset"]
@@ -32,35 +32,48 @@ ZPOOL = DATASET.split("/")[0]
 PREFIX = prefix(SITE)
 URL = SITE["endpoint"]
 LIMITS = SITE["limits"]
+# A tenant's database archive is in its own bucket. Installations from before
+# per-tenant buckets keep it in the shared postgres-backups bucket instead;
+# Source.resolve() takes whichever holds data and refuses both.
+SHARED = {}
+
+
+def archive(tenant, server):
+    path = PREFIX + "postgres-backups-" + tenant + "/" + server
+    SHARED[path] = PREFIX + "postgres-backups/" + server
+    return path
+
+
 SOURCES = (
     PREFIX + "immich",
-    PREFIX + "postgres-backups/immich-database-pg18",
-    PREFIX + "postgres-backups/immich-database",
+    archive("immich", "immich-database-pg18"),
+    # The archive of the PostgreSQL major before 18 exists only where Gallery
+    # was upgraded across it.
+    archive("immich", "immich-database"),
 )
-# Only these optional applications are eligible for automatic enrollment.
+MAY_BE_ABSENT = {SOURCES[2]}
+# Applications found by discovery: copied once their data exists, absent otherwise.
 OPTIONAL = {
+    "nextcloud": (
+        PREFIX + "nextcloud",
+        *(
+            PREFIX + "nextcloud-backup/pv-backup/html/" + name
+            for name in ("config", "custom_apps", "themes", "root", "data")
+        ),
+        archive("nextcloud", "nextcloud-database"),
+    ),
     "forgejo": (
         PREFIX + "forgejo",
         PREFIX + "forgejo-backup/pv-backup/data",
-        PREFIX + "postgres-backups-forgejo/forgejo-database",
+        archive("forgejo", "forgejo-database"),
     ),
-    "stalwart": (PREFIX + "postgres-backups-stalwart/stalwart-database",),
+    "stalwart": (archive("stalwart", "stalwart-database"),),
 }
+# Live buckets stay empty until members store something.
+MAY_BE_EMPTY = {OPTIONAL["nextcloud"][0], OPTIONAL["forgejo"][0]}
 PROFILES = {
     **OPTIONAL,
     "gallery": SOURCES,
-    "nextcloud": tuple(
-        PREFIX + name
-        for name in (
-            "nextcloud",
-            "nextcloud-backup/pv-backup/html/config",
-            "nextcloud-backup/pv-backup/html/custom_apps",
-            "nextcloud-backup/pv-backup/html/themes",
-            "nextcloud-backup/pv-backup/html/root",
-            "nextcloud-backup/pv-backup/html/data",
-            "postgres-backups/nextcloud-database",
-        )
-    ),
     "keycloak": (PREFIX + "postgres-backups-keycloak/keycloak-db",),
     "velero": (PREFIX + "velero-backups/backups",),
 }
@@ -180,6 +193,7 @@ def hashes(stream, part_size=5 * MIB):
 class Vault:
     def __init__(self, root, key):
         self.root = root
+        # Fixed label: every catalog already written is signed under it.
         self.sign = hmac.digest(key, b"ring1-manifest-v1", "sha256")
         self.env = {
             "PATH": os.environ["PATH"],
@@ -265,6 +279,17 @@ class Vault:
                     proc.terminate()
                 proc.wait(timeout=30)
 
+    def has(self, path):
+        """Whether the vault holds a directory at path. Any error counts as no."""
+        parent, _, name = valid(path).rpartition("/")
+        p = subprocess.run(
+            self.base + ["lsf", "v:" + parent, "--dirs-only"],
+            env=self.env,
+            stdout=subprocess.PIPE,
+            stderr=subprocess.DEVNULL,
+        )
+        return not p.returncode and name + "/" in p.stdout.decode().splitlines()
+
     def list(self, source):
         files = json.loads(
             self.run(
@@ -333,7 +358,7 @@ def walk(items, work):
 
 
 def baseline(vault, objects, size):
-    """Adopt an encrypted Gallery copy made before this tool (Ring 1's seed).
+    """Adopt an encrypted Gallery copy made before this tool.
 
     The Operator states how many objects and bytes the seed holds, as counted
     when it was made; anything else is refused before a single byte is read.
@@ -344,7 +369,14 @@ def baseline(vault, objects, size):
     )
     sizes = {}
     for source in SOURCES:
-        sizes.update(vault.list(source))
+        if source in SHARED:
+            found = [p for p in (source, SHARED[source]) if vault.has(p)]
+        else:
+            found = [source]
+        require(len(found) <= 1, "Ambiguous database archives")
+        require(found or source in MAY_BE_ABSENT, "Missing in seed: " + source)
+        for path in found:
+            sizes.update(vault.list(path))
     print("Seed inventory", len(sizes), sum(sizes.values()), flush=True)
     require(
         sum(sizes.values()) == size and len(sizes) == objects,
@@ -448,7 +480,9 @@ def main():
         choices=["baseline", "sample", "full", "plan", "pull", "init", "discover"],
     )
     parser.add_argument("--app", choices=PROFILES, default="gallery")
-    parser.add_argument("--expect-objects", type=int, help="baseline: objects in the seed")
+    parser.add_argument(
+        "--expect-objects", type=int, help="baseline: objects in the seed"
+    )
     parser.add_argument("--expect-bytes", type=int, help="baseline: bytes in the seed")
     args = parser.parse_args()
     mode = args.mode

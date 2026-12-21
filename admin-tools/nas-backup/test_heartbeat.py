@@ -37,16 +37,18 @@ class Heartbeat(unittest.TestCase):
     def run_report(self, env, opener, **kw):
         err = io.StringIO()
         with contextlib.redirect_stderr(err):
-            sent = h.report("ring1-backup-pull", env, self.config, opener, pause=0, **kw)
+            sent = h.report("nas-gallery-pull", env, self.config, opener, pause=0, **kw)
         return sent, err.getvalue()
 
     def test_success_pings_the_check(self):
         self.write(BASE + "/\n")
         rec = Recorder()
-        sent, _ = self.run_report({"SERVICE_RESULT": "success", "EXIT_CODE": "exited",
-                                   "EXIT_STATUS": "0"}, rec)
+        sent, _ = self.run_report(
+            {"SERVICE_RESULT": "success", "EXIT_CODE": "exited", "EXIT_STATUS": "0"},
+            rec,
+        )
         self.assertTrue(sent)
-        self.assertEqual(rec.requests[0][0], BASE + "/ring1-backup-pull")
+        self.assertEqual(rec.requests[0][0], BASE + "/nas-gallery-pull")
         self.assertEqual(rec.requests[0][1], b"result=success code=exited status=0")
 
     def test_failure_and_timeout_ping_fail(self):
@@ -54,7 +56,7 @@ class Heartbeat(unittest.TestCase):
         for result in ("exit-code", "timeout", "signal", "core-dump"):
             rec = Recorder()
             self.run_report({"SERVICE_RESULT": result}, rec)
-            self.assertEqual(rec.requests[0][0], BASE + "/ring1-backup-pull/fail")
+            self.assertEqual(rec.requests[0][0], BASE + "/nas-gallery-pull/fail")
 
     def test_missing_result_counts_as_failure(self):
         self.write(BASE)
@@ -98,9 +100,10 @@ class Heartbeat(unittest.TestCase):
 
     def test_check_names(self):
         with self.assertRaises(ValueError):
-            h.target(BASE, "ring1-backup@pull", "success")
-        self.assertEqual(h.target(BASE, "ring1-apps-hourly", "success"),
-                         BASE + "/ring1-apps-hourly")
+            h.target(BASE, "nas-gallery@pull", "success")
+        self.assertEqual(
+            h.target(BASE, "nas-apps-hourly", "success"), BASE + "/nas-apps-hourly"
+        )
 
 
 if __name__ == "__main__":

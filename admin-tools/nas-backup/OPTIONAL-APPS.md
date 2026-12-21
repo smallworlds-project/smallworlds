@@ -1,58 +1,73 @@
-# Ring 1 recovery decisions and optional applications
+# Discovered applications, and what the NAS pull leaves out
 
-## What can be rebuilt
+The [install guide](README.md) sets up the pull for every community. This page covers the applications a community may or may not run: how the NAS finds them, what it needs before it copies one, and what a restore of each involves. It ends with the services the pull does not copy and how to recover them instead.
 
-**Join.** Keep invitation state disposable, as specified by [ADR 0058](../../docs/adr/0058-members-are-invited-through-a-join-page.md). Losing the database invalidates outstanding registration and recovery codes and removes the invitation history, notes and links to accounts. Existing accounts and credentials live in Keycloak. Reconcile partially completed registrations against Keycloak before reissuing codes. Starting with an empty database avoids reviving a redeemed or revoked code from an older snapshot.
+Bucket names below leave out the community's `<prefix>-`. Times are UTC for jobs in the cluster and NAS local time for timers.
 
-**Operator Headscale.** Prioritize a verified recovery route that works with the VPN unavailable, including host console access, credentials, DNS and bootstrap instructions. A database loss can require rebuilding the controller, registering the private gateway again, enrolling operator devices and reviewing routes, IP references and access grants. Back up the SQLite database and matching Noise key together if avoiding that rebuild is important. Keep them encrypted and separate from the member controller. Restore the matching configuration from Git and review revocations since the backup before admitting devices. An encrypted controller backup alone cannot solve a lockout.
+## Discovery
 
-**Member Headscale.** If re-enrolling a small group is acceptable, defer the backup. Otherwise capture the same pair for this controller before broader rollout. Rebuild the member gateway and enroll affected devices again after a loss. Access to private apps can be disrupted even when all application data is intact. Keep an independent operator path to the cluster.
+Nextcloud, Forgejo and Stalwart are **discovered**: the NAS copies one once its data exists, and skips it while it does not. A community therefore installs the same timers whichever of them it runs, and an application added later is picked up without touching the NAS. Keycloak and Velero run on every installation and are always copied; Gallery has its own timers.
 
-**Bulwark.** If enabled, inspect the admin PVC, including the admin and admin-state mounts. Preserve non-reproducible state with an application-consistent export or a quiesced volume copy plus its configuration and required secrets. Test restoring admin permissions and access. There is no S3 source for this PVC in the current profile.
+The daily application pull (`nas-apps@pull`, 05:00) looks for all three. The hourly timer (`nas-apps@hourly`, minute 20) looks for Stalwart only, and copies its newly archived WAL. Discovery uses the NAS's existing read access to the provider and needs no Kubernetes credentials. Only the paths named in `OPTIONAL` in [backup.py](backup.py) are eligible.
 
-**Other workloads.** Recover stateless workloads from the pinned release and configuration. Store office documents with Nextcloud. If monitoring history is required, define a retention budget and application-supported snapshots for Prometheus, Loki and Alertmanager before enabling archival. A member-owned pod archive needs its own recovery policy and remains excluded from the operator pull. Re-inventory all PVCs, databases, secrets and buckets whenever enabling a new app.
+Each discovery ends in one of four states, written to `runs.jsonl`:
+
+- **Absent**: none of the application's buckets exists and its database archive holds nothing. The report says `discovery=absent`, no vault is created, and the run counts as a success.
+- **Incomplete**: some inputs exist but not all. The run fails, the heartbeat reports it, and the next run tries again. Expect this for a day after installing an application, until its first backup jobs have run. The live buckets of Nextcloud and Forgejo may stay empty until members store something; their volume copies (`nextcloud-backup/pv-backup/html/config`, `forgejo-backup/pv-backup/data`) must have content.
+- **Ready**: the database archive is in exactly one layout, its own `postgres-backups-<app>/<app>-database` or the shared `postgres-backups/<app>-database` of older installations; it holds an uncompressed `data.tar` beside a `backup.info` with status DONE; and the WAL segments that backup starts and ends with are present. Two populated layouts stop the run for the Operator to decide. These checks do not prove that every WAL segment in between is there, that the archive is fresh, or that files and database agree.
+- **Enrolled**: the first encrypted pull and its manifest have succeeded. The NAS writes `<app>.enrolled` under `~/.local/state/nas-backup`, includes the application in the weekly sample and monthly full checks, and reports `discovery=updated` from then on. An interrupted first pull leaves an empty manifest; the next run continues without losing history.
+
+Once enrolled, an application that disappears from the provider is a failure, not an absence: the vault exists, so the run fails until the Operator looks. An archive left behind after an application was uninstalled is still found. Never delete vaults or markers to silence a failure; retire an application deliberately.
+
+To discover and copy straight away instead of waiting for 05:00 (this may start a large transfer):
+
+```sh
+cd ~/.local/share/nas-backup
+venv/bin/python -B backup.py discover --app forgejo      # or nextcloud, stalwart
+journalctl --user -u "nas-apps@*" -n 40 --no-pager -o cat
+tail -n 20 ~/.local/state/nas-backup/runs.jsonl
+```
+
+An application listed in `~/.config/nas-backup/enabled-apps` (one name per line, mode 0600) is pulled instead of discovered, and its vault must have been initialised with `backup.py init --app NAME`. Removing the name returns it to discovery.
+
+The first pull of a large Nextcloud can exceed `max_pull_bytes` and stop for review. Initialise its vault and run `backup.py plan --app nextcloud` first, as in the install guide, and raise the limit for that one run if needed.
+
+## Nextcloud
+
+The pull reads the live `nextcloud` bucket, which holds every member file as `urn:oid:<n>` objects; `config`, `custom_apps`, `themes`, `root` and `data` from the `pv-backup` copy in `nextcloud-backup` (without `nextcloud.log` and `flow.log`); and the database archive. The objects mean nothing without the database, which maps them to members, paths and shares.
+
+1. Keep the `pv-backup` job and the database backups running in the cluster: the NAS reads both from the provider. The bucket-to-bucket copy of member files (`nextcloud-backup/current`, `versions`) is redundant with the NAS pull and may be suspended in the GitOps Overlay.
+2. A restore needs the matching Nextcloud and PostgreSQL versions, `config.php` with its `instanceid`, `passwordsalt` and `secret`, the OIDC client, and every object key unchanged.
+3. In isolation, restore the database to the chosen time, the objects into an empty bucket and the configuration, with mail and federation off. Run `occ maintenance:mode --off` only after `occ files:scan --all` finds nothing missing. Check that files open, that shares still point at the right people and that one member cannot see another's files.
 
 ## Forgejo
 
-The automatic profile reads the live Forgejo object bucket, the repository mirror in the backup bucket under `pv-backup/data/`, and the Barman archive under `postgres-backups-forgejo/forgejo-database/`. Bucket names here omit the Ring 1 prefix. The repository mirror is scheduled at 00:45 UTC and the database base backup at 02:00 UTC. The NAS pull is scheduled at 05:00 NAS local time after enrollment. Allow for job duration and time-zone changes.
+The pull reads the live `forgejo` bucket, the repository copy in `forgejo-backup` under `pv-backup/data/`, and the database archive. The repository copy runs at 00:45 and the database base backup at 02:00; the NAS pull at 05:00 leaves time for both and for a change of timezone.
 
-1. Before accepting important pushes, create a private test repository with a branch, tag, issue, release attachment and LFS file. Confirm the PVC job actually copied the repository, hooks and required keys. Check where package, Actions and other enabled storage features write. Include any additional persistent stores. Preserve configuration, encryption secrets, OAuth client credentials and SSH host keys independently.
-2. Establish a consistent first point by pausing mutations including background writers, completing a fresh repository mirror and capturing the matching object inventory and database target. Confirm archived WAL covers that target. Use that procedure for coordinated points or implement a tested snapshot equivalent. Separate nightly jobs can disagree after a push, deletion or garbage collection.
-3. In an isolated environment restore the database to the chosen time, the repository tree with permissions and links, the complete object set and the matching configuration. Disable outbound hooks, mail and runners. Check repository refs, run `git fsck --full`, clone over SSH and HTTPS, fetch LFS, verify attachment hashes, inspect issues and confirm private-repository access is denied to another user. Test a push only in the isolated copy.
+1. Before members push anything important, create a private test repository with a branch, a tag, an issue, a release attachment and an LFS file. Confirm the volume job really copied the repository, hooks and keys. Check where packages, Actions and any other enabled storage feature write, and cover each extra store. Keep the configuration, encryption secrets, OAuth client credentials and SSH host keys independently.
+2. Repositories, objects and the database are copied at different times, and a push, deletion or garbage collection between them makes them disagree. For a coordinated point, pause writes including background jobs, run a fresh repository copy, then note the object listing and the database target, and confirm that archived WAL reaches that target. Do this by hand or replace it with a tested snapshot.
+3. In isolation, restore the database to the chosen time, the repository tree with its permissions and links, all objects and the matching configuration, with outgoing hooks, mail and runners off. Check refs, run `git fsck --full`, clone over SSH and HTTPS, fetch LFS, compare attachment hashes, open issues and confirm another user cannot read a private repository. Push only to the isolated copy.
 
 ## Stalwart
 
-The automatic profile copies `postgres-backups-stalwart/stalwart-database/`. The deployed design uses a PostgreSQL store for mail and blobs. Preserve the whole cluster, including `stalwart_v1` and the older `app` database during upgrades. When migrating from v0.16, capture the `stalwart-migrate-state` PVC separately before relying on rollback. It is outside this profile.
+The pull reads the database archive only: mail and blobs live in PostgreSQL. Keep the whole cluster, including `stalwart_v1` and the older `app` database across upgrades. When migrating from v0.16, copy the `stalwart-migrate-state` volume separately before relying on a rollback; it is outside the pull.
 
-1. Preserve the matching server version, configuration, account integration, DKIM signing material, TLS recovery procedure and DNS records. Keep DNS credentials in separately protected recovery material. Check the live storage configuration for any additional blob or queue store. Record mailbox counts and hashes for test messages and attachments.
-2. The database schedule creates a daily base backup at 02:00 UTC and archives WAL. The hourly NAS task discovers the application and copies already archived WAL. An hour is a polling interval. The actual loss window includes archive lag, failed transfers and waiting on the NAS lock. Monitor the newest **recoverable transaction**, including WAL continuity, and investigate missed pulls.
-3. Restore the full database in isolation. Keep external delivery, inbound mail and DNS updates disabled. Check folders, read flags, message bodies, attachment hashes, aliases and account boundaries through IMAP or JMAP. Test delivery only to a local sink. Review the restored outbound queue for duplicate deliveries before reconnecting a real server.
+1. Keep the matching server version, configuration, account integration, DKIM keys, the TLS recovery steps and the DNS records. Keep DNS credentials with the other recovery material. Check the live storage configuration for any further blob or queue store. Note mailbox counts and the hashes of a few test messages and attachments.
+2. The base backup runs daily at 02:00 and WAL is archived continuously. The hourly pull copies whatever WAL has been archived. An hour is the polling interval, not the loss window: archive lag, failed transfers and waiting for the NAS lock add to it. Watch the newest **recoverable transaction**, including WAL continuity, and look into missed pulls.
+3. Restore the whole database in isolation, with outgoing delivery, inbound mail and DNS updates off. Check folders, read flags, bodies, attachment hashes, aliases and that accounts stay separate, over IMAP or JMAP. Deliver only to a local sink, and review the restored outgoing queue for duplicates before reconnecting a real server.
 
-## Automatic discovery on the NAS
+## Not copied by the pull
 
-The daily application pull at 05:00 NAS local time checks both services. The hourly timer at minute 20 also checks Stalwart. The checks use the NAS's existing S3 read access and require no Kubernetes credentials. Only the exact production paths for Forgejo and Stalwart are eligible. The NAS cannot observe an installation before its first storage evidence. A matching archive left behind after uninstall can still be detected.
+**Join.** Invitations are disposable ([ADR 0058](../../docs/adr/0058-members-are-invited-through-a-join-page.md)). Losing the database invalidates outstanding registration and recovery codes and loses the invitation history and notes; accounts and credentials live in Keycloak. Reconcile half-finished registrations against Keycloak before reissuing codes. Starting empty avoids reviving a redeemed or revoked code from an old copy.
 
-- **Absent** means no dedicated buckets and no data in the shared PostgreSQL prefix for that app. The probe records `discovery=absent` in the local report. No vault is created.
-- **Incomplete** means some expected inputs are missing. The run fails, reports the error and retries on schedule. A new Forgejo live bucket may be empty until users upload files. Its repository mirror must have content. Loss of previously populated live storage raises an error.
-- **Ready** requires one database archive layout, a matching nonempty uncompressed data.tar and backup.info with status DONE, and the referenced start and end WAL objects. Both dedicated PostgreSQL buckets and the older shared postgres-backups bucket are supported. Two populated layouts require operator review. These checks do not prove intermediate WAL continuity, freshness or a coordinated application recovery point.
-- **Enrolled** means the first encrypted pull and catalog publication succeeded. The NAS adds an enrollment marker under ~/.local/state/ring1-backup and automatically includes the app in weekly samples and monthly full checks. The next pull reports `discovery=updated`. An interrupted initial pull can leave an empty catalog. The next run retries without overwriting existing history. Treat a missing vault or a previously configured app that disappears as a failure.
+**Operator Headscale.** First make sure there is a way into the cluster that works without the VPN: host console, credentials, DNS and the bootstrap steps. Losing its database means rebuilding the controller, registering the Private Gateway again, enrolling operator devices and reviewing routes, addresses and grants. To avoid that, back up the SQLite database and its Noise key together (`sqlite_snapshot.py` can capture one from a read-only mount), encrypted and apart from the member controller; restore the matching configuration from Git and review revocations since the copy before admitting devices. A controller backup cannot get you out of a lockout.
 
-For a new NAS installation enable the timers after deploying the code and units with the [operator guide](README.md).
+**Member Headscale.** If enrolling a small group again is acceptable, defer this backup; otherwise copy the same pair before inviting widely. After a loss, rebuild the member gateway and enroll the devices again. Members lose access to private applications until then even with all data intact, so keep an independent operator path to the cluster.
 
-```sh
-systemctl --user enable --now ring1-apps@{pull,hourly,sample,full}.timer
-systemctl --user list-timers "ring1-apps*" --all
-journalctl --user -u "ring1-apps@*" -n 40 --no-pager -o cat
-tail -n 20 ~/.local/state/ring1-backup/runs.jsonl
-```
+**Bulwark.** If enabled, look at its admin volume (the `admin` and `admin-state` mounts). Keep what cannot be recreated with an application export or a copy of the stopped volume, together with its configuration and secrets, and test restoring admin rights. There is no S3 source for it.
 
-To run the same discovery and initial backup immediately after installation, use the following on the NAS. Substitute stalwart as appropriate. These commands can start a transfer.
+**Everything else.** Stateless workloads come back from the pinned release and the GitOps Overlay. Office documents belong in Nextcloud. Prometheus, Loki and Alertmanager history is not kept; if it is needed, decide on a retention budget and application snapshots first. A member's pod archive has its own recovery policy and stays out of the Operator's pull. Whenever the community adds an application, list its volumes, databases, secrets and buckets again and decide where each is covered.
 
-```sh
-cd ~/.local/share/ring1-backup
-venv/bin/python -B backup.py discover --app forgejo
-```
+## Keeping it working
 
-Existing manual selections in the private enabled-apps file continue to use explicit pulls against initialized vaults. Removing a name returns that app to automatic discovery. Never remove catalogs or markers to silence failures. Plan a deliberate change to the allowlist when retiring an application.
-
-Check the first two scheduled runs and repeat isolated recovery at least quarterly and after storage changes. Failed and missing runs alert through healthchecks.io (see [Alerts](README.md#alerts)). Inspect failed units and the NAS journal for the cause. Budget for repeated database base backups, repository repacks and retained versions. There is no automatic expiration. Review growth monthly and retain complete base and WAL chains when designing any future pruning.
+Check the first two scheduled runs of a newly found application. Repeat an isolated restore at least quarterly and after any storage change. Failed and missing runs alert through healthchecks.io (install guide, step 5); the journal on the NAS says why. Nothing expires: budget for repeated base backups, repository repacks and kept versions, review growth monthly, and keep whole base-plus-WAL chains in any future pruning.

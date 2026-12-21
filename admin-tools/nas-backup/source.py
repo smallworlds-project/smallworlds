@@ -1,4 +1,4 @@
-"""Read only the configured application prefixes from Ring 1 object storage."""
+"""Read only the configured application prefixes from the community's object storage."""
 
 import contextlib
 import hashlib
@@ -12,9 +12,12 @@ from backup import (
     PREFIX,
     CONFIG,
     LIMITS,
+    MAY_BE_ABSENT,
+    MAY_BE_EMPTY,
     MIB,
     OPTIONAL,
     PROFILES,
+    SHARED,
     URL,
     now,
     private,
@@ -62,9 +65,27 @@ class Source:
             raise
         return bool(page.get("Contents"))
 
+    def resolve(self):
+        """Choose each database archive's layout: its own bucket or the shared one.
+
+        An archive that may be absent and holds data in neither is left out.
+        """
+        chosen = []
+        for path in self.sources:
+            if path not in SHARED:
+                chosen.append(path)
+                continue
+            own, shared = self.probe(path), self.probe(SHARED[path])
+            require(not (own and shared), "Ambiguous database archives")
+            if shared:
+                chosen.append(SHARED[path])
+            elif own or path not in MAY_BE_ABSENT:
+                chosen.append(path)
+        self.sources = tuple(chosen)
+
     def discover(self, app):
         paths = OPTIONAL[app]
-        shared = PREFIX + "postgres-backups/" + app + "-database"
+        shared = SHARED[paths[-1]]
         main = self.probe(paths[-1])
         legacy = self.probe(shared)
         other = [self.probe(path) for path in paths[:-1]]
@@ -72,9 +93,10 @@ class Source:
             return False
         require(not (main and legacy), "Ambiguous database archives")
         require(main or legacy, "Missing database archive")
-        if app == "forgejo":
-            require(other[0] is not None, "Missing Forgejo object bucket")
-            require(other[1], "Missing Forgejo repository mirror")
+        if app in ("forgejo", "nextcloud"):
+            name = app.capitalize()
+            require(other[0] is not None, "Missing " + name + " object bucket")
+            require(other[1], "Missing " + name + " volume copy")
         self.sources = paths[:-1] + (shared if legacy else paths[-1],)
         return True
 
@@ -104,7 +126,7 @@ class Source:
                         modified=obj["LastModified"].isoformat(),
                     )
             require(
-                len(records) > start or source == OPTIONAL["forgejo"][0],
+                len(records) > start or source in MAY_BE_EMPTY,
                 "Empty source prefix",
             )
             print(now(), source, len(records) - start, flush=True)
@@ -419,8 +441,7 @@ def pull(vault, doc, available, dry, app="gallery", source=None, records=None):
             PREFIX + "nextcloud-backup/versions",
         )
     allowed = PROFILES[app] + legacy
-    if app in OPTIONAL:
-        allowed += (PREFIX + "postgres-backups/" + app + "-database",)
+    allowed += tuple(SHARED[p] for p in PROFILES[app] if p in SHARED)
     require(
         all(any(k.startswith(p + "/") for p in allowed) for k in doc["current"]),
         "Cross-app manifest",
@@ -429,6 +450,8 @@ def pull(vault, doc, available, dry, app="gallery", source=None, records=None):
         source = Source(app)
         if app in OPTIONAL:
             require(source.discover(app), "Missing configured application")
+        else:
+            source.resolve()
     require(
         all(
             any(k.startswith(p + "/") for p in source.sources + legacy)

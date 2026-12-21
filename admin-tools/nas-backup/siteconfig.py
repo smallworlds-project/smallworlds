@@ -2,7 +2,7 @@
 
 One JSON file per installation, kept in the community's private overlay and
 installed on the NAS by `deploy.py --site FILE site`. The NAS reads
-~/.config/ring1-backup/site.json, or the file named by NAS_BACKUP_SITE. The
+~/.config/nas-backup/site.json, or the file named by NAS_BACKUP_SITE. The
 "deploy" block is used only on the workstation and is not installed.
 """
 
@@ -12,7 +12,7 @@ import re
 import stat
 from pathlib import Path
 
-CONFIG = Path.home() / ".config/ring1-backup"
+CONFIG = Path.home() / ".config/nas-backup"
 
 LIMITS = dict(
     # A pull stops for review beyond these.
@@ -62,9 +62,19 @@ def load(path=None, deploy=False):
         "Site settings must be a file of yours that others cannot write",
     )
     site = json.loads(path.read_text())
-    known = {"endpoint", "bucket_prefix", "dataset", "root", "quota_bytes",
-             "limits", "deploy"}
-    require(set(site) <= known, "Unknown site settings: " + ", ".join(sorted(set(site) - known)))
+    known = {
+        "endpoint",
+        "bucket_prefix",
+        "dataset",
+        "root",
+        "quota_bytes",
+        "limits",
+        "deploy",
+    }
+    require(
+        set(site) <= known,
+        "Unknown site settings: " + ", ".join(sorted(set(site) - known)),
+    )
     require(
         re.fullmatch(r"https://[a-z0-9.-]+(:[0-9]+)?", site.get("endpoint", "")),
         "endpoint must be https://host[:port], without a path",
@@ -78,12 +88,21 @@ def load(path=None, deploy=False):
         "dataset must name a ZFS dataset below its pool",
     )
     root = site.get("root", "")
-    require(root.startswith("/") and Path(root) == Path(root).resolve(strict=False)
-            and ".." not in root, "root must be an absolute path")
+    require(
+        root.startswith("/")
+        and Path(root) == Path(root).resolve(strict=False)
+        and ".." not in root,
+        "root must be an absolute path",
+    )
     require(positive(site.get("quota_bytes")), "quota_bytes must be a positive integer")
     limits = site.get("limits", {})
-    require(set(limits) <= LIMITS.keys(), "Unknown limits: " + ", ".join(sorted(set(limits) - LIMITS.keys())))
-    require(all(positive(v) for v in limits.values()), "Limits must be positive integers")
+    require(
+        set(limits) <= LIMITS.keys(),
+        "Unknown limits: " + ", ".join(sorted(set(limits) - LIMITS.keys())),
+    )
+    require(
+        all(positive(v) for v in limits.values()), "Limits must be positive integers"
+    )
     site["limits"] = {**LIMITS, **limits}
     work = site.pop("deploy", {})
     if deploy:

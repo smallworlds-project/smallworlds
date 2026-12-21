@@ -3,15 +3,16 @@
 import tempfile
 import secrets
 from pathlib import Path
-from backup import Vault, SOURCES, valid
+from backup import Vault, valid
 from source import Source, copy_verified
 
 
 def main():
     source = Source()
+    source.resolve()
     with tempfile.TemporaryDirectory() as tmp:
         vault = Vault(Path(tmp), secrets.token_hex(32).encode())
-        for path in SOURCES:
+        for path in source.sources:
             bucket, sep, prefix = path.partition("/")
             response = source.client.list_objects_v2(
                 Bucket=bucket, Prefix=prefix + sep, MaxKeys=500

@@ -1,4 +1,8 @@
-"""Run each auxiliary app separately, recording individual failures."""
+"""Run every application except Gallery, each on its own, recording individual failures.
+
+Keycloak and Velero run on every installation. The applications in OPTIONAL
+(Nextcloud, Forgejo, Stalwart) are discovered: copied once their data exists.
+"""
 
 import argparse
 import subprocess

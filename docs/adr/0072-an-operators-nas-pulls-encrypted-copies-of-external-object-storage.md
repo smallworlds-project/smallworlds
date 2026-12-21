@@ -17,8 +17,9 @@ It pulls:
 - Gallery's originals, thumbnails and encoded videos, and Nextcloud's files,
   **directly from their operational buckets**;
 - the database Recovery Points as CNPG writes them, Barman base backups and WAL,
-  for Gallery, Nextcloud and Keycloak, and for Forgejo and Stalwart once it
-  finds them;
+  for Gallery and Keycloak, and for Nextcloud, Forgejo and Stalwart once it
+  finds them, from each tenant's own bucket or the shared one older
+  installations use;
 - Nextcloud's `pv-backup` copy of its configuration, Forgejo's repository
   mirror, and Velero's archives.
 
@@ -97,16 +98,17 @@ Rejected:
 - **Not everything is covered.** The two Headscale databases need a separate
   SQLite capture. Join's invitations are disposable (ADR 0058). Prometheus, Loki
   and Alertmanager history are not kept.
-- **Not generic yet.** The unit and folder names (`ring1-*`), the one-time
-  Gallery seed import, and the assumption that photos are in S3 (Gallery, not
-  Immich on a volume) are Ring 1's. Another community can run it only once
-  those are generalised.
+- **Photos must be in S3.** The pull reads Gallery's bucket; Immich keeping
+  photos on a volume is not covered. Ring 1's one-time import of an older
+  encrypted copy (`backup.py baseline`) stays available but is not needed by a
+  community starting empty.
 
 ## Verification
 
 Tests: `python3 -B -m unittest` in `admin-tools/nas-backup/` (encrypted
-fixtures, verification, discovery of Forgejo and Stalwart, the direct Nextcloud
-pull, site settings, the heartbeat).
+fixtures, verification, discovery of Nextcloud, Forgejo and Stalwart, both
+database archive layouts, the direct Nextcloud pull, site settings, the
+heartbeat).
 
 Restore Drills on Ring 1, 2026-12-16, into an isolated VM with no route out:
 

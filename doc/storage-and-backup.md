@@ -839,18 +839,25 @@ the NAS (`admin-tools/nas-backup/README.md`, "Inspect from the workstation").
 encrypted copy on a machine its Operator owns, usually a NAS at home. The tool
 is `admin-tools/nas-backup/`; its [README](../admin-tools/nas-backup/README.md)
 is the operator guide, and [OPTIONAL-APPS.md](../admin-tools/nas-backup/OPTIONAL-APPS.md)
-covers Forgejo, Stalwart and what is deliberately left out. Ring 1 runs it
+covers the applications it discovers (Nextcloud, Forgejo, Stalwart) and what
+is deliberately left out. Ring 1 runs it
 since 2026-12-16; no other community does yet.
 
 **What it reads.** Over S3, with a read credential, outbound only:
 
 | App | Read from |
 |---|---|
-| Gallery | the operational `<prefix>-immich` bucket, and both database archive generations in `<prefix>-postgres-backups` |
-| Nextcloud | the operational `<prefix>-nextcloud` bucket, the `pv-backup` copy of its config, apps, themes and data, and its database archive |
+| Gallery | the operational `<prefix>-immich` bucket and its database archives |
+| Nextcloud, once found | the operational `<prefix>-nextcloud` bucket, the `pv-backup` copy of its config, apps, themes and data, and its database archive |
 | Keycloak | `<prefix>-postgres-backups-keycloak` |
 | Velero | `<prefix>-velero-backups` |
-| Forgejo, Stalwart | their buckets and database archives, once the NAS finds them there (enrolled by itself) |
+| Forgejo, Stalwart, once found | their buckets and database archives |
+
+Database archives are read from each tenant's `<prefix>-postgres-backups-<app>`,
+or from the shared `<prefix>-postgres-backups` where an older installation (Ring 1)
+keeps them; a pull refuses to run when both hold one. A discovered application
+is copied once its data exists and skipped while it does not, so a community
+without Nextcloud runs the same timers.
 
 **How it keeps them.** Every new or changed object is written encrypted
 (rclone crypt) under a dated path, decrypted again and compared with its
