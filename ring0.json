@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-21T06:58:19Z",
+ "updated": "2026-12-21T07:16:45Z",
  "repository": "smallworlds-project/smallworlds",
  "branch": "main",
  "head": {
@@ -175,9 +175,7 @@
    "chart": null,
    "version": null,
    "revision": "69b856f77cb1f78dffa9fbe5c4ec7240625927bc",
-   "images": [
-    "rclone/rclone:1.76@sha256:62dae32d3bf7a5d665b6bdb184ae8a154f94a4ef3481de0172d9f25768166134"
-   ],
+   "images": [],
    "operation": {
     "phase": "Succeeded",
     "finished": "2026-12-20T07:06:01Z",
