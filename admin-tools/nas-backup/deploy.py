@@ -65,7 +65,14 @@ trap - EXIT
         if credential
         else "",
     )
-    subprocess.run(SSH + [script], input=content, check=True)
+    result = subprocess.run(SSH + [script], input=content)
+    if result.returncode == 3 and credential:
+        raise SystemExit(
+            f"~/{path} on {SSH[-1]} holds a different value and is not replaced.\n"
+            "Check it, remove it deliberately if it is wrong, then run this step again."
+        )
+    if result.returncode:
+        raise SystemExit(f"Installing ~/{path} on {SSH[-1]} failed (exit {result.returncode})")
 
 
 if __name__ == "__main__":
