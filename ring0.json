@@ -1,39 +1,30 @@
 {
  "schema": 1,
- "updated": "2026-12-21T16:58:22Z",
+ "updated": "2026-12-21T17:02:31Z",
  "repository": "smallworlds-project/smallworlds",
  "branch": "main",
  "head": {
-  "commit": "7f936dc7644b864f08ee3611e8fe92392a850e9e",
-  "state": "pending",
-  "description": "Ring 0 is syncing and verifying this commit",
-  "date": "2026-12-21T16:46:28Z"
+  "commit": "ba31a789f9219e2bbb1f4384d3084e4b5ed3bb01",
+  "state": null,
+  "description": null,
+  "date": null
  },
  "now": {
   "state": "updating",
-  "commit": "7f936dc7644b864f08ee3611e8fe92392a850e9e",
+  "commit": "ba31a789f9219e2bbb1f4384d3084e4b5ed3bb01",
   "pull": {
-   "number": 324,
-   "title": "Update Helm chart cert-manager to v1.22.0 (#324)",
+   "number": 325,
+   "title": "Update Helm chart kube-prometheus-stack to v96.8.1 (#325)",
    "cards": [
-    "cert-manager"
+    "kube-prometheus-stack"
    ]
   },
-  "step": "quiet",
-  "step_since": "2026-12-21T16:56:27Z",
-  "started": "2026-12-21T16:46:28Z",
-  "queued": [
-   {
-    "number": 325,
-    "title": "Update Helm chart kube-prometheus-stack to v96.8.1",
-    "cards": [
-     "kube-prometheus-stack"
-    ],
-    "since": "2026-12-21T13:44:24Z"
-   }
-  ],
+  "step": "waiting",
+  "step_since": null,
+  "started": null,
+  "queued": [],
   "stuck": null,
-  "action": "merged #324",
+  "action": "merged #325",
   "waiting": null
  },
  "applications": [
@@ -618,6 +609,17 @@
  ],
  "commits": [
   {
+   "commit": "ba31a789f9219e2bbb1f4384d3084e4b5ed3bb01",
+   "title": "Update Helm chart kube-prometheus-stack to v96.8.1 (#325)",
+   "author": "renovate[bot]",
+   "date": "2026-12-21T17:01:32Z",
+   "pull": 325,
+   "cards": [
+    "kube-prometheus-stack"
+   ],
+   "verdict": null
+  },
+  {
    "commit": "7f936dc7644b864f08ee3611e8fe92392a850e9e",
    "title": "Update Helm chart cert-manager to v1.22.0 (#324)",
    "author": "renovate[bot]",
@@ -627,9 +629,9 @@
     "cert-manager"
    ],
    "verdict": {
-    "state": "pending",
-    "description": "Ring 0 is syncing and verifying this commit",
-    "date": "2026-12-21T16:46:28Z"
+    "state": "success",
+    "description": "Ring 0: converged, load settled after 2 min, smoke 17 hosts, e2e 56 passed, 9 skipped; data 4/4 apps intact, storage: Garage v2.6.0, rclone\u2026",
+    "date": "2026-12-21T17:01:27Z"
    }
   },
   {
@@ -965,21 +967,6 @@
     "description": "Ring 0: backup 1 databases, converged, load settled after 2 min, smoke 17 hosts, e2e 56 passed, 9 skipped; data 4/4 apps intact, storage: G\u2026",
     "date": "2026-12-19T08:02:28Z"
    }
-  },
-  {
-   "commit": "fde05952b97db590d394b280f61648a299f78d40",
-   "title": "Update keycloak to v26.8.3 (#304)",
-   "author": "renovate[bot]",
-   "date": "2026-12-19T01:35:29Z",
-   "pull": 304,
-   "cards": [
-    "repository"
-   ],
-   "verdict": {
-    "state": "success",
-    "description": "Ring 0: converged, load settled after 1 min, smoke 17 hosts, e2e 56 passed, 9 skipped; data 4/4 apps intact, storage: Garage v2.6.0, rclone\u2026",
-    "date": "2026-12-19T01:54:29Z"
-   }
   }
  ],
  "pulls": [
@@ -994,21 +981,6 @@
    "labels": [],
    "cards": [
     "repository"
-   ]
-  },
-  {
-   "number": 325,
-   "title": "Update Helm chart kube-prometheus-stack to v96.8.1",
-   "author": "renovate[bot]",
-   "created": "2026-12-21T13:44:24Z",
-   "draft": false,
-   "queued": true,
-   "rejected": false,
-   "labels": [
-    "ring0-queue"
-   ],
-   "cards": [
-    "kube-prometheus-stack"
    ]
   }
  ]
