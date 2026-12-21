@@ -139,7 +139,7 @@ in a GitHub Actions workflow and acts on Ring 0 only (ADR 0063, 0064).
 | Platform services | `test-join.sh`, `test-operator-board.sh`, `test-pod-gateway.py`, `tenants/canary-follower/tests/`, `tenants/member-network/tests/` |
 | Updates and releases | `test-update-desk.sh`, `test-bump-version.sh`, `test-bump-overlay-release.sh`, `test-release-notes.py`, `test-renovate-groups.py`, `test-pre-update-backup.sh` |
 | Mail | `test-stalwart-dns-push.py` |
-| Backups | `nas-backup/`: `python3 -B -m unittest` in that directory (needs `rclone`) |
+| Backups | `nas-backup/`: `python3 -B -m unittest` in that directory (needs `rclone` and `boto3`; tested with rclone 1.71 and 1.73, and in CI with the NAS's Python 3.11) |
 
 All under `admin-tools/` unless a path is given.
 
