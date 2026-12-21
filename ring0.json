@@ -1,21 +1,27 @@
 {
  "schema": 1,
- "updated": "2026-12-21T19:53:07Z",
+ "updated": "2026-12-21T19:55:20Z",
  "repository": "smallworlds-project/smallworlds",
  "branch": "main",
  "head": {
-  "commit": "ba31a789f9219e2bbb1f4384d3084e4b5ed3bb01",
-  "state": "success",
-  "description": "Ring 0: converged, load settled after 2 min, smoke 17 hosts, e2e 56 passed, 9 skipped; data 4/4 apps intact, storage: Garage v2.6.0, rclone\u2026",
-  "date": "2026-12-21T17:22:51Z"
+  "commit": "c308543d3640ca869cd81babef5424488d5cabfe",
+  "state": "pending",
+  "description": "Ring 0 is syncing and verifying this commit",
+  "date": "2026-12-21T19:54:41Z"
  },
  "now": {
-  "state": "up-to-date",
-  "commit": "ba31a789f9219e2bbb1f4384d3084e4b5ed3bb01",
-  "pull": null,
-  "step": null,
-  "step_since": null,
-  "started": null,
+  "state": "updating",
+  "commit": "c308543d3640ca869cd81babef5424488d5cabfe",
+  "pull": {
+   "number": 318,
+   "title": "NAS pull: encrypted offsite copy for external object storage (ADR 0072)",
+   "cards": [
+    "repository"
+   ]
+  },
+  "step": "sync",
+  "step_since": "2026-12-21T19:54:42Z",
+  "started": "2026-12-21T19:54:41Z",
   "queued": [],
   "stuck": null,
   "action": "merged #325",
@@ -333,9 +339,9 @@
    "revision": "38f53eef95651004a5f6567598f211462d81ec16",
    "images": [],
    "operation": {
-    "phase": "Succeeded",
-    "finished": "2026-12-21T17:07:20Z",
-    "message": null
+    "phase": "Running",
+    "finished": null,
+    "message": "waiting for healthy state of /Namespace/bulwark and 39 more resources"
    },
    "wave": 0
   },
@@ -603,6 +609,43 @@
  ],
  "commits": [
   {
+   "commit": "c308543d3640ca869cd81babef5424488d5cabfe",
+   "title": "NAS pull: encrypted offsite copy for external object storage (ADR 0072)",
+   "author": "stephan271",
+   "date": "2026-12-21T19:54:15Z",
+   "pull": 318,
+   "cards": [
+    "repository"
+   ],
+   "verdict": {
+    "state": "pending",
+    "description": "Ring 0 is syncing and verifying this commit",
+    "date": "2026-12-21T19:54:41Z"
+   }
+  },
+  {
+   "commit": "890f25f2e0af7c822fe92b71d7d9249f69181f26",
+   "title": "backup: keep the ring1-* names",
+   "author": "stephan271",
+   "date": "2026-12-21T19:50:48Z",
+   "pull": null,
+   "cards": [
+    "repository"
+   ],
+   "verdict": null
+  },
+  {
+   "commit": "a15bc404bee8c97c830b0fa9bccabb390c228532",
+   "title": "backup: run the NAS pull for any community",
+   "author": "stephan271",
+   "date": "2026-12-21T19:47:35Z",
+   "pull": null,
+   "cards": [
+    "repository"
+   ],
+   "verdict": null
+  },
+  {
    "commit": "ba31a789f9219e2bbb1f4384d3084e4b5ed3bb01",
    "title": "Update Helm chart kube-prometheus-stack to v96.8.1 (#325)",
    "author": "renovate[bot]",
@@ -693,6 +736,17 @@
    }
   },
   {
+   "commit": "8a9e742d3290ca180fa63577801fb521bfc88cda",
+   "title": "backup: turn the NAS pull README into an install guide for any community",
+   "author": "stephan271",
+   "date": "2026-12-21T14:37:33Z",
+   "pull": null,
+   "cards": [
+    "repository"
+   ],
+   "verdict": null
+  },
+  {
    "commit": "04e17251906fb342be6d09709037ef71e930f520",
    "title": "Update Docker image python to 13776e2 (#319)",
    "author": "renovate[bot]",
@@ -724,6 +778,17 @@
    }
   },
   {
+   "commit": "4bc59ded9492eb2ad6fdc8c05251e51f51789af5",
+   "title": "backup: start Gallery from an empty vault on the NAS",
+   "author": "stephan271",
+   "date": "2026-12-21T13:58:34Z",
+   "pull": null,
+   "cards": [
+    "repository"
+   ],
+   "verdict": null
+  },
+  {
    "commit": "a3988dd4e7f35a13f8b8fd0bf7ba666cd62c862a",
    "title": "Update e2e tests (#291)",
    "author": "renovate[bot]",
@@ -737,6 +802,94 @@
     "description": "Ring 0: converged, load settled after 2 min, smoke 17 hosts, e2e 56 passed, 9 skipped; data 4/4 apps intact, storage: Garage v2.6.0, rclone\u2026",
     "date": "2026-12-21T14:09:39Z"
    }
+  },
+  {
+   "commit": "fbb4a8e103f71ce881bb3f1bb203efbbe308095d",
+   "title": "backup: say why deploy.py refuses to replace a credential",
+   "author": "stephan271",
+   "date": "2026-12-21T13:47:26Z",
+   "pull": null,
+   "cards": [
+    "repository"
+   ],
+   "verdict": null
+  },
+  {
+   "commit": "034a56df2a2d2f2451edc05d75e9f76e69f20564",
+   "title": "ci: keep the rclone pin out of rclone's environment",
+   "author": "stephan271",
+   "date": "2026-12-21T13:44:25Z",
+   "pull": null,
+   "cards": [
+    "repository"
+   ],
+   "verdict": null
+  },
+  {
+   "commit": "f99cd8f60b8b2e00ec1a77c2e05e5f30bfa38ca7",
+   "title": "ci: run the NAS pull tests in PR checks",
+   "author": "stephan271",
+   "date": "2026-12-21T13:41:39Z",
+   "pull": null,
+   "cards": [
+    "repository"
+   ],
+   "verdict": null
+  },
+  {
+   "commit": "7062355baf21681f522e18ca0b2ae68872d30be8",
+   "title": "doc: describe the NAS pull in the handbook (ADR 0072)",
+   "author": "stephan271",
+   "date": "2026-12-21T13:33:56Z",
+   "pull": null,
+   "cards": [
+    "repository"
+   ],
+   "verdict": null
+  },
+  {
+   "commit": "2937448bc592edd5a3cd1238e8361c9b7800338e",
+   "title": "ADR 0072 (proposed): an Operator's NAS pulls encrypted copies of external object storage",
+   "author": "stephan271",
+   "date": "2026-12-21T13:30:48Z",
+   "pull": null,
+   "cards": [
+    "repository"
+   ],
+   "verdict": null
+  },
+  {
+   "commit": "2a5f6e231e5dd95a26222aea484a425868dab9c4",
+   "title": "backup: read the NAS pull's site-specific values from a site file",
+   "author": "stephan271",
+   "date": "2026-12-21T13:18:51Z",
+   "pull": null,
+   "cards": [
+    "repository"
+   ],
+   "verdict": null
+  },
+  {
+   "commit": "51f153e53609b7096f9d35bdc6ba86b0f47c18e1",
+   "title": "backup: report every NAS timer run to healthchecks.io",
+   "author": "stephan271",
+   "date": "2026-12-21T12:56:33Z",
+   "pull": null,
+   "cards": [
+    "repository"
+   ],
+   "verdict": null
+  },
+  {
+   "commit": "a980c60ea39211c4cd0f150da84f8513722f6e58",
+   "title": "backup: pull Nextcloud files from the live bucket on the NAS",
+   "author": "stephan271",
+   "date": "2026-12-21T12:54:51Z",
+   "pull": null,
+   "cards": [
+    "repository"
+   ],
+   "verdict": null
   },
   {
    "commit": "69b856f77cb1f78dffa9fbe5c4ec7240625927bc",
@@ -782,204 +935,7 @@
     "description": "Ring 0: converged, load settled after 3 min, smoke 17 hosts, e2e 56 passed, 9 skipped; data 4/4 apps intact, storage: Garage v2.6.0, rclone\u2026",
     "date": "2026-12-19T22:41:20Z"
    }
-  },
-  {
-   "commit": "58f654a122c0b49987838e3731994504aa784f5b",
-   "title": "Update Helm chart immich to v0.14.0 (#314)",
-   "author": "renovate[bot]",
-   "date": "2026-12-19T21:59:11Z",
-   "pull": 314,
-   "cards": [
-    "immich"
-   ],
-   "verdict": {
-    "state": "success",
-    "description": "Ring 0: backup 1 databases, converged, load settled after 2 min, smoke 17 hosts, e2e 56 passed, 9 skipped; data 4/4 apps intact, storage: G\u2026",
-    "date": "2026-12-19T22:19:51Z"
-   }
-  },
-  {
-   "commit": "e13e1476dc0e53586c9a5af91e8eb2873bc3c3a2",
-   "title": "Update Docker image stalwartlabs/stalwart to v1.3.1 (#313)",
-   "author": "renovate[bot]",
-   "date": "2026-12-19T21:32:30Z",
-   "pull": 313,
-   "cards": [
-    "stalwart"
-   ],
-   "verdict": {
-    "state": "success",
-    "description": "Ring 0: backup 1 databases, converged, load settled after 2 min, smoke 17 hosts, e2e 55 passed, 1 flaky, 9 skipped; data 4/4 apps intact, s\u2026",
-    "date": "2026-12-19T21:54:00Z"
-   }
-  },
-  {
-   "commit": "70341c9852e7e924d7c588df628fe0c0bb3ecba0",
-   "title": "ADR 0071 accepted: proven on Ring 0",
-   "author": "stephan271",
-   "date": "2026-12-19T21:11:02Z",
-   "pull": 312,
-   "cards": [
-    "repository"
-   ],
-   "verdict": {
-    "state": "success",
-    "description": "Ring 0: converged, load settled after 3 min, smoke 17 hosts, e2e 56 passed, 9 skipped; data 4/4 apps intact, storage: Garage v2.6.0, rclone\u2026",
-    "date": "2026-12-19T21:32:25Z"
-   }
-  },
-  {
-   "commit": "ebda66d97759546f96de356e322b20c8d3904151",
-   "title": "ADR 0071 accepted: proven on Ring 0",
-   "author": "stephan271",
-   "date": "2026-12-19T16:28:04Z",
-   "pull": null,
-   "cards": [
-    "repository"
-   ],
-   "verdict": null
-  },
-  {
-   "commit": "9f95cc7450e9d60b37c6da9484068527d3071778",
-   "title": "operator-steps: the node refuses the Private Network's DNS; delete the hosts line",
-   "author": "stephan271",
-   "date": "2026-12-19T15:58:19Z",
-   "pull": 311,
-   "cards": [
-    "smallworlds-root"
-   ],
-   "verdict": {
-    "state": "success",
-    "description": "Ring 0: converged, load settled after 2 min, smoke 17 hosts, e2e 56 passed, 9 skipped; data 4/4 apps intact, storage: Garage v2.6.0, rclone\u2026",
-    "date": "2026-12-19T16:14:58Z"
-   }
-  },
-  {
-   "commit": "b1ff5eedb0f65572b7d45b8cf6181f15200bcff0",
-   "title": "operator-steps: the node refuses the Private Network's DNS; delete the hosts line",
-   "author": "stephan271",
-   "date": "2026-12-19T15:56:37Z",
-   "pull": null,
-   "cards": [
-    "smallworlds-root"
-   ],
-   "verdict": null
-  },
-  {
-   "commit": "96415fcc0e51eed2a7182e53fdd4b7042d3d8920",
-   "title": "headscale: operator hostnames resolve through the Private Network's own DNS",
-   "author": "stephan271",
-   "date": "2026-12-19T15:55:22Z",
-   "pull": 310,
-   "cards": [
-    "headscale",
-    "repository",
-    "traefik"
-   ],
-   "verdict": null
-  },
-  {
-   "commit": "6968bc530d2c2c40920044e02d06dcd574868cd7",
-   "title": "headscale: operator hostnames resolve through the Private Network's own DNS",
-   "author": "stephan271",
-   "date": "2026-12-19T15:49:37Z",
-   "pull": null,
-   "cards": [
-    "headscale",
-    "repository",
-    "traefik"
-   ],
-   "verdict": null
-  },
-  {
-   "commit": "1c9084ce85292da9d972b13f20bcc460a8c0e244",
-   "title": "join: advice for members already on Tailscale and for Windows without Windows Hello",
-   "author": "stephan271",
-   "date": "2026-12-19T15:23:39Z",
-   "pull": 309,
-   "cards": [
-    "join",
-    "keycloak",
-    "repository"
-   ],
-   "verdict": {
-    "state": "success",
-    "description": "Ring 0: backup 1 databases, converged, load settled after 2 min, smoke 17 hosts, e2e 56 passed, 9 skipped; data 4/4 apps intact, storage: G\u2026",
-    "date": "2026-12-19T15:43:42Z"
-   }
-  },
-  {
-   "commit": "49731f67583025edfb454bc89fb958ad2ef443df",
-   "title": "join: advice for members already on Tailscale and for Windows without Windows Hello",
-   "author": "stephan271",
-   "date": "2026-12-19T15:00:42Z",
-   "pull": null,
-   "cards": [
-    "join",
-    "keycloak",
-    "repository"
-   ],
-   "verdict": null
-  },
-  {
-   "commit": "94ce621b85ce5c77884e7aa9b296c0e62564fc10",
-   "title": "Update gallery to v5.12.0 (#308)",
-   "author": "smallworlds-steward[bot]",
-   "date": "2026-12-19T14:06:41Z",
-   "pull": 308,
-   "cards": [
-    "immich"
-   ],
-   "verdict": {
-    "state": "success",
-    "description": "Ring 0: backup 1 databases, converged, load settled after 3 min, smoke 17 hosts, e2e 56 passed, 9 skipped; data 4/4 apps intact, storage: G\u2026",
-    "date": "2026-12-19T14:30:34Z"
-   }
-  },
-  {
-   "commit": "5555d4cc3b0d9123cda848e614d7967aaae3b69a",
-   "title": "Update Helm chart kube-prometheus-stack to v96.3.0 (#307)",
-   "author": "renovate[bot]",
-   "date": "2026-12-19T08:07:40Z",
-   "pull": 307,
-   "cards": [
-    "kube-prometheus-stack"
-   ],
-   "verdict": {
-    "state": "success",
-    "description": "Ring 0: converged, load settled after 2 min, smoke 17 hosts, e2e 56 passed, 9 skipped; data 4/4 apps intact, storage: Garage v2.6.0, rclone\u2026",
-    "date": "2026-12-19T08:30:08Z"
-   }
-  },
-  {
-   "commit": "38b86cdc13e18ec1aae2639e2fce061303f721cb",
-   "title": "Update Docker image alpine to deacde4 (#306)",
-   "author": "renovate[bot]",
-   "date": "2026-12-19T07:41:00Z",
-   "pull": 306,
-   "cards": [
-    "stalwart"
-   ],
-   "verdict": {
-    "state": "success",
-    "description": "Ring 0: backup 1 databases, converged, load settled after 2 min, smoke 17 hosts, e2e 56 passed, 9 skipped; data 4/4 apps intact, storage: G\u2026",
-    "date": "2026-12-19T08:02:28Z"
-   }
   }
  ],
- "pulls": [
-  {
-   "number": 318,
-   "title": "NAS pull: encrypted offsite copy for external object storage (ADR 0072)",
-   "author": "stephan271",
-   "created": "2026-12-21T13:42:37Z",
-   "draft": false,
-   "queued": false,
-   "rejected": false,
-   "labels": [],
-   "cards": [
-    "repository"
-   ]
-  }
- ]
+ "pulls": []
 }
