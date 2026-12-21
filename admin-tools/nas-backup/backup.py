@@ -66,6 +66,23 @@ PROFILES = {
 }
 
 
+def vault_parent(create=False):
+    """The directory holding every vault, on the configured dataset.
+
+    Only `init` creates it, so a pull or a discovery on a NAS that was never
+    set up, or whose dataset is not mounted, fails instead of writing elsewhere.
+    """
+    preflight(POOL, True)
+    parent = POOL / "vault"
+    if create and not parent.exists():
+        parent.mkdir(mode=0o700)
+    require(
+        parent.is_dir() and not parent.is_symlink() and parent.resolve() == parent,
+        "Missing vault directory: run init first",
+    )
+    return parent
+
+
 def vault_path(key, app):
     require(app in PROFILES, "Unknown app")
     suffix = "" if app == "gallery" else "-" + app
@@ -315,7 +332,12 @@ def walk(items, work):
                 )
 
 
-def baseline(vault):
+def baseline(vault, objects, size):
+    """Adopt an encrypted Gallery copy made before this tool (Ring 1's seed).
+
+    The Operator states how many objects and bytes the seed holds, as counted
+    when it was made; anything else is refused before a single byte is read.
+    """
     require(
         "manifests/" not in vault.run("lsf", "v:", "--dirs-only").decode().splitlines(),
         "Baseline already exists",
@@ -325,8 +347,7 @@ def baseline(vault):
         sizes.update(vault.list(source))
     print("Seed inventory", len(sizes), sum(sizes.values()), flush=True)
     require(
-        sum(sizes.values()) == 344046539012 + 6232767736 + 6907010162
-        and len(sizes) == 125402,
+        sum(sizes.values()) == size and len(sizes) == objects,
         "Unexpected seed totals",
     )
     current = {}
@@ -357,9 +378,10 @@ def discover(app, key, root):
 
     require(app in OPTIONAL, "Unsupported discovery profile")
     marker = STATE / (app + ".enrolled")
-    preflight(vault_path(key, "gallery"), True)
     require(
-        root.parent.resolve() == root.parent and not root.is_symlink(),
+        root.parent == vault_parent()
+        and root.parent.resolve() == root.parent
+        and not root.is_symlink(),
         "Invalid vault path",
     )
     exists = root.exists()
@@ -383,7 +405,7 @@ def discover(app, key, root):
     return dict(result, discovery="updated" if doc["current"] else "enrolled")
 
 
-def execute(mode, app="gallery"):
+def execute(mode, app="gallery", expect=None):
     os.umask(0o077)
     STATE.mkdir(parents=True, exist_ok=True, mode=0o700)
     with (STATE / "lock").open("a") as lock:
@@ -393,21 +415,20 @@ def execute(mode, app="gallery"):
         root = vault_path(key, app)
         if mode == "discover":
             return discover(app, key, root)
-        if app != "gallery" and mode == "init":
-            require(root.parent.resolve() == root.parent, "Invalid vault parent")
-            preflight(vault_path(key, "gallery"), True)
+        if mode in ("init", "baseline"):
+            require(root.parent == vault_parent(create=True), "Invalid vault parent")
             root.mkdir(mode=0o700, exist_ok=True)
         available = preflight(root, mode in ("baseline", "pull", "plan", "init"))
         vault = Vault(root, key)
         if mode == "init":
-            require(app != "gallery", "Gallery requires seed")
             require(not vault.run("lsf", "v:"), "Vault already contains data")
             vault.publish(dict(id=now(), kind="empty", current={}, history=[]))
             return dict(initialized=app)
         if mode == "baseline":
             require(app == "gallery", "Seed is Gallery only")
+            require(expect, "baseline needs --expect-objects and --expect-bytes")
             require(available > 100_000_000, "Insufficient capacity")
-            doc = baseline(vault)
+            doc = baseline(vault, *expect)
             vault.publish(doc)
             return dict(manifest=doc["id"], files=len(doc["current"]))
         doc = vault.latest()
@@ -427,11 +448,16 @@ def main():
         choices=["baseline", "sample", "full", "plan", "pull", "init", "discover"],
     )
     parser.add_argument("--app", choices=PROFILES, default="gallery")
+    parser.add_argument("--expect-objects", type=int, help="baseline: objects in the seed")
+    parser.add_argument("--expect-bytes", type=int, help="baseline: bytes in the seed")
     args = parser.parse_args()
     mode = args.mode
     report = dict(app=args.app, mode=mode, start=now(), success=False)
     try:
-        report.update(execute(mode, args.app))
+        expect = None
+        if args.expect_objects is not None and args.expect_bytes is not None:
+            expect = (args.expect_objects, args.expect_bytes)
+        report.update(execute(mode, args.app, expect))
         report["success"] = True
     except Exception as exc:
         report["error"] = str(exc) if type(exc) is RuntimeError else type(exc).__name__

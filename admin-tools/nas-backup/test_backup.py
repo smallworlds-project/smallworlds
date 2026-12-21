@@ -331,16 +331,18 @@ class Discovery(unittest.TestCase):
         key = b"1" * 64
         with (
             tempfile.TemporaryDirectory() as td,
-            patch.object(b, "STATE", Path(td)),
+            patch.object(b, "STATE", Path(td).resolve()),
+            patch.object(b, "POOL", Path(td).resolve()),
             patch.object(b, "preflight", return_value=10**9),
         ):
-            state = Path(td)
+            state = Path(td).resolve()
+            (state / "vault").mkdir()
             self.assertEqual(list(jobs("sample", [], state)), [])
             self.assertEqual(
                 list(jobs("hourly", [], state)), [("stalwart", "discover")]
             )
             for app, paths in b.OPTIONAL.items():
-                root = state / app
+                root = state / "vault" / app
                 data = database_fixture(paths[-1])
                 if app == "forgejo":
                     data[paths[1] + "/repo.git/HEAD"] = b"ref"
@@ -411,3 +413,68 @@ class NextcloudDirect(unittest.TestCase):
         client.sources = b.PROFILES["nextcloud"]
         with self.assertRaises(RuntimeError):
             client.read(b.PREFIX + "nextcloud-backup/current/urn:oid:123", {})
+
+
+class EmptyStart(unittest.TestCase):
+    """A community without a seed starts every vault, Gallery included, empty."""
+
+    def setUp(self):
+        from unittest.mock import patch
+
+        tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(tmp.cleanup)
+        self.pool = Path(tmp.name).resolve() / "pool"
+        self.pool.mkdir()
+        config = Path(tmp.name).resolve() / "config"
+        config.mkdir()
+        self.key = b"2" * 64
+        (config / "recovery.key").write_bytes(self.key + b"\n")
+        (config / "recovery.key").chmod(0o600)
+        for target, value in (
+            ("POOL", self.pool),
+            ("STATE", Path(tmp.name).resolve() / "state"),
+            ("CONFIG", config),
+        ):
+            p = patch.object(b, target, value)
+            p.start()
+            self.addCleanup(p.stop)
+        p = patch.object(b, "preflight", return_value=10**9)
+        p.start()
+        self.addCleanup(p.stop)
+
+    def test_gallery_init_then_pull(self):
+        import source
+        from unittest.mock import patch
+
+        self.assertEqual(b.execute("init", "gallery"), {"initialized": "gallery"})
+        root = b.vault_path(self.key, "gallery")
+        self.assertEqual(root.parent, self.pool / "vault")
+        self.assertEqual((self.pool / "vault").stat().st_mode & 0o777, 0o700)
+        vault = b.Vault(root, self.key)
+        self.assertEqual(vault.latest()["kind"], "empty")
+        with self.assertRaisesRegex(RuntimeError, "already contains data"):
+            b.execute("init", "gallery")
+
+        media = b.PREFIX + "immich/upload/a/photo.jpg"
+        db = b.PREFIX + "postgres-backups/immich-database-pg18/base/run/backup.info"
+        src = Fixture({media: b"pixels", db: b"catalog"})
+        src.sources = b.PROFILES["gallery"]
+        with patch("source.now", return_value="20990101T000000Z"):
+            result = source.pull(vault, vault.latest(), 10**9, False, "gallery", src)
+        self.assertEqual(result["seed_matches"], 0)
+        doc = vault.latest()
+        self.assertEqual(set(doc["current"]), {media, db})
+        self.assertEqual(b.verify(vault, doc), 2)
+
+    def test_other_apps_no_longer_need_gallery(self):
+        self.assertEqual(b.execute("init", "keycloak"), {"initialized": "keycloak"})
+        self.assertFalse(b.vault_path(self.key, "gallery").exists())
+
+    def test_pull_without_init_refused(self):
+        with self.assertRaisesRegex(RuntimeError, "run init first"):
+            b.vault_parent()
+        self.assertFalse((self.pool / "vault").exists())
+
+    def test_baseline_needs_expected_totals(self):
+        with self.assertRaisesRegex(RuntimeError, "expect-objects"):
+            b.execute("baseline", "gallery")

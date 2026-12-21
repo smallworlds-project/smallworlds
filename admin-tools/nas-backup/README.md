@@ -85,9 +85,9 @@ systemctl --user start --no-block ring1-backup@sample.service
 systemctl --user start --no-block ring1-backup@full.service
 ```
 
-Run only the desired command. A plan uses S3 listings and writes a local report. If the baseline failed before publication, inspect the logs and run `venv/bin/python -B backup.py baseline` once after resolving the error. Never rebaseline damaged data to silence failures. Local reports are under `~/.local/state/ring1-backup/`.
+Run only the desired command. A plan uses S3 listings and writes a local report. `baseline` adopts an encrypted Gallery copy made before this tool, as Ring 1 did. It takes the copy's object and byte counts and refuses anything else (Ring 1: `backup.py baseline --expect-objects 125402 --expect-bytes 357186316910`). If it failed before publication, inspect the logs and run it once more after resolving the error. Never rebaseline damaged data to silence failures. A community without such a copy skips it and starts Gallery empty with `init` (below). Local reports are under `~/.local/state/ring1-backup/`.
 
-For the additional apps, select nextcloud, keycloak or velero. Forgejo and Stalwart initialize automatically through discovery. For the three manually provisioned applications each new vault is initialized exactly once with `venv/bin/python -B backup.py init --app NAME` before its first pull. An empty initialization record is not a backup. Never reinitialize an existing catalog. To check a configured vault or run all additional pulls use
+Gallery, Nextcloud, Keycloak and Velero are initialized by hand, Forgejo and Stalwart automatically through discovery. Each hand-initialized vault is initialized exactly once with `venv/bin/python -B backup.py init --app NAME` before its first pull; the first `init` also creates the vault directory on the dataset, and discovery refuses to run before it exists. Gallery's first pull then reads the whole library, so check `plan` and the pull limits in the site settings first. An empty initialization record is not a backup. Never reinitialize an existing catalog. To check a configured vault or run all additional pulls use
 
 ```sh
 venv/bin/python -B backup.py plan --app nextcloud
