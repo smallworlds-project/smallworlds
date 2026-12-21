@@ -1,0 +1,15 @@
+{
+  "endpoint": "https://s3.example.net",
+  "bucket_prefix": "sw-example-community",
+  "dataset": "tank/community-backup",
+  "root": "/tank/community-backup",
+  "quota_bytes": 900000000000,
+  "limits": {
+    "max_pull_bytes": 75000000000
+  },
+  "deploy": {
+    "nas_host": "nas.example.lan",
+    "kubeconfig": "~/.smallworlds/kubeconfigs/local.yaml",
+    "seed_key": "~/.local/state/ring1-seed/recovery.key"
+  }
+}

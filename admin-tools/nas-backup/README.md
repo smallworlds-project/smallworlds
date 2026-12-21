@@ -41,13 +41,28 @@ Two separate Headscale PVCs in headscale and member-network each hold db.sqlite 
 
 Prometheus history, Loki logs and Alertmanager silences are not included. Retain separate exports if required for audit or incident history. Redis, model caches, Jitsi and Euro-Office are rebuilt. Documents belong to Nextcloud. Keep the offline release bundle, GitOps configuration, decryption key, credential recovery material, DNS and operator access outside this failure domain. No canary or member pod archive is enrolled. Recheck deployments, PVCs, databases and buckets whenever an app is enabled. For Forgejo cover repos, attachments, LFS and PostgreSQL. For Stalwart verify both message bodies and metadata. Add Bulwark state if enabled. None of those three workloads were present on Ring 1 at inventory time.
 
+## Site settings
+
+Everything that differs between installations is in one JSON file, kept in the community's private overlay (Ring 1: `nas-backup/site.json` in its overlay). The commands below use `$SITE` for that file and `$NAS` for its `deploy.nas_host`. [site.example.json](site.example.json) shows every field:
+
+| Field | Meaning |
+|---|---|
+| `endpoint` | The S3 endpoint the cluster's object storage uses, `https://host[:port]` |
+| `bucket_prefix` | The cluster's `bucketPrefix` from `default/smallworlds-object-storage`, without the trailing `-`. Empty for none |
+| `dataset`, `root` | The ZFS dataset holding the vaults and its mount point. Its pool is the part before the first `/` |
+| `quota_bytes` | The dataset quota. Every run checks that it is still exactly this |
+| `limits` | Optional. Overrides any of the review limits and reserves in `siteconfig.py`: `max_media_removals` (500), `max_media_replacements` (1000), `max_pull_bytes` (75 GB), `pool_reserve_bytes` (500 GB), `quota_reserve_bytes` (20 GB), `read_bytes_per_second` (8 MiB/s) |
+| `deploy` | Workstation only, never installed on the NAS: `nas_host` (the SSH destination), `kubeconfig` (read by `storage` to fetch the credential) and `seed_key` (the recovery key that `key` installs) |
+
+`deploy.py --site "$SITE" site` installs the file without its `deploy` block as `~/.config/ring1-backup/site.json`. It is not secret, but nobody else may be able to write it, because it decides what is read and where it is written. `storage` refuses a cluster whose endpoint or bucket prefix differs from the file. Every run validates the file and fails if it is missing, so a broken file shows up as a failed run, and the heartbeat still reports it.
+
 ## Inspect from the workstation
 
 ```sh
-ssh nas-server.fritz.box 'systemctl --user list-timers "ring1*" --all --no-pager
+ssh "$NAS" 'systemctl --user list-timers "ring1*" --all --no-pager
 journalctl --user -u ring1-baseline -u "ring1-backup@*" -u "ring1-apps@*" --no-pager -n 20 -o cat
 tail -n 10 ~/.local/state/ring1-backup/runs.jsonl
-zfs list datapool datapool/ring1-backup'
+zfs list -o name,used,avail,quota'
 ```
 
 The transient baseline job reads the existing 125,402 seed objects, authenticates them through rclone crypt and computes SHA-256 and content tags. A baseline manifest is a local reference, not proof of the original source. On the first pull, matching sizes and single-part MD5 or 5 MiB multipart tags allow reuse. For a different multipart layout, a conditional HEAD obtains the first part length. Reuse requires the NAS SHA-256 to match the seed and the recomputed multipart tag to match S3. Unmatched objects are downloaded using conditional reads in chunks up to 4 MiB. A broken body is retried up to four times at the same offset before the run fails. A listing is compared by size, timestamp and ETag on subsequent pulls. The first run may take hours. The service state can show "activating" while waiting on another scan. Check the per-run JSON record for completion.
@@ -101,8 +116,8 @@ A run can wait for the shared lock behind a long verification, so grace covers q
 Install the ping URL once from the workstation. It is typed at a prompt, travels on stdin, and is refused if a different URL is already installed:
 
 ```sh
-python3 -B admin-tools/nas-backup/deploy.py code timers heartbeat
-ssh nas-server.fritz.box systemctl --user daemon-reload
+python3 -B admin-tools/nas-backup/deploy.py --site "$SITE" code timers heartbeat
+ssh "$NAS" systemctl --user daemon-reload
 ```
 
 Enter `https://hc-ping.com/<ping-key>` using the project's ping key from its settings. Without `~/.config/ring1-backup/heartbeat` the units still run and log "No heartbeat configured" to the journal. Test the path with `systemctl --user start --no-block ring1-apps@hourly.service` and confirm that the check turns green.
@@ -122,4 +137,4 @@ venv/bin/python -B recover.py --manifest "$ID" --object "$BUCKET_AND_KEY" --outp
 
 The NAS service account owns mode-0600 files `~/.config/ring1-backup/recovery.key` and `source.json` on its system disk. The latter holds a production credential with potentially broader permissions than the program uses. Keep an offline recovery key separate from the NAS. Prefer a scoped List/Get credential when available. Rotate both ends deliberately. The installer refuses to overwrite a different credential.
 
-This implementation is specific to the Ring 1 seed, its dataset, NAS login and endpoint. It expects Python 3.11, boto3 in a private venv, rclone, systemd user services and ZFS tools. From the workstation, `python3 -B admin-tools/nas-backup/deploy.py code timers` updates program files and units. Run `systemctl --user daemon-reload` on the NAS afterwards. The separate key and storage arguments provision the seed recovery key and storage credential over trusted SSH. Unit activation is separate from installation. Tests use disposable encrypted fixtures via `python3 -B -m unittest` in this directory. The opt-in probe.py reads one small real object per prefix and tests encryption and verification in temporary storage.
+The NAS needs Python 3.11, boto3 in a private venv, rclone, systemd user services and ZFS tools. From the workstation, `python3 -B admin-tools/nas-backup/deploy.py --site "$SITE" site code timers` installs the site settings, program files and units. Run `systemctl --user daemon-reload` on the NAS afterwards. The separate key and storage arguments provision the seed recovery key and storage credential over trusted SSH. Unit activation is separate from installation. Tests use disposable encrypted fixtures via `python3 -B -m unittest` in this directory. The opt-in probe.py reads one small real object per prefix and tests encryption and verification in temporary storage.

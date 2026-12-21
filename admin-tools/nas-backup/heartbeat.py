@@ -15,7 +15,7 @@ import sys
 import time
 import urllib.request
 
-from backup import CONFIG, private
+from siteconfig import CONFIG, private
 
 SLUG = re.compile(r"[a-z0-9_-]+")
 

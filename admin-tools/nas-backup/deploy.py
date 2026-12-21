@@ -1,35 +1,29 @@
-"""Install Ring 1 files over trusted SSH. Secrets travel on stdin only."""
+"""Install the NAS pull over trusted SSH. Secrets travel on stdin only.
+
+Usage: deploy.py --site FILE COMPONENT...  (site, code, timers, key, storage, heartbeat)
+"""
 
 from pathlib import Path
 import subprocess
-import sys
 import shlex
 import json
 
+import argparse
 import base64
 import getpass
 import re
-from backup import PREFIX, URL, private
+from siteconfig import load, nas_copy, prefix, private
 
 HERE = Path(__file__).resolve().parent
-SSH = [
-    "ssh",
-    "-x",
-    "-o",
-    "StrictHostKeyChecking=yes",
-    "-o",
-    "BatchMode=yes",
-    "nas-server.fritz.box",
-]
-KEYFILE = Path.home() / ".local/state/ring1-seed/recovery.key"
+SSH = []
 
 
-def operator_storage():
+def operator_storage(site):
     raw = subprocess.check_output(
         [
             "kubectl",
             "--kubeconfig",
-            str(Path.home() / ".smallworlds/kubeconfigs/local.yaml"),
+            str(site["deploy"]["kubeconfig"]),
             "--request-timeout=25s",
             "get",
             "--raw",
@@ -42,12 +36,12 @@ def operator_storage():
         return base64.b64decode(config.get(key, "")).decode()
 
     if (
-        value("bucketPrefix") + "-" != PREFIX
-        or value("endpoint").rstrip("/") != URL
-        or value("backupEndpoint").rstrip("/") not in ("", URL)
+        prefix(dict(bucket_prefix=value("bucketPrefix"))) != prefix(site)
+        or value("endpoint").rstrip("/") != site["endpoint"]
+        or value("backupEndpoint").rstrip("/") not in ("", site["endpoint"])
         or value("backupAccessKeyId") not in ("", value("accessKeyId"))
     ):
-        raise SystemExit("Check Ring 1 storage settings")
+        raise SystemExit("The cluster's object storage differs from the site settings")
     values = tuple(value(k) for k in ("accessKeyId", "secretAccessKey", "region"))
     if not all(values):
         raise SystemExit("Incomplete source configuration")
@@ -75,8 +69,20 @@ trap - EXIT
 
 
 if __name__ == "__main__":
-    for kind in sys.argv[1:]:
-        if kind == "code":
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--site", required=True, type=Path,
+                        help="site settings, kept in the private overlay")
+    parser.add_argument("components", nargs="+",
+                        choices=["site", "code", "timers", "key", "storage", "heartbeat"])
+    args = parser.parse_args()
+    site = load(args.site, deploy=True)
+    SSH[:] = ["ssh", "-x", "-o", "StrictHostKeyChecking=yes", "-o", "BatchMode=yes",
+              site["deploy"]["nas_host"]]
+    for kind in args.components:
+        if kind == "site":
+            subprocess.run(SSH + ["mkdir -p -m 700 ~/.config/ring1-backup"], check=True)
+            send(".config/ring1-backup/site.json", nas_copy(site))
+        elif kind == "code":
             for name in (
                 "backup.py",
                 "source.py",
@@ -84,6 +90,9 @@ if __name__ == "__main__":
                 "probe.py",
                 "recover.py",
                 "profiles.py",
+                "siteconfig.py",
+                "site.example.json",
+                "test_siteconfig.py",
                 "heartbeat.py",
                 "test_heartbeat.py",
             ):
@@ -95,7 +104,7 @@ if __name__ == "__main__":
             ):
                 send(".config/systemd/user/" + unit.name, unit.read_bytes())
         elif kind == "key":
-            key = private(KEYFILE)
+            key = private(site["deploy"]["seed_key"])
             if not re.fullmatch(b"[0-9a-f]{64}", key):
                 raise SystemExit("Unexpected key format")
             send(
@@ -104,7 +113,7 @@ if __name__ == "__main__":
                 True,
             )
         elif kind == "storage":
-            access, secret, region = operator_storage()
+            access, secret, region = operator_storage(site)
             send(
                 ".config/ring1-backup/source.json",
                 json.dumps(dict(access=access, secret=secret, region=region)).encode(),

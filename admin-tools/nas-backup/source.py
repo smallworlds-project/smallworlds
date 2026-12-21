@@ -11,6 +11,7 @@ import time
 from backup import (
     PREFIX,
     CONFIG,
+    LIMITS,
     MIB,
     OPTIONAL,
     PROFILES,
@@ -118,10 +119,10 @@ class Source:
         return PinnedBody(self, bucket, path, info).open()
 
     def throttle(self, size):
-        # Shared 8 MiB/s limit across workers.
+        # Shared rate limit across workers.
         with self.lock:
             start = max(time.monotonic(), self.next_read)
-            self.next_read = start + size / (8 * MIB)
+            self.next_read = start + size / LIMITS["read_bytes_per_second"]
         time.sleep(max(0, start - time.monotonic()))
 
 
@@ -376,14 +377,15 @@ def reconcile(vault, source, doc, available, dry, app="gallery", records=None):
         if "postgres-backups" not in p and "velero-backups" not in p
     )
     require(
-        sum(k.startswith(media) for k in removed) <= 500,
+        sum(k.startswith(media) for k in removed) <= LIMITS["max_media_removals"],
         "Unexpected media deletion count",
     )
     require(
-        sum(k.startswith(media) and k in current for k in changed) <= 1000,
+        sum(k.startswith(media) and k in current for k in changed)
+        <= LIMITS["max_media_replacements"],
         "Unexpected media replacement count",
     )
-    require(total <= 75_000_000_000, "Large pull requires review")
+    require(total <= LIMITS["max_pull_bytes"], "Large pull requires review")
     stamp = now()
     require(stamp > doc["id"], "Check clock or retry later")
     history = doc["history"].copy()

@@ -1,8 +1,12 @@
 import io
+import os
 import tempfile
 import unittest
 from pathlib import Path
-import backup as b
+
+# Tests never read the installed settings.
+os.environ["NAS_BACKUP_SITE"] = str(Path(__file__).with_name("site.example.json"))
+import backup as b  # noqa: E402
 
 
 class TestBackup(unittest.TestCase):

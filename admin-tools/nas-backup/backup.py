@@ -15,19 +15,23 @@ from pathlib import Path
 import random
 import re
 import socket
-import stat
 import subprocess
 import sys
 import tempfile
 import time
 from urllib.parse import quote
 
+from siteconfig import CONFIG, load, prefix, private, require
+
 HOME = Path.home()
-CONFIG = HOME / ".config/ring1-backup"
 STATE = HOME / ".local/state/ring1-backup"
-POOL = Path("/datapool/ring1-backup")
-PREFIX = "sw-smallworlds-network-"
-URL = "https://s3.fra.databucket.eu"
+SITE = load()
+POOL = Path(SITE["root"])
+DATASET = SITE["dataset"]
+ZPOOL = DATASET.split("/")[0]
+PREFIX = prefix(SITE)
+URL = SITE["endpoint"]
+LIMITS = SITE["limits"]
 SOURCES = (
     PREFIX + "immich",
     PREFIX + "postgres-backups/immich-database-pg18",
@@ -72,24 +76,8 @@ MIB = 1024**2
 STAMP = "%Y%m%dT%H%M%SZ"
 
 
-def require(condition, message):
-    if not condition:
-        raise RuntimeError(message)
-
-
 def now():
     return dt.datetime.now(dt.timezone.utc).strftime(STAMP)
-
-
-def private(path):
-    info = path.lstat()
-    require(
-        stat.S_ISREG(info.st_mode)
-        and info.st_uid == os.getuid()
-        and not info.st_mode & 0o077,
-        "Unsafe credential permissions",
-    )
-    return path.read_bytes().strip()
 
 
 def preflight(root, writing):
@@ -98,17 +86,17 @@ def preflight(root, writing):
 
     require(root.resolve() == root and root.is_dir(), "Missing vault")
     require(
-        output("findmnt", "-n", "-o", "SOURCE", "-T", root) == "datapool/ring1-backup",
+        output("findmnt", "-n", "-o", "SOURCE", "-T", root) == DATASET,
         "Wrong mount",
     )
     require(
-        output("zfs", "get", "-Hp", "-o", "value", "quota", "datapool/ring1-backup")
-        == "900000000000",
+        output("zfs", "get", "-Hp", "-o", "value", "quota", DATASET)
+        == str(SITE["quota_bytes"]),
         "Unexpected quota",
     )
     if writing:
         require(
-            output("zpool", "list", "-H", "-o", "health", "datapool") == "ONLINE",
+            output("zpool", "list", "-H", "-o", "health", ZPOOL) == "ONLINE",
             "Pool requires attention",
         )
         shared, avail = map(
@@ -120,11 +108,13 @@ def preflight(root, writing):
                 "-o",
                 "value",
                 "available",
-                "datapool",
-                "datapool/ring1-backup",
+                ZPOOL,
+                DATASET,
             ).split(),
         )
-        return min(shared - 500_000_000_000, avail - 20_000_000_000)
+        return min(
+            shared - LIMITS["pool_reserve_bytes"], avail - LIMITS["quota_reserve_bytes"]
+        )
 
 
 def valid(path):
