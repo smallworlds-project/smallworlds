@@ -10,6 +10,6 @@
   "deploy": {
     "nas_host": "nas.example.lan",
     "kubeconfig": "~/.smallworlds/kubeconfigs/local.yaml",
-    "seed_key": "~/.local/state/ring1-seed/recovery.key"
+    "seed_key": "~/.local/state/nas-backup/recovery.key"
   }
 }

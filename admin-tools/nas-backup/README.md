@@ -1,105 +1,101 @@
-# Ring 1 encrypted NAS pull
+# NAS pull: an encrypted offsite copy on your own hardware
 
-This installation uses the existing encrypted Gallery seed on nas-server. It uses no ZFS snapshots. Data flows directly from Datalix to the NAS. Only the installer requires the workstation and Operator Network. The NAS user manager has lingering enabled.
+For a community on external object storage ([ADR 0053](../../docs/adr/0053-object-storage-is-in-house-or-external.md)), the live data and its Recovery Points sit with the same provider. The NAS pull keeps a second copy outside that account. A NAS you own reads the community's buckets every day and keeps an encrypted, versioned copy on its own ZFS dataset. It runs under systemd user timers on the NAS, outside the cluster, and opens no port. The decision is [ADR 0072](../../docs/adr/0072-an-operators-nas-pulls-encrypted-copies-of-external-object-storage.md); the handbook describes it in [chapter 9, §10](../../doc/storage-and-backup.md).
 
-| Local time on NAS | Unit instance | Work |
-|---|---|---|
-| Daily 04:00 | pull | List live Gallery plus the current and previous Gallery PostgreSQL prefixes. Verify each new copy. |
-| Sunday 14:00 | sample | Read a random 1% of all catalogued versions locally. |
-| First day of month 08:00 | full | Read all catalogued versions locally. |
+This guide installs it from scratch. Commands marked *workstation* run in a checkout of this repository; commands marked *NAS* run as the NAS user that will own the copy.
 
-All operations serialize using one local file lock. A missed persistent timer runs when the user manager resumes. The NAS must have the pool mounted and sufficient space. Checks use a private Unix socket for rclone's local decrypted view. There is no network listener. The monthly and weekly jobs do not load S3 credentials or query S3.
+## Before you start
 
-The second timer family runs Nextcloud, Keycloak, Velero and enrolled optional apps in sequence at 05:00 daily, Sunday 15:00 and the first day of the month at 09:00 respectively. The daily pull also checks for Forgejo and Stalwart. A separate hourly timer checks Stalwart at minute 20. These times use the NAS timezone. Each app has a separate catalog. A failed app run returns a failed service result after trying the remaining apps. One global lock serializes storage access. Operations can queue behind a long verification. Inspect both timer families.
+- **The community uses external object storage.** In Garage mode the backup-replicator is the offsite leg; this tool does not apply.
+- **Applications.** Every installation pulls Nextcloud, Keycloak and Velero. Gallery is pulled by its own timers, which you leave off if the community has no Gallery. Forgejo and Stalwart are found and enrolled by themselves when they appear. Not supported yet: a community without Nextcloud (its daily pull would fail every day) and Immich keeping photos on a volume instead of in S3.
+- **A NAS** running Linux with systemd, ZFS, Python 3.11 or later and rclone (tested with 1.71 and 1.73; it must support `rclone serve http` on a Unix socket). You need root once, to create the dataset and enable lingering. Everything else runs as an ordinary user.
+- **SSH from your workstation to that user**, with a key and a known host key: the installer runs with `BatchMode` and `StrictHostKeyChecking`.
+- **On your workstation:** this repository, the community's GitOps Overlay, and kubectl access to the cluster (over the Private Network), which the installer uses once to read the storage credential.
+- **Space** for the whole library, every database archive generation, and growth. Nothing is pruned, ever.
+- **A healthchecks.io project**, the one the cluster heartbeat already uses ([chapter 11](../../doc/alerting.md), §4).
 
-## Ring 1 coverage
+## 1. Prepare the NAS
 
-See [recovery decisions and optional applications](OPTIONAL-APPS.md) for Headscale, Join, Bulwark and automatic discovery and recovery of Forgejo and Stalwart.
+*NAS, as root.* Create the dataset with a quota given in bytes, give it to the backup user, and let that user's timers run without a login session:
 
-| Service | NAS input | Restore dependency |
-|---|---|---|
-| Gallery | Live object bucket and both database archive generations | Current PostgreSQL 18, original object keys, matching server image |
-| Nextcloud | Live Nextcloud object bucket, PVC config, custom apps, themes, root and data, plus the Nextcloud prefix in the shared PostgreSQL bucket | Matching PostgreSQL 16, configuration, file objects, app image and identity integration |
-| Keycloak | Dedicated keycloak-db archive with WAL | Matching database image, realm configuration, signing material and client secrets |
-| Velero | Cluster backup archives under backups/ | Trusted rebuild environment, compatible CRDs, deployment manifests, distinct application data restores |
+```sh
+zfs create -o quota=900000000000 tank/community-backup
+chown backup-user: /tank/community-backup
+chmod 700 /tank/community-backup
+loginctl enable-linger backup-user
+```
 
-The NAS pulls Gallery media and Nextcloud file objects directly from their operational buckets. The optional Forgejo profile also reads its live object bucket. The Ring 1 overlay suspends only the Nextcloud file mirror. Keep the PVC configuration job and PostgreSQL backups enabled. Both still use Datalix. Never delete the entire Nextcloud backup bucket.
+*NAS, as the backup user.* The program directory and its Python environment:
 
-### Nextcloud file recovery
+```sh
+mkdir -p ~/.local/share/ring1-backup
+python3 -m venv ~/.local/share/ring1-backup/venv
+~/.local/share/ring1-backup/venv/bin/pip install boto3
+```
 
-New manifests use the live bucket name followed by the original object key. Preserve every key when restoring into an empty isolated bucket. Restore the matching database and configuration before starting Nextcloud. Filenames, owners and folder structure depend on PostgreSQL. Verify the recovery with WebDAV and access checks. A daily pull captures changes visible at the time of the scan. Separate file and database schedules cannot guarantee a common point during concurrent writes.
+The `ring1-*` names of the directories and units are historical: Ring 1 was the first installation. They work the same for any community.
 
-During the transition, the first direct pull re-reads live files and moves the previous catalog entries for `nextcloud-backup/current/` and `nextcloud-backup/versions/` into NAS history. The report's `removed` count includes those retired names. Earlier manifests retain their original paths. Use the earlier manifest ID with `recover.py --app nextcloud` to retrieve a file under those names. No source deletion occurs. To resume the old mirror, revert its Ring 1 suspension and check the next run. The NAS continues to read the live bucket independently.
+## 2. Write the site file
 
-The duplicated REPLACE_ME_IN_PATCH prefix, the reproducible html application tree and Nextcloud operational logs are excluded. The latter are excluded only in the PVC data directory. Retain the verified offline application images. The current Ring 1 deployment uses the shared postgres-backups bucket for both Gallery and Nextcloud. Empty tenant-specific buckets are not recovery sources.
-
-Velero covers Kubernetes resources outside kube-system and can include sensitive Secrets. It does not supply these SQLite volumes or replace any file or database backup. In a disaster, first recover the NAS key and independent operator access, then rebuild the cluster from the pinned release, restore selected configuration, identity and network services, then application databases and matching objects. Start with writes and outgoing integrations disabled. Verify user access and content before reopening services.
-
-### Remaining local state
-
-Two separate Headscale PVCs in headscale and member-network each hold db.sqlite with WAL plus noise_private.key. Preserve each identity with its own database. Join stores disposable invitations in /data/invitations.db. Reissue invitations after a loss. The NAS has no direct route to these volumes. The sqlite_snapshot.py helper is for a read-only mount at /source, with private temporary storage in /dev/shm. It uses SQLite online backup, checks integrity, and emits a sensitive archive on stdout. Run only through a protected stream, never the main pod logging channel. A fixture verifies that committed WAL transactions are included and uncommitted changes are absent. This helper alone does not schedule or protect the live volumes. Require a verified independent recovery route to the NAS before relying on VPN-dependent automation.
-
-Prometheus history, Loki logs and Alertmanager silences are not included. Retain separate exports if required for audit or incident history. Redis, model caches, Jitsi and Euro-Office are rebuilt. Documents belong to Nextcloud. Keep the offline release bundle, GitOps configuration, decryption key, credential recovery material, DNS and operator access outside this failure domain. No canary or member pod archive is enrolled. Recheck deployments, PVCs, databases and buckets whenever an app is enabled. For Forgejo cover repos, attachments, LFS and PostgreSQL. For Stalwart verify both message bodies and metadata. Add Bulwark state if enabled. None of those three workloads were present on Ring 1 at inventory time.
-
-## Site settings
-
-Everything that differs between installations is in one JSON file, kept in the community's private overlay (Ring 1: `nas-backup/site.json` in its overlay). The commands below use `$SITE` for that file and `$NAS` for its `deploy.nas_host`. [site.example.json](site.example.json) shows every field:
+Everything that differs between installations is in one JSON file, kept in the community's GitOps Overlay as `nas-backup/site.json`. Copy [site.example.json](site.example.json) and fill it in. The commands below use `$SITE` for that file and `$NAS` for its `deploy.nas_host`.
 
 | Field | Meaning |
 |---|---|
 | `endpoint` | The S3 endpoint the cluster's object storage uses, `https://host[:port]` |
-| `bucket_prefix` | The cluster's `bucketPrefix` from `default/smallworlds-object-storage`, without the trailing `-`. Empty for none |
-| `dataset`, `root` | The ZFS dataset holding the vaults and its mount point. Its pool is the part before the first `/` |
-| `quota_bytes` | The dataset quota. Every run checks that it is still exactly this |
-| `limits` | Optional. Overrides any of the review limits and reserves in `siteconfig.py`: `max_media_removals` (500), `max_media_replacements` (1000), `max_pull_bytes` (75 GB), `pool_reserve_bytes` (500 GB), `quota_reserve_bytes` (20 GB), `read_bytes_per_second` (8 MiB/s) |
-| `deploy` | Workstation only, never installed on the NAS: `nas_host` (the SSH destination), `kubeconfig` (read by `storage` to fetch the credential) and `seed_key` (the recovery key that `key` installs) |
+| `bucket_prefix` | The cluster's `bucketPrefix`, without the trailing `-`. Empty for none |
+| `dataset`, `root` | The ZFS dataset from step 1 and its mount point. The pool is the part before the first `/` |
+| `quota_bytes` | The dataset quota from step 1. Every run checks that it is still exactly this |
+| `limits` | Optional overrides, see below |
+| `deploy` | Used on the workstation only, never installed: `nas_host` (the SSH destination), `kubeconfig` (to read the storage credential) and `seed_key` (the encryption key file from step 3) |
 
-`deploy.py --site "$SITE" site` installs the file without its `deploy` block as `~/.config/ring1-backup/site.json`. It is not secret, but nobody else may be able to write it, because it decides what is read and where it is written. `storage` refuses a cluster whose endpoint or bucket prefix differs from the file. Every run validates the file and fails if it is missing, so a broken file shows up as a failed run, and the heartbeat still reports it.
-
-## Inspect from the workstation
+The endpoint and prefix are in the cluster's object storage record:
 
 ```sh
-ssh "$NAS" 'systemctl --user list-timers "ring1*" --all --no-pager
-journalctl --user -u ring1-baseline -u "ring1-backup@*" -u "ring1-apps@*" --no-pager -n 20 -o cat
-tail -n 10 ~/.local/state/ring1-backup/runs.jsonl
-zfs list -o name,used,avail,quota'
+kubectl get secret -n default smallworlds-object-storage -o jsonpath='{.data.endpoint}' | base64 -d; echo
+kubectl get secret -n default smallworlds-object-storage -o jsonpath='{.data.bucketPrefix}' | base64 -d; echo
 ```
 
-The transient baseline job reads the existing 125,402 seed objects, authenticates them through rclone crypt and computes SHA-256 and content tags. A baseline manifest is a local reference, not proof of the original source. On the first pull, matching sizes and single-part MD5 or 5 MiB multipart tags allow reuse. For a different multipart layout, a conditional HEAD obtains the first part length. Reuse requires the NAS SHA-256 to match the seed and the recomputed multipart tag to match S3. Unmatched objects are downloaded using conditional reads in chunks up to 4 MiB. A broken body is retried up to four times at the same offset before the run fails. A listing is compared by size, timestamp and ETag on subsequent pulls. The first run may take hours. The service state can show "activating" while waiting on another scan. Check the per-run JSON record for completion.
+**Limits.** A pull refuses to run, and fails, when it would cross one of these. The defaults suit a large NAS; check them against yours.
 
-## Object history and verification
+| Limit | Default | Stops a pull that |
+|---|---|---|
+| `max_pull_bytes` | 75 GB | would download more than this |
+| `max_media_removals` | 500 | finds more photos or files gone at the source |
+| `max_media_replacements` | 1000 | finds more photos or files replaced at the source |
+| `pool_reserve_bytes` | 500 GB | would leave less than this free in the whole pool |
+| `quota_reserve_bytes` | 20 GB | would leave less than this free inside the quota |
+| `read_bytes_per_second` | 8 MiB/s | (not a stop: the download rate, shared by all workers) |
 
-- The seed keeps its original paths. A new or changed file goes into the encrypted view under `versions/<UTC timestamp>/<bucket>/<key>`. The client uses S3 ListObjectsV2 and GetObject with If-Match, accepts only the selected app’s allowlisted source prefixes, and throttles payloads to approximately 8 MiB/s total.
-- Each download is hashed during streaming. After closing the encrypted file the service decrypts it and compares SHA-256 before publishing. Failed runs leave the previous manifest intact and can leave unreferenced revisions consuming space.
-- Each dated encrypted manifest contains a full current map and historical references. HMAC protects the compressed JSON with a key derived from the encryption secret. It detects corruption, but a person controlling the NAS account can also access the key. There is no independent signing authority or immutable storage.
-- An absent source key is retired in the new manifest. No automatic pruning or cloud writes occur. Review disk usage regularly. Database generations accumulate. Review large changes before raising limits. A pull stops for more than 500 media removals, 1,000 media replacements, 75 GB of downloads or insufficient estimated headroom. It allows for 500 GB of remaining shared space and 20 GB inside the quota. These are preflight estimates, not reservations.
-- These files alone do not prove database replay or consistency with the Gallery library. Validate WAL continuity, restore PostgreSQL to a matching time and test Gallery in isolation before retiring the Datalix media copy. Existing seed objects lack original S3 headers. Newly copied revisions include selected content headers and user metadata.
+`pool_reserve_bytes` protects whatever else lives on the pool. On a NAS with less free space than the default, set it to what the pool really needs to keep, or every pull stops for lack of headroom. The first pull of a library larger than `max_pull_bytes` needs that limit raised for the first run (step 6).
 
-## Operator commands on nas-server
+## 3. Create the encryption key
+
+*Workstation.* The copy is encrypted with rclone crypt under a 64-character hex key that only you and the NAS hold. Without it the copy cannot be read, by anyone.
 
 ```sh
-cd ~/.local/share/ring1-backup
-venv/bin/python -B backup.py plan
-systemctl --user start --no-block ring1-backup@pull.service
-systemctl --user start --no-block ring1-backup@sample.service
-systemctl --user start --no-block ring1-backup@full.service
+umask 077
+mkdir -p ~/.local/state/nas-backup
+python3 -c 'import secrets; print(secrets.token_hex(32))' > ~/.local/state/nas-backup/recovery.key
 ```
 
-Run only the desired command. A plan uses S3 listings and writes a local report. `baseline` adopts an encrypted Gallery copy made before this tool, as Ring 1 did. It takes the copy's object and byte counts and refuses anything else (Ring 1: `backup.py baseline --expect-objects 125402 --expect-bytes 357186316910`). If it failed before publication, inspect the logs and run it once more after resolving the error. Never rebaseline damaged data to silence failures. A community without such a copy skips it and starts Gallery empty with `init` (below). Local reports are under `~/.local/state/ring1-backup/`.
+Point `deploy.seed_key` at that file, and **store a copy away from the NAS and from this workstation** (a password manager, or on paper in a safe place). Losing the NAS and the key together loses the backup.
 
-Gallery, Nextcloud, Keycloak and Velero are initialized by hand, Forgejo and Stalwart automatically through discovery. Each hand-initialized vault is initialized exactly once with `venv/bin/python -B backup.py init --app NAME` before its first pull; the first `init` also creates the vault directory on the dataset, and discovery refuses to run before it exists. Gallery's first pull then reads the whole library, so check `plan` and the pull limits in the site settings first. An empty initialization record is not a backup. Never reinitialize an existing catalog. To check a configured vault or run all additional pulls use
+## 4. Install
+
+*Workstation.* Install the site settings, the program, the units, the key and the storage credential:
 
 ```sh
-venv/bin/python -B backup.py plan --app nextcloud
-venv/bin/python -B backup.py sample --app keycloak
-systemctl --user start --no-block ring1-apps@pull.service
+python3 -B admin-tools/nas-backup/deploy.py --site "$SITE" site code timers key storage
+ssh "$NAS" systemctl --user daemon-reload
 ```
 
-## Alerts
+`storage` reads the provider credential from the cluster's `default/smallworlds-object-storage` and refuses a cluster whose endpoint or bucket prefix differs from the site file. Secrets travel over SSH on stdin, never as arguments. `key`, `storage` and `heartbeat` refuse to replace a different value already on the NAS: check the file there, remove it deliberately if it is wrong, and run the step again. Nothing is enabled yet.
 
-Every unit run ends with `heartbeat.py`, which reports the systemd result to one healthchecks.io check per unit instance. A failed, killed or timed-out run pings the check's `/fail` URL. A NAS that is off, asleep or offline sends nothing, and healthchecks.io alerts when a check is late. The ping body carries only the systemd result codes. Use the Operator's existing healthchecks.io account and its notification channel, the same one as the cluster heartbeat in the [alerting chapter](../../doc/alerting.md).
+## 5. Alerts
 
-Create these checks in the project with **Cron** schedules in the NAS timezone. Each slug must match exactly; a ping to a missing check is lost.
+Every run ends with `heartbeat.py`, which reports the result to one healthchecks.io check per timer. A failed, killed or timed-out run pings the check's `/fail` URL. A NAS that is off, asleep or offline sends nothing, and healthchecks.io alerts when the check is late. The ping carries only systemd's result codes. The Operator Board does not see the NAS; these checks are the only alerts.
+
+In the healthchecks.io project, create these checks with **Cron** schedules in the NAS's timezone. Each slug must match exactly: a ping to a check that does not exist is lost. Leave out the three `ring1-backup-*` checks if the community has no Gallery.
 
 | Check slug | Cron | Grace |
 |---|---|---|
@@ -111,30 +107,137 @@ Create these checks in the project with **Cron** schedules in the NAS timezone. 
 | `ring1-apps-sample` | `0 15 * * 0` | 1 day |
 | `ring1-apps-full` | `0 9 1 * *` | 2 days |
 
-A run can wait for the shared lock behind a long verification, so grace covers queueing as well as transfer time. Compare the grace periods with the longest durations in `runs.jsonl` after the first monthly check. The hourly Stalwart grace is a compromise: a shorter grace raises false alerts while a full check holds the lock.
+A run can wait for the shared lock behind a long verification, so the grace periods cover waiting as well as working. After the first monthly check, compare them with the longest durations in `runs.jsonl`. The hourly grace is a compromise: shorter raises false alerts while a full check holds the lock.
 
-Install the ping URL once from the workstation. It is typed at a prompt, travels on stdin, and is refused if a different URL is already installed:
+*Workstation.* Install the ping URL:
 
 ```sh
-python3 -B admin-tools/nas-backup/deploy.py --site "$SITE" code timers heartbeat
-ssh "$NAS" systemctl --user daemon-reload
+python3 -B admin-tools/nas-backup/deploy.py --site "$SITE" heartbeat
 ```
 
-Enter `https://hc-ping.com/<ping-key>` using the project's ping key from its settings. Without `~/.config/ring1-backup/heartbeat` the units still run and log "No heartbeat configured" to the journal. Test the path with `systemctl --user start --no-block ring1-apps@hourly.service` and confirm that the check turns green.
+At the prompt, enter `https://hc-ping.com/<ping-key>`: the **project's** ping key from its settings, with no check slug and no trailing `/`. Each unit adds its own slug. Without this file the units still run and write "No heartbeat configured" to the journal, and their failures alert nobody.
 
-## Recover a single file
+## 6. Initialise and make the first copies
 
-On the NAS use the manifest ID without the .json.gz.mac suffix. Add --app nextcloud, --app keycloak or --app velero to each recover.py command for the corresponding vault. Gallery remains the default. Names and the restored plaintext are private. Choose a protected destination outside the vault. Restoration verifies the checksum and refuses an existing output.
+*NAS.* Initialise each application's vault once. The first `init` also creates the vault directory on the dataset; until then every pull and discovery refuses to run.
 
 ```sh
 cd ~/.local/share/ring1-backup
-venv/bin/python -B recover.py
-venv/bin/python -B recover.py --manifest "$ID" --prefix "$PREFIX"
-venv/bin/python -B recover.py --manifest "$ID" --object "$BUCKET_AND_KEY" --output "$DESTINATION"
+venv/bin/python -B backup.py init --app gallery      # only with Gallery
+venv/bin/python -B backup.py init --app nextcloud
+venv/bin/python -B backup.py init --app keycloak
+venv/bin/python -B backup.py init --app velero
 ```
 
-## Installation scope
+An initialised vault is empty: it is not a backup yet. Never initialise a vault again once it holds data; `init` refuses.
 
-The NAS service account owns mode-0600 files `~/.config/ring1-backup/recovery.key` and `source.json` on its system disk. The latter holds a production credential with potentially broader permissions than the program uses. Keep an offline recovery key separate from the NAS. Prefer a scoped List/Get credential when available. Rotate both ends deliberately. The installer refuses to overwrite a different credential.
+See what the first pulls will download, then start them:
 
-The NAS needs Python 3.11, boto3 in a private venv, rclone, systemd user services and ZFS tools. From the workstation, `python3 -B admin-tools/nas-backup/deploy.py --site "$SITE" site code timers` installs the site settings, program files and units. Run `systemctl --user daemon-reload` on the NAS afterwards. The separate key and storage arguments provision the seed recovery key and storage credential over trusted SSH. Unit activation is separate from installation. Tests use disposable encrypted fixtures via `python3 -B -m unittest` in this directory. The opt-in probe.py reads one small real object per prefix and tests encryption and verification in temporary storage.
+```sh
+venv/bin/python -B backup.py plan                    # Gallery
+venv/bin/python -B backup.py plan --app nextcloud
+systemctl --user start --no-block ring1-backup@pull.service
+systemctl --user start --no-block ring1-apps@pull.service
+```
+
+The first Gallery pull reads the whole library. At the default rate of 8 MiB/s that is about 30 GB an hour, so a few hundred GB takes most of a day. If `plan` shows more than `max_pull_bytes`, raise it in the site file, install it with `deploy.py --site "$SITE" site`, and set it back after the first pull. Follow progress in `~/.local/state/ring1-backup/runs.jsonl` and the journal; the unit shows "activating" for as long as it works or waits for the lock.
+
+## 7. Enable the timers
+
+*NAS*, once the first pulls have succeeded:
+
+```sh
+systemctl --user enable --now ring1-backup@{pull,sample,full}.timer             # only with Gallery
+systemctl --user enable --now ring1-apps@{pull,hourly,sample,full}.timer
+systemctl --user list-timers "ring1*" --all
+```
+
+| NAS local time | Unit | Work |
+|---|---|---|
+| Daily 04:00 | `ring1-backup@pull` | Gallery: list the live bucket and both database archive generations, copy what changed |
+| Daily 05:00 | `ring1-apps@pull` | Nextcloud, Keycloak, Velero and every enrolled app, one after another; also looks for Forgejo and Stalwart |
+| Hourly at :20 | `ring1-apps@hourly` | Stalwart's database archive, or looks for Stalwart |
+| Sunday 14:00 / 15:00 | `ring1-backup@sample`, `ring1-apps@sample` | Read back a random 1 % of every stored version from the NAS alone |
+| 1st of the month 08:00 / 09:00 | `ring1-backup@full`, `ring1-apps@full` | Read back every stored version from the NAS alone |
+
+One lock serialises all of them. A timer missed while the NAS was off runs when it comes back. The weekly and monthly checks neither load the storage credential nor contact the provider. When one application fails, `ring1-apps@` still tries the others and then reports a failure.
+
+Check the first two scheduled runs of each kind, and that their healthchecks.io checks turn green.
+
+## What is copied
+
+| Application | Read from | A restore also needs |
+|---|---|---|
+| Gallery | the live `<prefix>-immich` bucket; both database archive generations in `<prefix>-postgres-backups` | the matching PostgreSQL and Gallery versions, every object key unchanged |
+| Nextcloud | the live `<prefix>-nextcloud` bucket; config, apps, themes, root and data from its `pv-backup` copy in `<prefix>-nextcloud-backup`; its database archive | the matching PostgreSQL and Nextcloud versions, its configuration and sign-in integration |
+| Keycloak | `<prefix>-postgres-backups-keycloak` | the matching database and Keycloak versions, realm configuration, signing keys and client secrets |
+| Velero | `<prefix>-velero-backups` | a cluster rebuilt from the pinned release; Velero holds Kubernetes resources, including Secrets, not application data |
+| Forgejo, Stalwart | their buckets and database archives, once found; see [OPTIONAL-APPS.md](OPTIONAL-APPS.md) | as described there |
+
+Nextcloud's log files in its data folder are skipped, and the rest of its `html` folder is the application itself, restored from its image. Because Gallery's and Nextcloud's files are read from their live buckets, their bucket-to-backup-bucket copies at the provider are redundant, and the community may suspend them in its GitOps Overlay (handbook §10). Keep Nextcloud's `pv-backup` job and every database backup running: the NAS reads those from the provider.
+
+**Not covered.** The two Headscale databases (`headscale` and `member-network`) each hold a SQLite database and its Noise key, which keep devices enrolled; `sqlite_snapshot.py` can capture one from a read-only mount, but nothing schedules it and the NAS cannot reach those volumes. Join's invitations are disposable by design ([ADR 0058](../../docs/adr/0058-members-are-invited-through-a-join-page.md)): reissue them after a loss. Prometheus, Loki and Alertmanager history are not kept. Redis, caches, Jitsi and the office suite are rebuilt; documents belong to Nextcloud. Re-check this list whenever an application is added to the community. Keep the GitOps Overlay, the encryption key, credential recovery and operator access outside the NAS.
+
+## How copies are kept and checked
+
+- Every new or changed object is downloaded with a conditional read, so a file that changes mid-download is refused, and hashed while it streams. It is written encrypted under `versions/<UTC time>/<bucket>/<key>`, decrypted again and compared with its SHA-256 before a manifest names it. A broken download is retried up to four times at the same position before the run fails.
+- After each successful pull a new dated manifest names every current object and every earlier version. Manifests are encrypted and carry an HMAC derived from the key, which detects corruption. Whoever controls the NAS account holds the key too, so the HMAC does not stop them; nothing on the NAS is immutable.
+- An object that disappears at the source stays in history. Nothing is pruned and nothing is ever written to the provider. A failed run leaves the last manifest as it was, and may leave unreferenced files that use space.
+- Database archives accumulate: CNPG keeps seven days at the provider, the NAS keeps every generation. Review disk use monthly; a future pruning must keep whole base-plus-WAL chains.
+- Files and databases are read at different times. A restore is consistent only for data not written in between; the copy has no common point across them.
+
+## Day to day
+
+*Workstation*, read-only:
+
+```sh
+ssh "$NAS" 'systemctl --user list-timers "ring1*" --all --no-pager
+journalctl --user -u "ring1-backup@*" -u "ring1-apps@*" --no-pager -n 20 -o cat
+tail -n 10 ~/.local/state/ring1-backup/runs.jsonl
+zfs list -o name,used,avail,quota'
+```
+
+*NAS*, by hand:
+
+```sh
+cd ~/.local/share/ring1-backup
+venv/bin/python -B backup.py plan [--app NAME]       # what a pull would do; reads listings only
+venv/bin/python -B backup.py sample --app NAME       # read back 1 % now
+systemctl --user start --no-block ring1-apps@pull.service
+```
+
+**Updating the tool.** *Workstation:* `deploy.py --site "$SITE" code timers` (add `site` when the site file changed), then `daemon-reload` on the NAS. A run that cannot read its site file fails, and the heartbeat reports it.
+
+**When a pull stops for review.** The run fails and says why: too many removals or replacements, too many bytes, or too little space. Look at the source before raising a limit: a mass deletion is exactly what the limits are there to catch, and earlier manifests still hold everything.
+
+## Recovering
+
+**One file.** *NAS.* List the manifests, list what one holds below a prefix, and restore one object to a new path outside the vault. For an earlier version of a file, use an earlier manifest; the checksum is verified and an existing file is never overwritten. Use the manifest ID without `.json.gz.mac`. Names and contents are private: choose a protected destination.
+
+```sh
+cd ~/.local/share/ring1-backup
+venv/bin/python -B recover.py --app nextcloud
+venv/bin/python -B recover.py --app nextcloud --manifest "$ID" --prefix "$PREFIX"
+venv/bin/python -B recover.py --app nextcloud --manifest "$ID" --object "$BUCKET_AND_KEY" --output "$DESTINATION"
+```
+
+`--app` defaults to `gallery`.
+
+**A whole application.** No script does this yet. The order that has been drilled: first the encryption key and an independent way into the cluster; the database from its base backup and WAL, replayed to the chosen time; then the objects into an empty bucket with every key unchanged; then the application in isolation, with outgoing mail and integrations off. Check accounts, content and that one member cannot see another's data before reopening.
+
+**Everything.** Rebuild the cluster from the pinned release and the GitOps Overlay ([chapter 9](../../doc/storage-and-backup.md), §7.5 and §7.6), restore identity and the network services, then each application as above.
+
+## Security
+
+- The NAS user owns `~/.config/ring1-backup/recovery.key`, `source.json` (the provider credential) and `heartbeat`, all mode 0600, on the NAS's system disk. Whoever controls that account can read the whole copy.
+- The credential the installer copies is the cluster's own, which can usually do more than the List and Get the pull needs. Where the provider offers it, create a read-only key for the community's buckets and install that instead.
+- Rotate the key or the credential deliberately at both ends; the installer will not overwrite either.
+- The NAS opens no port. The decrypted view used for checks is a private Unix socket in a temporary directory.
+
+## Tests
+
+`python3 -B -m unittest` in this directory, with rclone and boto3 installed, runs the suite against encrypted fixtures; CI runs it with the NAS's Python 3.11. On the NAS, `probe.py` reads one small real object per Gallery source and exercises encryption and verification in a temporary directory, without touching the vaults.
+
+## Adopting an older encrypted copy
+
+`backup.py baseline` adopts an encrypted Gallery copy that was made with the same key before this tool existed, instead of downloading the library again. Ring 1 started this way. It takes the copy's object and byte counts (`--expect-objects`, `--expect-bytes`) and refuses anything else before reading a byte. A community starting fresh does not need it.
