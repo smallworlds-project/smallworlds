@@ -1,30 +1,28 @@
 {
  "schema": 1,
- "updated": "2026-12-21T13:46:01Z",
+ "updated": "2026-12-21T13:50:12Z",
  "repository": "smallworlds-project/smallworlds",
  "branch": "main",
  "head": {
-  "commit": "69b856f77cb1f78dffa9fbe5c4ec7240625927bc",
-  "state": "success",
-  "description": "Ring 0: converged, load settled after 3 min, smoke 17 hosts, e2e 56 passed, 9 skipped; data 4/4 apps intact, storage: Garage v2.6.0, rclone\u2026",
-  "date": "2026-12-20T07:21:39Z"
+  "commit": "a3988dd4e7f35a13f8b8fd0bf7ba666cd62c862a",
+  "state": null,
+  "description": null,
+  "date": null
  },
  "now": {
   "state": "updating",
-  "commit": "69b856f77cb1f78dffa9fbe5c4ec7240625927bc",
-  "pull": null,
-  "step": "merge",
+  "commit": "a3988dd4e7f35a13f8b8fd0bf7ba666cd62c862a",
+  "pull": {
+   "number": 291,
+   "title": "Update e2e tests (#291)",
+   "cards": [
+    "canary-follower"
+   ]
+  },
+  "step": "waiting",
   "step_since": null,
   "started": null,
   "queued": [
-   {
-    "number": 291,
-    "title": "Update e2e tests",
-    "cards": [
-     "canary-follower"
-    ],
-    "since": "2026-12-16T00:03:23Z"
-   },
    {
     "number": 319,
     "title": "Update Docker image python to 13776e2",
@@ -84,8 +82,8 @@
    }
   ],
   "stuck": null,
-  "action": "merge queue failed: HTTPError: HTTP Error 503: Service Unavailable",
-  "waiting": "no queued update is ready"
+  "action": "merged #291",
+  "waiting": null
  },
  "applications": [
   {
@@ -174,7 +172,7 @@
    "source": "base",
    "chart": null,
    "version": null,
-   "revision": "69b856f77cb1f78dffa9fbe5c4ec7240625927bc",
+   "revision": "a3988dd4e7f35a13f8b8fd0bf7ba666cd62c862a",
    "images": [
     "ghcr.io/cloudnative-pg/plugin-barman-cloud:v0.14.0"
    ],
@@ -231,7 +229,7 @@
    "source": "base",
    "chart": null,
    "version": null,
-   "revision": "69b856f77cb1f78dffa9fbe5c4ec7240625927bc",
+   "revision": "a3988dd4e7f35a13f8b8fd0bf7ba666cd62c862a",
    "images": [],
    "operation": {
     "phase": "Succeeded",
@@ -355,7 +353,7 @@
    "source": "base",
    "chart": null,
    "version": null,
-   "revision": "69b856f77cb1f78dffa9fbe5c4ec7240625927bc",
+   "revision": "a3988dd4e7f35a13f8b8fd0bf7ba666cd62c862a",
    "images": [
     "docker.io/grafana/alloy:v1.23.0@sha256:b209f37fad4426ba7ce4bc9911a5b4db3d369502543558845c7d3699fd48fb74",
     "docker.io/grafana/loki:3.7.11@sha256:4c86f2ad5003304c8da84d29da2279b04eb999d716f8089c88e4fa4a44b0781e"
@@ -450,7 +448,7 @@
    "source": "base",
    "chart": null,
    "version": null,
-   "revision": "69b856f77cb1f78dffa9fbe5c4ec7240625927bc",
+   "revision": "a3988dd4e7f35a13f8b8fd0bf7ba666cd62c862a",
    "images": [
     "python:3.15-slim@sha256:b70a7fb3e60ceaf202ec9643be7d05cfddd334840ec58c54cda64242d743e41d"
    ],
@@ -666,6 +664,17 @@
   }
  ],
  "commits": [
+  {
+   "commit": "a3988dd4e7f35a13f8b8fd0bf7ba666cd62c862a",
+   "title": "Update e2e tests (#291)",
+   "author": "renovate[bot]",
+   "date": "2026-12-21T13:48:18Z",
+   "pull": 291,
+   "cards": [
+    "canary-follower"
+   ],
+   "verdict": null
+  },
   {
    "commit": "69b856f77cb1f78dffa9fbe5c4ec7240625927bc",
    "title": "Update Helm chart kube-prometheus-stack to v96.5.0 (#317)",
@@ -1014,39 +1023,9 @@
     "description": "Ring 0: backup 1 databases, converged, load settled after 2 min, smoke 17 hosts, e2e 56 passed, 9 skipped; data 4/4 apps intact, storage: G\u2026",
     "date": "2026-12-17T20:57:28Z"
    }
-  },
-  {
-   "commit": "97df7a4bed455abb0c738daec4ad42ce654cc826",
-   "title": "Update Docker image docker.io/grafana/alloy to v1.23.0 (#297)",
-   "author": "renovate[bot]",
-   "date": "2026-12-17T20:07:55Z",
-   "pull": 297,
-   "cards": [
-    "logging"
-   ],
-   "verdict": {
-    "state": "success",
-    "description": "Ring 0: converged, load settled after 3 min, smoke 17 hosts, e2e 56 passed, 9 skipped; data 4/4 apps intact, storage: Garage v2.6.0, rclone\u2026",
-    "date": "2026-12-17T20:30:13Z"
-   }
   }
  ],
  "pulls": [
-  {
-   "number": 291,
-   "title": "Update e2e tests",
-   "author": "renovate[bot]",
-   "created": "2026-12-16T00:03:23Z",
-   "draft": false,
-   "queued": true,
-   "rejected": false,
-   "labels": [
-    "ring0-queue"
-   ],
-   "cards": [
-    "canary-follower"
-   ]
-  },
   {
    "number": 318,
    "title": "NAS pull: encrypted offsite copy for external object storage (ADR 0072)",
