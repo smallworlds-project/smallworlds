@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-21T16:52:12Z",
+ "updated": "2026-12-21T16:56:19Z",
  "repository": "smallworlds-project/smallworlds",
  "branch": "main",
  "head": {
@@ -19,8 +19,8 @@
     "cert-manager"
    ]
   },
-  "step": "checks",
-  "step_since": "2026-12-21T16:51:56Z",
+  "step": "storage",
+  "step_since": "2026-12-21T16:55:26Z",
   "started": "2026-12-21T16:46:28Z",
   "queued": [
    {
