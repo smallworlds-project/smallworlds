@@ -1,13 +1,13 @@
 {
  "schema": 1,
- "updated": "2026-12-21T14:12:56Z",
+ "updated": "2026-12-21T14:15:01Z",
  "repository": "smallworlds-project/smallworlds",
  "branch": "main",
  "head": {
   "commit": "74b5551a6897f6c6c92b15924b72868ec31e2a04",
-  "state": null,
-  "description": null,
-  "date": null
+  "state": "pending",
+  "description": "Ring 0 is syncing and verifying this commit",
+  "date": "2026-12-21T14:14:54Z"
  },
  "now": {
   "state": "updating",
@@ -19,9 +19,9 @@
     "repository"
    ]
   },
-  "step": "waiting",
-  "step_since": null,
-  "started": null,
+  "step": "sync",
+  "step_since": "2026-12-21T14:14:55Z",
+  "started": "2026-12-21T14:14:54Z",
   "queued": [
    {
     "number": 319,
@@ -355,7 +355,7 @@
    "source": "base",
    "chart": null,
    "version": null,
-   "revision": "a3988dd4e7f35a13f8b8fd0bf7ba666cd62c862a",
+   "revision": "74b5551a6897f6c6c92b15924b72868ec31e2a04",
    "images": [
     "docker.io/grafana/alloy:v1.23.0@sha256:b209f37fad4426ba7ce4bc9911a5b4db3d369502543558845c7d3699fd48fb74",
     "docker.io/grafana/loki:3.7.11@sha256:4c86f2ad5003304c8da84d29da2279b04eb999d716f8089c88e4fa4a44b0781e"
@@ -411,7 +411,7 @@
    "source": "base",
    "chart": null,
    "version": null,
-   "revision": "a3988dd4e7f35a13f8b8fd0bf7ba666cd62c862a",
+   "revision": "74b5551a6897f6c6c92b15924b72868ec31e2a04",
    "images": [
     "docker.io/velero/velero:v1.18.2",
     "velero/velero-plugin-for-aws:v1.15.0@sha256:cb8fdbefc54e2d99b124f6611bc8cad31a1e546689dfb2a32c9307339c492750"
@@ -450,7 +450,7 @@
    "source": "base",
    "chart": null,
    "version": null,
-   "revision": "a3988dd4e7f35a13f8b8fd0bf7ba666cd62c862a",
+   "revision": "74b5551a6897f6c6c92b15924b72868ec31e2a04",
    "images": [
     "python:3.15-slim@sha256:b70a7fb3e60ceaf202ec9643be7d05cfddd334840ec58c54cda64242d743e41d"
    ],
@@ -675,7 +675,11 @@
    "cards": [
     "repository"
    ],
-   "verdict": null
+   "verdict": {
+    "state": "pending",
+    "description": "Ring 0 is syncing and verifying this commit",
+    "date": "2026-12-21T14:14:54Z"
+   }
   },
   {
    "commit": "a3988dd4e7f35a13f8b8fd0bf7ba666cd62c862a",
