@@ -1,31 +1,29 @@
 {
  "schema": 1,
- "updated": "2026-12-21T14:33:40Z",
+ "updated": "2026-12-21T14:37:48Z",
  "repository": "smallworlds-project/smallworlds",
  "branch": "main",
  "head": {
-  "commit": "74b5551a6897f6c6c92b15924b72868ec31e2a04",
-  "state": "success",
-  "description": "Ring 0: converged, load settled after 2 min, smoke 17 hosts, e2e 56 passed, 9 skipped; data 4/4 apps intact, storage: Garage v2.6.0, rclone\u2026",
-  "date": "2026-12-21T14:31:32Z"
+  "commit": "04e17251906fb342be6d09709037ef71e930f520",
+  "state": null,
+  "description": null,
+  "date": null
  },
  "now": {
   "state": "updating",
-  "commit": "74b5551a6897f6c6c92b15924b72868ec31e2a04",
-  "pull": null,
-  "step": "merge",
+  "commit": "04e17251906fb342be6d09709037ef71e930f520",
+  "pull": {
+   "number": 319,
+   "title": "Update Docker image python to 13776e2 (#319)",
+   "cards": [
+    "immich",
+    "stalwart"
+   ]
+  },
+  "step": "waiting",
   "step_since": null,
   "started": null,
   "queued": [
-   {
-    "number": 319,
-    "title": "Update Docker image python to 13776e2",
-    "cards": [
-     "immich",
-     "stalwart"
-    ],
-    "since": "2026-12-21T13:42:55Z"
-   },
    {
     "number": 320,
     "title": "Update github actions",
@@ -76,8 +74,8 @@
    }
   ],
   "stuck": null,
-  "action": "merged #326",
-  "waiting": "no queued update is ready"
+  "action": "merged #319",
+  "waiting": null
  },
  "applications": [
   {
@@ -661,6 +659,18 @@
  ],
  "commits": [
   {
+   "commit": "04e17251906fb342be6d09709037ef71e930f520",
+   "title": "Update Docker image python to 13776e2 (#319)",
+   "author": "renovate[bot]",
+   "date": "2026-12-21T14:36:47Z",
+   "pull": 319,
+   "cards": [
+    "immich",
+    "stalwart"
+   ],
+   "verdict": null
+  },
+  {
    "commit": "74b5551a6897f6c6c92b15924b72868ec31e2a04",
    "title": "Update Terraform hcloud to v1.72.0 (#326)",
    "author": "renovate[bot]",
@@ -1008,21 +1018,6 @@
     "description": "Ring 0: converged, load settled after 2 min, smoke 17 hosts, e2e 56 passed, 9 skipped; data 4/4 apps intact, storage: Garage v2.6.0, rclone\u2026",
     "date": "2026-12-18T04:52:22Z"
    }
-  },
-  {
-   "commit": "f599d28c5a2a7c139d5a32d7bfcd55fa253b30a4",
-   "title": "Update Helm chart traefik to v43.3.0 (#299)",
-   "author": "renovate[bot]",
-   "date": "2026-12-17T21:02:39Z",
-   "pull": 299,
-   "cards": [
-    "traefik"
-   ],
-   "verdict": {
-    "state": "success",
-    "description": "Ring 0: converged, load settled after 2 min, smoke 17 hosts, e2e 56 passed, 9 skipped; data 4/4 apps intact, storage: Garage v2.6.0, rclone\u2026",
-    "date": "2026-12-17T21:23:06Z"
-   }
   }
  ],
  "pulls": [
@@ -1037,22 +1032,6 @@
    "labels": [],
    "cards": [
     "repository"
-   ]
-  },
-  {
-   "number": 319,
-   "title": "Update Docker image python to 13776e2",
-   "author": "renovate[bot]",
-   "created": "2026-12-21T13:42:55Z",
-   "draft": false,
-   "queued": true,
-   "rejected": false,
-   "labels": [
-    "ring0-queue"
-   ],
-   "cards": [
-    "immich",
-    "stalwart"
    ]
   },
   {
