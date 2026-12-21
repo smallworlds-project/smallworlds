@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-21T17:04:35Z",
+ "updated": "2026-12-21T17:06:39Z",
  "repository": "smallworlds-project/smallworlds",
  "branch": "main",
  "head": {
@@ -19,9 +19,9 @@
     "kube-prometheus-stack"
    ]
   },
-  "step": "waiting",
-  "step_since": null,
-  "started": null,
+  "step": "sync",
+  "step_since": "2026-12-21T17:06:38Z",
+  "started": "2026-12-21T17:06:37Z",
   "queued": [],
   "stuck": null,
   "action": "merged #325",
@@ -297,7 +297,7 @@
    "source": "base",
    "chart": null,
    "version": null,
-   "revision": "7f936dc7644b864f08ee3611e8fe92392a850e9e",
+   "revision": "ba31a789f9219e2bbb1f4384d3084e4b5ed3bb01",
    "images": [
     "docker.io/grafana/alloy:v1.23.0@sha256:b209f37fad4426ba7ce4bc9911a5b4db3d369502543558845c7d3699fd48fb74",
     "docker.io/grafana/loki:3.7.11@sha256:4c86f2ad5003304c8da84d29da2279b04eb999d716f8089c88e4fa4a44b0781e"
