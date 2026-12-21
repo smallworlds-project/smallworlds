@@ -1,13 +1,13 @@
 {
  "schema": 1,
- "updated": "2026-12-21T15:33:37Z",
+ "updated": "2026-12-21T15:35:42Z",
  "repository": "smallworlds-project/smallworlds",
  "branch": "main",
  "head": {
   "commit": "40e05ac0769e417f68276ca705e08c5c6e1e1f46",
-  "state": null,
-  "description": null,
-  "date": null
+  "state": "pending",
+  "description": "Ring 0 is syncing and verifying this commit",
+  "date": "2026-12-21T15:34:19Z"
  },
  "now": {
   "state": "updating",
@@ -19,9 +19,9 @@
     "nextcloud"
    ]
   },
-  "step": "waiting",
-  "step_since": null,
-  "started": null,
+  "step": "converge",
+  "step_since": "2026-12-21T15:35:39Z",
+  "started": "2026-12-21T15:34:19Z",
   "queued": [
    {
     "number": 322,
@@ -76,8 +76,8 @@
     "quay.io/jetstack/cert-manager-webhook:v1.21.3"
    ],
    "operation": {
-    "phase": "Succeeded",
-    "finished": "2026-12-21T15:09:58Z",
+    "phase": "Running",
+    "finished": null,
     "message": null
    },
    "wave": -10
@@ -95,8 +95,8 @@
     "ghcr.io/cloudnative-pg/cloudnative-pg:1.31.0"
    ],
    "operation": {
-    "phase": "Succeeded",
-    "finished": "2026-12-21T15:09:30Z",
+    "phase": "Running",
+    "finished": null,
     "message": null
    },
    "wave": -10
@@ -133,8 +133,8 @@
     "docker.io/hetzner/cert-manager-webhook-hetzner:v0.9.1"
    ],
    "operation": {
-    "phase": "Succeeded",
-    "finished": "2026-12-21T15:09:28Z",
+    "phase": "Running",
+    "finished": null,
     "message": null
    },
    "wave": -9
@@ -152,8 +152,8 @@
     "ghcr.io/cloudnative-pg/plugin-barman-cloud:v0.14.0"
    ],
    "operation": {
-    "phase": "Succeeded",
-    "finished": "2026-12-21T15:09:29Z",
+    "phase": "Running",
+    "finished": null,
     "message": null
    },
    "wave": -9
@@ -210,7 +210,7 @@
    ],
    "operation": {
     "phase": "Succeeded",
-    "finished": "2026-12-21T15:09:23Z",
+    "finished": "2026-12-21T15:35:39Z",
     "message": null
    },
    "wave": 0
@@ -228,8 +228,8 @@
     "ghcr.io/gethomepage/homepage:v2.10.0@sha256:4bc3722255a9265326a963ec0897fd4281a3431f7506e0b4f72dd51187f2242f"
    ],
    "operation": {
-    "phase": "Succeeded",
-    "finished": "2026-12-21T15:09:29Z",
+    "phase": "Running",
+    "finished": null,
     "message": null
    },
    "wave": 0
@@ -247,8 +247,8 @@
     "ghcr.io/euro-office/documentserver:v9.3.4-hotfix.1@sha256:889e681923d2dcc8bdfb92fe128d10e185fcff880d302b6a0c0c7bf339499290"
    ],
    "operation": {
-    "phase": "Succeeded",
-    "finished": "2026-12-21T15:09:54Z",
+    "phase": "Running",
+    "finished": null,
     "message": null
    },
    "wave": 0
@@ -330,7 +330,7 @@
    "source": "base",
    "chart": null,
    "version": null,
-   "revision": "674b141324d148934f773b30275f53b6e37a5596",
+   "revision": "40e05ac0769e417f68276ca705e08c5c6e1e1f46",
    "images": [
     "docker.io/grafana/alloy:v1.23.0@sha256:b209f37fad4426ba7ce4bc9911a5b4db3d369502543558845c7d3699fd48fb74",
     "docker.io/grafana/loki:3.7.11@sha256:4c86f2ad5003304c8da84d29da2279b04eb999d716f8089c88e4fa4a44b0781e"
@@ -364,7 +364,7 @@
   {
    "name": "smallworlds-root",
    "group": "machinery",
-   "health": "Healthy",
+   "health": "Progressing",
    "sync": "Synced",
    "source": "overlay",
    "chart": null,
@@ -373,7 +373,7 @@
    "images": [],
    "operation": {
     "phase": "Succeeded",
-    "finished": "2026-12-21T15:08:54Z",
+    "finished": "2026-12-21T15:35:13Z",
     "message": null
    },
    "wave": 0
@@ -411,8 +411,8 @@
     "ghcr.io/bulwarkmail/webmail:1.24.0@sha256:2c5bac7b20e0480090997c20145b693b5f9e4e4bab58609b3532f143c65f5399"
    ],
    "operation": {
-    "phase": "Succeeded",
-    "finished": "2026-12-21T15:10:31Z",
+    "phase": "Running",
+    "finished": null,
     "message": null
    },
    "wave": 1
@@ -430,8 +430,8 @@
     "python:3.15-slim@sha256:b70a7fb3e60ceaf202ec9643be7d05cfddd334840ec58c54cda64242d743e41d"
    ],
    "operation": {
-    "phase": "Succeeded",
-    "finished": "2026-12-21T15:09:34Z",
+    "phase": "Running",
+    "finished": null,
     "message": null
    },
    "wave": 1
@@ -449,8 +449,8 @@
     "excalidraw/excalidraw:latest@sha256:f7ee194addd607bf831d2af0f0a34463dd4225e426cf35199ef0b12a803398e9"
    ],
    "operation": {
-    "phase": "Succeeded",
-    "finished": "2026-12-21T15:09:26Z",
+    "phase": "Running",
+    "finished": null,
     "message": null
    },
    "wave": 1
@@ -473,8 +473,8 @@
     "rclone/rclone:1.76@sha256:62dae32d3bf7a5d665b6bdb184ae8a154f94a4ef3481de0172d9f25768166134"
    ],
    "operation": {
-    "phase": "Succeeded",
-    "finished": "2026-12-21T15:11:58Z",
+    "phase": "Running",
+    "finished": null,
     "message": null
    },
    "wave": 1
@@ -571,7 +571,7 @@
   {
    "name": "nextcloud",
    "group": "apps",
-   "health": "Healthy",
+   "health": "Progressing",
    "sync": "Synced",
    "source": "overlay",
    "chart": null,
@@ -580,7 +580,7 @@
    "images": [
     "docker.io/alpine/k8s:1.37.3@sha256:13dc944ef9f90986517337e9145e0f25457a825ff2b5c285e06252542326e5aa",
     "docker.io/alpine/k8s:1.37.4@sha256:cab28545efcaa712d0493994d01040683f625ee4db65aa43c37d8e666a65a887",
-    "docker.io/library/nextcloud:35.0.3-apache",
+    "docker.io/library/nextcloud:35.0.4-apache",
     "docker.io/redis:8.12-alpine@sha256:7c001f908c1ff6b7cb87fabf75dce17abea4de0f4a4a1e26d94a43a7c2a4ddb2",
     "ghcr.io/cloudnative-pg/cloudnative-pg:1.31.0",
     "ghcr.io/cloudnative-pg/plugin-barman-cloud-sidecar:v0.14.0",
@@ -589,7 +589,7 @@
    ],
    "operation": {
     "phase": "Succeeded",
-    "finished": "2026-12-21T15:12:12Z",
+    "finished": "2026-12-21T15:35:36Z",
     "message": null
    },
    "wave": 1
@@ -650,7 +650,11 @@
    "cards": [
     "nextcloud"
    ],
-   "verdict": null
+   "verdict": {
+    "state": "pending",
+    "description": "Ring 0 is syncing and verifying this commit",
+    "date": "2026-12-21T15:34:19Z"
+   }
   },
   {
    "commit": "674b141324d148934f773b30275f53b6e37a5596",
