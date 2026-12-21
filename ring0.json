@@ -1,28 +1,21 @@
 {
  "schema": 1,
- "updated": "2026-12-21T14:54:25Z",
+ "updated": "2026-12-21T14:58:31Z",
  "repository": "smallworlds-project/smallworlds",
  "branch": "main",
  "head": {
   "commit": "04e17251906fb342be6d09709037ef71e930f520",
-  "state": "pending",
-  "description": "Ring 0 is syncing and verifying this commit",
-  "date": "2026-12-21T14:41:52Z"
+  "state": "success",
+  "description": "Ring 0: backup 2 databases, converged, load settled after 2 min, smoke 17 hosts, e2e 56 passed, 9 skipped; data 4/4 apps intact, storage: G\u2026",
+  "date": "2026-12-21T14:58:02Z"
  },
  "now": {
   "state": "updating",
   "commit": "04e17251906fb342be6d09709037ef71e930f520",
-  "pull": {
-   "number": 319,
-   "title": "Update Docker image python to 13776e2 (#319)",
-   "cards": [
-    "immich",
-    "stalwart"
-   ]
-  },
-  "step": "quiet",
-  "step_since": "2026-12-21T14:53:01Z",
-  "started": "2026-12-21T14:41:51Z",
+  "pull": null,
+  "step": "merge",
+  "step_since": null,
+  "started": null,
   "queued": [
    {
     "number": 320,
@@ -75,7 +68,7 @@
   ],
   "stuck": null,
   "action": "merged #319",
-  "waiting": null
+  "waiting": "no queued update is ready"
  },
  "applications": [
   {
@@ -669,9 +662,9 @@
     "stalwart"
    ],
    "verdict": {
-    "state": "pending",
-    "description": "Ring 0 is syncing and verifying this commit",
-    "date": "2026-12-21T14:41:52Z"
+    "state": "success",
+    "description": "Ring 0: backup 2 databases, converged, load settled after 2 min, smoke 17 hosts, e2e 56 passed, 9 skipped; data 4/4 apps intact, storage: G\u2026",
+    "date": "2026-12-21T14:58:02Z"
    }
   },
   {
