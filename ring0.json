@@ -1,31 +1,25 @@
 {
  "schema": 1,
- "updated": "2026-12-21T20:31:02Z",
+ "updated": "2026-12-21T20:37:19Z",
  "repository": "smallworlds-project/smallworlds",
  "branch": "main",
  "head": {
   "commit": "05d505844f6357a5d4fa3d8789e22537379c1eab",
-  "state": "pending",
-  "description": "Ring 0 is syncing and verifying this commit",
-  "date": "2026-12-21T20:17:45Z"
+  "state": "success",
+  "description": "Ring 0: converged, load settled after 3 min, smoke 17 hosts, e2e 56 passed, 9 skipped; data 4/4 apps intact, storage: Garage v2.6.0, rclone\u2026",
+  "date": "2026-12-21T20:35:39Z"
  },
  "now": {
-  "state": "updating",
+  "state": "up-to-date",
   "commit": "05d505844f6357a5d4fa3d8789e22537379c1eab",
-  "pull": {
-   "number": 327,
-   "title": "Update dependency python to 3.15 (#327)",
-   "cards": [
-    "repository"
-   ]
-  },
-  "step": "quiet",
-  "step_since": "2026-12-21T20:30:39Z",
-  "started": "2026-12-21T20:17:45Z",
+  "pull": null,
+  "step": null,
+  "step_since": null,
+  "started": null,
   "queued": [],
   "stuck": null,
   "action": "merged #327",
-  "waiting": null
+  "waiting": "no queued update is ready"
  },
  "applications": [
   {
@@ -618,9 +612,9 @@
     "repository"
    ],
    "verdict": {
-    "state": "pending",
-    "description": "Ring 0 is syncing and verifying this commit",
-    "date": "2026-12-21T20:17:45Z"
+    "state": "success",
+    "description": "Ring 0: converged, load settled after 3 min, smoke 17 hosts, e2e 56 passed, 9 skipped; data 4/4 apps intact, storage: Garage v2.6.0, rclone\u2026",
+    "date": "2026-12-21T20:35:39Z"
    }
   },
   {
