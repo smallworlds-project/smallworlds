@@ -1,13 +1,13 @@
 {
  "schema": 1,
- "updated": "2026-12-21T15:58:25Z",
+ "updated": "2026-12-21T16:00:29Z",
  "repository": "smallworlds-project/smallworlds",
  "branch": "main",
  "head": {
   "commit": "ae0eec926e62bd1bda315194204c8ba4b0a2509d",
-  "state": null,
-  "description": null,
-  "date": null
+  "state": "pending",
+  "description": "Ring 0 is syncing and verifying this commit",
+  "date": "2026-12-21T16:00:13Z"
  },
  "now": {
   "state": "updating",
@@ -19,9 +19,9 @@
     "traefik"
    ]
   },
-  "step": "waiting",
-  "step_since": null,
-  "started": null,
+  "step": "sync",
+  "step_since": "2026-12-21T16:00:14Z",
+  "started": "2026-12-21T16:00:13Z",
   "queued": [
    {
     "number": 323,
@@ -97,17 +97,17 @@
    "name": "traefik",
    "group": "platform",
    "health": "Healthy",
-   "sync": "Synced",
+   "sync": "OutOfSync",
    "source": "chart",
    "chart": "traefik",
-   "version": "43.3.0",
+   "version": "43.3.1",
    "revision": null,
    "images": [
     "docker.io/traefik:v3.8.2"
    ],
    "operation": {
-    "phase": "Succeeded",
-    "finished": "2026-12-21T15:36:11Z",
+    "phase": "Running",
+    "finished": null,
     "message": null
    },
    "wave": -10
@@ -364,8 +364,8 @@
    "revision": "38f53eef95651004a5f6567598f211462d81ec16",
    "images": [],
    "operation": {
-    "phase": "Succeeded",
-    "finished": "2026-12-21T15:35:13Z",
+    "phase": "Running",
+    "finished": null,
     "message": null
    },
    "wave": 0
@@ -642,7 +642,11 @@
    "cards": [
     "traefik"
    ],
-   "verdict": null
+   "verdict": {
+    "state": "pending",
+    "description": "Ring 0 is syncing and verifying this commit",
+    "date": "2026-12-21T16:00:13Z"
+   }
   },
   {
    "commit": "40e05ac0769e417f68276ca705e08c5c6e1e1f46",
