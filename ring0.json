@@ -1,27 +1,21 @@
 {
  "schema": 1,
- "updated": "2026-12-21T16:10:49Z",
+ "updated": "2026-12-21T16:16:58Z",
  "repository": "smallworlds-project/smallworlds",
  "branch": "main",
  "head": {
   "commit": "ae0eec926e62bd1bda315194204c8ba4b0a2509d",
-  "state": "pending",
-  "description": "Ring 0 is syncing and verifying this commit",
-  "date": "2026-12-21T16:00:13Z"
+  "state": "success",
+  "description": "Ring 0: converged, load settled after 2 min, smoke 17 hosts, e2e 56 passed, 9 skipped; data 4/4 apps intact, storage: Garage v2.6.0, rclone\u2026",
+  "date": "2026-12-21T16:15:08Z"
  },
  "now": {
   "state": "updating",
   "commit": "ae0eec926e62bd1bda315194204c8ba4b0a2509d",
-  "pull": {
-   "number": 322,
-   "title": "Update Helm chart traefik to v43.3.1 (#322)",
-   "cards": [
-    "traefik"
-   ]
-  },
-  "step": "quiet",
-  "step_since": "2026-12-21T16:10:08Z",
-  "started": "2026-12-21T16:00:13Z",
+  "pull": null,
+  "step": "merge",
+  "step_since": null,
+  "started": null,
   "queued": [
    {
     "number": 323,
@@ -50,7 +44,7 @@
   ],
   "stuck": null,
   "action": "merged #322",
-  "waiting": null
+  "waiting": "no queued update is ready"
  },
  "applications": [
   {
@@ -643,9 +637,9 @@
     "traefik"
    ],
    "verdict": {
-    "state": "pending",
-    "description": "Ring 0 is syncing and verifying this commit",
-    "date": "2026-12-21T16:00:13Z"
+    "state": "success",
+    "description": "Ring 0: converged, load settled after 2 min, smoke 17 hosts, e2e 56 passed, 9 skipped; data 4/4 apps intact, storage: Garage v2.6.0, rclone\u2026",
+    "date": "2026-12-21T16:15:08Z"
    }
   },
   {
