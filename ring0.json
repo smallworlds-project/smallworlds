@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-21T13:50:12Z",
+ "updated": "2026-12-21T13:52:17Z",
  "repository": "smallworlds-project/smallworlds",
  "branch": "main",
  "head": {
@@ -79,6 +79,14 @@
      "kube-prometheus-stack"
     ],
     "since": "2026-12-21T13:44:24Z"
+   },
+   {
+    "number": 326,
+    "title": "Update Terraform hcloud to v1.72.0",
+    "cards": [
+     "repository"
+    ],
+    "since": "2026-12-21T13:50:32Z"
    }
   ],
   "stuck": null,
@@ -409,7 +417,7 @@
    "source": "base",
    "chart": null,
    "version": null,
-   "revision": "69b856f77cb1f78dffa9fbe5c4ec7240625927bc",
+   "revision": "a3988dd4e7f35a13f8b8fd0bf7ba666cd62c862a",
    "images": [
     "docker.io/velero/velero:v1.18.2",
     "velero/velero-plugin-for-aws:v1.15.0@sha256:cb8fdbefc54e2d99b124f6611bc8cad31a1e546689dfb2a32c9307339c492750"
@@ -1143,6 +1151,21 @@
    ],
    "cards": [
     "kube-prometheus-stack"
+   ]
+  },
+  {
+   "number": 326,
+   "title": "Update Terraform hcloud to v1.72.0",
+   "author": "renovate[bot]",
+   "created": "2026-12-21T13:50:32Z",
+   "draft": false,
+   "queued": true,
+   "rejected": false,
+   "labels": [
+    "ring0-queue"
+   ],
+   "cards": [
+    "repository"
    ]
   }
  ]
