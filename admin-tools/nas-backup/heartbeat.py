@@ -2,8 +2,8 @@
 
 A healthchecks.io check alerts when a run reports failure and when no run
 reports at all, which covers a NAS that is off, asleep or offline. The base URL
-(https://hc-ping.com/<ping-key>) is read from ~/.config/nas-backup/heartbeat.
-Each unit instance pings its own check by slug, e.g. nas-gallery-pull.
+(https://hc-ping.com/<ping-key>) is read from ~/.config/ring1-backup/heartbeat.
+Each unit instance pings its own check by slug, e.g. ring1-backup-pull.
 
 This script never fails the unit. A missing configuration or an unreachable
 service is written to the journal, and the missing pings raise the alert.

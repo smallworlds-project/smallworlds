@@ -1,8 +1,8 @@
 [Unit]
-Description=NAS pull: Stalwart database archive
+Description=Ring 1 optional Stalwart archive pull
 [Timer]
 OnCalendar=*-*-* *:20:00
 Persistent=true
-Unit=nas-apps@hourly.service
+Unit=ring1-apps@hourly.service
 [Install]
 WantedBy=timers.target

@@ -1,8 +1,8 @@
 [Unit]
-Description=NAS pull: applications full
+Description=Ring 1 applications full
 [Timer]
 OnCalendar=*-*-01 09:00:00
 Persistent=true
-Unit=nas-apps@full.service
+Unit=ring1-apps@full.service
 [Install]
 WantedBy=timers.target

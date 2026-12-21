@@ -8,27 +8,27 @@ Bucket names below leave out the community's `<prefix>-`. Times are UTC for jobs
 
 Nextcloud, Forgejo and Stalwart are **discovered**: the NAS copies one once its data exists, and skips it while it does not. A community therefore installs the same timers whichever of them it runs, and an application added later is picked up without touching the NAS. Keycloak and Velero run on every installation and are always copied; Gallery has its own timers.
 
-The daily application pull (`nas-apps@pull`, 05:00) looks for all three. The hourly timer (`nas-apps@hourly`, minute 20) looks for Stalwart only, and copies its newly archived WAL. Discovery uses the NAS's existing read access to the provider and needs no Kubernetes credentials. Only the paths named in `OPTIONAL` in [backup.py](backup.py) are eligible.
+The daily application pull (`ring1-apps@pull`, 05:00) looks for all three. The hourly timer (`ring1-apps@hourly`, minute 20) looks for Stalwart only, and copies its newly archived WAL. Discovery uses the NAS's existing read access to the provider and needs no Kubernetes credentials. Only the paths named in `OPTIONAL` in [backup.py](backup.py) are eligible.
 
 Each discovery ends in one of four states, written to `runs.jsonl`:
 
 - **Absent**: none of the application's buckets exists and its database archive holds nothing. The report says `discovery=absent`, no vault is created, and the run counts as a success.
 - **Incomplete**: some inputs exist but not all. The run fails, the heartbeat reports it, and the next run tries again. Expect this for a day after installing an application, until its first backup jobs have run. The live buckets of Nextcloud and Forgejo may stay empty until members store something; their volume copies (`nextcloud-backup/pv-backup/html/config`, `forgejo-backup/pv-backup/data`) must have content.
 - **Ready**: the database archive is in exactly one layout, its own `postgres-backups-<app>/<app>-database` or the shared `postgres-backups/<app>-database` of older installations; it holds an uncompressed `data.tar` beside a `backup.info` with status DONE; and the WAL segments that backup starts and ends with are present. Two populated layouts stop the run for the Operator to decide. These checks do not prove that every WAL segment in between is there, that the archive is fresh, or that files and database agree.
-- **Enrolled**: the first encrypted pull and its manifest have succeeded. The NAS writes `<app>.enrolled` under `~/.local/state/nas-backup`, includes the application in the weekly sample and monthly full checks, and reports `discovery=updated` from then on. An interrupted first pull leaves an empty manifest; the next run continues without losing history.
+- **Enrolled**: the first encrypted pull and its manifest have succeeded. The NAS writes `<app>.enrolled` under `~/.local/state/ring1-backup`, includes the application in the weekly sample and monthly full checks, and reports `discovery=updated` from then on. An interrupted first pull leaves an empty manifest; the next run continues without losing history.
 
 Once enrolled, an application that disappears from the provider is a failure, not an absence: the vault exists, so the run fails until the Operator looks. An archive left behind after an application was uninstalled is still found. Never delete vaults or markers to silence a failure; retire an application deliberately.
 
 To discover and copy straight away instead of waiting for 05:00 (this may start a large transfer):
 
 ```sh
-cd ~/.local/share/nas-backup
+cd ~/.local/share/ring1-backup
 venv/bin/python -B backup.py discover --app forgejo      # or nextcloud, stalwart
-journalctl --user -u "nas-apps@*" -n 40 --no-pager -o cat
-tail -n 20 ~/.local/state/nas-backup/runs.jsonl
+journalctl --user -u "ring1-apps@*" -n 40 --no-pager -o cat
+tail -n 20 ~/.local/state/ring1-backup/runs.jsonl
 ```
 
-An application listed in `~/.config/nas-backup/enabled-apps` (one name per line, mode 0600) is pulled instead of discovered, and its vault must have been initialised with `backup.py init --app NAME`. Removing the name returns it to discovery.
+An application listed in `~/.config/ring1-backup/enabled-apps` (one name per line, mode 0600) is pulled instead of discovered, and its vault must have been initialised with `backup.py init --app NAME`. Removing the name returns it to discovery.
 
 The first pull of a large Nextcloud can exceed `max_pull_bytes` and stop for review. Initialise its vault and run `backup.py plan --app nextcloud` first, as in the install guide, and raise the limit for that one run if needed.
 

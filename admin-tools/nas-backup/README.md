@@ -28,12 +28,12 @@ loginctl enable-linger backup-user
 *NAS, as the backup user.* The program directory and its Python environment:
 
 ```sh
-mkdir -p ~/.local/share/nas-backup
-python3 -m venv ~/.local/share/nas-backup/venv
-~/.local/share/nas-backup/venv/bin/pip install boto3
+mkdir -p ~/.local/share/ring1-backup
+python3 -m venv ~/.local/share/ring1-backup/venv
+~/.local/share/ring1-backup/venv/bin/pip install boto3
 ```
 
-An installation that still uses the earlier `ring1-*` names is upgraded differently: see [Upgrading from the ring1-* names](#upgrading-from-the-ring1--names) instead.
+The `ring1-*` names of the directories and units are historical: Ring 1 was the first installation. They work the same for any community.
 
 ## 2. Write the site file
 
@@ -95,17 +95,17 @@ ssh "$NAS" systemctl --user daemon-reload
 
 Every run ends with `heartbeat.py`, which reports the result to one healthchecks.io check per timer. A failed, killed or timed-out run pings the check's `/fail` URL. A NAS that is off, asleep or offline sends nothing, and healthchecks.io alerts when the check is late. The ping carries only systemd's result codes. The Operator Board does not see the NAS; these checks are the only alerts.
 
-In the healthchecks.io project, create these checks with **Cron** schedules in the NAS's timezone. Each slug must match exactly: a ping to a check that does not exist is lost. Leave out the three `nas-gallery-*` checks if the community has no Gallery.
+In the healthchecks.io project, create these checks with **Cron** schedules in the NAS's timezone. Each slug must match exactly: a ping to a check that does not exist is lost. Leave out the three `ring1-backup-*` checks if the community has no Gallery.
 
 | Check slug | Cron | Grace |
 |---|---|---|
-| `nas-gallery-pull` | `0 4 * * *` | 12 hours |
-| `nas-gallery-sample` | `0 14 * * 0` | 1 day |
-| `nas-gallery-full` | `0 8 1 * *` | 2 days |
-| `nas-apps-pull` | `0 5 * * *` | 12 hours |
-| `nas-apps-hourly` | `20 * * * *` | 12 hours |
-| `nas-apps-sample` | `0 15 * * 0` | 1 day |
-| `nas-apps-full` | `0 9 1 * *` | 2 days |
+| `ring1-backup-pull` | `0 4 * * *` | 12 hours |
+| `ring1-backup-sample` | `0 14 * * 0` | 1 day |
+| `ring1-backup-full` | `0 8 1 * *` | 2 days |
+| `ring1-apps-pull` | `0 5 * * *` | 12 hours |
+| `ring1-apps-hourly` | `20 * * * *` | 12 hours |
+| `ring1-apps-sample` | `0 15 * * 0` | 1 day |
+| `ring1-apps-full` | `0 9 1 * *` | 2 days |
 
 A run can wait for the shared lock behind a long verification, so the grace periods cover waiting as well as working. After the first monthly check, compare them with the longest durations in `runs.jsonl`. The hourly grace is a compromise: shorter raises false alerts while a full check holds the lock.
 
@@ -122,7 +122,7 @@ At the prompt, enter `https://hc-ping.com/<ping-key>`: the **project's** ping ke
 *NAS.* Initialise each application's vault once. The first `init` also creates the vault directory on the dataset; until then every pull and discovery refuses to run.
 
 ```sh
-cd ~/.local/share/nas-backup
+cd ~/.local/share/ring1-backup
 venv/bin/python -B backup.py init --app keycloak
 venv/bin/python -B backup.py init --app velero
 venv/bin/python -B backup.py init --app gallery      # only with Gallery
@@ -136,31 +136,31 @@ See what the first pulls will download, then start them:
 ```sh
 venv/bin/python -B backup.py plan                    # Gallery
 venv/bin/python -B backup.py plan --app nextcloud    # only with Nextcloud
-systemctl --user start --no-block nas-gallery@pull.service
-systemctl --user start --no-block nas-apps@pull.service
+systemctl --user start --no-block ring1-backup@pull.service
+systemctl --user start --no-block ring1-apps@pull.service
 ```
 
-The first Gallery pull reads the whole library. At the default rate of 8 MiB/s that is about 30 GB an hour, so a few hundred GB takes most of a day. If `plan` shows more than `max_pull_bytes`, raise it in the site file, install it with `deploy.py --site "$SITE" site`, and set it back after the first pull. Follow progress in `~/.local/state/nas-backup/runs.jsonl` and the journal; the unit shows "activating" for as long as it works or waits for the lock.
+The first Gallery pull reads the whole library. At the default rate of 8 MiB/s that is about 30 GB an hour, so a few hundred GB takes most of a day. If `plan` shows more than `max_pull_bytes`, raise it in the site file, install it with `deploy.py --site "$SITE" site`, and set it back after the first pull. Follow progress in `~/.local/state/ring1-backup/runs.jsonl` and the journal; the unit shows "activating" for as long as it works or waits for the lock.
 
 ## 7. Enable the timers
 
 *NAS*, once the first pulls have succeeded:
 
 ```sh
-systemctl --user enable --now nas-gallery@{pull,sample,full}.timer             # only with Gallery
-systemctl --user enable --now nas-apps@{pull,hourly,sample,full}.timer
-systemctl --user list-timers "nas-*" --all
+systemctl --user enable --now ring1-backup@{pull,sample,full}.timer             # only with Gallery
+systemctl --user enable --now ring1-apps@{pull,hourly,sample,full}.timer
+systemctl --user list-timers "ring1*" --all
 ```
 
 | NAS local time | Unit | Work |
 |---|---|---|
-| Daily 04:00 | `nas-gallery@pull` | Gallery: list the live bucket and its database archives, copy what changed |
-| Daily 05:00 | `nas-apps@pull` | Keycloak, Velero and every enrolled application, one after another; looks for Nextcloud, Forgejo and Stalwart until it finds them |
-| Hourly at :20 | `nas-apps@hourly` | Stalwart's database archive, or looks for Stalwart |
-| Sunday 14:00 / 15:00 | `nas-gallery@sample`, `nas-apps@sample` | Read back a random 1 % of every stored version from the NAS alone |
-| 1st of the month 08:00 / 09:00 | `nas-gallery@full`, `nas-apps@full` | Read back every stored version from the NAS alone |
+| Daily 04:00 | `ring1-backup@pull` | Gallery: list the live bucket and its database archives, copy what changed |
+| Daily 05:00 | `ring1-apps@pull` | Keycloak, Velero and every enrolled application, one after another; looks for Nextcloud, Forgejo and Stalwart until it finds them |
+| Hourly at :20 | `ring1-apps@hourly` | Stalwart's database archive, or looks for Stalwart |
+| Sunday 14:00 / 15:00 | `ring1-backup@sample`, `ring1-apps@sample` | Read back a random 1 % of every stored version from the NAS alone |
+| 1st of the month 08:00 / 09:00 | `ring1-backup@full`, `ring1-apps@full` | Read back every stored version from the NAS alone |
 
-One lock serialises all of them. A timer missed while the NAS was off runs when it comes back. The weekly and monthly checks neither load the storage credential nor contact the provider. When one application fails, `nas-apps@` still tries the others and then reports a failure.
+One lock serialises all of them. A timer missed while the NAS was off runs when it comes back. The weekly and monthly checks neither load the storage credential nor contact the provider. When one application fails, `ring1-apps@` still tries the others and then reports a failure.
 
 Check the first two scheduled runs of each kind, and that their healthchecks.io checks turn green.
 
@@ -193,19 +193,19 @@ Nextcloud's log files in its data folder are skipped, and the rest of its `html`
 *Workstation*, read-only:
 
 ```sh
-ssh "$NAS" 'systemctl --user list-timers "nas-*" --all --no-pager
-journalctl --user -u "nas-gallery@*" -u "nas-apps@*" --no-pager -n 20 -o cat
-tail -n 10 ~/.local/state/nas-backup/runs.jsonl
+ssh "$NAS" 'systemctl --user list-timers "ring1*" --all --no-pager
+journalctl --user -u "ring1-backup@*" -u "ring1-apps@*" --no-pager -n 20 -o cat
+tail -n 10 ~/.local/state/ring1-backup/runs.jsonl
 zfs list -o name,used,avail,quota'
 ```
 
 *NAS*, by hand:
 
 ```sh
-cd ~/.local/share/nas-backup
+cd ~/.local/share/ring1-backup
 venv/bin/python -B backup.py plan [--app NAME]       # what a pull would do; reads listings only
 venv/bin/python -B backup.py sample --app NAME       # read back 1 % now
-systemctl --user start --no-block nas-apps@pull.service
+systemctl --user start --no-block ring1-apps@pull.service
 ```
 
 **Updating the tool.** *Workstation:* `deploy.py --site "$SITE" code timers` (add `site` when the site file changed), then `daemon-reload` on the NAS. A run that cannot read its site file fails, and the heartbeat reports it.
@@ -217,7 +217,7 @@ systemctl --user start --no-block nas-apps@pull.service
 **One file.** *NAS.* List the manifests, list what one holds below a prefix, and restore one object to a new path outside the vault. For an earlier version of a file, use an earlier manifest; the checksum is verified and an existing file is never overwritten. Use the manifest ID without `.json.gz.mac`. Names and contents are private: choose a protected destination.
 
 ```sh
-cd ~/.local/share/nas-backup
+cd ~/.local/share/ring1-backup
 venv/bin/python -B recover.py --app nextcloud
 venv/bin/python -B recover.py --app nextcloud --manifest "$ID" --prefix "$PREFIX"
 venv/bin/python -B recover.py --app nextcloud --manifest "$ID" --object "$BUCKET_AND_KEY" --output "$DESTINATION"
@@ -231,7 +231,7 @@ venv/bin/python -B recover.py --app nextcloud --manifest "$ID" --object "$BUCKET
 
 ## Security
 
-- The NAS user owns `~/.config/nas-backup/recovery.key`, `source.json` (the provider credential) and `heartbeat`, all mode 0600, on the NAS's system disk. Whoever controls that account can read the whole copy.
+- The NAS user owns `~/.config/ring1-backup/recovery.key`, `source.json` (the provider credential) and `heartbeat`, all mode 0600, on the NAS's system disk. Whoever controls that account can read the whole copy.
 - The credential the installer copies is the cluster's own, which can usually do more than the List and Get the pull needs. Where the provider offers it, create a read-only key for the community's buckets and install that instead.
 - Rotate the key or the credential deliberately at both ends; the installer will not overwrite either.
 - The NAS opens no port. The decrypted view used for checks is a private Unix socket in a temporary directory.
@@ -244,17 +244,3 @@ venv/bin/python -B recover.py --app nextcloud --manifest "$ID" --object "$BUCKET
 
 `backup.py baseline` adopts an encrypted Gallery copy that was made with the same key before this tool existed, instead of downloading the library again. Ring 1 started this way. It takes the copy's object and byte counts (`--expect-objects`, `--expect-bytes`) and refuses anything else before reading a byte. A community starting fresh does not need it.
 
-## Upgrading from the ring1-* names
-
-The first installations used `ring1-backup` for the three directories, `ring1-backup@` for Gallery's units and `ring1-apps@` for the others. The vaults keep their place under `root`; only the program, its settings and its state move.
-
-1. In healthchecks.io, change each check's slug from `ring1-backup-…` to `nas-gallery-…` and from `ring1-apps-…` to `nas-apps-…`. A check keeps its history.
-2. *Workstation*, with the new code:
-
-   ```sh
-   python3 -B admin-tools/nas-backup/deploy.py --site "$SITE" migrate code timers
-   ssh "$NAS" systemctl --user daemon-reload
-   ```
-
-   `migrate` disables the old timers, stops (asking you to repeat it) while a run is still in progress, moves the directories, removes the old units and lists the timers that were enabled. Every other step refuses to run until it has. It also marks an existing Nextcloud vault as enrolled, since Nextcloud is now discovered.
-3. *NAS:* enable the listed timers under their new names, as in step 7, and start `nas-apps@pull.service` once to see the first run go through.

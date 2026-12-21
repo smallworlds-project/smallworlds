@@ -2,7 +2,7 @@
 
 One JSON file per installation, kept in the community's private overlay and
 installed on the NAS by `deploy.py --site FILE site`. The NAS reads
-~/.config/nas-backup/site.json, or the file named by NAS_BACKUP_SITE. The
+~/.config/ring1-backup/site.json, or the file named by NAS_BACKUP_SITE. The
 "deploy" block is used only on the workstation and is not installed.
 """
 
@@ -12,7 +12,7 @@ import re
 import stat
 from pathlib import Path
 
-CONFIG = Path.home() / ".config/nas-backup"
+CONFIG = Path.home() / ".config/ring1-backup"
 
 LIMITS = dict(
     # A pull stops for review beyond these.

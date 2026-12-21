@@ -1,8 +1,8 @@
 [Unit]
-Description=NAS pull: Gallery full
+Description=Ring 1 Gallery full
 [Timer]
 OnCalendar=*-*-01 08:00:00
 Persistent=true
-Unit=nas-gallery@full.service
+Unit=ring1-backup@full.service
 [Install]
 WantedBy=timers.target

@@ -206,7 +206,7 @@ The NAS pull ([chapter 9](storage-and-backup.md), §10) runs on the Operator's o
 machine, which neither Prometheus nor the Operator Board can see. It reports to
 healthchecks.io directly, the same account as the cluster's heartbeat (§4):
 
-- Each of its seven timers (`nas-gallery-pull`, `nas-apps-hourly`, …) pings
+- Each of its seven timers (`ring1-backup-pull`, `ring1-apps-hourly`, …) pings
   its own check when a run ends, and the check's `/fail` URL when the run failed,
   was killed or timed out. The ping carries only systemd's result codes.
 - A NAS that is off, asleep or offline sends nothing; the check goes late and

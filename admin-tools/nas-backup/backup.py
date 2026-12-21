@@ -24,7 +24,7 @@ from urllib.parse import quote
 from siteconfig import CONFIG, load, prefix, private, require
 
 HOME = Path.home()
-STATE = HOME / ".local/state/nas-backup"
+STATE = HOME / ".local/state/ring1-backup"
 SITE = load()
 POOL = Path(SITE["root"])
 DATASET = SITE["dataset"]
