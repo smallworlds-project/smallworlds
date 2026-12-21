@@ -1,30 +1,28 @@
 {
  "schema": 1,
- "updated": "2026-12-21T14:58:31Z",
+ "updated": "2026-12-21T15:04:42Z",
  "repository": "smallworlds-project/smallworlds",
  "branch": "main",
  "head": {
-  "commit": "04e17251906fb342be6d09709037ef71e930f520",
-  "state": "success",
-  "description": "Ring 0: backup 2 databases, converged, load settled after 2 min, smoke 17 hosts, e2e 56 passed, 9 skipped; data 4/4 apps intact, storage: G\u2026",
-  "date": "2026-12-21T14:58:02Z"
+  "commit": "674b141324d148934f773b30275f53b6e37a5596",
+  "state": null,
+  "description": null,
+  "date": null
  },
  "now": {
   "state": "updating",
-  "commit": "04e17251906fb342be6d09709037ef71e930f520",
-  "pull": null,
-  "step": "merge",
+  "commit": "674b141324d148934f773b30275f53b6e37a5596",
+  "pull": {
+   "number": 320,
+   "title": "Update github actions (#320)",
+   "cards": [
+    "repository"
+   ]
+  },
+  "step": "waiting",
   "step_since": null,
   "started": null,
   "queued": [
-   {
-    "number": 320,
-    "title": "Update github actions",
-    "cards": [
-     "repository"
-    ],
-    "since": "2026-12-21T13:43:30Z"
-   },
    {
     "number": 321,
     "title": "Update Helm chart nextcloud to v9.4.7",
@@ -67,8 +65,8 @@
    }
   ],
   "stuck": null,
-  "action": "merged #319",
-  "waiting": "no queued update is ready"
+  "action": "merged #320",
+  "waiting": null
  },
  "applications": [
   {
@@ -157,7 +155,7 @@
    "source": "base",
    "chart": null,
    "version": null,
-   "revision": "04e17251906fb342be6d09709037ef71e930f520",
+   "revision": "674b141324d148934f773b30275f53b6e37a5596",
    "images": [
     "ghcr.io/cloudnative-pg/plugin-barman-cloud:v0.14.0"
    ],
@@ -652,6 +650,17 @@
  ],
  "commits": [
   {
+   "commit": "674b141324d148934f773b30275f53b6e37a5596",
+   "title": "Update github actions (#320)",
+   "author": "renovate[bot]",
+   "date": "2026-12-21T15:03:16Z",
+   "pull": 320,
+   "cards": [
+    "repository"
+   ],
+   "verdict": null
+  },
+  {
    "commit": "04e17251906fb342be6d09709037ef71e930f520",
    "title": "Update Docker image python to 13776e2 (#319)",
    "author": "renovate[bot]",
@@ -1000,21 +1009,6 @@
     "description": "Ring 0: converged, load settled after 2 min, smoke 17 hosts, e2e 56 passed, 9 skipped; data 4/4 apps intact, storage: Garage v2.6.0, rclone\u2026",
     "date": "2026-12-18T05:18:30Z"
    }
-  },
-  {
-   "commit": "f782a45f9de1befd2a76f364b839c74b33db7778",
-   "title": "Update Docker image mcr.microsoft.com/playwright to v1.66.1 (#262)",
-   "author": "renovate[bot]",
-   "date": "2026-12-18T04:29:29Z",
-   "pull": 262,
-   "cards": [
-    "canary-follower"
-   ],
-   "verdict": {
-    "state": "success",
-    "description": "Ring 0: converged, load settled after 2 min, smoke 17 hosts, e2e 56 passed, 9 skipped; data 4/4 apps intact, storage: Garage v2.6.0, rclone\u2026",
-    "date": "2026-12-18T04:52:22Z"
-   }
   }
  ],
  "pulls": [
@@ -1027,21 +1021,6 @@
    "queued": false,
    "rejected": false,
    "labels": [],
-   "cards": [
-    "repository"
-   ]
-  },
-  {
-   "number": 320,
-   "title": "Update github actions",
-   "author": "renovate[bot]",
-   "created": "2026-12-21T13:43:30Z",
-   "draft": false,
-   "queued": true,
-   "rejected": false,
-   "labels": [
-    "ring0-queue"
-   ],
    "cards": [
     "repository"
    ]
