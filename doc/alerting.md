@@ -6,7 +6,7 @@ How the cluster watches itself, how it tells its Operator that something is
 wrong, and the one page that shows the Operator where things stand.
 
 Decisions: ADR 0049 (system notification is not mail), 0068 (the Operator
-Board). Alert configuration: `apps/alertmanager-config.yaml`; rules:
+Board), 0072 (the NAS pull reports to healthchecks.io). Alert configuration: `apps/alertmanager-config.yaml`; rules:
 `apps/*-alerts.yaml`.
 
 ## 1. The monitoring stack
@@ -199,3 +199,24 @@ is not built yet, is `plans-and-walkthroughs/design-operator-board.md`.
 - **A pending-reboot alert** for kernel updates ([chapter 6](hardening.md), §5).
 - **Certificates:** no rule fires on a certificate that does not renew, and the
   Board's Certificates tile is not built yet.
+
+## 10. Alerts from outside the cluster
+
+The NAS pull ([chapter 9](storage-and-backup.md), §10) runs on the Operator's own
+machine, which neither Prometheus nor the Operator Board can see. It reports to
+healthchecks.io directly, the same account as the cluster's heartbeat (§4):
+
+- Each of its seven timers (`ring1-backup-pull`, `ring1-apps-hourly`, …) pings
+  its own check when a run ends, and the check's `/fail` URL when the run failed,
+  was killed or timed out. The ping carries only systemd's result codes.
+- A NAS that is off, asleep or offline sends nothing; the check goes late and
+  healthchecks.io alerts on the integration the Operator chose there, typically
+  the same ntfy topic as Alertmanager.
+- The checks use cron schedules in the NAS's timezone, with grace periods long
+  enough for a run queued behind the monthly full check. The list, the
+  schedules and how the ping URL is installed are in
+  `admin-tools/nas-backup/README.md`, "Alerts".
+
+Without the ping URL installed the units still run and write "No heartbeat
+configured" to the NAS journal; their failures then alert nobody. These alerts
+do not reach the Operator Board, and no tile shows the NAS.

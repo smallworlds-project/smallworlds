@@ -9,7 +9,8 @@ described in [chapter 4](gitops.md), §5; the members' own archive is
 
 Decisions: ADR 0048 (backups on a physically separate volume), 0050 (database
 backups through the Barman Cloud plugin), 0052 (the central Immich backup covers
-every member), 0053 (in-house or external object storage), 0054 (Gallery).
+every member), 0053 (in-house or external object storage), 0054 (Gallery),
+0072 (an Operator's NAS pulls encrypted copies of external object storage).
 
 > **Two storage modes.** Everything below describes the default, in-house mode:
 > two Garage instances on two volumes. A community may instead choose an
@@ -70,7 +71,7 @@ disk: the bootstrap skips the Garage directories and the two-disk check.
 | Database backups | `postgres-backups`, `postgres-backups-keycloak` on `garage-backup` | `<prefix>-postgres-backups`, `<prefix>-postgres-backups-keycloak` |
 | Velero | `velero-backups` on `garage-backup` | `<prefix>-velero-backups` |
 | Pod archive | `pod-gateway` on `garage-backup` | `<prefix>-pod-gateway` at the backup endpoint |
-| Offsite leg | `backup-replicator` (§4 row 5) | not deployed — Recovery Points are already offsite |
+| Offsite leg | `backup-replicator` (§4 row 5) | not deployed — Recovery Points are off the node but at the same provider; optionally an Operator's NAS pulls a copy (§10) |
 | Immich library | static PV on the data volume | unchanged: still on the node's disk |
 | Photos with Gallery (`docs/adr/0054`) | `immich` bucket on `garage`; copy with versions in `immich` on `garage-backup` | `<prefix>-immich` at the primary endpoint; copy with versions in `<prefix>-immich-backup` |
 
@@ -85,8 +86,9 @@ apply: the photos are restored like Nextcloud's files (§7.3), bucket and
 database together.
 
 Not yet done for this mode: provider-side versioning and lifecycle rules (set
-them at the provider by hand, as §8 describes for the offsite bucket), and a
-restore drill against a real provider.
+them at the provider by hand, as §8 describes for the offsite bucket). Restore
+Drills have been run from the NAS pull's copy (§10), not yet from the provider
+itself.
 
 ### Why etcd is not on the data volume
 
@@ -182,6 +184,16 @@ Decisions that govern how the sections below should evolve:
   CSI/Longhorn migration moves one PV at a time. The per-PV sizes are documented
   budgets, not quotas — enforcement, if ever needed, is a filesystem concern (XFS
   project quotas / real CSI), not a reason to merge PVs.
+- **External mode: the second copy is pulled, by the Operator.** In external
+  mode there is no hub to replicate from, and with one provider key the live
+  data and the Recovery Points share an account (§1a). The second copy is the
+  NAS pull (§10, `docs/adr/0072`): a machine the Operator owns reads the
+  buckets, outbound and with a read credential, and keeps an encrypted,
+  versioned copy. It reads Gallery's and Nextcloud's files straight from their
+  operational buckets rather than from a backup copy, so a community that runs
+  it may suspend those copy jobs and pay for the bytes only once at the
+  provider. It is optional, outside the cluster, and the in-cluster chain
+  stays as it is.
 - **Velero stays, manifest-only.** In a GitOps cluster its value is exactly the
   state git does *not* own: runtime-generated Secrets (Keycloak clients, Garage
   keys, admin creds — and CNPG's `database-app` password, which must match the
@@ -217,6 +229,10 @@ storage rather than Recovery Points (§1, `docs/adr/0048`).
 > `REPLICATE_BUCKETS`. The database remains essential because album membership,
 > face names and tags cannot be recomputed from pixels. See ADR 0052.
 >
+> Where a community runs the NAS pull and has suspended Gallery's bucket copy
+> (`docs/adr/0072`, Ring 1 since 2026-12-16), the all-user Recovery Point for
+> the photos is the NAS copy instead (§10).
+>
 > Note this was **not** true before `docs/adr/0048`: the job ran a
 > whole-instance `rclone sync` and the setup guide granted read on every
 > bucket, so any community that configured the offsite leg under the old
@@ -240,7 +256,7 @@ metadata, Keycloak identities — plus Nextcloud user files and Forgejo LFS/atta
 (both live in Garage buckets), all Immich originals, and the cluster's resource manifests.
 
 `bases/backup-job` handles the operational-bucket→backup-bucket direction and is
-currently consumed by Nextcloud. `backup-replicator` is the independent second
+currently consumed by Nextcloud and Gallery. `backup-replicator` is the independent second
 hop from an explicit backup-bucket allow-list to offsite storage;
 `bases/pv-backup-job` covers filesystem→backup-bucket data.
 
@@ -263,8 +279,9 @@ What still remains, ranked:
    Garage `replicator-key` grants, `replicator-config-secret`), but until an
    operator performs it, nothing leaves the node. Until then the nightly Job
    fails and `KubeJobFailed` says so on the Operator's phone, by design. With
-   an external S3 provider this item does not apply: the Recovery Points are
-   at the provider from the start (§1a).
+   an external S3 provider the Recovery Points leave the node from the start,
+   but sit at the same provider as the live data (§1a); there the second copy
+   is the NAS pull (§10), which an Operator sets up outside the cluster.
 2. **The in-cluster Immich + Nextcloud restore is drilled; offsite loss is not.**
    On 2026-09-01 the disposable Hetzner drill created three users in both apps,
    destroyed both databases and all operational file stores, restored exclusively
@@ -290,6 +307,13 @@ What still remains, ranked:
 5. **Provider-side protection in external mode.** Versioning and lifecycle rules
    at an external provider are set by hand (§1a); nothing checks that they are
    there.
+6. **The NAS pull is proven only in part** (§10). The Gallery and Nextcloud
+   Restore Drills restored a sample and a small library; the whole Gallery
+   library, two consecutive scheduled Recovery Points and recovering the key
+   from its offline copy are open. Files and databases have no common point,
+   nothing on the NAS is ever pruned, and no script restores a whole bucket
+   from it yet. It runs on Ring 1 only, and parts of it still assume Ring 1
+   (`docs/adr/0072`, Consequences).
 
 ## 6. Scalability of each storage layer
 
@@ -698,8 +722,15 @@ What survives is asymmetric, by design:
 | Members' home devices | Immich originals | pulled by hardware the cluster cannot reach |
 | — | **the pod bucket** | deliberately not replicated offsite |
 
-So the pixels come back from members and everything else comes back from the
-offsite copy. Note the dependency this creates: the database is what maps an
+In external mode with the NAS pull (§10) the picture is different: the NAS copy
+takes the place of the offsite S3 row and holds Gallery's photos too, so nothing
+has to come back from members' devices. Restore its database archives and files
+into a fresh bucket set, keeping every object key, then follow the steps below
+from step 2. `recover.py` restores single files; the whole-bucket restores of
+the 2026-12-16 drills used one-off scripts.
+
+In Garage mode the pixels come back from members and everything else comes back
+from the offsite copy. Note the dependency this creates: the database is what maps an
 archive key to a library path (§7.4), so the offsite database copy is what makes
 members' devices useful at all.
 
@@ -773,6 +804,14 @@ Alternatives considered:
 - **Wasabi / Cloudflare R2 / Scaleway**: viable S3 targets but either minimum-charge
   (Wasabi: 1 TB min, 90 d retention min) or pricier per GB (R2) than B2 at this scale.
 
+**In external mode** the replicator is not deployed, and the provider already
+holds the Recovery Points. What is missing there is a copy outside that
+provider's account. The answer built for it is the NAS pull (§10,
+`docs/adr/0072`): the Operator's own hardware pulls, so it needs no listener at
+home, and it keeps history itself, so it needs no versioning at the source. A
+B2 bucket fed by the Operator would be the alternative for a community without
+a suitable machine; it is not built.
+
 ## 9. Code vs. live cluster — what this document can and cannot tell you
 
 Everything above is derived from the manifests and describes *intent*. Whether a
@@ -790,21 +829,65 @@ kubectl get backupstoragelocation,schedule,backup -n velero        # Velero heal
 df -h /mnt/smallworlds-data                             # actual usage vs the 200 GB volume (on the node)
 ```
 
-## 10. Ring 1 NAS pull
+The NAS pull (§10) is not visible from the cluster at all. Its runs report to
+healthchecks.io ([chapter 11](alerting.md), §10), and its own reports are on
+the NAS (`admin-tools/nas-backup/README.md`, "Inspect from the workstation").
 
-The [Ring 1 NAS tool](../admin-tools/nas-backup/README.md) pulls Gallery media and
-Nextcloud files directly from their live buckets. It also pulls Nextcloud PVC
-configuration backups, the PostgreSQL archives for Gallery,
-Nextcloud and Keycloak, and Velero cluster archives. It stores encrypted file
-revisions and dated manifests. Each new copy is decrypted and checked against
-its SHA-256 digest. Weekly and monthly checks use only NAS data. The systemd
-user timers run outside the cluster and are not on the Operator Board. Each
-run reports its result to its own healthchecks.io check, so a failed run and a
-NAS that stops running both reach the Operator (`doc/alerting.md`).
+## 10. The NAS pull (external mode, optional)
 
-The two Headscale volumes need separate SQLite capture to preserve device
-enrollment. Join intentionally treats invitation state as disposable. See the
-[optional app recovery plan](../admin-tools/nas-backup/OPTIONAL-APPS.md) for
-Forgejo and Stalwart.
+`docs/adr/0072`. A community on external object storage can keep a second,
+encrypted copy on a machine its Operator owns, usually a NAS at home. The tool
+is `admin-tools/nas-backup/`; its [README](../admin-tools/nas-backup/README.md)
+is the operator guide, and [OPTIONAL-APPS.md](../admin-tools/nas-backup/OPTIONAL-APPS.md)
+covers Forgejo, Stalwart and what is deliberately left out. Ring 1 runs it
+since 2026-12-16; no other community does yet.
 
-On Ring 1 the Gallery and Nextcloud file mirror jobs are suspended. Keep the Nextcloud PVC job and all PostgreSQL backups running. A complete Recovery Point requires a matching database and media Restore Drill. The backup implementation does not remove any Datalix data or prune NAS history.
+**What it reads.** Over S3, with a read credential, outbound only:
+
+| App | Read from |
+|---|---|
+| Gallery | the operational `<prefix>-immich` bucket, and both database archive generations in `<prefix>-postgres-backups` |
+| Nextcloud | the operational `<prefix>-nextcloud` bucket, the `pv-backup` copy of its config, apps, themes and data, and its database archive |
+| Keycloak | `<prefix>-postgres-backups-keycloak` |
+| Velero | `<prefix>-velero-backups` |
+| Forgejo, Stalwart | their buckets and database archives, once the NAS finds them there (enrolled by itself) |
+
+**How it keeps them.** Every new or changed object is written encrypted
+(rclone crypt) under a dated path, decrypted again and compared with its
+SHA-256 before a new manifest names it. Manifests are dated and authenticated;
+an object that disappears at the source stays in history. Nothing is pruned.
+A pull stops for review on more removals, replacements or bytes than its limits
+allow, or when it would leave less free space than its reserves.
+
+**When.** systemd user timers on the NAS, in its timezone: Gallery daily at
+04:00, the other apps daily at 05:00, Stalwart's WAL hourly; a 1 % sample read
+back every Sunday and everything on the first of the month, from the NAS alone.
+One lock serialises them.
+
+**Alerts.** Each timer reports its result to its own healthchecks.io check,
+which also alerts when a run does not come at all
+([chapter 11](alerting.md), §10). The Operator Board does not see the NAS.
+
+**Site settings.** Endpoint, bucket prefix, ZFS dataset, quota and limits are
+one JSON file in the GitOps Overlay (Ring 1: `nas-backup/site.json`), installed
+on the NAS by `deploy.py --site`. The encryption key and the provider credential
+are installed separately and never sit in the overlay.
+
+**Suspending the provider-side copies.** Because Gallery's and Nextcloud's
+files are read from the operational buckets, their `bases/backup-job` copies at
+the provider are redundant for a community that runs the NAS pull, and the
+overlay may suspend them (Ring 1 has; its Gallery copy bucket was emptied on
+2026-12-16). Keep Nextcloud's `pv-backup` job and every database backup running:
+the NAS reads those from the provider.
+
+**Not covered.** The two Headscale databases (`headscale`, `member-network`)
+need their own SQLite capture to keep devices enrolled; `sqlite_snapshot.py`
+is the helper, nothing schedules it. Join's invitations are disposable
+(`docs/adr/0058`). Prometheus, Loki and Alertmanager history are not kept.
+
+**Restoring.** `recover.py` lists manifests and restores single files, verified,
+to a new path. A whole restore means the database archives first, then the
+objects into an empty bucket with every key unchanged, then the application in
+isolation with outbound mail and integrations off. The 2026-12-16 Restore
+Drills did this for a Gallery sample (24 albums) and for Nextcloud; what is
+still open is §5 item 6.
