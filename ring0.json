@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-22T18:38:50Z",
+ "updated": "2026-12-22T18:40:56Z",
  "repository": "smallworlds-project/smallworlds",
  "branch": "main",
  "head": {
@@ -261,7 +261,7 @@
   {
    "name": "keycloak",
    "group": "platform",
-   "health": "Progressing",
+   "health": "Healthy",
    "sync": "Synced",
    "source": "overlay",
    "chart": null,
@@ -272,12 +272,13 @@
     "ghcr.io/cloudnative-pg/cloudnative-pg:1.31.0",
     "ghcr.io/cloudnative-pg/plugin-barman-cloud-sidecar:v0.14.0",
     "ghcr.io/tensorchord/cloudnative-pgvecto.rs:16.4-v0.3.0",
+    "quay.io/keycloak/keycloak:26.8.4@sha256:2fb894a2f22d48cecaf538fa7c552e6cbd8958dbd4f39f5c2718fbdf37778b17",
     "quay.io/keycloak/keycloak@sha256:2fb894a2f22d48cecaf538fa7c552e6cbd8958dbd4f39f5c2718fbdf37778b17"
    ],
    "operation": {
     "phase": "Running",
     "finished": null,
-    "message": "waiting for completion of hook batch/Job/pre-update-backup"
+    "message": "waiting for completion of hook batch/Job/keycloak-realm-config"
    },
    "wave": 0
   },
@@ -292,7 +293,6 @@
    "revision": null,
    "images": [
     "docker.io/grafana/grafana:13.4.0-distroless",
-    "ghcr.io/jkroepke/kube-webhook-certgen:1.11.3",
     "quay.io/kiwigrid/k8s-sidecar:2.18.0",
     "quay.io/prometheus-operator/prometheus-config-reloader:v0.96.0",
     "quay.io/prometheus-operator/prometheus-operator:v0.96.0",
@@ -302,9 +302,9 @@
     "registry.k8s.io/kube-state-metrics/kube-state-metrics:v2.21.0"
    ],
    "operation": {
-    "phase": "Running",
-    "finished": null,
-    "message": "waiting for completion of hook batch/Job/kube-prometheus-stack-admission-create"
+    "phase": "Succeeded",
+    "finished": "2026-12-22T18:39:35Z",
+    "message": null
    },
    "wave": 0
   },
@@ -350,7 +350,7 @@
   {
    "name": "smallworlds-root",
    "group": "machinery",
-   "health": "Progressing",
+   "health": "Healthy",
    "sync": "Synced",
    "source": "overlay",
    "chart": null,
@@ -374,14 +374,13 @@
    "version": null,
    "revision": "9821deea4fcfbb3f0e49f12e3c460acc5a082cfc",
    "images": [
-    "docker.io/alpine/k8s:1.37.4@sha256:cab28545efcaa712d0493994d01040683f625ee4db65aa43c37d8e666a65a887",
     "docker.io/velero/velero:v1.18.2",
     "velero/velero-plugin-for-aws:v1.15.0@sha256:cb8fdbefc54e2d99b124f6611bc8cad31a1e546689dfb2a32c9307339c492750"
    ],
    "operation": {
-    "phase": "Running",
-    "finished": null,
-    "message": "waiting for completion of hook batch/Job/velero-garage-init"
+    "phase": "Succeeded",
+    "finished": "2026-12-22T18:39:04Z",
+    "message": null
    },
    "wave": 0
   },
@@ -453,7 +452,6 @@
    "revision": "38f53eef95651004a5f6567598f211462d81ec16",
    "images": [
     "code.forgejo.org/forgejo/forgejo:15.0.14-rootless",
-    "docker.io/alpine/k8s:1.37.4@sha256:cab28545efcaa712d0493994d01040683f625ee4db65aa43c37d8e666a65a887",
     "docker.io/redis:8.12-alpine@sha256:7c001f908c1ff6b7cb87fabf75dce17abea4de0f4a4a1e26d94a43a7c2a4ddb2",
     "ghcr.io/cloudnative-pg/cloudnative-pg:1.31.0",
     "ghcr.io/cloudnative-pg/plugin-barman-cloud-sidecar:v0.14.0",
@@ -461,9 +459,9 @@
     "rclone/rclone:1.76@sha256:62dae32d3bf7a5d665b6bdb184ae8a154f94a4ef3481de0172d9f25768166134"
    ],
    "operation": {
-    "phase": "Running",
-    "finished": null,
-    "message": "waiting for healthy state of /ServiceAccount/setup-sa and 2 more resources"
+    "phase": "Succeeded",
+    "finished": "2026-12-22T18:39:44Z",
+    "message": null
    },
    "wave": 1
   },
@@ -477,7 +475,6 @@
    "version": null,
    "revision": "38f53eef95651004a5f6567598f211462d81ec16",
    "images": [
-    "docker.io/alpine/k8s:1.37.4@sha256:cab28545efcaa712d0493994d01040683f625ee4db65aa43c37d8e666a65a887",
     "docker.io/redis:8.12-alpine@sha256:7c001f908c1ff6b7cb87fabf75dce17abea4de0f4a4a1e26d94a43a7c2a4ddb2",
     "ghcr.io/cloudnative-pg/cloudnative-pg:1.31.0",
     "ghcr.io/cloudnative-pg/plugin-barman-cloud-sidecar:v0.14.0",
@@ -487,9 +484,9 @@
     "rclone/rclone:1.76@sha256:62dae32d3bf7a5d665b6bdb184ae8a154f94a4ef3481de0172d9f25768166134"
    ],
    "operation": {
-    "phase": "Running",
-    "finished": null,
-    "message": "waiting for completion of hook batch/Job/pre-update-backup"
+    "phase": "Succeeded",
+    "finished": "2026-12-22T18:39:54Z",
+    "message": null
    },
    "wave": 1
   },
@@ -578,9 +575,9 @@
     "rclone/rclone:1.76@sha256:62dae32d3bf7a5d665b6bdb184ae8a154f94a4ef3481de0172d9f25768166134"
    ],
    "operation": {
-    "phase": "Running",
-    "finished": null,
-    "message": "waiting for completion of hook batch/Job/pre-update-backup"
+    "phase": "Succeeded",
+    "finished": "2026-12-22T18:40:07Z",
+    "message": null
    },
    "wave": 1
   },
@@ -623,9 +620,9 @@
     "stalwartlabs/stalwart:v1.3.1@sha256:da0483a0799aee8ceba5233e85c89ca7aff26ad07c4b14aeab4c56a2e37d402a"
    ],
    "operation": {
-    "phase": "Running",
-    "finished": null,
-    "message": "waiting for completion of hook batch/Job/pre-update-backup"
+    "phase": "Succeeded",
+    "finished": "2026-12-22T18:40:21Z",
+    "message": null
    },
    "wave": 1
   }
