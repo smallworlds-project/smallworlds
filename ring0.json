@@ -1,30 +1,28 @@
 {
  "schema": 1,
- "updated": "2026-12-22T18:26:15Z",
+ "updated": "2026-12-22T18:32:32Z",
  "repository": "smallworlds-project/smallworlds",
  "branch": "main",
  "head": {
-  "commit": "dcd7d196443ad5ba4cdfaac4d408a6b1f029da78",
-  "state": "success",
-  "description": "Ring 0: backup 1 databases, converged, load settled after 2 min, smoke 17 hosts, e2e 56 passed, 9 skipped; data 4/4 apps intact, storage: G\u2026",
-  "date": "2026-12-22T18:26:07Z"
+  "commit": "9821deea4fcfbb3f0e49f12e3c460acc5a082cfc",
+  "state": null,
+  "description": null,
+  "date": null
  },
  "now": {
   "state": "updating",
-  "commit": "dcd7d196443ad5ba4cdfaac4d408a6b1f029da78",
-  "pull": null,
-  "step": "merge",
+  "commit": "9821deea4fcfbb3f0e49f12e3c460acc5a082cfc",
+  "pull": {
+   "number": 330,
+   "title": "Update Docker image quay.io/keycloak/keycloak to 2fb894a (#330)",
+   "cards": [
+    "keycloak"
+   ]
+  },
+  "step": "waiting",
   "step_since": null,
   "started": null,
   "queued": [
-   {
-    "number": 330,
-    "title": "Update Docker image quay.io/keycloak/keycloak to 2fb894a",
-    "cards": [
-     "keycloak"
-    ],
-    "since": "2026-12-22T17:59:25Z"
-   },
    {
     "number": 331,
     "title": "Update Docker image ghcr.io/gethomepage/homepage to v2.11.0",
@@ -43,8 +41,8 @@
    }
   ],
   "stuck": null,
-  "action": null,
-  "waiting": "no queued update is ready"
+  "action": "merged #330",
+  "waiting": null
  },
  "applications": [
   {
@@ -133,7 +131,7 @@
    "source": "base",
    "chart": null,
    "version": null,
-   "revision": "dcd7d196443ad5ba4cdfaac4d408a6b1f029da78",
+   "revision": "9821deea4fcfbb3f0e49f12e3c460acc5a082cfc",
    "images": [
     "ghcr.io/cloudnative-pg/plugin-barman-cloud:v0.14.0"
    ],
@@ -190,7 +188,7 @@
    "source": "base",
    "chart": null,
    "version": null,
-   "revision": "dcd7d196443ad5ba4cdfaac4d408a6b1f029da78",
+   "revision": "9821deea4fcfbb3f0e49f12e3c460acc5a082cfc",
    "images": [
     "rclone/rclone:1.76@sha256:62dae32d3bf7a5d665b6bdb184ae8a154f94a4ef3481de0172d9f25768166134"
    ],
@@ -628,6 +626,17 @@
  ],
  "commits": [
   {
+   "commit": "9821deea4fcfbb3f0e49f12e3c460acc5a082cfc",
+   "title": "Update Docker image quay.io/keycloak/keycloak to 2fb894a (#330)",
+   "author": "renovate[bot]",
+   "date": "2026-12-22T18:31:18Z",
+   "pull": 330,
+   "cards": [
+    "keycloak"
+   ],
+   "verdict": null
+  },
+  {
    "commit": "dcd7d196443ad5ba4cdfaac4d408a6b1f029da78",
    "title": "Update Docker image python to 614f360 (#329)",
    "author": "renovate[bot]",
@@ -947,35 +956,9 @@
     "repository"
    ],
    "verdict": null
-  },
-  {
-   "commit": "a980c60ea39211c4cd0f150da84f8513722f6e58",
-   "title": "backup: pull Nextcloud files from the live bucket on the NAS",
-   "author": "stephan271",
-   "date": "2026-12-21T12:54:51Z",
-   "pull": null,
-   "cards": [
-    "repository"
-   ],
-   "verdict": null
   }
  ],
  "pulls": [
-  {
-   "number": 330,
-   "title": "Update Docker image quay.io/keycloak/keycloak to 2fb894a",
-   "author": "renovate[bot]",
-   "created": "2026-12-22T17:59:25Z",
-   "draft": false,
-   "queued": true,
-   "rejected": false,
-   "labels": [
-    "ring0-queue"
-   ],
-   "cards": [
-    "keycloak"
-   ]
-  },
   {
    "number": 331,
    "title": "Update Docker image ghcr.io/gethomepage/homepage to v2.11.0",
