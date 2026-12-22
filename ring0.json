@@ -1,27 +1,21 @@
 {
  "schema": 1,
- "updated": "2026-12-22T18:49:21Z",
+ "updated": "2026-12-22T18:53:31Z",
  "repository": "smallworlds-project/smallworlds",
  "branch": "main",
  "head": {
   "commit": "9821deea4fcfbb3f0e49f12e3c460acc5a082cfc",
-  "state": "pending",
-  "description": "Ring 0 is syncing and verifying this commit",
-  "date": "2026-12-22T18:36:22Z"
+  "state": "success",
+  "description": "Ring 0: backup 1 databases, converged, load settled after 2 min, smoke 17 hosts, e2e 56 passed, 9 skipped; data 4/4 apps intact, storage: G\u2026",
+  "date": "2026-12-22T18:52:59Z"
  },
  "now": {
   "state": "updating",
   "commit": "9821deea4fcfbb3f0e49f12e3c460acc5a082cfc",
-  "pull": {
-   "number": 330,
-   "title": "Update Docker image quay.io/keycloak/keycloak to 2fb894a (#330)",
-   "cards": [
-    "keycloak"
-   ]
-  },
-  "step": "quiet",
-  "step_since": "2026-12-22T18:47:59Z",
-  "started": "2026-12-22T18:36:22Z",
+  "pull": null,
+  "step": "merge",
+  "step_since": null,
+  "started": null,
   "queued": [
    {
     "number": 331,
@@ -42,7 +36,7 @@
   ],
   "stuck": null,
   "action": "merged #330",
-  "waiting": null
+  "waiting": "no queued update is ready"
  },
  "applications": [
   {
@@ -635,9 +629,9 @@
     "keycloak"
    ],
    "verdict": {
-    "state": "pending",
-    "description": "Ring 0 is syncing and verifying this commit",
-    "date": "2026-12-22T18:36:22Z"
+    "state": "success",
+    "description": "Ring 0: backup 1 databases, converged, load settled after 2 min, smoke 17 hosts, e2e 56 passed, 9 skipped; data 4/4 apps intact, storage: G\u2026",
+    "date": "2026-12-22T18:52:59Z"
    }
   },
   {
