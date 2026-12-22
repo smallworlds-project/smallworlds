@@ -1,13 +1,13 @@
 {
  "schema": 1,
- "updated": "2026-12-22T18:34:38Z",
+ "updated": "2026-12-22T18:36:44Z",
  "repository": "smallworlds-project/smallworlds",
  "branch": "main",
  "head": {
   "commit": "9821deea4fcfbb3f0e49f12e3c460acc5a082cfc",
-  "state": null,
-  "description": null,
-  "date": null
+  "state": "pending",
+  "description": "Ring 0 is syncing and verifying this commit",
+  "date": "2026-12-22T18:36:22Z"
  },
  "now": {
   "state": "updating",
@@ -19,9 +19,9 @@
     "keycloak"
    ]
   },
-  "step": "waiting",
-  "step_since": null,
-  "started": null,
+  "step": "sync",
+  "step_since": "2026-12-22T18:36:38Z",
+  "started": "2026-12-22T18:36:22Z",
   "queued": [
    {
     "number": 331,
@@ -634,7 +634,11 @@
    "cards": [
     "keycloak"
    ],
-   "verdict": null
+   "verdict": {
+    "state": "pending",
+    "description": "Ring 0 is syncing and verifying this commit",
+    "date": "2026-12-22T18:36:22Z"
+   }
   },
   {
    "commit": "dcd7d196443ad5ba4cdfaac4d408a6b1f029da78",
