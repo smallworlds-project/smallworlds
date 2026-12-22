@@ -1,34 +1,32 @@
 {
  "schema": 1,
- "updated": "2026-12-22T18:01:52Z",
+ "updated": "2026-12-22T18:03:59Z",
  "repository": "smallworlds-project/smallworlds",
  "branch": "main",
  "head": {
-  "commit": "fb3d7f5745da131ca418303429ba695e4c3d4ad7",
-  "state": "success",
-  "description": "Ring 0: converged, load settled after 2 min, smoke 17 hosts, e2e 56 passed, 9 skipped; data 4/4 apps intact, storage: Garage v2.6.0, rclone\u2026",
-  "date": "2026-12-22T01:30:40Z"
+  "commit": "dcd7d196443ad5ba4cdfaac4d408a6b1f029da78",
+  "state": null,
+  "description": null,
+  "date": null
  },
  "now": {
   "state": "updating",
-  "commit": "fb3d7f5745da131ca418303429ba695e4c3d4ad7",
-  "pull": null,
-  "step": "merge",
+  "commit": "dcd7d196443ad5ba4cdfaac4d408a6b1f029da78",
+  "pull": {
+   "number": 329,
+   "title": "Update Docker image python to 614f360 (#329)",
+   "cards": [
+    "canary-follower",
+    "immich",
+    "join",
+    "operator-board",
+    "pod-gateway"
+   ]
+  },
+  "step": "waiting",
   "step_since": null,
   "started": null,
   "queued": [
-   {
-    "number": 329,
-    "title": "Update Docker image python to 614f360",
-    "cards": [
-     "canary-follower",
-     "immich",
-     "join",
-     "operator-board",
-     "pod-gateway"
-    ],
-    "since": "2026-12-22T17:59:14Z"
-   },
    {
     "number": 330,
     "title": "Update Docker image quay.io/keycloak/keycloak to 2fb894a",
@@ -55,8 +53,8 @@
    }
   ],
   "stuck": null,
-  "action": "merged #328",
-  "waiting": "no queued update is ready"
+  "action": "merged #329",
+  "waiting": null
  },
  "applications": [
   {
@@ -640,6 +638,21 @@
  ],
  "commits": [
   {
+   "commit": "dcd7d196443ad5ba4cdfaac4d408a6b1f029da78",
+   "title": "Update Docker image python to 614f360 (#329)",
+   "author": "renovate[bot]",
+   "date": "2026-12-22T18:02:12Z",
+   "pull": 329,
+   "cards": [
+    "canary-follower",
+    "immich",
+    "join",
+    "operator-board",
+    "pod-gateway"
+   ],
+   "verdict": null
+  },
+  {
    "commit": "fb3d7f5745da131ca418303429ba695e4c3d4ad7",
    "title": "Update Helm chart kube-prometheus-stack to v96.8.2 (#328)",
    "author": "renovate[bot]",
@@ -951,43 +964,9 @@
     "repository"
    ],
    "verdict": null
-  },
-  {
-   "commit": "69b856f77cb1f78dffa9fbe5c4ec7240625927bc",
-   "title": "Update Helm chart kube-prometheus-stack to v96.5.0 (#317)",
-   "author": "renovate[bot]",
-   "date": "2026-12-20T06:59:37Z",
-   "pull": 317,
-   "cards": [
-    "kube-prometheus-stack"
-   ],
-   "verdict": {
-    "state": "success",
-    "description": "Ring 0: converged, load settled after 3 min, smoke 17 hosts, e2e 56 passed, 9 skipped; data 4/4 apps intact, storage: Garage v2.6.0, rclone\u2026",
-    "date": "2026-12-20T07:21:39Z"
-   }
   }
  ],
  "pulls": [
-  {
-   "number": 329,
-   "title": "Update Docker image python to 614f360",
-   "author": "renovate[bot]",
-   "created": "2026-12-22T17:59:14Z",
-   "draft": false,
-   "queued": true,
-   "rejected": false,
-   "labels": [
-    "ring0-queue"
-   ],
-   "cards": [
-    "canary-follower",
-    "immich",
-    "join",
-    "operator-board",
-    "pod-gateway"
-   ]
-  },
   {
    "number": 330,
    "title": "Update Docker image quay.io/keycloak/keycloak to 2fb894a",
