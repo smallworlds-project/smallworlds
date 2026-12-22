@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-22T18:13:39Z",
+ "updated": "2026-12-22T18:15:46Z",
  "repository": "smallworlds-project/smallworlds",
  "branch": "main",
  "head": {
@@ -23,8 +23,8 @@
     "pod-gateway"
    ]
   },
-  "step": "converge",
-  "step_since": "2026-12-22T18:11:28Z",
+  "step": "settle",
+  "step_since": "2026-12-22T18:14:33Z",
   "started": "2026-12-22T18:09:09Z",
   "queued": [
    {
@@ -280,17 +280,15 @@
    "version": null,
    "revision": "38f53eef95651004a5f6567598f211462d81ec16",
    "images": [
-    "docker.io/alpine/k8s:1.37.4@sha256:cab28545efcaa712d0493994d01040683f625ee4db65aa43c37d8e666a65a887",
     "ghcr.io/cloudnative-pg/cloudnative-pg:1.31.0",
     "ghcr.io/cloudnative-pg/plugin-barman-cloud-sidecar:v0.14.0",
     "ghcr.io/tensorchord/cloudnative-pgvecto.rs:16.4-v0.3.0",
-    "quay.io/keycloak/keycloak:26.8.4@sha256:787cf57bff6f1b363a17e15bb87e08b9807159c67c22dc643cf794b740157504",
     "quay.io/keycloak/keycloak@sha256:787cf57bff6f1b363a17e15bb87e08b9807159c67c22dc643cf794b740157504"
    ],
    "operation": {
-    "phase": "Running",
-    "finished": null,
-    "message": "waiting for completion of hook batch/Job/keycloak-realm-config"
+    "phase": "Succeeded",
+    "finished": "2026-12-22T18:14:11Z",
+    "message": null
    },
    "wave": 0
   },
@@ -464,7 +462,6 @@
    "revision": "38f53eef95651004a5f6567598f211462d81ec16",
    "images": [
     "code.forgejo.org/forgejo/forgejo:15.0.14-rootless",
-    "docker.io/alpine/k8s:1.37.4@sha256:cab28545efcaa712d0493994d01040683f625ee4db65aa43c37d8e666a65a887",
     "docker.io/redis:8.12-alpine@sha256:7c001f908c1ff6b7cb87fabf75dce17abea4de0f4a4a1e26d94a43a7c2a4ddb2",
     "ghcr.io/cloudnative-pg/cloudnative-pg:1.31.0",
     "ghcr.io/cloudnative-pg/plugin-barman-cloud-sidecar:v0.14.0",
@@ -472,9 +469,9 @@
     "rclone/rclone:1.76@sha256:62dae32d3bf7a5d665b6bdb184ae8a154f94a4ef3481de0172d9f25768166134"
    ],
    "operation": {
-    "phase": "Running",
-    "finished": null,
-    "message": "waiting for completion of hook batch/Job/keycloak-client-init"
+    "phase": "Succeeded",
+    "finished": "2026-12-22T18:14:07Z",
+    "message": null
    },
    "wave": 1
   },
@@ -488,7 +485,6 @@
    "version": null,
    "revision": "38f53eef95651004a5f6567598f211462d81ec16",
    "images": [
-    "docker.io/alpine/k8s:1.37.4@sha256:cab28545efcaa712d0493994d01040683f625ee4db65aa43c37d8e666a65a887",
     "docker.io/redis:8.12-alpine@sha256:7c001f908c1ff6b7cb87fabf75dce17abea4de0f4a4a1e26d94a43a7c2a4ddb2",
     "ghcr.io/cloudnative-pg/cloudnative-pg:1.31.0",
     "ghcr.io/cloudnative-pg/plugin-barman-cloud-sidecar:v0.14.0",
@@ -498,9 +494,9 @@
     "rclone/rclone:1.76@sha256:62dae32d3bf7a5d665b6bdb184ae8a154f94a4ef3481de0172d9f25768166134"
    ],
    "operation": {
-    "phase": "Running",
-    "finished": null,
-    "message": "waiting for completion of hook batch/Job/keycloak-client-init"
+    "phase": "Succeeded",
+    "finished": "2026-12-22T18:14:17Z",
+    "message": null
    },
    "wave": 1
   },
@@ -537,13 +533,12 @@
    "version": null,
    "revision": "38f53eef95651004a5f6567598f211462d81ec16",
    "images": [
-    "docker.io/alpine/k8s:1.37.4@sha256:cab28545efcaa712d0493994d01040683f625ee4db65aa43c37d8e666a65a887",
     "python:3.15-slim@sha256:614f36057c9e5cc2d5e0f537d9e6986170e27bc010d05aefe969ab3e11da9f5f"
    ],
    "operation": {
-    "phase": "Running",
-    "finished": null,
-    "message": "waiting for completion of hook batch/Job/join-keycloak-setup"
+    "phase": "Succeeded",
+    "finished": "2026-12-22T18:14:06Z",
+    "message": null
    },
    "wave": 1
   },
@@ -563,9 +558,9 @@
     "docker.io/tailscale/tailscale:v1.106.6@sha256:b6f00ab1c0a8423591e587847c58ac21f64c043fc644a161a7f85791dbd94f45"
    ],
    "operation": {
-    "phase": "Running",
-    "finished": null,
-    "message": "waiting for completion of hook batch/Job/member-reconciler-keycloak"
+    "phase": "Succeeded",
+    "finished": "2026-12-22T18:14:09Z",
+    "message": null
    },
    "wave": 1
   },
@@ -589,9 +584,9 @@
     "rclone/rclone:1.76@sha256:62dae32d3bf7a5d665b6bdb184ae8a154f94a4ef3481de0172d9f25768166134"
    ],
    "operation": {
-    "phase": "Running",
-    "finished": null,
-    "message": "waiting for completion of hook batch/Job/keycloak-client-init and 1 more hooks"
+    "phase": "Succeeded",
+    "finished": "2026-12-22T18:14:31Z",
+    "message": null
    },
    "wave": 1
   },
