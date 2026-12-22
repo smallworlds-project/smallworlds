@@ -1,19 +1,25 @@
 {
  "schema": 1,
- "updated": "2026-12-22T18:53:31Z",
+ "updated": "2026-12-22T18:59:46Z",
  "repository": "smallworlds-project/smallworlds",
  "branch": "main",
  "head": {
-  "commit": "9821deea4fcfbb3f0e49f12e3c460acc5a082cfc",
-  "state": "success",
-  "description": "Ring 0: backup 1 databases, converged, load settled after 2 min, smoke 17 hosts, e2e 56 passed, 9 skipped; data 4/4 apps intact, storage: G\u2026",
-  "date": "2026-12-22T18:52:59Z"
+  "commit": "2a1e831b0acc75dc6d414323a6d93b143ce1ef58",
+  "state": null,
+  "description": null,
+  "date": null
  },
  "now": {
   "state": "updating",
-  "commit": "9821deea4fcfbb3f0e49f12e3c460acc5a082cfc",
-  "pull": null,
-  "step": "merge",
+  "commit": "2a1e831b0acc75dc6d414323a6d93b143ce1ef58",
+  "pull": {
+   "number": 332,
+   "title": "Update Helm chart kube-prometheus-stack to v96.9.0 (#332)",
+   "cards": [
+    "kube-prometheus-stack"
+   ]
+  },
+  "step": "waiting",
   "step_since": null,
   "started": null,
   "queued": [
@@ -24,19 +30,11 @@
      "dashboard"
     ],
     "since": "2026-12-22T17:59:35Z"
-   },
-   {
-    "number": 332,
-    "title": "Update Helm chart kube-prometheus-stack to v96.9.0",
-    "cards": [
-     "kube-prometheus-stack"
-    ],
-    "since": "2026-12-22T17:59:45Z"
    }
   ],
   "stuck": null,
-  "action": "merged #330",
-  "waiting": "no queued update is ready"
+  "action": "merged #332",
+  "waiting": null
  },
  "applications": [
   {
@@ -125,7 +123,7 @@
    "source": "base",
    "chart": null,
    "version": null,
-   "revision": "9821deea4fcfbb3f0e49f12e3c460acc5a082cfc",
+   "revision": "2a1e831b0acc75dc6d414323a6d93b143ce1ef58",
    "images": [
     "ghcr.io/cloudnative-pg/plugin-barman-cloud:v0.14.0"
    ],
@@ -364,7 +362,7 @@
    "source": "base",
    "chart": null,
    "version": null,
-   "revision": "9821deea4fcfbb3f0e49f12e3c460acc5a082cfc",
+   "revision": "2a1e831b0acc75dc6d414323a6d93b143ce1ef58",
    "images": [
     "docker.io/velero/velero:v1.18.2",
     "velero/velero-plugin-for-aws:v1.15.0@sha256:cb8fdbefc54e2d99b124f6611bc8cad31a1e546689dfb2a32c9307339c492750"
@@ -403,7 +401,7 @@
    "source": "base",
    "chart": null,
    "version": null,
-   "revision": "9821deea4fcfbb3f0e49f12e3c460acc5a082cfc",
+   "revision": "2a1e831b0acc75dc6d414323a6d93b143ce1ef58",
    "images": [
     "python:3.15-slim@sha256:614f36057c9e5cc2d5e0f537d9e6986170e27bc010d05aefe969ab3e11da9f5f"
    ],
@@ -619,6 +617,17 @@
   }
  ],
  "commits": [
+  {
+   "commit": "2a1e831b0acc75dc6d414323a6d93b143ce1ef58",
+   "title": "Update Helm chart kube-prometheus-stack to v96.9.0 (#332)",
+   "author": "renovate[bot]",
+   "date": "2026-12-22T18:58:12Z",
+   "pull": 332,
+   "cards": [
+    "kube-prometheus-stack"
+   ],
+   "verdict": null
+  },
   {
    "commit": "9821deea4fcfbb3f0e49f12e3c460acc5a082cfc",
    "title": "Update Docker image quay.io/keycloak/keycloak to 2fb894a (#330)",
@@ -943,17 +952,6 @@
     "repository"
    ],
    "verdict": null
-  },
-  {
-   "commit": "51f153e53609b7096f9d35bdc6ba86b0f47c18e1",
-   "title": "backup: report every NAS timer run to healthchecks.io",
-   "author": "stephan271",
-   "date": "2026-12-21T12:56:33Z",
-   "pull": null,
-   "cards": [
-    "repository"
-   ],
-   "verdict": null
   }
  ],
  "pulls": [
@@ -970,21 +968,6 @@
    ],
    "cards": [
     "dashboard"
-   ]
-  },
-  {
-   "number": 332,
-   "title": "Update Helm chart kube-prometheus-stack to v96.9.0",
-   "author": "renovate[bot]",
-   "created": "2026-12-22T17:59:45Z",
-   "draft": false,
-   "queued": true,
-   "rejected": false,
-   "labels": [
-    "ring0-queue"
-   ],
-   "cards": [
-    "kube-prometheus-stack"
    ]
   }
  ]
