@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-22T18:47:14Z",
+ "updated": "2026-12-22T18:49:21Z",
  "repository": "smallworlds-project/smallworlds",
  "branch": "main",
  "head": {
@@ -19,8 +19,8 @@
     "keycloak"
    ]
   },
-  "step": "storage",
-  "step_since": "2026-12-22T18:46:59Z",
+  "step": "quiet",
+  "step_since": "2026-12-22T18:47:59Z",
   "started": "2026-12-22T18:36:22Z",
   "queued": [
    {
