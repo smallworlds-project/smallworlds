@@ -1,31 +1,21 @@
 {
  "schema": 1,
- "updated": "2026-12-22T18:22:04Z",
+ "updated": "2026-12-22T18:26:15Z",
  "repository": "smallworlds-project/smallworlds",
  "branch": "main",
  "head": {
   "commit": "dcd7d196443ad5ba4cdfaac4d408a6b1f029da78",
-  "state": "pending",
-  "description": "Ring 0 is syncing and verifying this commit",
-  "date": "2026-12-22T18:09:09Z"
+  "state": "success",
+  "description": "Ring 0: backup 1 databases, converged, load settled after 2 min, smoke 17 hosts, e2e 56 passed, 9 skipped; data 4/4 apps intact, storage: G\u2026",
+  "date": "2026-12-22T18:26:07Z"
  },
  "now": {
   "state": "updating",
   "commit": "dcd7d196443ad5ba4cdfaac4d408a6b1f029da78",
-  "pull": {
-   "number": 329,
-   "title": "Update Docker image python to 614f360 (#329)",
-   "cards": [
-    "canary-follower",
-    "immich",
-    "join",
-    "operator-board",
-    "pod-gateway"
-   ]
-  },
-  "step": "quiet",
-  "step_since": "2026-12-22T18:21:06Z",
-  "started": "2026-12-22T18:09:09Z",
+  "pull": null,
+  "step": "merge",
+  "step_since": null,
+  "started": null,
   "queued": [
    {
     "number": 330,
@@ -54,7 +44,7 @@
   ],
   "stuck": null,
   "action": null,
-  "waiting": null
+  "waiting": "no queued update is ready"
  },
  "applications": [
   {
@@ -651,9 +641,9 @@
     "pod-gateway"
    ],
    "verdict": {
-    "state": "pending",
-    "description": "Ring 0 is syncing and verifying this commit",
-    "date": "2026-12-22T18:09:09Z"
+    "state": "success",
+    "description": "Ring 0: backup 1 databases, converged, load settled after 2 min, smoke 17 hosts, e2e 56 passed, 9 skipped; data 4/4 apps intact, storage: G\u2026",
+    "date": "2026-12-22T18:26:07Z"
    }
   },
   {
