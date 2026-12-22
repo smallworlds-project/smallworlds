@@ -1,34 +1,31 @@
 {
  "schema": 1,
- "updated": "2026-12-22T01:03:36Z",
+ "updated": "2026-12-22T01:09:52Z",
  "repository": "smallworlds-project/smallworlds",
  "branch": "main",
  "head": {
-  "commit": "05d505844f6357a5d4fa3d8789e22537379c1eab",
-  "state": "success",
-  "description": "Ring 0: converged, load settled after 3 min, smoke 17 hosts, e2e 56 passed, 9 skipped; data 4/4 apps intact, storage: Garage v2.6.0, rclone\u2026",
-  "date": "2026-12-21T20:35:39Z"
+  "commit": "fb3d7f5745da131ca418303429ba695e4c3d4ad7",
+  "state": null,
+  "description": null,
+  "date": null
  },
  "now": {
   "state": "updating",
-  "commit": "05d505844f6357a5d4fa3d8789e22537379c1eab",
-  "pull": null,
-  "step": "merge",
+  "commit": "fb3d7f5745da131ca418303429ba695e4c3d4ad7",
+  "pull": {
+   "number": 328,
+   "title": "Update Helm chart kube-prometheus-stack to v96.8.2 (#328)",
+   "cards": [
+    "kube-prometheus-stack"
+   ]
+  },
+  "step": "waiting",
   "step_since": null,
   "started": null,
-  "queued": [
-   {
-    "number": 328,
-    "title": "Update Helm chart kube-prometheus-stack to v96.8.2",
-    "cards": [
-     "kube-prometheus-stack"
-    ],
-    "since": "2026-12-22T01:03:15Z"
-   }
-  ],
+  "queued": [],
   "stuck": null,
-  "action": "merged #327",
-  "waiting": "no queued update is ready"
+  "action": "merged #328",
+  "waiting": null
  },
  "applications": [
   {
@@ -612,6 +609,17 @@
  ],
  "commits": [
   {
+   "commit": "fb3d7f5745da131ca418303429ba695e4c3d4ad7",
+   "title": "Update Helm chart kube-prometheus-stack to v96.8.2 (#328)",
+   "author": "renovate[bot]",
+   "date": "2026-12-22T01:08:51Z",
+   "pull": 328,
+   "cards": [
+    "kube-prometheus-stack"
+   ],
+   "verdict": null
+  },
+  {
    "commit": "05d505844f6357a5d4fa3d8789e22537379c1eab",
    "title": "Update dependency python to 3.15 (#327)",
    "author": "renovate[bot]",
@@ -923,38 +931,7 @@
     "description": "Ring 0: converged, load settled after 3 min, smoke 17 hosts, e2e 56 passed, 9 skipped; data 4/4 apps intact, storage: Garage v2.6.0, rclone\u2026",
     "date": "2026-12-20T07:21:39Z"
    }
-  },
-  {
-   "commit": "7f9dfab7c9d1cfd626a17827a809ede2bcaa6c52",
-   "title": "Update Helm chart kube-prometheus-stack to v96.4.0 (#315)",
-   "author": "renovate[bot]",
-   "date": "2026-12-19T22:46:30Z",
-   "pull": 315,
-   "cards": [
-    "kube-prometheus-stack"
-   ],
-   "verdict": {
-    "state": "success",
-    "description": "Ring 0: converged, load settled after 2 min, smoke 17 hosts, e2e 56 passed, 9 skipped; data 4/4 apps intact, storage: Garage v2.6.0, rclone\u2026",
-    "date": "2026-12-19T23:07:57Z"
-   }
   }
  ],
- "pulls": [
-  {
-   "number": 328,
-   "title": "Update Helm chart kube-prometheus-stack to v96.8.2",
-   "author": "renovate[bot]",
-   "created": "2026-12-22T01:03:15Z",
-   "draft": false,
-   "queued": true,
-   "rejected": false,
-   "labels": [
-    "ring0-queue"
-   ],
-   "cards": [
-    "kube-prometheus-stack"
-   ]
-  }
- ]
+ "pulls": []
 }
