@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-22T18:17:53Z",
+ "updated": "2026-12-22T18:22:04Z",
  "repository": "smallworlds-project/smallworlds",
  "branch": "main",
  "head": {
@@ -23,8 +23,8 @@
     "pod-gateway"
    ]
   },
-  "step": "checks",
-  "step_since": "2026-12-22T18:16:05Z",
+  "step": "quiet",
+  "step_since": "2026-12-22T18:21:06Z",
   "started": "2026-12-22T18:09:09Z",
   "queued": [
    {
