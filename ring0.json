@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-22T00:38:34Z",
+ "updated": "2026-12-22T01:03:36Z",
  "repository": "smallworlds-project/smallworlds",
  "branch": "main",
  "head": {
@@ -10,13 +10,22 @@
   "date": "2026-12-21T20:35:39Z"
  },
  "now": {
-  "state": "up-to-date",
+  "state": "updating",
   "commit": "05d505844f6357a5d4fa3d8789e22537379c1eab",
   "pull": null,
-  "step": null,
+  "step": "merge",
   "step_since": null,
   "started": null,
-  "queued": [],
+  "queued": [
+   {
+    "number": 328,
+    "title": "Update Helm chart kube-prometheus-stack to v96.8.2",
+    "cards": [
+     "kube-prometheus-stack"
+    ],
+    "since": "2026-12-22T01:03:15Z"
+   }
+  ],
   "stuck": null,
   "action": "merged #327",
   "waiting": "no queued update is ready"
@@ -931,5 +940,21 @@
    }
   }
  ],
- "pulls": []
+ "pulls": [
+  {
+   "number": 328,
+   "title": "Update Helm chart kube-prometheus-stack to v96.8.2",
+   "author": "renovate[bot]",
+   "created": "2026-12-22T01:03:15Z",
+   "draft": false,
+   "queued": true,
+   "rejected": false,
+   "labels": [
+    "ring0-queue"
+   ],
+   "cards": [
+    "kube-prometheus-stack"
+   ]
+  }
+ ]
 }
