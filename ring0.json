@@ -1,27 +1,21 @@
 {
  "schema": 1,
- "updated": "2026-12-23T04:53:06Z",
+ "updated": "2026-12-23T04:57:13Z",
  "repository": "smallworlds-project/smallworlds",
  "branch": "main",
  "head": {
   "commit": "df06234034f4a3e53c823ae09c39ac88a8850334",
-  "state": "pending",
-  "description": "Ring 0 is syncing and verifying this commit",
-  "date": "2026-12-23T04:41:17Z"
+  "state": "success",
+  "description": "Ring 0: converged, load settled after 3 min, smoke 17 hosts, e2e 56 passed, 9 skipped; data 4/4 apps intact, storage: Garage v2.6.0, rclone\u2026",
+  "date": "2026-12-23T04:56:39Z"
  },
  "now": {
   "state": "updating",
   "commit": "df06234034f4a3e53c823ae09c39ac88a8850334",
-  "pull": {
-   "number": 335,
-   "title": "Update Docker image ghcr.io/bulwarkmail/webmail to v1.25.0 (#335)",
-   "cards": [
-    "bulwark"
-   ]
-  },
-  "step": "quiet",
-  "step_since": "2026-12-23T04:51:38Z",
-  "started": "2026-12-23T04:41:17Z",
+  "pull": null,
+  "step": "merge",
+  "step_since": null,
+  "started": null,
   "queued": [
    {
     "number": 331,
@@ -34,7 +28,7 @@
   ],
   "stuck": null,
   "action": "merged #335",
-  "waiting": null
+  "waiting": "no queued update is ready"
  },
  "applications": [
   {
@@ -627,9 +621,9 @@
     "bulwark"
    ],
    "verdict": {
-    "state": "pending",
-    "description": "Ring 0 is syncing and verifying this commit",
-    "date": "2026-12-23T04:41:17Z"
+    "state": "success",
+    "description": "Ring 0: converged, load settled after 3 min, smoke 17 hosts, e2e 56 passed, 9 skipped; data 4/4 apps intact, storage: Garage v2.6.0, rclone\u2026",
+    "date": "2026-12-23T04:56:39Z"
    }
   },
   {
