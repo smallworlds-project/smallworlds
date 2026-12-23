@@ -1,19 +1,25 @@
 {
  "schema": 1,
- "updated": "2026-12-23T04:32:22Z",
+ "updated": "2026-12-23T04:36:30Z",
  "repository": "smallworlds-project/smallworlds",
  "branch": "main",
  "head": {
-  "commit": "81e81d2b001aa2dc5b148fc6a6cdb910804e065d",
-  "state": "success",
-  "description": "Ring 0: backup 5 databases, converged, load settled after 3 min, smoke 17 hosts, e2e 56 passed, 9 skipped; data 4/4 apps intact, storage: G\u2026",
-  "date": "2026-12-23T04:31:01Z"
+  "commit": "df06234034f4a3e53c823ae09c39ac88a8850334",
+  "state": null,
+  "description": null,
+  "date": null
  },
  "now": {
   "state": "updating",
-  "commit": "81e81d2b001aa2dc5b148fc6a6cdb910804e065d",
-  "pull": null,
-  "step": "merge",
+  "commit": "df06234034f4a3e53c823ae09c39ac88a8850334",
+  "pull": {
+   "number": 335,
+   "title": "Update Docker image ghcr.io/bulwarkmail/webmail to v1.25.0 (#335)",
+   "cards": [
+    "bulwark"
+   ]
+  },
+  "step": "waiting",
   "step_since": null,
   "started": null,
   "queued": [
@@ -24,19 +30,11 @@
      "dashboard"
     ],
     "since": "2026-12-22T17:59:35Z"
-   },
-   {
-    "number": 335,
-    "title": "Update Docker image ghcr.io/bulwarkmail/webmail to v1.25.0",
-    "cards": [
-     "bulwark"
-    ],
-    "since": "2026-12-23T03:38:00Z"
    }
   ],
   "stuck": null,
-  "action": "merged #334",
-  "waiting": "no queued update is ready"
+  "action": "merged #335",
+  "waiting": null
  },
  "applications": [
   {
@@ -403,7 +401,7 @@
    "source": "base",
    "chart": null,
    "version": null,
-   "revision": "81e81d2b001aa2dc5b148fc6a6cdb910804e065d",
+   "revision": "df06234034f4a3e53c823ae09c39ac88a8850334",
    "images": [
     "python:3.15-slim@sha256:614f36057c9e5cc2d5e0f537d9e6986170e27bc010d05aefe969ab3e11da9f5f"
    ],
@@ -619,6 +617,17 @@
   }
  ],
  "commits": [
+  {
+   "commit": "df06234034f4a3e53c823ae09c39ac88a8850334",
+   "title": "Update Docker image ghcr.io/bulwarkmail/webmail to v1.25.0 (#335)",
+   "author": "renovate[bot]",
+   "date": "2026-12-23T04:36:13Z",
+   "pull": 335,
+   "cards": [
+    "bulwark"
+   ],
+   "verdict": null
+  },
   {
    "commit": "81e81d2b001aa2dc5b148fc6a6cdb910804e065d",
    "title": "Update Docker image docker.io/alpine/k8s to v1.38.0 (#334)",
@@ -967,17 +976,6 @@
     "repository"
    ],
    "verdict": null
-  },
-  {
-   "commit": "7062355baf21681f522e18ca0b2ae68872d30be8",
-   "title": "doc: describe the NAS pull in the handbook (ADR 0072)",
-   "author": "stephan271",
-   "date": "2026-12-21T13:33:56Z",
-   "pull": null,
-   "cards": [
-    "repository"
-   ],
-   "verdict": null
   }
  ],
  "pulls": [
@@ -994,21 +992,6 @@
    ],
    "cards": [
     "dashboard"
-   ]
-  },
-  {
-   "number": 335,
-   "title": "Update Docker image ghcr.io/bulwarkmail/webmail to v1.25.0",
-   "author": "renovate[bot]",
-   "created": "2026-12-23T03:38:00Z",
-   "draft": false,
-   "queued": true,
-   "rejected": false,
-   "labels": [
-    "ring0-queue"
-   ],
-   "cards": [
-    "bulwark"
    ]
   }
  ]
