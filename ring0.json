@@ -1,19 +1,37 @@
 {
  "schema": 1,
- "updated": "2026-12-23T04:05:23Z",
+ "updated": "2026-12-23T04:09:32Z",
  "repository": "smallworlds-project/smallworlds",
  "branch": "main",
  "head": {
-  "commit": "214aba06e8cd6bab25db35f2078e297093c7a356",
-  "state": "success",
-  "description": "Ring 0: converged, load settled after 2 min, smoke 17 hosts, e2e 56 passed, 9 skipped; data 4/4 apps intact, storage: Garage v2.6.0, rclone\u2026",
-  "date": "2026-12-23T04:03:29Z"
+  "commit": "81e81d2b001aa2dc5b148fc6a6cdb910804e065d",
+  "state": null,
+  "description": null,
+  "date": null
  },
  "now": {
   "state": "updating",
-  "commit": "214aba06e8cd6bab25db35f2078e297093c7a356",
-  "pull": null,
-  "step": "merge",
+  "commit": "81e81d2b001aa2dc5b148fc6a6cdb910804e065d",
+  "pull": {
+   "number": 334,
+   "title": "Update Docker image docker.io/alpine/k8s to v1.38.0 (#334)",
+   "cards": [
+    "bulwark",
+    "canary-follower",
+    "euro-office",
+    "forgejo",
+    "headscale",
+    "immich",
+    "jitsi",
+    "join",
+    "keycloak",
+    "member-network",
+    "nextcloud",
+    "smallworlds-root",
+    "stalwart"
+   ]
+  },
+  "step": "waiting",
   "step_since": null,
   "started": null,
   "queued": [
@@ -26,26 +44,6 @@
     "since": "2026-12-22T17:59:35Z"
    },
    {
-    "number": 334,
-    "title": "Update Docker image docker.io/alpine/k8s to v1.38.0",
-    "cards": [
-     "bulwark",
-     "canary-follower",
-     "euro-office",
-     "forgejo",
-     "headscale",
-     "immich",
-     "jitsi",
-     "join",
-     "keycloak",
-     "member-network",
-     "nextcloud",
-     "smallworlds-root",
-     "stalwart"
-    ],
-    "since": "2026-12-23T03:37:50Z"
-   },
-   {
     "number": 335,
     "title": "Update Docker image ghcr.io/bulwarkmail/webmail to v1.25.0",
     "cards": [
@@ -55,8 +53,8 @@
    }
   ],
   "stuck": null,
-  "action": "merged #333",
-  "waiting": "no queued update is ready"
+  "action": "merged #334",
+  "waiting": null
  },
  "applications": [
   {
@@ -640,6 +638,29 @@
  ],
  "commits": [
   {
+   "commit": "81e81d2b001aa2dc5b148fc6a6cdb910804e065d",
+   "title": "Update Docker image docker.io/alpine/k8s to v1.38.0 (#334)",
+   "author": "renovate[bot]",
+   "date": "2026-12-23T04:08:42Z",
+   "pull": 334,
+   "cards": [
+    "bulwark",
+    "canary-follower",
+    "euro-office",
+    "forgejo",
+    "headscale",
+    "immich",
+    "jitsi",
+    "join",
+    "keycloak",
+    "member-network",
+    "nextcloud",
+    "smallworlds-root",
+    "stalwart"
+   ],
+   "verdict": null
+  },
+  {
    "commit": "214aba06e8cd6bab25db35f2078e297093c7a356",
    "title": "Update Helm chart kube-prometheus-stack to v96.9.1 (#333)",
    "author": "renovate[bot]",
@@ -971,17 +992,6 @@
     "repository"
    ],
    "verdict": null
-  },
-  {
-   "commit": "2937448bc592edd5a3cd1238e8361c9b7800338e",
-   "title": "ADR 0072 (proposed): an Operator's NAS pulls encrypted copies of external object storage",
-   "author": "stephan271",
-   "date": "2026-12-21T13:30:48Z",
-   "pull": null,
-   "cards": [
-    "repository"
-   ],
-   "verdict": null
   }
  ],
  "pulls": [
@@ -998,33 +1008,6 @@
    ],
    "cards": [
     "dashboard"
-   ]
-  },
-  {
-   "number": 334,
-   "title": "Update Docker image docker.io/alpine/k8s to v1.38.0",
-   "author": "renovate[bot]",
-   "created": "2026-12-23T03:37:50Z",
-   "draft": false,
-   "queued": true,
-   "rejected": false,
-   "labels": [
-    "ring0-queue"
-   ],
-   "cards": [
-    "bulwark",
-    "canary-follower",
-    "euro-office",
-    "forgejo",
-    "headscale",
-    "immich",
-    "jitsi",
-    "join",
-    "keycloak",
-    "member-network",
-    "nextcloud",
-    "smallworlds-root",
-    "stalwart"
    ]
   },
   {
