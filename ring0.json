@@ -1,13 +1,13 @@
 {
  "schema": 1,
- "updated": "2026-12-23T17:16:18Z",
+ "updated": "2026-12-23T17:18:21Z",
  "repository": "smallworlds-project/smallworlds",
  "branch": "main",
  "head": {
   "commit": "ee1275880fe0402a032470c6c420f697428ff9bc",
-  "state": null,
-  "description": null,
-  "date": null
+  "state": "pending",
+  "description": "Ring 0 is syncing and verifying this commit",
+  "date": "2026-12-23T17:17:15Z"
  },
  "now": {
   "state": "updating",
@@ -19,9 +19,9 @@
     "bulwark"
    ]
   },
-  "step": "waiting",
-  "step_since": null,
-  "started": null,
+  "step": "converge",
+  "step_since": "2026-12-23T17:18:18Z",
+  "started": "2026-12-23T17:17:15Z",
   "queued": [],
   "stuck": null,
   "action": "merged #338",
@@ -43,8 +43,8 @@
     "quay.io/jetstack/cert-manager-webhook:v1.22.0"
    ],
    "operation": {
-    "phase": "Succeeded",
-    "finished": "2026-12-23T16:53:07Z",
+    "phase": "Running",
+    "finished": null,
     "message": null
    },
    "wave": -10
@@ -62,8 +62,8 @@
     "ghcr.io/cloudnative-pg/cloudnative-pg:1.31.0"
    ],
    "operation": {
-    "phase": "Succeeded",
-    "finished": "2026-12-23T16:52:32Z",
+    "phase": "Running",
+    "finished": null,
     "message": null
    },
    "wave": -10
@@ -100,8 +100,8 @@
     "docker.io/hetzner/cert-manager-webhook-hetzner:v0.9.1"
    ],
    "operation": {
-    "phase": "Succeeded",
-    "finished": "2026-12-23T16:52:31Z",
+    "phase": "Running",
+    "finished": null,
     "message": null
    },
    "wave": -9
@@ -119,8 +119,8 @@
     "ghcr.io/cloudnative-pg/plugin-barman-cloud:v0.14.0"
    ],
    "operation": {
-    "phase": "Succeeded",
-    "finished": "2026-12-23T16:52:32Z",
+    "phase": "Running",
+    "finished": null,
     "message": null
    },
    "wave": -9
@@ -177,7 +177,7 @@
    ],
    "operation": {
     "phase": "Succeeded",
-    "finished": "2026-12-23T16:52:24Z",
+    "finished": "2026-12-23T17:18:18Z",
     "message": null
    },
    "wave": 0
@@ -195,8 +195,8 @@
     "ghcr.io/gethomepage/homepage:v2.11.0@sha256:4a82cc6e2cd63d709039a9ea8827274751a1bb04575ef354b8f7295c1d5403b3"
    ],
    "operation": {
-    "phase": "Succeeded",
-    "finished": "2026-12-23T16:52:30Z",
+    "phase": "Running",
+    "finished": null,
     "message": null
    },
    "wave": 0
@@ -214,8 +214,8 @@
     "ghcr.io/euro-office/documentserver:v9.3.4-hotfix.1@sha256:889e681923d2dcc8bdfb92fe128d10e185fcff880d302b6a0c0c7bf339499290"
    ],
    "operation": {
-    "phase": "Succeeded",
-    "finished": "2026-12-23T16:52:58Z",
+    "phase": "Running",
+    "finished": null,
     "message": null
    },
    "wave": 0
@@ -331,7 +331,7 @@
   {
    "name": "smallworlds-root",
    "group": "machinery",
-   "health": "Healthy",
+   "health": "Progressing",
    "sync": "Synced",
    "source": "overlay",
    "chart": null,
@@ -340,7 +340,7 @@
    "images": [],
    "operation": {
     "phase": "Succeeded",
-    "finished": "2026-12-23T16:51:54Z",
+    "finished": "2026-12-23T17:17:50Z",
     "message": null
    },
    "wave": 0
@@ -353,7 +353,7 @@
    "source": "base",
    "chart": null,
    "version": null,
-   "revision": "01b74791835fb7307f1f769dfbde5b5f3be1ad15",
+   "revision": "ee1275880fe0402a032470c6c420f697428ff9bc",
    "images": [
     "docker.io/velero/velero:v1.18.2",
     "velero/velero-plugin-for-aws:v1.15.0@sha256:cb8fdbefc54e2d99b124f6611bc8cad31a1e546689dfb2a32c9307339c492750"
@@ -368,18 +368,19 @@
   {
    "name": "bulwark",
    "group": "apps",
-   "health": "Healthy",
+   "health": "Progressing",
    "sync": "Synced",
    "source": "overlay",
    "chart": null,
    "version": null,
    "revision": "38f53eef95651004a5f6567598f211462d81ec16",
    "images": [
-    "ghcr.io/bulwarkmail/webmail:1.25.0@sha256:426ae5ce2f6692a56575bfada1e18c1f4b4fd4e4cacacc3313247bd33046e153"
+    "ghcr.io/bulwarkmail/webmail:1.25.0@sha256:426ae5ce2f6692a56575bfada1e18c1f4b4fd4e4cacacc3313247bd33046e153",
+    "ghcr.io/bulwarkmail/webmail:1.25.1@sha256:d189335476743d47350d49fe1c2b30d31c15e288d0267e3f6f794896c6214295"
    ],
    "operation": {
-    "phase": "Succeeded",
-    "finished": "2026-12-23T16:52:58Z",
+    "phase": "Running",
+    "finished": null,
     "message": null
    },
    "wave": 1
@@ -397,8 +398,8 @@
     "python:3.15-slim@sha256:614f36057c9e5cc2d5e0f537d9e6986170e27bc010d05aefe969ab3e11da9f5f"
    ],
    "operation": {
-    "phase": "Succeeded",
-    "finished": "2026-12-23T16:52:34Z",
+    "phase": "Running",
+    "finished": null,
     "message": null
    },
    "wave": 1
@@ -417,7 +418,7 @@
    ],
    "operation": {
     "phase": "Succeeded",
-    "finished": "2026-12-23T16:52:28Z",
+    "finished": "2026-12-23T17:18:21Z",
     "message": null
    },
    "wave": 1
@@ -440,8 +441,8 @@
     "rclone/rclone:1.76@sha256:62dae32d3bf7a5d665b6bdb184ae8a154f94a4ef3481de0172d9f25768166134"
    ],
    "operation": {
-    "phase": "Succeeded",
-    "finished": "2026-12-23T16:54:16Z",
+    "phase": "Running",
+    "finished": null,
     "message": null
    },
    "wave": 1
@@ -617,7 +618,11 @@
    "cards": [
     "bulwark"
    ],
-   "verdict": null
+   "verdict": {
+    "state": "pending",
+    "description": "Ring 0 is syncing and verifying this commit",
+    "date": "2026-12-23T17:17:15Z"
+   }
   },
   {
    "commit": "01b74791835fb7307f1f769dfbde5b5f3be1ad15",
