@@ -1,19 +1,25 @@
 {
  "schema": 1,
- "updated": "2026-12-23T07:02:42Z",
+ "updated": "2026-12-23T07:04:47Z",
  "repository": "smallworlds-project/smallworlds",
  "branch": "main",
  "head": {
-  "commit": "df06234034f4a3e53c823ae09c39ac88a8850334",
-  "state": "success",
-  "description": "Ring 0: converged, load settled after 3 min, smoke 17 hosts, e2e 56 passed, 9 skipped; data 4/4 apps intact, storage: Garage v2.6.0, rclone\u2026",
-  "date": "2026-12-23T04:56:39Z"
+  "commit": "af07962bc22be777a2e87d4b1c725540afc011d8",
+  "state": null,
+  "description": null,
+  "date": null
  },
  "now": {
   "state": "updating",
-  "commit": "df06234034f4a3e53c823ae09c39ac88a8850334",
-  "pull": null,
-  "step": "merge",
+  "commit": "af07962bc22be777a2e87d4b1c725540afc011d8",
+  "pull": {
+   "number": 336,
+   "title": "Update Docker image ghcr.io/gethomepage/homepage to v2.11.0 (#336)",
+   "cards": [
+    "dashboard"
+   ]
+  },
+  "step": "waiting",
   "step_since": null,
   "started": null,
   "queued": [
@@ -24,19 +30,11 @@
      "dashboard"
     ],
     "since": "2026-12-22T17:59:35Z"
-   },
-   {
-    "number": 336,
-    "title": "Update Docker image ghcr.io/gethomepage/homepage to v2.11.0",
-    "cards": [
-     "dashboard"
-    ],
-    "since": "2026-12-23T07:00:38Z"
    }
   ],
   "stuck": null,
-  "action": "merged #335",
-  "waiting": "no queued update is ready"
+  "action": "merged #336",
+  "waiting": null
  },
  "applications": [
   {
@@ -620,6 +618,17 @@
  ],
  "commits": [
   {
+   "commit": "af07962bc22be777a2e87d4b1c725540afc011d8",
+   "title": "Update Docker image ghcr.io/gethomepage/homepage to v2.11.0 (#336)",
+   "author": "smallworlds-steward[bot]",
+   "date": "2026-12-23T07:03:51Z",
+   "pull": 336,
+   "cards": [
+    "dashboard"
+   ],
+   "verdict": null
+  },
+  {
    "commit": "df06234034f4a3e53c823ae09c39ac88a8850334",
    "title": "Update Docker image ghcr.io/bulwarkmail/webmail to v1.25.0 (#335)",
    "author": "renovate[bot]",
@@ -971,17 +980,6 @@
     "repository"
    ],
    "verdict": null
-  },
-  {
-   "commit": "f99cd8f60b8b2e00ec1a77c2e05e5f30bfa38ca7",
-   "title": "ci: run the NAS pull tests in PR checks",
-   "author": "stephan271",
-   "date": "2026-12-21T13:41:39Z",
-   "pull": null,
-   "cards": [
-    "repository"
-   ],
-   "verdict": null
   }
  ],
  "pulls": [
@@ -995,22 +993,6 @@
    "rejected": false,
    "labels": [
     "ring0-queue"
-   ],
-   "cards": [
-    "dashboard"
-   ]
-  },
-  {
-   "number": 336,
-   "title": "Update Docker image ghcr.io/gethomepage/homepage to v2.11.0",
-   "author": "smallworlds-steward[bot]",
-   "created": "2026-12-23T07:00:38Z",
-   "draft": false,
-   "queued": true,
-   "rejected": false,
-   "labels": [
-    "ring0-queue",
-    "steward"
    ],
    "cards": [
     "dashboard"
