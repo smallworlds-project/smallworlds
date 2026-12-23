@@ -1,13 +1,13 @@
 {
  "schema": 1,
- "updated": "2026-12-23T16:49:29Z",
+ "updated": "2026-12-23T16:51:32Z",
  "repository": "smallworlds-project/smallworlds",
  "branch": "main",
  "head": {
   "commit": "01b74791835fb7307f1f769dfbde5b5f3be1ad15",
-  "state": null,
-  "description": null,
-  "date": null
+  "state": "pending",
+  "description": "Ring 0 is syncing and verifying this commit",
+  "date": "2026-12-23T16:51:06Z"
  },
  "now": {
   "state": "updating",
@@ -19,9 +19,9 @@
     "keycloak"
    ]
   },
-  "step": "waiting",
-  "step_since": null,
-  "started": null,
+  "step": "sync",
+  "step_since": "2026-12-23T16:51:22Z",
+  "started": "2026-12-23T16:51:06Z",
   "queued": [
    {
     "number": 338,
@@ -306,7 +306,7 @@
    "source": "base",
    "chart": null,
    "version": null,
-   "revision": "af07962bc22be777a2e87d4b1c725540afc011d8",
+   "revision": "01b74791835fb7307f1f769dfbde5b5f3be1ad15",
    "images": [
     "docker.io/grafana/alloy:v1.23.0@sha256:b209f37fad4426ba7ce4bc9911a5b4db3d369502543558845c7d3699fd48fb74",
     "docker.io/grafana/loki:3.7.11@sha256:4c86f2ad5003304c8da84d29da2279b04eb999d716f8089c88e4fa4a44b0781e"
@@ -362,7 +362,7 @@
    "source": "base",
    "chart": null,
    "version": null,
-   "revision": "af07962bc22be777a2e87d4b1c725540afc011d8",
+   "revision": "01b74791835fb7307f1f769dfbde5b5f3be1ad15",
    "images": [
     "docker.io/velero/velero:v1.18.2",
     "velero/velero-plugin-for-aws:v1.15.0@sha256:cb8fdbefc54e2d99b124f6611bc8cad31a1e546689dfb2a32c9307339c492750"
@@ -626,7 +626,11 @@
    "cards": [
     "keycloak"
    ],
-   "verdict": null
+   "verdict": {
+    "state": "pending",
+    "description": "Ring 0 is syncing and verifying this commit",
+    "date": "2026-12-23T16:51:06Z"
+   }
   },
   {
    "commit": "af07962bc22be777a2e87d4b1c725540afc011d8",
