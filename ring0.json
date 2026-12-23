@@ -1,19 +1,25 @@
 {
  "schema": 1,
- "updated": "2026-12-23T03:38:17Z",
+ "updated": "2026-12-23T03:44:33Z",
  "repository": "smallworlds-project/smallworlds",
  "branch": "main",
  "head": {
-  "commit": "2a1e831b0acc75dc6d414323a6d93b143ce1ef58",
-  "state": "success",
-  "description": "Ring 0: converged, load settled after 2 min, smoke 17 hosts, e2e 56 passed, 9 skipped; data 4/4 apps intact, storage: Garage v2.6.0, rclone\u2026",
-  "date": "2026-12-22T19:19:04Z"
+  "commit": "214aba06e8cd6bab25db35f2078e297093c7a356",
+  "state": null,
+  "description": null,
+  "date": null
  },
  "now": {
   "state": "updating",
-  "commit": "2a1e831b0acc75dc6d414323a6d93b143ce1ef58",
-  "pull": null,
-  "step": "merge",
+  "commit": "214aba06e8cd6bab25db35f2078e297093c7a356",
+  "pull": {
+   "number": 333,
+   "title": "Update Helm chart kube-prometheus-stack to v96.9.1 (#333)",
+   "cards": [
+    "kube-prometheus-stack"
+   ]
+  },
+  "step": "waiting",
   "step_since": null,
   "started": null,
   "queued": [
@@ -24,14 +30,6 @@
      "dashboard"
     ],
     "since": "2026-12-22T17:59:35Z"
-   },
-   {
-    "number": 333,
-    "title": "Update Helm chart kube-prometheus-stack to v96.9.1",
-    "cards": [
-     "kube-prometheus-stack"
-    ],
-    "since": "2026-12-23T03:37:37Z"
    },
    {
     "number": 334,
@@ -63,8 +61,8 @@
    }
   ],
   "stuck": null,
-  "action": "merged #332",
-  "waiting": "no queued update is ready"
+  "action": "merged #333",
+  "waiting": null
  },
  "applications": [
   {
@@ -648,6 +646,17 @@
  ],
  "commits": [
   {
+   "commit": "214aba06e8cd6bab25db35f2078e297093c7a356",
+   "title": "Update Helm chart kube-prometheus-stack to v96.9.1 (#333)",
+   "author": "renovate[bot]",
+   "date": "2026-12-23T03:42:35Z",
+   "pull": 333,
+   "cards": [
+    "kube-prometheus-stack"
+   ],
+   "verdict": null
+  },
+  {
    "commit": "2a1e831b0acc75dc6d414323a6d93b143ce1ef58",
    "title": "Update Helm chart kube-prometheus-stack to v96.9.0 (#332)",
    "author": "renovate[bot]",
@@ -975,17 +984,6 @@
     "repository"
    ],
    "verdict": null
-  },
-  {
-   "commit": "2a5f6e231e5dd95a26222aea484a425868dab9c4",
-   "title": "backup: read the NAS pull's site-specific values from a site file",
-   "author": "stephan271",
-   "date": "2026-12-21T13:18:51Z",
-   "pull": null,
-   "cards": [
-    "repository"
-   ],
-   "verdict": null
   }
  ],
  "pulls": [
@@ -1002,21 +1000,6 @@
    ],
    "cards": [
     "dashboard"
-   ]
-  },
-  {
-   "number": 333,
-   "title": "Update Helm chart kube-prometheus-stack to v96.9.1",
-   "author": "renovate[bot]",
-   "created": "2026-12-23T03:37:37Z",
-   "draft": false,
-   "queued": true,
-   "rejected": false,
-   "labels": [
-    "ring0-queue"
-   ],
-   "cards": [
-    "kube-prometheus-stack"
    ]
   },
   {
