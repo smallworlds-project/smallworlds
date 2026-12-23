@@ -1,34 +1,31 @@
 {
  "schema": 1,
- "updated": "2026-12-23T17:08:04Z",
+ "updated": "2026-12-23T17:14:14Z",
  "repository": "smallworlds-project/smallworlds",
  "branch": "main",
  "head": {
-  "commit": "01b74791835fb7307f1f769dfbde5b5f3be1ad15",
-  "state": "success",
-  "description": "Ring 0: backup 1 databases, converged, load settled after 2 min, smoke 17 hosts, e2e 56 passed, 9 skipped; data 4/4 apps intact, storage: G\u2026",
-  "date": "2026-12-23T17:07:00Z"
+  "commit": "ee1275880fe0402a032470c6c420f697428ff9bc",
+  "state": null,
+  "description": null,
+  "date": null
  },
  "now": {
   "state": "updating",
-  "commit": "01b74791835fb7307f1f769dfbde5b5f3be1ad15",
-  "pull": null,
-  "step": "merge",
+  "commit": "ee1275880fe0402a032470c6c420f697428ff9bc",
+  "pull": {
+   "number": 338,
+   "title": "Update Docker image ghcr.io/bulwarkmail/webmail to v1.25.1 (#338)",
+   "cards": [
+    "bulwark"
+   ]
+  },
+  "step": "waiting",
   "step_since": null,
   "started": null,
-  "queued": [
-   {
-    "number": 338,
-    "title": "Update Docker image ghcr.io/bulwarkmail/webmail to v1.25.1",
-    "cards": [
-     "bulwark"
-    ],
-    "since": "2026-12-23T16:41:42Z"
-   }
-  ],
+  "queued": [],
   "stuck": null,
-  "action": "merged #337",
-  "waiting": "no queued update is ready"
+  "action": "merged #338",
+  "waiting": null
  },
  "applications": [
   {
@@ -612,6 +609,17 @@
  ],
  "commits": [
   {
+   "commit": "ee1275880fe0402a032470c6c420f697428ff9bc",
+   "title": "Update Docker image ghcr.io/bulwarkmail/webmail to v1.25.1 (#338)",
+   "author": "renovate[bot]",
+   "date": "2026-12-23T17:12:10Z",
+   "pull": 338,
+   "cards": [
+    "bulwark"
+   ],
+   "verdict": null
+  },
+  {
    "commit": "01b74791835fb7307f1f769dfbde5b5f3be1ad15",
    "title": "Update Docker image quay.io/keycloak/keycloak to d6fa62c (#337)",
    "author": "renovate[bot]",
@@ -971,34 +979,7 @@
     "description": "Ring 0: converged, load settled after 2 min, smoke 17 hosts, e2e 56 passed, 9 skipped; data 4/4 apps intact, storage: Garage v2.6.0, rclone\u2026",
     "date": "2026-12-21T14:09:39Z"
    }
-  },
-  {
-   "commit": "fbb4a8e103f71ce881bb3f1bb203efbbe308095d",
-   "title": "backup: say why deploy.py refuses to replace a credential",
-   "author": "stephan271",
-   "date": "2026-12-21T13:47:26Z",
-   "pull": null,
-   "cards": [
-    "repository"
-   ],
-   "verdict": null
   }
  ],
- "pulls": [
-  {
-   "number": 338,
-   "title": "Update Docker image ghcr.io/bulwarkmail/webmail to v1.25.1",
-   "author": "renovate[bot]",
-   "created": "2026-12-23T16:41:42Z",
-   "draft": false,
-   "queued": true,
-   "rejected": false,
-   "labels": [
-    "ring0-queue"
-   ],
-   "cards": [
-    "bulwark"
-   ]
-  }
- ]
+ "pulls": []
 }
