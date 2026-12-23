@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-23T03:21:39Z",
+ "updated": "2026-12-23T03:38:17Z",
  "repository": "smallworlds-project/smallworlds",
  "branch": "main",
  "head": {
@@ -24,6 +24,42 @@
      "dashboard"
     ],
     "since": "2026-12-22T17:59:35Z"
+   },
+   {
+    "number": 333,
+    "title": "Update Helm chart kube-prometheus-stack to v96.9.1",
+    "cards": [
+     "kube-prometheus-stack"
+    ],
+    "since": "2026-12-23T03:37:37Z"
+   },
+   {
+    "number": 334,
+    "title": "Update Docker image docker.io/alpine/k8s to v1.38.0",
+    "cards": [
+     "bulwark",
+     "canary-follower",
+     "euro-office",
+     "forgejo",
+     "headscale",
+     "immich",
+     "jitsi",
+     "join",
+     "keycloak",
+     "member-network",
+     "nextcloud",
+     "smallworlds-root",
+     "stalwart"
+    ],
+    "since": "2026-12-23T03:37:50Z"
+   },
+   {
+    "number": 335,
+    "title": "Update Docker image ghcr.io/bulwarkmail/webmail to v1.25.0",
+    "cards": [
+     "bulwark"
+    ],
+    "since": "2026-12-23T03:38:00Z"
    }
   ],
   "stuck": null,
@@ -966,6 +1002,63 @@
    ],
    "cards": [
     "dashboard"
+   ]
+  },
+  {
+   "number": 333,
+   "title": "Update Helm chart kube-prometheus-stack to v96.9.1",
+   "author": "renovate[bot]",
+   "created": "2026-12-23T03:37:37Z",
+   "draft": false,
+   "queued": true,
+   "rejected": false,
+   "labels": [
+    "ring0-queue"
+   ],
+   "cards": [
+    "kube-prometheus-stack"
+   ]
+  },
+  {
+   "number": 334,
+   "title": "Update Docker image docker.io/alpine/k8s to v1.38.0",
+   "author": "renovate[bot]",
+   "created": "2026-12-23T03:37:50Z",
+   "draft": false,
+   "queued": true,
+   "rejected": false,
+   "labels": [
+    "ring0-queue"
+   ],
+   "cards": [
+    "bulwark",
+    "canary-follower",
+    "euro-office",
+    "forgejo",
+    "headscale",
+    "immich",
+    "jitsi",
+    "join",
+    "keycloak",
+    "member-network",
+    "nextcloud",
+    "smallworlds-root",
+    "stalwart"
+   ]
+  },
+  {
+   "number": 335,
+   "title": "Update Docker image ghcr.io/bulwarkmail/webmail to v1.25.0",
+   "author": "renovate[bot]",
+   "created": "2026-12-23T03:38:00Z",
+   "draft": false,
+   "queued": true,
+   "rejected": false,
+   "labels": [
+    "ring0-queue"
+   ],
+   "cards": [
+    "bulwark"
    ]
   }
  ]
