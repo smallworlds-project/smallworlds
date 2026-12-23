@@ -29,7 +29,7 @@ spec:
           # v1.5.0's composer had no sender-identity support at all (empty
           # From when composing); the From dropdown / identity handling
           # arrived in v1.7.x.
-          image: ghcr.io/bulwarkmail/webmail:1.24.0@sha256:2c5bac7b20e0480090997c20145b693b5f9e4e4bab58609b3532f143c65f5399
+          image: ghcr.io/bulwarkmail/webmail:1.25.0@sha256:426ae5ce2f6692a56575bfada1e18c1f4b4fd4e4cacacc3313247bd33046e153
           ports:
             - containerPort: 3000
           env:
