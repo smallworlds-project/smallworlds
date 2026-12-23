@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-23T06:27:43Z",
+ "updated": "2026-12-23T07:02:42Z",
  "repository": "smallworlds-project/smallworlds",
  "branch": "main",
  "head": {
@@ -24,6 +24,14 @@
      "dashboard"
     ],
     "since": "2026-12-22T17:59:35Z"
+   },
+   {
+    "number": 336,
+    "title": "Update Docker image ghcr.io/gethomepage/homepage to v2.11.0",
+    "cards": [
+     "dashboard"
+    ],
+    "since": "2026-12-23T07:00:38Z"
    }
   ],
   "stuck": null,
@@ -987,6 +995,22 @@
    "rejected": false,
    "labels": [
     "ring0-queue"
+   ],
+   "cards": [
+    "dashboard"
+   ]
+  },
+  {
+   "number": 336,
+   "title": "Update Docker image ghcr.io/gethomepage/homepage to v2.11.0",
+   "author": "smallworlds-steward[bot]",
+   "created": "2026-12-23T07:00:38Z",
+   "draft": false,
+   "queued": true,
+   "rejected": false,
+   "labels": [
+    "ring0-queue",
+    "steward"
    ],
    "cards": [
     "dashboard"
