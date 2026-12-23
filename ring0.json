@@ -1,30 +1,28 @@
 {
  "schema": 1,
- "updated": "2026-12-23T16:43:17Z",
+ "updated": "2026-12-23T16:47:25Z",
  "repository": "smallworlds-project/smallworlds",
  "branch": "main",
  "head": {
-  "commit": "af07962bc22be777a2e87d4b1c725540afc011d8",
-  "state": "success",
-  "description": "Ring 0: converged, load settled after 2 min, smoke 17 hosts, e2e 56 passed, 9 skipped; data 4/4 apps intact, storage: Garage v2.6.0, rclone\u2026",
-  "date": "2026-12-23T07:24:37Z"
+  "commit": "01b74791835fb7307f1f769dfbde5b5f3be1ad15",
+  "state": null,
+  "description": null,
+  "date": null
  },
  "now": {
   "state": "updating",
-  "commit": "af07962bc22be777a2e87d4b1c725540afc011d8",
-  "pull": null,
-  "step": "merge",
+  "commit": "01b74791835fb7307f1f769dfbde5b5f3be1ad15",
+  "pull": {
+   "number": 337,
+   "title": "Update Docker image quay.io/keycloak/keycloak to d6fa62c (#337)",
+   "cards": [
+    "keycloak"
+   ]
+  },
+  "step": "waiting",
   "step_since": null,
   "started": null,
   "queued": [
-   {
-    "number": 337,
-    "title": "Update Docker image quay.io/keycloak/keycloak to d6fa62c",
-    "cards": [
-     "keycloak"
-    ],
-    "since": "2026-12-23T16:41:33Z"
-   },
    {
     "number": 338,
     "title": "Update Docker image ghcr.io/bulwarkmail/webmail to v1.25.1",
@@ -35,8 +33,8 @@
    }
   ],
   "stuck": null,
-  "action": "merged #336",
-  "waiting": "no queued update is ready"
+  "action": "merged #337",
+  "waiting": null
  },
  "applications": [
   {
@@ -620,6 +618,17 @@
  ],
  "commits": [
   {
+   "commit": "01b74791835fb7307f1f769dfbde5b5f3be1ad15",
+   "title": "Update Docker image quay.io/keycloak/keycloak to d6fa62c (#337)",
+   "author": "renovate[bot]",
+   "date": "2026-12-23T16:46:02Z",
+   "pull": 337,
+   "cards": [
+    "keycloak"
+   ],
+   "verdict": null
+  },
+  {
    "commit": "af07962bc22be777a2e87d4b1c725540afc011d8",
    "title": "Update Docker image ghcr.io/gethomepage/homepage to v2.11.0 (#336)",
    "author": "smallworlds-steward[bot]",
@@ -975,35 +984,9 @@
     "repository"
    ],
    "verdict": null
-  },
-  {
-   "commit": "034a56df2a2d2f2451edc05d75e9f76e69f20564",
-   "title": "ci: keep the rclone pin out of rclone's environment",
-   "author": "stephan271",
-   "date": "2026-12-21T13:44:25Z",
-   "pull": null,
-   "cards": [
-    "repository"
-   ],
-   "verdict": null
   }
  ],
  "pulls": [
-  {
-   "number": 337,
-   "title": "Update Docker image quay.io/keycloak/keycloak to d6fa62c",
-   "author": "renovate[bot]",
-   "created": "2026-12-23T16:41:33Z",
-   "draft": false,
-   "queued": true,
-   "rejected": false,
-   "labels": [
-    "ring0-queue"
-   ],
-   "cards": [
-    "keycloak"
-   ]
-  },
   {
    "number": 338,
    "title": "Update Docker image ghcr.io/bulwarkmail/webmail to v1.25.1",
