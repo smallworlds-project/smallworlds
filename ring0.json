@@ -1,13 +1,13 @@
 {
  "schema": 1,
- "updated": "2026-12-24T08:41:08Z",
+ "updated": "2026-12-24T08:43:11Z",
  "repository": "smallworlds-project/smallworlds",
  "branch": "main",
  "head": {
   "commit": "9ad11c3464ad7837c0ef039e6dd699e8fa12d613",
-  "state": null,
-  "description": null,
-  "date": null
+  "state": "pending",
+  "description": "Ring 0 is syncing and verifying this commit",
+  "date": "2026-12-24T08:41:36Z"
  },
  "now": {
   "state": "updating",
@@ -19,9 +19,9 @@
     "cert-manager-webhook-hetzner"
    ]
   },
-  "step": "waiting",
-  "step_since": null,
-  "started": null,
+  "step": "converge",
+  "step_since": "2026-12-24T08:42:45Z",
+  "started": "2026-12-24T08:41:36Z",
   "queued": [],
   "stuck": null,
   "action": "merged #341",
@@ -43,9 +43,9 @@
     "quay.io/jetstack/cert-manager-webhook:v1.22.0"
    ],
    "operation": {
-    "phase": "Succeeded",
-    "finished": "2026-12-24T03:47:52Z",
-    "message": null
+    "phase": "Running",
+    "finished": null,
+    "message": "waiting for healthy state of /ServiceAccount/cert-manager and 43 more resources"
    },
    "wave": -10
   },
@@ -63,7 +63,7 @@
    ],
    "operation": {
     "phase": "Succeeded",
-    "finished": "2026-12-24T03:47:13Z",
+    "finished": "2026-12-24T08:42:53Z",
     "message": null
    },
    "wave": -10
@@ -82,7 +82,7 @@
    ],
    "operation": {
     "phase": "Succeeded",
-    "finished": "2026-12-24T03:47:36Z",
+    "finished": "2026-12-24T08:43:10Z",
     "message": null
    },
    "wave": -10
@@ -94,14 +94,14 @@
    "sync": "Synced",
    "source": "chart",
    "chart": "cert-manager-webhook-hetzner",
-   "version": "0.9.1",
+   "version": "0.10.0",
    "revision": null,
    "images": [
-    "docker.io/hetzner/cert-manager-webhook-hetzner:v0.9.1"
+    "docker.io/hetzner/cert-manager-webhook-hetzner:v0.10.0"
    ],
    "operation": {
     "phase": "Succeeded",
-    "finished": "2026-12-24T03:47:13Z",
+    "finished": "2026-12-24T08:42:51Z",
     "message": null
    },
    "wave": -9
@@ -120,7 +120,7 @@
    ],
    "operation": {
     "phase": "Succeeded",
-    "finished": "2026-12-24T03:47:14Z",
+    "finished": "2026-12-24T08:42:53Z",
     "message": null
    },
    "wave": -9
@@ -139,7 +139,7 @@
    ],
    "operation": {
     "phase": "Succeeded",
-    "finished": "2026-12-24T03:47:16Z",
+    "finished": "2026-12-24T08:42:55Z",
     "message": null
    },
    "wave": -5
@@ -158,7 +158,7 @@
    ],
    "operation": {
     "phase": "Succeeded",
-    "finished": "2026-12-24T03:47:19Z",
+    "finished": "2026-12-24T08:42:56Z",
     "message": null
    },
    "wave": -5
@@ -177,7 +177,7 @@
    ],
    "operation": {
     "phase": "Succeeded",
-    "finished": "2026-12-24T03:47:06Z",
+    "finished": "2026-12-24T08:42:45Z",
     "message": null
    },
    "wave": 0
@@ -196,7 +196,7 @@
    ],
    "operation": {
     "phase": "Succeeded",
-    "finished": "2026-12-24T03:47:13Z",
+    "finished": "2026-12-24T08:42:52Z",
     "message": null
    },
    "wave": 0
@@ -211,12 +211,13 @@
    "version": null,
    "revision": "38f53eef95651004a5f6567598f211462d81ec16",
    "images": [
+    "docker.io/alpine/k8s:1.38.0@sha256:458c9a0c7d1d2b41405b932f03a55d0564b303d29ef65b6e7fbfdd0c989b47a9",
     "ghcr.io/euro-office/documentserver:v9.3.4-hotfix.1@sha256:889e681923d2dcc8bdfb92fe128d10e185fcff880d302b6a0c0c7bf339499290"
    ],
    "operation": {
-    "phase": "Succeeded",
-    "finished": "2026-12-24T03:47:44Z",
-    "message": null
+    "phase": "Running",
+    "finished": null,
+    "message": "waiting for completion of hook batch/Job/euro-office-secret-init"
    },
    "wave": 0
   },
@@ -235,9 +236,9 @@
     "docker.io/tailscale/tailscale:v1.106.6@sha256:b6f00ab1c0a8423591e587847c58ac21f64c043fc644a161a7f85791dbd94f45"
    ],
    "operation": {
-    "phase": "Succeeded",
-    "finished": "2026-12-24T03:47:46Z",
-    "message": null
+    "phase": "Running",
+    "finished": null,
+    "message": "waiting for healthy state of networking.k8s.io/NetworkPolicy/headscale-ingress and 15 more resources"
    },
    "wave": 0
   },
@@ -257,9 +258,9 @@
     "quay.io/keycloak/keycloak@sha256:d6fa62cdbf02f731d58ecc23d26dc90d3696a7bd839d6452189ad19b454bb165"
    ],
    "operation": {
-    "phase": "Succeeded",
-    "finished": "2026-12-24T03:49:37Z",
-    "message": null
+    "phase": "Running",
+    "finished": null,
+    "message": "waiting for deletion of hook /ServiceAccount/pre-update-backup and 2 more hooks"
    },
    "wave": 0
   },
@@ -283,8 +284,8 @@
     "registry.k8s.io/kube-state-metrics/kube-state-metrics:v2.21.0"
    ],
    "operation": {
-    "phase": "Succeeded",
-    "finished": "2026-12-24T03:48:56Z",
+    "phase": "Running",
+    "finished": null,
     "message": null
    },
    "wave": 0
@@ -304,7 +305,7 @@
    ],
    "operation": {
     "phase": "Succeeded",
-    "finished": "2026-12-24T03:47:26Z",
+    "finished": "2026-12-24T08:43:05Z",
     "message": null
    },
    "wave": 0
@@ -323,7 +324,7 @@
    ],
    "operation": {
     "phase": "Succeeded",
-    "finished": "2026-12-24T03:47:29Z",
+    "finished": "2026-12-24T08:43:08Z",
     "message": null
    },
    "wave": 0
@@ -340,7 +341,7 @@
    "images": [],
    "operation": {
     "phase": "Succeeded",
-    "finished": "2026-12-24T03:46:37Z",
+    "finished": "2026-12-24T08:42:13Z",
     "message": null
    },
    "wave": 0
@@ -359,8 +360,8 @@
     "velero/velero-plugin-for-aws:v1.15.0@sha256:cb8fdbefc54e2d99b124f6611bc8cad31a1e546689dfb2a32c9307339c492750"
    ],
    "operation": {
-    "phase": "Succeeded",
-    "finished": "2026-12-24T03:48:34Z",
+    "phase": "Running",
+    "finished": null,
     "message": null
    },
    "wave": 0
@@ -375,12 +376,13 @@
    "version": null,
    "revision": "38f53eef95651004a5f6567598f211462d81ec16",
    "images": [
+    "docker.io/alpine/k8s:1.38.0@sha256:458c9a0c7d1d2b41405b932f03a55d0564b303d29ef65b6e7fbfdd0c989b47a9",
     "ghcr.io/bulwarkmail/webmail:1.25.1@sha256:d189335476743d47350d49fe1c2b30d31c15e288d0267e3f6f794896c6214295"
    ],
    "operation": {
-    "phase": "Succeeded",
-    "finished": "2026-12-24T03:48:18Z",
-    "message": null
+    "phase": "Running",
+    "finished": null,
+    "message": "waiting for completion of hook batch/Job/keycloak-client-init and 1 more hooks"
    },
    "wave": 1
   },
@@ -398,7 +400,7 @@
    ],
    "operation": {
     "phase": "Succeeded",
-    "finished": "2026-12-24T03:47:19Z",
+    "finished": "2026-12-24T08:42:57Z",
     "message": null
    },
    "wave": 1
@@ -417,7 +419,7 @@
    ],
    "operation": {
     "phase": "Succeeded",
-    "finished": "2026-12-24T03:47:09Z",
+    "finished": "2026-12-24T08:42:48Z",
     "message": null
    },
    "wave": 1
@@ -440,9 +442,9 @@
     "rclone/rclone:1.76@sha256:62dae32d3bf7a5d665b6bdb184ae8a154f94a4ef3481de0172d9f25768166134"
    ],
    "operation": {
-    "phase": "Succeeded",
-    "finished": "2026-12-24T03:49:36Z",
-    "message": null
+    "phase": "Running",
+    "finished": null,
+    "message": "waiting for deletion of hook /ServiceAccount/pre-update-backup and 2 more hooks"
    },
    "wave": 1
   },
@@ -465,9 +467,9 @@
     "rclone/rclone:1.76@sha256:62dae32d3bf7a5d665b6bdb184ae8a154f94a4ef3481de0172d9f25768166134"
    ],
    "operation": {
-    "phase": "Succeeded",
-    "finished": "2026-12-24T03:50:33Z",
-    "message": null
+    "phase": "Running",
+    "finished": null,
+    "message": "waiting for deletion of hook /ServiceAccount/pre-update-backup and 2 more hooks"
    },
    "wave": 1
   },
@@ -481,6 +483,7 @@
    "version": null,
    "revision": "38f53eef95651004a5f6567598f211462d81ec16",
    "images": [
+    "docker.io/alpine/k8s:1.38.0@sha256:458c9a0c7d1d2b41405b932f03a55d0564b303d29ef65b6e7fbfdd0c989b47a9",
     "ghcr.io/jitsi-contrib/jitsi-oidc-adapter:v20260328@sha256:c4a28b215f5ea4893e308cd3f15b1f1c6954231ab784cac6362f420e6648a745",
     "ghcr.io/jitsi/jicofo:stable-11509-2",
     "ghcr.io/jitsi/jvb:stable-11509-2",
@@ -488,9 +491,9 @@
     "ghcr.io/jitsi/web:stable-11509-2"
    ],
    "operation": {
-    "phase": "Succeeded",
-    "finished": "2026-12-24T03:48:25Z",
-    "message": null
+    "phase": "Running",
+    "finished": null,
+    "message": "waiting for healthy state of /ServiceAccount/setup-sa and 2 more resources"
    },
    "wave": 1
   },
@@ -504,12 +507,13 @@
    "version": null,
    "revision": "38f53eef95651004a5f6567598f211462d81ec16",
    "images": [
+    "docker.io/alpine/k8s:1.38.0@sha256:458c9a0c7d1d2b41405b932f03a55d0564b303d29ef65b6e7fbfdd0c989b47a9",
     "python:3.15-slim@sha256:614f36057c9e5cc2d5e0f537d9e6986170e27bc010d05aefe969ab3e11da9f5f"
    ],
    "operation": {
-    "phase": "Succeeded",
-    "finished": "2026-12-24T03:49:31Z",
-    "message": null
+    "phase": "Running",
+    "finished": null,
+    "message": "waiting for healthy state of /ServiceAccount/setup-sa and 2 more resources"
    },
    "wave": 1
   },
@@ -529,9 +533,9 @@
     "docker.io/tailscale/tailscale:v1.106.6@sha256:b6f00ab1c0a8423591e587847c58ac21f64c043fc644a161a7f85791dbd94f45"
    ],
    "operation": {
-    "phase": "Succeeded",
-    "finished": "2026-12-24T03:49:37Z",
-    "message": null
+    "phase": "Running",
+    "finished": null,
+    "message": "waiting for healthy state of /ServiceAccount/setup-sa and 2 more resources"
    },
    "wave": 1
   },
@@ -555,9 +559,9 @@
     "rclone/rclone:1.76@sha256:62dae32d3bf7a5d665b6bdb184ae8a154f94a4ef3481de0172d9f25768166134"
    ],
    "operation": {
-    "phase": "Succeeded",
-    "finished": "2026-12-24T03:49:47Z",
-    "message": null
+    "phase": "Running",
+    "finished": null,
+    "message": "waiting for deletion of hook /ServiceAccount/pre-update-backup and 2 more hooks"
    },
    "wave": 1
   },
@@ -574,8 +578,8 @@
     "python:3.15-slim@sha256:614f36057c9e5cc2d5e0f537d9e6986170e27bc010d05aefe969ab3e11da9f5f"
    ],
    "operation": {
-    "phase": "Succeeded",
-    "finished": "2026-12-24T03:48:07Z",
+    "phase": "Running",
+    "finished": null,
     "message": null
    },
    "wave": 1
@@ -600,8 +604,8 @@
     "stalwartlabs/stalwart:v1.3.1@sha256:da0483a0799aee8ceba5233e85c89ca7aff26ad07c4b14aeab4c56a2e37d402a"
    ],
    "operation": {
-    "phase": "Succeeded",
-    "finished": "2026-12-24T03:49:10Z",
+    "phase": "Running",
+    "finished": null,
     "message": null
    },
    "wave": 1
@@ -617,7 +621,11 @@
    "cards": [
     "cert-manager-webhook-hetzner"
    ],
-   "verdict": null
+   "verdict": {
+    "state": "pending",
+    "description": "Ring 0 is syncing and verifying this commit",
+    "date": "2026-12-24T08:41:36Z"
+   }
   },
   {
    "commit": "5110299afd4ba8d7241d319193f658310727fb32",
