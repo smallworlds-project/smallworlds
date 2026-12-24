@@ -1,13 +1,13 @@
 {
  "schema": 1,
- "updated": "2026-12-24T03:44:56Z",
+ "updated": "2026-12-24T03:47:00Z",
  "repository": "smallworlds-project/smallworlds",
  "branch": "main",
  "head": {
   "commit": "5110299afd4ba8d7241d319193f658310727fb32",
-  "state": null,
-  "description": null,
-  "date": null
+  "state": "pending",
+  "description": "Ring 0 is syncing and verifying this commit",
+  "date": "2026-12-24T03:45:49Z"
  },
  "now": {
   "state": "updating",
@@ -20,9 +20,9 @@
     "repository"
    ]
   },
-  "step": "waiting",
-  "step_since": null,
-  "started": null,
+  "step": "sync",
+  "step_since": "2026-12-24T03:46:05Z",
+  "started": "2026-12-24T03:45:49Z",
   "queued": [],
   "stuck": null,
   "action": "merged #340",
@@ -341,7 +341,7 @@
    "images": [],
    "operation": {
     "phase": "Succeeded",
-    "finished": "2026-12-23T17:17:50Z",
+    "finished": "2026-12-24T03:46:37Z",
     "message": null
    },
    "wave": 0
@@ -451,7 +451,7 @@
    "name": "immich",
    "group": "apps",
    "health": "Healthy",
-   "sync": "Synced",
+   "sync": "OutOfSync",
    "source": "overlay",
    "chart": null,
    "version": null,
@@ -467,7 +467,7 @@
    ],
    "operation": {
     "phase": "Succeeded",
-    "finished": "2026-12-23T17:21:13Z",
+    "finished": "2026-12-24T03:47:00Z",
     "message": null
    },
    "wave": 1
@@ -619,7 +619,11 @@
     "immich",
     "repository"
    ],
-   "verdict": null
+   "verdict": {
+    "state": "pending",
+    "description": "Ring 0 is syncing and verifying this commit",
+    "date": "2026-12-24T03:45:49Z"
+   }
   },
   {
    "commit": "ee1275880fe0402a032470c6c420f697428ff9bc",
