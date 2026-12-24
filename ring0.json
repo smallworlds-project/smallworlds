@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-24T08:08:22Z",
+ "updated": "2026-12-24T08:32:53Z",
  "repository": "smallworlds-project/smallworlds",
  "branch": "main",
  "head": {
@@ -10,13 +10,22 @@
   "date": "2026-12-24T04:03:23Z"
  },
  "now": {
-  "state": "up-to-date",
+  "state": "updating",
   "commit": "5110299afd4ba8d7241d319193f658310727fb32",
   "pull": null,
-  "step": null,
+  "step": "merge",
   "step_since": null,
   "started": null,
-  "queued": [],
+  "queued": [
+   {
+    "number": 341,
+    "title": "Update Helm chart cert-manager-webhook-hetzner to v0.10.0",
+    "cards": [
+     "cert-manager-webhook-hetzner"
+    ],
+    "since": "2026-12-24T08:31:52Z"
+   }
+  ],
   "stuck": null,
   "action": "merged #340",
   "waiting": "no queued update is ready"
@@ -980,5 +989,21 @@
    "verdict": null
   }
  ],
- "pulls": []
+ "pulls": [
+  {
+   "number": 341,
+   "title": "Update Helm chart cert-manager-webhook-hetzner to v0.10.0",
+   "author": "renovate[bot]",
+   "created": "2026-12-24T08:31:52Z",
+   "draft": false,
+   "queued": true,
+   "rejected": false,
+   "labels": [
+    "ring0-queue"
+   ],
+   "cards": [
+    "cert-manager-webhook-hetzner"
+   ]
+  }
+ ]
 }
