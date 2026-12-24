@@ -1,34 +1,31 @@
 {
  "schema": 1,
- "updated": "2026-12-24T08:32:53Z",
+ "updated": "2026-12-24T08:36:59Z",
  "repository": "smallworlds-project/smallworlds",
  "branch": "main",
  "head": {
-  "commit": "5110299afd4ba8d7241d319193f658310727fb32",
-  "state": "success",
-  "description": "Ring 0: backup 1 databases, converged, load settled after 3 min, smoke 17 hosts, e2e 56 passed, 9 skipped; data 4/4 apps intact, storage: G\u2026",
-  "date": "2026-12-24T04:03:23Z"
+  "commit": "9ad11c3464ad7837c0ef039e6dd699e8fa12d613",
+  "state": null,
+  "description": null,
+  "date": null
  },
  "now": {
   "state": "updating",
-  "commit": "5110299afd4ba8d7241d319193f658310727fb32",
-  "pull": null,
-  "step": "merge",
+  "commit": "9ad11c3464ad7837c0ef039e6dd699e8fa12d613",
+  "pull": {
+   "number": 341,
+   "title": "Update Helm chart cert-manager-webhook-hetzner to v0.10.0 (#341)",
+   "cards": [
+    "cert-manager-webhook-hetzner"
+   ]
+  },
+  "step": "waiting",
   "step_since": null,
   "started": null,
-  "queued": [
-   {
-    "number": 341,
-    "title": "Update Helm chart cert-manager-webhook-hetzner to v0.10.0",
-    "cards": [
-     "cert-manager-webhook-hetzner"
-    ],
-    "since": "2026-12-24T08:31:52Z"
-   }
-  ],
+  "queued": [],
   "stuck": null,
-  "action": "merged #340",
-  "waiting": "no queued update is ready"
+  "action": "merged #341",
+  "waiting": null
  },
  "applications": [
   {
@@ -612,6 +609,17 @@
  ],
  "commits": [
   {
+   "commit": "9ad11c3464ad7837c0ef039e6dd699e8fa12d613",
+   "title": "Update Helm chart cert-manager-webhook-hetzner to v0.10.0 (#341)",
+   "author": "renovate[bot]",
+   "date": "2026-12-24T08:36:32Z",
+   "pull": 341,
+   "cards": [
+    "cert-manager-webhook-hetzner"
+   ],
+   "verdict": null
+  },
+  {
    "commit": "5110299afd4ba8d7241d319193f658310727fb32",
    "title": "Update Gallery to v6.0.0 (Immich v4.0.1) (#340)",
    "author": "smallworlds-steward[bot]",
@@ -976,34 +984,7 @@
     "description": "Ring 0: converged, load settled after 2 min, smoke 17 hosts, e2e 56 passed, 9 skipped; data 4/4 apps intact, storage: Garage v2.6.0, rclone\u2026",
     "date": "2026-12-21T14:31:32Z"
    }
-  },
-  {
-   "commit": "4bc59ded9492eb2ad6fdc8c05251e51f51789af5",
-   "title": "backup: start Gallery from an empty vault on the NAS",
-   "author": "stephan271",
-   "date": "2026-12-21T13:58:34Z",
-   "pull": null,
-   "cards": [
-    "repository"
-   ],
-   "verdict": null
   }
  ],
- "pulls": [
-  {
-   "number": 341,
-   "title": "Update Helm chart cert-manager-webhook-hetzner to v0.10.0",
-   "author": "renovate[bot]",
-   "created": "2026-12-24T08:31:52Z",
-   "draft": false,
-   "queued": true,
-   "rejected": false,
-   "labels": [
-    "ring0-queue"
-   ],
-   "cards": [
-    "cert-manager-webhook-hetzner"
-   ]
-  }
- ]
+ "pulls": []
 }
