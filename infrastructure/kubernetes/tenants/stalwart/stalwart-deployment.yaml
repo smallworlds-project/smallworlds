@@ -136,7 +136,7 @@ spec:
             - name: work
               mountPath: /work
         - name: migrate
-          image: stalwartlabs/stalwart-migrate:1.1.0@sha256:3093cbe5942719ab0280cc687e6c1d3ee85f1c85ab15a89ea03c41380763c7d4
+          image: stalwartlabs/stalwart-migrate:1.2.0@sha256:c2ae2c076743e88e36212c9d95d621598a63d8cf01f97a5ca34e1b352972e579
           env:
             - name: DB_PASSWORD
               valueFrom:
@@ -219,7 +219,7 @@ spec:
           # Upgrading? Move SPAM_RULES_URL in stalwart-init-job.yaml to the
           # spam-filter release made for the new version in the same change:
           # rules this version cannot parse stop every settings reload.
-          image: stalwartlabs/stalwart:v1.3.1@sha256:da0483a0799aee8ceba5233e85c89ca7aff26ad07c4b14aeab4c56a2e37d402a
+          image: stalwartlabs/stalwart:v1.3.2@sha256:387e8b7a1ff8b51356c67b7f9df2e4832d6f9015ed17237324a5d0207619028a
           ports:
             - containerPort: 25
               name: smtp
