@@ -11,7 +11,7 @@ spec:
   project: default
   source:
     repoURL: 'https://charts.hetzner.cloud'
-    targetRevision: 0.9.1
+    targetRevision: 0.10.0
     chart: cert-manager-webhook-hetzner
   destination:
     server: 'https://kubernetes.default.svc'
