@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-24T02:45:42Z",
+ "updated": "2026-12-24T03:32:36Z",
  "repository": "smallworlds-project/smallworlds",
  "branch": "main",
  "head": {
@@ -979,5 +979,21 @@
    }
   }
  ],
- "pulls": []
+ "pulls": [
+  {
+   "number": 339,
+   "title": "Update gallery to v6",
+   "author": "renovate[bot]",
+   "created": "2026-12-24T03:31:29Z",
+   "draft": false,
+   "queued": false,
+   "rejected": false,
+   "labels": [
+    "ring0-major"
+   ],
+   "cards": [
+    "immich"
+   ]
+  }
+ ]
 }
