@@ -1,34 +1,31 @@
 {
  "schema": 1,
- "updated": "2026-12-24T19:16:18Z",
+ "updated": "2026-12-24T19:20:24Z",
  "repository": "smallworlds-project/smallworlds",
  "branch": "main",
  "head": {
-  "commit": "c1f8c3240b806c8cd6a8df99b5cd4e5820f92fd0",
-  "state": "success",
-  "description": "Ring 0: backup 1 databases, converged, load settled after 2 min, smoke 17 hosts, e2e 56 passed, 9 skipped; data 4/4 apps intact, storage: G\u2026",
-  "date": "2026-12-24T15:32:45Z"
+  "commit": "26db434afbf55f24c93c777e7aab6a6afecd3b4b",
+  "state": null,
+  "description": null,
+  "date": null
  },
  "now": {
   "state": "updating",
-  "commit": "c1f8c3240b806c8cd6a8df99b5cd4e5820f92fd0",
-  "pull": null,
-  "step": "merge",
+  "commit": "26db434afbf55f24c93c777e7aab6a6afecd3b4b",
+  "pull": {
+   "number": 343,
+   "title": "Update Helm chart jitsi-meet to v3.16.0 (#343)",
+   "cards": [
+    "jitsi"
+   ]
+  },
+  "step": "waiting",
   "step_since": null,
   "started": null,
-  "queued": [
-   {
-    "number": 343,
-    "title": "Update Helm chart jitsi-meet to v3.16.0",
-    "cards": [
-     "jitsi"
-    ],
-    "since": "2026-12-24T19:15:04Z"
-   }
-  ],
+  "queued": [],
   "stuck": null,
-  "action": "merged #342",
-  "waiting": "no queued update is ready"
+  "action": "merged #343",
+  "waiting": null
  },
  "applications": [
   {
@@ -612,6 +609,17 @@
  ],
  "commits": [
   {
+   "commit": "26db434afbf55f24c93c777e7aab6a6afecd3b4b",
+   "title": "Update Helm chart jitsi-meet to v3.16.0 (#343)",
+   "author": "renovate[bot]",
+   "date": "2026-12-24T19:20:18Z",
+   "pull": 343,
+   "cards": [
+    "jitsi"
+   ],
+   "verdict": null
+  },
+  {
    "commit": "c1f8c3240b806c8cd6a8df99b5cd4e5820f92fd0",
    "title": "Update stalwart (#342)",
    "author": "renovate[bot]",
@@ -975,39 +983,7 @@
     "repository"
    ],
    "verdict": null
-  },
-  {
-   "commit": "04e17251906fb342be6d09709037ef71e930f520",
-   "title": "Update Docker image python to 13776e2 (#319)",
-   "author": "renovate[bot]",
-   "date": "2026-12-21T14:36:47Z",
-   "pull": 319,
-   "cards": [
-    "immich",
-    "stalwart"
-   ],
-   "verdict": {
-    "state": "success",
-    "description": "Ring 0: backup 2 databases, converged, load settled after 2 min, smoke 17 hosts, e2e 56 passed, 9 skipped; data 4/4 apps intact, storage: G\u2026",
-    "date": "2026-12-21T14:58:02Z"
-   }
   }
  ],
- "pulls": [
-  {
-   "number": 343,
-   "title": "Update Helm chart jitsi-meet to v3.16.0",
-   "author": "renovate[bot]",
-   "created": "2026-12-24T19:15:04Z",
-   "draft": false,
-   "queued": true,
-   "rejected": false,
-   "labels": [
-    "ring0-queue"
-   ],
-   "cards": [
-    "jitsi"
-   ]
-  }
- ]
+ "pulls": []
 }
