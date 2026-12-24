@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-24T03:32:36Z",
+ "updated": "2026-12-24T03:36:42Z",
  "repository": "smallworlds-project/smallworlds",
  "branch": "main",
  "head": {
@@ -989,7 +989,8 @@
    "queued": false,
    "rejected": false,
    "labels": [
-    "ring0-major"
+    "ring0-major",
+    "steward-prepare-160f4c23f4"
    ],
    "cards": [
     "immich"
