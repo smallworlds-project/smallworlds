@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-24T18:37:37Z",
+ "updated": "2026-12-24T19:16:18Z",
  "repository": "smallworlds-project/smallworlds",
  "branch": "main",
  "head": {
@@ -10,13 +10,22 @@
   "date": "2026-12-24T15:32:45Z"
  },
  "now": {
-  "state": "up-to-date",
+  "state": "updating",
   "commit": "c1f8c3240b806c8cd6a8df99b5cd4e5820f92fd0",
   "pull": null,
-  "step": null,
+  "step": "merge",
   "step_since": null,
   "started": null,
-  "queued": [],
+  "queued": [
+   {
+    "number": 343,
+    "title": "Update Helm chart jitsi-meet to v3.16.0",
+    "cards": [
+     "jitsi"
+    ],
+    "since": "2026-12-24T19:15:04Z"
+   }
+  ],
   "stuck": null,
   "action": "merged #342",
   "waiting": "no queued update is ready"
@@ -984,5 +993,21 @@
    }
   }
  ],
- "pulls": []
+ "pulls": [
+  {
+   "number": 343,
+   "title": "Update Helm chart jitsi-meet to v3.16.0",
+   "author": "renovate[bot]",
+   "created": "2026-12-24T19:15:04Z",
+   "draft": false,
+   "queued": true,
+   "rejected": false,
+   "labels": [
+    "ring0-queue"
+   ],
+   "cards": [
+    "jitsi"
+   ]
+  }
+ ]
 }
