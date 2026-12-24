@@ -1,25 +1,32 @@
 {
  "schema": 1,
- "updated": "2026-12-24T03:36:42Z",
+ "updated": "2026-12-24T03:40:49Z",
  "repository": "smallworlds-project/smallworlds",
  "branch": "main",
  "head": {
-  "commit": "ee1275880fe0402a032470c6c420f697428ff9bc",
-  "state": "success",
-  "description": "Ring 0: converged, load settled after 2 min, smoke 17 hosts, e2e 56 passed, 9 skipped; data 4/4 apps intact, storage: Garage v2.6.0, rclone\u2026",
-  "date": "2026-12-23T17:33:48Z"
+  "commit": "5110299afd4ba8d7241d319193f658310727fb32",
+  "state": null,
+  "description": null,
+  "date": null
  },
  "now": {
-  "state": "up-to-date",
-  "commit": "ee1275880fe0402a032470c6c420f697428ff9bc",
-  "pull": null,
-  "step": null,
+  "state": "updating",
+  "commit": "5110299afd4ba8d7241d319193f658310727fb32",
+  "pull": {
+   "number": 340,
+   "title": "Update Gallery to v6.0.0 (Immich v4.0.1) (#340)",
+   "cards": [
+    "immich",
+    "repository"
+   ]
+  },
+  "step": "waiting",
   "step_since": null,
   "started": null,
   "queued": [],
   "stuck": null,
-  "action": "merged #338",
-  "waiting": "no queued update is ready"
+  "action": "merged #340",
+  "waiting": null
  },
  "applications": [
   {
@@ -603,6 +610,18 @@
  ],
  "commits": [
   {
+   "commit": "5110299afd4ba8d7241d319193f658310727fb32",
+   "title": "Update Gallery to v6.0.0 (Immich v4.0.1) (#340)",
+   "author": "smallworlds-steward[bot]",
+   "date": "2026-12-24T03:40:43Z",
+   "pull": 340,
+   "cards": [
+    "immich",
+    "repository"
+   ],
+   "verdict": null
+  },
+  {
    "commit": "ee1275880fe0402a032470c6c420f697428ff9bc",
    "title": "Update Docker image ghcr.io/bulwarkmail/webmail to v1.25.1 (#338)",
    "author": "renovate[bot]",
@@ -962,21 +981,6 @@
     "repository"
    ],
    "verdict": null
-  },
-  {
-   "commit": "a3988dd4e7f35a13f8b8fd0bf7ba666cd62c862a",
-   "title": "Update e2e tests (#291)",
-   "author": "renovate[bot]",
-   "date": "2026-12-21T13:48:18Z",
-   "pull": 291,
-   "cards": [
-    "canary-follower"
-   ],
-   "verdict": {
-    "state": "success",
-    "description": "Ring 0: converged, load settled after 2 min, smoke 17 hosts, e2e 56 passed, 9 skipped; data 4/4 apps intact, storage: Garage v2.6.0, rclone\u2026",
-    "date": "2026-12-21T14:09:39Z"
-   }
   }
  ],
  "pulls": [
