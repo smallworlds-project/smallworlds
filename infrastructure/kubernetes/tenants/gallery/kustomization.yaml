@@ -31,10 +31,10 @@ images:
   # database restore, not a revert: doc/tenant-immich.md, "Rolling Gallery back".
   - name: ghcr.io/immich-app/immich-server
     newName: ghcr.io/open-noodle/gallery-server
-    newTag: v5.12.0@sha256:dc2f2a693ad8f7b4907afb79c7e4803d33bcd34a024efe4634740dea80c149b6
+    newTag: v6.0.0@sha256:449c46837a072c3540658e75d7d165ed34c0368f36f6b3f1d989f437f5a41d30
   - name: ghcr.io/immich-app/immich-machine-learning
     newName: ghcr.io/open-noodle/gallery-ml
-    newTag: v5.12.0@sha256:be8d8b5a6c9f0d216d771cdf7d6034d2d71f4af7ba38ae94184b367de3160b11
+    newTag: v6.0.0@sha256:5808d7cc10f03e20ed3b4336bbf71a1289f72c8636804376a9f463d56c8b6c50
 
 patches:
   # Everything about the bucket comes from garage-secret, next to the key
