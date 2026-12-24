@@ -69,6 +69,32 @@ Proven on Ring 0 on 2026-11-11, going from v5.10.0 back to v5.8.0
   Immich base (3.3.5), not the Gallery release. Read the Deployment's image tag
   instead.
 
+### Gallery v6 (Immich v4)
+
+Gallery v6.0.0 moved the Immich base from v3 to v4, so going back to v5.x is a
+restore of the pre-update backup, never a revert (above). What its notes change
+for this tenant, and why nothing else had to:
+
+- **Database.** Upstream's PostgreSQL 19 is the default of its Compose file,
+  not a requirement: v6 accepts PostgreSQL 14 and later with VectorChord
+  `>= 0.4, < 2` and pgvector `>= 0.7, < 2`. `immich-catalog.yaml` already runs
+  18 with VectorChord 1.1.1. A move to 19 would be its own change of the
+  catalog major (as for 16 to 18 below).
+- **First start** runs Immich's v4 migrations and converts the search, face and
+  pet vectors to `halfvec`, rebuilding a few indexes; the pod starts slower once.
+- **Machine learning** downloads the `v2` exports of its models on first use;
+  smart search fails until they are there. The namespace has no egress policy.
+  `MACHINE_LEARNING_MODEL_REVISION=main` would keep the old files.
+- **Security headers and the cookie origin check** are on by default. Traefik
+  forwards the original `Host`, and the built-in map tiles and S3 proxy mode
+  are allowed by the default policy.
+- **API:** `admin-init-job.yaml` still uses `PUT /api/system-config`, which works
+  until Immich v5 but is no longer in the spec; move it to the `PATCH` admin
+  config route before that. Upload fields `deviceId`/`deviceAssetId` are gone
+  and are ignored if sent. Stock Immich mobile apps on v2 no longer connect;
+  Gallery's apps and current Immich apps do.
+- **`/cache`** is recommended but not used yet; it is not mounted here.
+
 ### On the Member Network (`components/member-network/gallery`)
 
 With the Member Network on (ADR 0066), an overlay that selects Gallery adds this
