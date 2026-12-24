@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-24T08:49:22Z",
+ "updated": "2026-12-24T08:53:28Z",
  "repository": "smallworlds-project/smallworlds",
  "branch": "main",
  "head": {
@@ -19,8 +19,8 @@
     "cert-manager-webhook-hetzner"
    ]
   },
-  "step": "checks",
-  "step_since": "2026-12-24T08:48:13Z",
+  "step": "quiet",
+  "step_since": "2026-12-24T08:52:44Z",
   "started": "2026-12-24T08:41:36Z",
   "queued": [],
   "stuck": null,
