@@ -1,25 +1,31 @@
 {
  "schema": 1,
- "updated": "2026-12-25T16:16:28Z",
+ "updated": "2026-12-25T16:18:31Z",
  "repository": "smallworlds-project/smallworlds",
  "branch": "main",
  "head": {
-  "commit": "f8d02acef22a0b6f7d2aeace34182d7d5cacf9e1",
-  "state": "success",
-  "description": "Ring 0: converged, load settled after 2 min, smoke 17 hosts, e2e 56 passed, 9 skipped; data 4/4 apps intact, storage: Garage v2.6.0, rclone\u2026",
-  "date": "2026-12-25T16:11:18Z"
+  "commit": "bde8bda1e033845887f250a805ae3c15622bf5a1",
+  "state": null,
+  "description": null,
+  "date": null
  },
  "now": {
-  "state": "up-to-date",
-  "commit": "f8d02acef22a0b6f7d2aeace34182d7d5cacf9e1",
-  "pull": null,
-  "step": null,
+  "state": "updating",
+  "commit": "bde8bda1e033845887f250a805ae3c15622bf5a1",
+  "pull": {
+   "number": 346,
+   "title": "Update Helm chart jitsi-meet to v3.17.0 (#346)",
+   "cards": [
+    "jitsi"
+   ]
+  },
+  "step": "waiting",
   "step_since": null,
   "started": null,
   "queued": [],
   "stuck": null,
-  "action": "merged #345",
-  "waiting": "no queued update is ready"
+  "action": "merged #346",
+  "waiting": null
  },
  "applications": [
   {
@@ -603,6 +609,17 @@
  ],
  "commits": [
   {
+   "commit": "bde8bda1e033845887f250a805ae3c15622bf5a1",
+   "title": "Update Helm chart jitsi-meet to v3.17.0 (#346)",
+   "author": "renovate[bot]",
+   "date": "2026-12-25T16:16:27Z",
+   "pull": 346,
+   "cards": [
+    "jitsi"
+   ],
+   "verdict": null
+  },
+  {
    "commit": "f8d02acef22a0b6f7d2aeace34182d7d5cacf9e1",
    "title": "Update Docker image docker.io/headscale/headscale to v0.29.9 (#345)",
    "author": "renovate[bot]",
@@ -970,21 +987,6 @@
     "state": "success",
     "description": "Ring 0: converged, load settled after 2 min, smoke 17 hosts, e2e 56 passed, 9 skipped; data 4/4 apps intact, storage: Garage v2.6.0, rclone\u2026",
     "date": "2026-12-21T16:15:08Z"
-   }
-  },
-  {
-   "commit": "40e05ac0769e417f68276ca705e08c5c6e1e1f46",
-   "title": "Update Helm chart nextcloud to v9.4.7 (#321)",
-   "author": "renovate[bot]",
-   "date": "2026-12-21T15:29:14Z",
-   "pull": 321,
-   "cards": [
-    "nextcloud"
-   ],
-   "verdict": {
-    "state": "success",
-    "description": "Ring 0: backup 1 databases, converged, load settled after 1 min, smoke 17 hosts, e2e 56 passed, 9 skipped; data 4/4 apps intact, storage: G\u2026",
-    "date": "2026-12-21T15:49:55Z"
    }
   }
  ],
