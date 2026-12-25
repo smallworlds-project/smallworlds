@@ -1,13 +1,13 @@
 {
  "schema": 1,
- "updated": "2026-12-25T15:29:25Z",
+ "updated": "2026-12-25T15:31:28Z",
  "repository": "smallworlds-project/smallworlds",
  "branch": "main",
  "head": {
   "commit": "c7a8635cca4f450e006f47332242fe9c7191c1b0",
-  "state": null,
-  "description": null,
-  "date": null
+  "state": "pending",
+  "description": "Ring 0 is syncing and verifying this commit",
+  "date": "2026-12-25T15:31:14Z"
  },
  "now": {
   "state": "updating",
@@ -19,9 +19,9 @@
     "kube-prometheus-stack"
    ]
   },
-  "step": "waiting",
-  "step_since": null,
-  "started": null,
+  "step": "sync",
+  "step_since": "2026-12-25T15:31:14Z",
+  "started": "2026-12-25T15:31:14Z",
   "queued": [
    {
     "number": 345,
@@ -288,7 +288,7 @@
    "sync": "Synced",
    "source": "chart",
    "chart": "kube-prometheus-stack",
-   "version": "96.9.1",
+   "version": "96.9.3",
    "revision": null,
    "images": [
     "docker.io/grafana/grafana:13.4.0-distroless",
@@ -357,8 +357,8 @@
    "revision": "38f53eef95651004a5f6567598f211462d81ec16",
    "images": [],
    "operation": {
-    "phase": "Succeeded",
-    "finished": "2026-12-24T19:25:56Z",
+    "phase": "Running",
+    "finished": null,
     "message": null
    },
    "wave": 0
@@ -635,7 +635,11 @@
    "cards": [
     "kube-prometheus-stack"
    ],
-   "verdict": null
+   "verdict": {
+    "state": "pending",
+    "description": "Ring 0 is syncing and verifying this commit",
+    "date": "2026-12-25T15:31:14Z"
+   }
   },
   {
    "commit": "26db434afbf55f24c93c777e7aab6a6afecd3b4b",
