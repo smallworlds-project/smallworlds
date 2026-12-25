@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-25T15:08:59Z",
+ "updated": "2026-12-25T15:21:14Z",
  "repository": "smallworlds-project/smallworlds",
  "branch": "main",
  "head": {
@@ -19,11 +19,28 @@
   "queued": [
    {
     "number": 344,
-    "title": "Update Helm chart kube-prometheus-stack to v96.9.2",
+    "title": "Update Helm chart kube-prometheus-stack to v96.9.3",
     "cards": [
      "kube-prometheus-stack"
     ],
     "since": "2026-12-25T07:59:55Z"
+   },
+   {
+    "number": 345,
+    "title": "Update Docker image docker.io/headscale/headscale to v0.29.9",
+    "cards": [
+     "headscale",
+     "member-network"
+    ],
+    "since": "2026-12-25T15:19:42Z"
+   },
+   {
+    "number": 346,
+    "title": "Update Helm chart jitsi-meet to v3.17.0",
+    "cards": [
+     "jitsi"
+    ],
+    "since": "2026-12-25T15:19:58Z"
    }
   ],
   "stuck": null,
@@ -995,7 +1012,7 @@
  "pulls": [
   {
    "number": 344,
-   "title": "Update Helm chart kube-prometheus-stack to v96.9.2",
+   "title": "Update Helm chart kube-prometheus-stack to v96.9.3",
    "author": "renovate[bot]",
    "created": "2026-12-25T07:59:55Z",
    "draft": false,
@@ -1006,6 +1023,37 @@
    ],
    "cards": [
     "kube-prometheus-stack"
+   ]
+  },
+  {
+   "number": 345,
+   "title": "Update Docker image docker.io/headscale/headscale to v0.29.9",
+   "author": "renovate[bot]",
+   "created": "2026-12-25T15:19:42Z",
+   "draft": false,
+   "queued": true,
+   "rejected": false,
+   "labels": [
+    "ring0-queue"
+   ],
+   "cards": [
+    "headscale",
+    "member-network"
+   ]
+  },
+  {
+   "number": 346,
+   "title": "Update Helm chart jitsi-meet to v3.17.0",
+   "author": "renovate[bot]",
+   "created": "2026-12-25T15:19:58Z",
+   "draft": false,
+   "queued": true,
+   "rejected": false,
+   "labels": [
+    "ring0-queue"
+   ],
+   "cards": [
+    "jitsi"
    ]
   }
  ]
