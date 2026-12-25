@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-25T04:52:14Z",
+ "updated": "2026-12-25T05:30:54Z",
  "repository": "smallworlds-project/smallworlds",
  "branch": "main",
  "head": {
@@ -103,7 +103,7 @@
   {
    "name": "cnpg-barman-plugin",
    "group": "platform",
-   "health": "Healthy",
+   "health": "Progressing",
    "sync": "Synced",
    "source": "base",
    "chart": null,
@@ -325,7 +325,7 @@
   {
    "name": "smallworlds-root",
    "group": "machinery",
-   "health": "Healthy",
+   "health": "Progressing",
    "sync": "Synced",
    "source": "overlay",
    "chart": null,
