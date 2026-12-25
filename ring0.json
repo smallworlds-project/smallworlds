@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-25T16:28:47Z",
+ "updated": "2026-12-25T16:30:50Z",
  "repository": "smallworlds-project/smallworlds",
  "branch": "main",
  "head": {
@@ -19,8 +19,8 @@
     "jitsi"
    ]
   },
-  "step": "checks",
-  "step_since": "2026-12-25T16:27:10Z",
+  "step": "storage",
+  "step_since": "2026-12-25T16:30:40Z",
   "started": "2026-12-25T16:21:30Z",
   "queued": [],
   "stuck": null,
