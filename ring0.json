@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-25T15:51:54Z",
+ "updated": "2026-12-25T15:53:57Z",
  "repository": "smallworlds-project/smallworlds",
  "branch": "main",
  "head": {
@@ -124,7 +124,7 @@
    "source": "base",
    "chart": null,
    "version": null,
-   "revision": "c7a8635cca4f450e006f47332242fe9c7191c1b0",
+   "revision": "f8d02acef22a0b6f7d2aeace34182d7d5cacf9e1",
    "images": [
     "ghcr.io/cloudnative-pg/plugin-barman-cloud:v0.14.0"
    ],
@@ -307,7 +307,7 @@
    "source": "base",
    "chart": null,
    "version": null,
-   "revision": "c7a8635cca4f450e006f47332242fe9c7191c1b0",
+   "revision": "f8d02acef22a0b6f7d2aeace34182d7d5cacf9e1",
    "images": [
     "docker.io/grafana/alloy:v1.23.0@sha256:b209f37fad4426ba7ce4bc9911a5b4db3d369502543558845c7d3699fd48fb74",
     "docker.io/grafana/loki:3.7.11@sha256:4c86f2ad5003304c8da84d29da2279b04eb999d716f8089c88e4fa4a44b0781e"
@@ -363,7 +363,7 @@
    "source": "base",
    "chart": null,
    "version": null,
-   "revision": "c7a8635cca4f450e006f47332242fe9c7191c1b0",
+   "revision": "f8d02acef22a0b6f7d2aeace34182d7d5cacf9e1",
    "images": [
     "docker.io/velero/velero:v1.18.2",
     "velero/velero-plugin-for-aws:v1.15.0@sha256:cb8fdbefc54e2d99b124f6611bc8cad31a1e546689dfb2a32c9307339c492750"
