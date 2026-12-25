@@ -1,31 +1,29 @@
 {
  "schema": 1,
- "updated": "2026-12-25T15:47:48Z",
+ "updated": "2026-12-25T15:51:54Z",
  "repository": "smallworlds-project/smallworlds",
  "branch": "main",
  "head": {
-  "commit": "c7a8635cca4f450e006f47332242fe9c7191c1b0",
-  "state": "success",
-  "description": "Ring 0: converged, load settled after 2 min, smoke 17 hosts, e2e 56 passed, 9 skipped; data 4/4 apps intact, storage: Garage v2.6.0, rclone\u2026",
-  "date": "2026-12-25T15:46:07Z"
+  "commit": "f8d02acef22a0b6f7d2aeace34182d7d5cacf9e1",
+  "state": null,
+  "description": null,
+  "date": null
  },
  "now": {
   "state": "updating",
-  "commit": "c7a8635cca4f450e006f47332242fe9c7191c1b0",
-  "pull": null,
-  "step": "merge",
+  "commit": "f8d02acef22a0b6f7d2aeace34182d7d5cacf9e1",
+  "pull": {
+   "number": 345,
+   "title": "Update Docker image docker.io/headscale/headscale to v0.29.9 (#345)",
+   "cards": [
+    "headscale",
+    "member-network"
+   ]
+  },
+  "step": "waiting",
   "step_since": null,
   "started": null,
   "queued": [
-   {
-    "number": 345,
-    "title": "Update Docker image docker.io/headscale/headscale to v0.29.9",
-    "cards": [
-     "headscale",
-     "member-network"
-    ],
-    "since": "2026-12-25T15:19:42Z"
-   },
    {
     "number": 346,
     "title": "Update Helm chart jitsi-meet to v3.17.0",
@@ -36,8 +34,8 @@
    }
   ],
   "stuck": null,
-  "action": "merged #344",
-  "waiting": "no queued update is ready"
+  "action": "merged #345",
+  "waiting": null
  },
  "applications": [
   {
@@ -621,6 +619,18 @@
  ],
  "commits": [
   {
+   "commit": "f8d02acef22a0b6f7d2aeace34182d7d5cacf9e1",
+   "title": "Update Docker image docker.io/headscale/headscale to v0.29.9 (#345)",
+   "author": "renovate[bot]",
+   "date": "2026-12-25T15:51:17Z",
+   "pull": 345,
+   "cards": [
+    "headscale",
+    "member-network"
+   ],
+   "verdict": null
+  },
+  {
    "commit": "c7a8635cca4f450e006f47332242fe9c7191c1b0",
    "title": "Update Helm chart kube-prometheus-stack to v96.9.3 (#344)",
    "author": "renovate[bot]",
@@ -988,40 +998,9 @@
     "description": "Ring 0: backup 1 databases, converged, load settled after 1 min, smoke 17 hosts, e2e 56 passed, 9 skipped; data 4/4 apps intact, storage: G\u2026",
     "date": "2026-12-21T15:49:55Z"
    }
-  },
-  {
-   "commit": "674b141324d148934f773b30275f53b6e37a5596",
-   "title": "Update github actions (#320)",
-   "author": "renovate[bot]",
-   "date": "2026-12-21T15:03:16Z",
-   "pull": 320,
-   "cards": [
-    "repository"
-   ],
-   "verdict": {
-    "state": "success",
-    "description": "Ring 0: converged, load settled after 2 min, smoke 17 hosts, e2e 56 passed, 9 skipped; data 4/4 apps intact, storage: Garage v2.6.0, rclone\u2026",
-    "date": "2026-12-21T15:24:02Z"
-   }
   }
  ],
  "pulls": [
-  {
-   "number": 345,
-   "title": "Update Docker image docker.io/headscale/headscale to v0.29.9",
-   "author": "renovate[bot]",
-   "created": "2026-12-25T15:19:42Z",
-   "draft": false,
-   "queued": true,
-   "rejected": false,
-   "labels": [
-    "ring0-queue"
-   ],
-   "cards": [
-    "headscale",
-    "member-network"
-   ]
-  },
   {
    "number": 346,
    "title": "Update Helm chart jitsi-meet to v3.17.0",
