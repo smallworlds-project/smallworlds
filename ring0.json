@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-26T02:45:36Z",
+ "updated": "2026-12-26T03:38:21Z",
  "repository": "smallworlds-project/smallworlds",
  "branch": "main",
  "head": {
@@ -10,13 +10,30 @@
   "date": "2026-12-25T16:36:41Z"
  },
  "now": {
-  "state": "up-to-date",
+  "state": "updating",
   "commit": "bde8bda1e033845887f250a805ae3c15622bf5a1",
   "pull": null,
-  "step": null,
+  "step": "merge",
   "step_since": null,
   "started": null,
-  "queued": [],
+  "queued": [
+   {
+    "number": 347,
+    "title": "Update Docker image ghcr.io/bulwarkmail/webmail to v1.25.2",
+    "cards": [
+     "bulwark"
+    ],
+    "since": "2026-12-26T03:36:37Z"
+   },
+   {
+    "number": 348,
+    "title": "Update Helm chart kube-prometheus-stack to v96.9.4",
+    "cards": [
+     "kube-prometheus-stack"
+    ],
+    "since": "2026-12-26T03:36:46Z"
+   }
+  ],
   "stuck": null,
   "action": "merged #346",
   "waiting": "no queued update is ready"
@@ -988,5 +1005,36 @@
    }
   }
  ],
- "pulls": []
+ "pulls": [
+  {
+   "number": 347,
+   "title": "Update Docker image ghcr.io/bulwarkmail/webmail to v1.25.2",
+   "author": "renovate[bot]",
+   "created": "2026-12-26T03:36:37Z",
+   "draft": false,
+   "queued": true,
+   "rejected": false,
+   "labels": [
+    "ring0-queue"
+   ],
+   "cards": [
+    "bulwark"
+   ]
+  },
+  {
+   "number": 348,
+   "title": "Update Helm chart kube-prometheus-stack to v96.9.4",
+   "author": "renovate[bot]",
+   "created": "2026-12-26T03:36:46Z",
+   "draft": false,
+   "queued": true,
+   "rejected": false,
+   "labels": [
+    "ring0-queue"
+   ],
+   "cards": [
+    "kube-prometheus-stack"
+   ]
+  }
+ ]
 }
