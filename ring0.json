@@ -1,30 +1,28 @@
 {
  "schema": 1,
- "updated": "2026-12-29T22:34:53Z",
+ "updated": "2026-12-29T22:41:03Z",
  "repository": "smallworlds-project/smallworlds",
  "branch": "main",
  "head": {
-  "commit": "658d698575be96a94b15dc82624a8f637f1674d8",
-  "state": "success",
-  "description": "Ring 0: backup 1 databases, converged, load settled after 2 min, smoke 17 hosts, e2e 56 passed, 9 skipped; data 4/4 apps intact, storage: G\u2026",
-  "date": "2026-12-29T22:33:50Z"
+  "commit": "a2612dd9b78402439ea210ef280cfd23b65411b0",
+  "state": null,
+  "description": null,
+  "date": null
  },
  "now": {
   "state": "updating",
-  "commit": "658d698575be96a94b15dc82624a8f637f1674d8",
-  "pull": null,
-  "step": "merge",
+  "commit": "a2612dd9b78402439ea210ef280cfd23b65411b0",
+  "pull": {
+   "number": 351,
+   "title": "Update gallery to v6.0.1 (#351)",
+   "cards": [
+    "immich"
+   ]
+  },
+  "step": "waiting",
   "step_since": null,
   "started": null,
   "queued": [
-   {
-    "number": 351,
-    "title": "Update gallery to v6.0.1",
-    "cards": [
-     "immich"
-    ],
-    "since": "2026-12-29T22:13:19Z"
-   },
    {
     "number": 352,
     "title": "Update keycloak to v26.8.4",
@@ -59,8 +57,8 @@
    }
   ],
   "stuck": null,
-  "action": null,
-  "waiting": "no queued update is ready"
+  "action": "merged #351",
+  "waiting": null
  },
  "applications": [
   {
@@ -149,7 +147,7 @@
    "source": "base",
    "chart": null,
    "version": null,
-   "revision": "658d698575be96a94b15dc82624a8f637f1674d8",
+   "revision": "a2612dd9b78402439ea210ef280cfd23b65411b0",
    "images": [
     "ghcr.io/cloudnative-pg/plugin-barman-cloud:v0.14.0"
    ],
@@ -206,7 +204,7 @@
    "source": "base",
    "chart": null,
    "version": null,
-   "revision": "658d698575be96a94b15dc82624a8f637f1674d8",
+   "revision": "a2612dd9b78402439ea210ef280cfd23b65411b0",
    "images": [
     "rclone/rclone:1.76@sha256:62dae32d3bf7a5d665b6bdb184ae8a154f94a4ef3481de0172d9f25768166134"
    ],
@@ -644,6 +642,17 @@
  ],
  "commits": [
   {
+   "commit": "a2612dd9b78402439ea210ef280cfd23b65411b0",
+   "title": "Update gallery to v6.0.1 (#351)",
+   "author": "renovate[bot]",
+   "date": "2026-12-29T22:39:03Z",
+   "pull": 351,
+   "cards": [
+    "immich"
+   ],
+   "verdict": null
+  },
+  {
    "commit": "658d698575be96a94b15dc82624a8f637f1674d8",
    "title": "Update Docker image python to 0f67aa5 (#350)",
    "author": "renovate[bot]",
@@ -1012,39 +1021,9 @@
     "description": "Ring 0: converged, load settled after 2 min, smoke 17 hosts, e2e 56 passed, 9 skipped; data 4/4 apps intact, storage: Garage v2.6.0, rclone\u2026",
     "date": "2026-12-22T01:30:40Z"
    }
-  },
-  {
-   "commit": "05d505844f6357a5d4fa3d8789e22537379c1eab",
-   "title": "Update dependency python to 3.15 (#327)",
-   "author": "renovate[bot]",
-   "date": "2026-12-21T20:12:40Z",
-   "pull": 327,
-   "cards": [
-    "repository"
-   ],
-   "verdict": {
-    "state": "success",
-    "description": "Ring 0: converged, load settled after 3 min, smoke 17 hosts, e2e 56 passed, 9 skipped; data 4/4 apps intact, storage: Garage v2.6.0, rclone\u2026",
-    "date": "2026-12-21T20:35:39Z"
-   }
   }
  ],
  "pulls": [
-  {
-   "number": 351,
-   "title": "Update gallery to v6.0.1",
-   "author": "renovate[bot]",
-   "created": "2026-12-29T22:13:19Z",
-   "draft": false,
-   "queued": true,
-   "rejected": false,
-   "labels": [
-    "ring0-queue"
-   ],
-   "cards": [
-    "immich"
-   ]
-  },
   {
    "number": 352,
    "title": "Update keycloak to v26.8.4",
