@@ -10,7 +10,7 @@
         ${worlds.map(([x, y, r, c]) => `<div class="abs sw" style="left:${x}px;top:${y}px;width:${r}px;height:${r}px;border-radius:50%;background:${c};box-shadow:0 0 30px ${c}"></div>`).join('')}
       </div>
       <div class="abs" style="left:980px;top:250px;width:820px">
-        <div class="chip proto" style="font-size:28px;padding:14px 24px;color:var(--sun);border-color:rgba(255,211,78,.6)">${ico('box')} Still a prototype · growing fast</div>
+        <div class="chip proto" style="font-size:28px;padding:14px 24px;color:var(--sun);border-color:rgba(255,211,78,.6)">${ico('box')} A young project · growing fast</div>
         <div class="card op" style="position:relative;margin-top:28px;padding:26px 30px;display:flex;gap:24px;align-items:center">
           <div style="position:relative;width:100px;height:100px;border-radius:50%;background:var(--teal);color:#071d3b;display:grid;place-items:center;font-size:56px;flex:none">${ico('user')}
             <div class="abs" style="right:-10px;bottom:-6px;width:46px;height:46px;border-radius:50%;background:var(--sun);display:grid;place-items:center;font-size:26px">${ico('tool')}</div></div>
@@ -40,8 +40,8 @@
   draw(L.querySelector('.orbit'), e.t0 + 0.25, 1.2);
   tl.fromTo(L.querySelectorAll('.w'), { scale: 0, transformOrigin: '50% 50%' }, { scale: 1, duration: 0.5, stagger: 0.15, ease: 'back.out(2.4)' }, e.t0 + 0.5);
   tl.fromTo(e.$('.lgw'), { rotation: -6 }, { rotation: 6, duration: T('tagline') - e.t0, ease: 'none' }, e.t0);
-  pop(e.$('.proto'), word('close', 'prototype', 'prototype') - 0.2);
-  pop(e.$$('.sw'), word('close', 'prototype', 'growing') - 0.2, { stagger: 0.18, duration: 0.5 });
+  pop(e.$('.proto'), word('close', 'young', 'young') - 0.2);
+  pop(e.$$('.sw'), word('close', 'young', 'growing') - 0.2, { stagger: 0.18, duration: 0.5 });
   slide(e.$('.op'), T('person') - 0.1, 70);
   pop(e.$('.os'), word('close', 'help', 'open source') - 0.2);
   pop(e.$('.hw'), word('close', 'help', 'welcome') - 0.3);

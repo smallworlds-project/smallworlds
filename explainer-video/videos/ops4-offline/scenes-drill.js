@@ -37,7 +37,7 @@
       <div class="abs" style="left:0;right:0;top:120px;text-align:center;font:700 64px/1.1 var(--display)">SmallWorlds, <em style="font-style:normal;color:var(--teal)">from underneath</em></div>
       ${episodeTiles(300)}
       <div class="abs chips4" style="left:0;right:0;top:620px;display:flex;justify-content:center;gap:20px">
-        <div class="chip proto" style="font-size:26px;padding:13px 22px;color:var(--sun);border-color:rgba(255,211,78,.6)">${ico('tool')} Still a prototype</div>
+        <div class="chip proto" style="font-size:26px;padding:13px 22px;color:var(--sun);border-color:rgba(255,211,78,.6)">${ico('tool')} A young project</div>
         <div class="chip os" style="font-size:26px;padding:13px 22px;color:var(--teal);border-color:rgba(41,223,197,.6)">${ico('code')} Open source</div>
         <div class="chip op" style="font-size:26px;padding:13px 22px;color:#cdbcf7;border-color:rgba(154,98,245,.7)">${ico('heart')} Better with every operator</div>
       </div>
@@ -55,7 +55,7 @@
   rise(s.$('.stA > .abs'), s.t0 + 0.1);
   s.$$('.ep').forEach((t, k) => rise(t, s.t0 + 0.4 + k * 0.12));
   tl.to(s.$$('.ep'), { borderColor: 'rgba(41,223,197,.6)', duration: 0.5 }, word('close', 'that', 'underneath') - 0.2);
-  pop(s.$('.proto'), word('close', 'proto', 'prototype') - 0.3);
+  pop(s.$('.proto'), word('close', 'proto', 'young') - 0.3);
   pop(s.$('.os'), word('close', 'proto', 'open source') - 0.3);
   pop(s.$('.op'), word('close', 'proto', 'every operator') - 0.2);
   rise(s.$('.repo4'), word('close', 'repo', 'repository') - 0.4);

@@ -2,15 +2,15 @@
 
 SmallWorlds' explainer videos (1920×1080, 24 fps, English), made entirely in
 JavaScript: GSAP scenes captured frame by frame through Playwright, an offline
-voice (Kokoro through sherpa-onnx), and ffmpeg for the final mux.
+voice (Breeze TTS 2; Kokoro through sherpa-onnx without a GPU), and ffmpeg for the final mux.
 
 | Video | Folder | For |
 |---|---|---|
-| [Your community's own digital world](https://www.youtube.com/watch?v=SlmCuCO0QyM) (4:38) | `videos/overview/` | anyone new to SmallWorlds |
-| Operating a SmallWorlds cluster — [1. How it is built and installed](https://www.youtube.com/watch?v=UUzfy5GgXNU) (3:21) | `videos/ops1-built/` | operators |
-| … [2. Members, data and safety](https://www.youtube.com/watch?v=14mJ1rjMlj0) (2:31) | `videos/ops2-safety/` | operators |
-| … [3. Updates you decide on](https://www.youtube.com/watch?v=YR_JC0546Yg) (2:43) | `videos/ops3-updates/` | operators |
-| … [4. A community without internet](https://www.youtube.com/watch?v=3pfuS2prmjk) (1:57) | `videos/ops4-offline/` | operators |
+| [Your community's own digital world](https://www.youtube.com/watch?v=SlmCuCO0QyM) (4:40) | `videos/overview/` | anyone new to SmallWorlds |
+| Operating a SmallWorlds cluster — [1. How it is built and installed](https://www.youtube.com/watch?v=UUzfy5GgXNU) (3:27) | `videos/ops1-built/` | operators |
+| … [2. Members, data and safety](https://www.youtube.com/watch?v=14mJ1rjMlj0) (2:45) | `videos/ops2-safety/` | operators |
+| … [3. Updates you decide on](https://www.youtube.com/watch?v=YR_JC0546Yg) (2:44) | `videos/ops3-updates/` | operators |
+| … [4. A community without internet](https://www.youtube.com/watch?v=3pfuS2prmjk) (2:00) | `videos/ops4-offline/` | operators |
 
 Seven YouTube Shorts (vertical, 1080×1920, 30 fps, captions burnt into the picture). The first four
 lead to the overview, the last three to trying it (they end on the two commands):
@@ -62,17 +62,17 @@ spell it for the voice with `say`. Listen to every new narration.
   and the lower right edge, so nothing important goes there. The first frame already
   shows the hook. Shorts 1–4 and 7 reuse the screenshots of the operator series.
   `tryCard()` is the closing scene that shows the two commands.
-- **Every Short opens with the spoken slogan "Who owns your digital life?"** (`part: 'slogan'`) while the
-  picture already shows its own headline. It is one recording for all of them: after speaking a Short
-  again, put the same `00.wav` back.
-- **The voice of the Shorts** is not Kokoro but a designed voice (a British man in his forties, warm and
-  relaxed) from [Breeze TTS 2](https://huggingface.co/BreezeBlue/Breeze-TTS-2), which needs a GPU with
-  12 GB. `voice/breeze.py` speaks each narration in one go, always cloning the same reference clip, then
-  cuts it into sentences and has Whisper check every one. Collect the text with
-  `node voiceover.js <short> --sentences`, put the result (`voice/<short>/`) in `build/<short>/voice/`,
-  then run `voiceover.js` and `render.js` as usual. The voice says "Small Worlds" in two words, so write
-  it that way in the text it gets and back again in the `sentences.json` it returns. The reference clip
-  is not in git; `VOICE=kokoro` still gives a Short without any of this. **Breeze's weights and what they
+- **Every Short and the overview open with the spoken slogan "Who owns your digital life?"** (`part: 'slogan'`),
+  in a Short while the picture already shows its own headline. It is one recording for all of them,
+  `build/voice/slogan.wav`.
+- **The Breeze voice** speaks the Shorts and every script with `voice: 'breeze'`, which today is all of them: a designed voice (a British
+  man in his forties, warm and relaxed) from [Breeze TTS 2](https://huggingface.co/BreezeBlue/Breeze-TTS-2),
+  which needs a GPU with 12 GB. `voice/breeze.py` speaks a whole Short, or one scene of a longer video, in
+  one go, always cloning the same reference clip, then cuts it into sentences and has Whisper check every
+  one. Where the voice runs on without a pause, the pieces are joined again as they were; a list of short
+  fragments is better written as one sentence. `node voiceover.js <video> --sentences` prints its input; put its `voice/*` folders into
+  `build/voice/`, then run `voiceover.js` and `render.js` as usual. The recordings and the reference clip
+  are not in git; `VOICE=kokoro` still gives a video without any of this. **Breeze's weights and what they
   speak are for non-commercial use only**: no advertising, sponsoring or monetisation of these videos
   without a licence from BreezeBlue, and name the model in the video's description.
 - **What dates a Short:** short 6 names the versions and the number of components Ring 0
@@ -103,9 +103,8 @@ spell it for the voice with `say`. Listen to every new narration.
   picture (800×800), the banner (2560×1440) and a 1280×720 thumbnail per video
   into `out/thumbs/` (not committed), from the videos' own logo, styles and screenshots.
 
-Decisions: voice `bm_george` at speed 1.0 (the Shorts: see above), synthesised sentence by sentence with
-pauses of 0.4 s after a fragment of up to three words, 0.6 s after a sentence and
-1.2 s between scenes; no music; the narration says what SmallWorlds gives rather
+Decisions: one voice for every video (Breeze, see above), with pauses of 0.3 s after a
+fragment of up to three words, 0.5 s after a sentence and 1.1 s between scenes; no music; the narration says what SmallWorlds gives rather
 than what it is against. In the overview, app windows are stylized; the operator
 series shows real screenshots of the tools an operator uses (wizard, Desks,
 Boards) and stylized pictures for the concepts, with example data only. Rendered MP4s

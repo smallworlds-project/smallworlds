@@ -19,7 +19,7 @@ declared in Git.
 
 ## See it first
 
-- [Overview video](https://www.youtube.com/watch?v=SlmCuCO0QyM) (4:38): what a
+- [Overview video](https://www.youtube.com/watch?v=SlmCuCO0QyM) (4:40): what a
   community gets, where it runs and how it stays safe.
 - *Operating a SmallWorlds cluster*, four short episodes for the person who runs
   one, on the [SmallWorlds YouTube channel](https://www.youtube.com/@SmallWorlds-j3q).

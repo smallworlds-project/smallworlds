@@ -109,7 +109,6 @@
               <text class="lbl" x="820" y="356" font-size="30">Men</text><text class="lbl" x="1040" y="350" font-size="30" fill="#c0392b">Piano</text><text class="lbl" x="700" y="560" font-size="30">Audience</text></g>
           </svg>
           <div class="cursor k1" style="left:0;top:0;background:#9a62f5;color:#fff">Noah</div>
-          <div class="cursor k2" style="left:0;top:0;background:#ff6554;color:#fff">Ella</div>
         </div>
         <div class="view v-mail">
           <div class="frow mute" style="height:66px;font-size:22px">Inbox · mira@${CHOIR}</div>
@@ -223,8 +222,6 @@
   tl.fromTo(s.$('.k1'), { x: 260, y: 220 }, { x: 900, y: 150, duration: 0.7, ease: 'power2.inOut' }, tw + 0.4);
   tl.to(s.$('.k1'), { x: 420, y: 420, duration: 0.8, ease: 'power2.inOut' }, tw + 1.2);
   tl.to(s.$('.k1'), { x: 900, y: 420, duration: 0.7, ease: 'power2.inOut' }, tw + 2.0);
-  tl.fromTo(s.$('.k2'), { x: 1150, y: 120 }, { x: 1090, y: 300, duration: 0.8, ease: 'power2.inOut' }, tw + 1.6);
-  tl.to(s.$('.k2'), { x: 640, y: 600, duration: 0.7, ease: 'power2.inOut' }, tw + 2.5);
   // mail at the community's own name
   const tm = T('mail');
   show('mail', 'mail', 'mail', tm);

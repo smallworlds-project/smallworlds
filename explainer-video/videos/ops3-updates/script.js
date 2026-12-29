@@ -1,6 +1,7 @@
 // Operator series, episode 3: updates you decide on.
 module.exports = {
   title: 'Operating a SmallWorlds cluster — 3. Updates you decide on',
+  voice: 'breeze',
   lines: [
     { scene: 'intro', part: 'this', pause: 1.5, text: 'Episode three: updates you decide on.', hold: 0.6 },
 

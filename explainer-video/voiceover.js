@@ -1,6 +1,7 @@
 #!/usr/bin/env node
 // The narration, offline: sherpa-onnx with Kokoro (speaker bm_george), or for a Short
-// the sentences voice/breeze.py has spoken into build/<video>/voice/ (see README.md).
+// and a script with `voice: 'breeze'` the sentences voice/breeze.py has spoken into
+// build/voice/ (see README.md).
 //
 //   node voiceover.js <video>        e.g. node voiceover.js overview
 //
@@ -9,7 +10,7 @@
 //   timeline.js     window.PLAN: when each scene, line and sentence is spoken
 // and out/<video>.en.srt beside the video.
 //   node voiceover.js <video> --sentences   only prints what is to be spoken, as JSON
-//   VOICE=kokoro node voiceover.js <short>  a Short with the Kokoro voice
+//   VOICE=kokoro node voiceover.js <video>  the Kokoro voice for a video that has the other one
 //
 // Each sentence is synthesised on its own and the pauses are inserted here,
 // because Kokoro's own pauses between sentences are too short for a calm read.
@@ -18,26 +19,45 @@ const path = require('path');
 const sherpa = require('sherpa-onnx-node');
 
 const VIDEO = process.argv[2] || 'overview';
-const { title, lines, short } = require(`./videos/${VIDEO}/script.js`);
+const { title, lines, short, voice } = require(`./videos/${VIDEO}/script.js`);
 const SPEED = Number(process.env.VOICE_SPEED || 1.0);
 const SPEAKER = 9; // bm_george
 // Pauses in seconds: after a fragment of up to three words, after a sentence, between scenes.
 // A YouTube Short (`short: true` in its script) is vertical, starts at once and moves faster.
-const GAP = short ? { short: 0.22, sentence: 0.32, scene: 0.5 } : { short: 0.4, sentence: 0.6, scene: 1.2 };
+const GAP = short ? { short: 0.22, sentence: 0.32, scene: 0.5 } : voice === 'breeze' ? { short: 0.3, sentence: 0.5, scene: 1.1 } : { short: 0.4, sentence: 0.6, scene: 1.2 };
 const LEAD = short ? 0.2 : 0.8, PRE_ROLL = short ? 0.3 : 0.45, TAIL = short ? 2.2 : 3.0, FPS = short ? 30 : 24;
 
 const split = (s) => s.split(/(?<=[.!?:])\s+(?=[A-Z0-9"“])/);
 const words = (s) => s.trim().split(/\s+/).length;
-const toSay = lines.flatMap((l) => split(l.say || l.text));
+// What voice/breeze.py speaks in one go: a whole Short, or one scene of a longer video.
+// The slogan is one recording for every video, so it is not among them.
+const BREEZE = short || voice === 'breeze';
+const toSay = {};
+for (const l of lines) if (l.part !== 'slogan') (toSay[short ? VIDEO : `${VIDEO}.${l.scene}`] ||= []).push(...split(l.say || l.text).map((s) => s.replace(/SmallWorlds/g, 'Small Worlds')));
 if (process.argv.includes('--sentences')) { console.log(JSON.stringify(toSay)); process.exit(); }
 
 // Sentences spoken beforehand; they must be those of the script as it is now.
 function recorded() {
-  const dir = path.join(__dirname, 'build', VIDEO, 'voice'), list = path.join(dir, 'sentences.json');
-  if (!fs.existsSync(list)) throw new Error(`no voice in ${dir}: see README.md (the voice of the Shorts), or VOICE=kokoro`);
-  if (JSON.stringify(JSON.parse(fs.readFileSync(list, 'utf8'))) !== JSON.stringify(toSay)) throw new Error('script.js has changed since voice/breeze.py spoke it');
-  let i = 0;
-  return () => sherpa.readWave(path.join(dir, String(i++).padStart(2, '0') + '.wav'));
+  const root = path.join(__dirname, 'build/voice'), files = [];
+  for (const [take, sents] of Object.entries(toSay)) {
+    const list = path.join(root, take, 'sentences.json');
+    if (!fs.existsSync(list)) throw new Error(`${list} is missing: see README.md (the Breeze voice), or VOICE=kokoro`);
+    if (JSON.stringify(JSON.parse(fs.readFileSync(list, 'utf8'))) !== JSON.stringify(sents)) throw new Error(`${take}: script.js has changed since voice/breeze.py spoke it`);
+    sents.forEach((_, i) => files.push(path.join(root, take, String(i).padStart(2, '0') + '.wav')));
+  }
+  const waves = files.map((f) => sherpa.readWave(f));
+  // Sentences the voice ran into without a pause: they follow the one before at once.
+  let first = 0;
+  for (const [take, sents] of Object.entries(toSay)) {
+    const list = path.join(root, take, 'tight.json');
+    if (fs.existsSync(list)) for (const i of JSON.parse(fs.readFileSync(list, 'utf8'))) waves[first + i].tight = true;
+    first += sents.length;
+  }
+  // The slogan as loud as the rest of this narration.
+  const rms = (list) => { let sum = 0, n = 0; for (const w of list) for (const x of w.samples) if (Math.abs(x) > 0.01) { sum += x * x; n++; } return Math.sqrt(sum / n); };
+  const slogan = lines.some((l) => l.part === 'slogan') && sherpa.readWave(path.join(root, 'slogan.wav'));
+  if (slogan) { const g = rms(waves) / rms([slogan]); slogan.samples = slogan.samples.map((x) => Math.max(-0.95, Math.min(0.95, x * g))); }
+  return (_, part) => (part === 'slogan' ? slogan : waves.shift());
 }
 
 // sherpa-onnx 2 no longer ships espeak-ng (its `dataDir` is ignored): Kokoro reads
@@ -70,7 +90,7 @@ const tts = new sherpa.OfflineTts({
 });
 return (text) => tts.generate({ text, sid: SPEAKER, speed: SPEED });
 }
-const speak = (process.env.VOICE || (short ? 'breeze' : 'kokoro')) === 'kokoro' ? kokoro() : recorded();
+const speak = (process.env.VOICE || (BREEZE ? 'breeze' : 'kokoro')) === 'kokoro' ? kokoro() : recorded();
 
 let sr = 24000;
 const chunks = [];
@@ -83,15 +103,15 @@ const spoken = lines.map((line) => {
   const shown = split(line.text), said = split(line.say || line.text);
   if (shown.length !== said.length) throw new Error(`"say" must have as many sentences as "text": ${line.text}`);
   return said.map((s, i) => {
-    const a = speak(s);
+    const a = speak(s, line.part);
     sr = a.sampleRate;
-    return { text: shown[i], samples: a.samples };
+    return { text: shown[i], samples: a.samples, tight: a.tight };
   });
 });
 
 silence(LEAD);
 const cues = lines.map((line, i) => {
-  if (i > 0) {
+  if (i > 0 && !spoken[i][0].tight) {
     const prev = lines[i - 1];
     const lastSentence = spoken[i - 1][spoken[i - 1].length - 1].text;
     silence(prev.scene !== line.scene ? GAP.scene : words(lastSentence) <= 3 ? GAP.short : GAP.sentence);
@@ -99,7 +119,7 @@ const cues = lines.map((line, i) => {
   if (line.pause) silence(line.pause);
   const start = t;
   const sents = spoken[i].map((s, k) => {
-    if (k > 0) silence(words(spoken[i][k - 1].text) <= 3 ? GAP.short : GAP.sentence);
+    if (k > 0 && !s.tight) silence(words(spoken[i][k - 1].text) <= 3 ? GAP.short : GAP.sentence);
     const s0 = t;
     push(s.samples);
     return { text: s.text, start: +s0.toFixed(3), end: +t.toFixed(3) };

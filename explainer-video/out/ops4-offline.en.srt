@@ -1,152 +1,151 @@
 1
-00:00:02,300 --> 00:00:05,314
+00:00:02,300 --> 00:00:05,600
 Episode four: a community
 without internet.
 
 2
-00:00:05,914 --> 00:00:09,425
+00:00:06,100 --> 00:00:10,061
 A family or a group on one
 network should keep its photos,
 
 3
-00:00:09,425 --> 00:00:11,967
+00:00:10,061 --> 00:00:12,930
 files and calls when the internet is gone,
 
 4
-00:00:11,967 --> 00:00:14,994
+00:00:12,930 --> 00:00:16,345
 and be able to set everything
 up again without it.
 
 5
-00:00:16,594 --> 00:00:18,697
+00:00:17,845 --> 00:00:19,480
 Three tools make that possible.
 
 6
-00:00:19,297 --> 00:00:22,672
+00:00:19,980 --> 00:00:23,730
 Two run while the internet is
 still there, and one after.
 
 7
-00:00:23,272 --> 00:00:28,514
+00:00:24,230 --> 00:00:29,495
 The offline bundle holds every file any
 install downloads, for every application:
 
 8
-00:00:28,514 --> 00:00:30,002
+00:00:29,495 --> 00:00:30,990
 about eleven gigabytes.
 
 9
-00:00:30,602 --> 00:00:35,361
+00:00:31,490 --> 00:00:36,884
 The data export takes the community's
 data from the running cluster: accounts,
 
 10
-00:00:35,361 --> 00:00:36,764
+00:00:36,884 --> 00:00:38,475
 files, photos and mail.
 
 11
-00:00:37,364 --> 00:00:41,557
+00:00:38,975 --> 00:00:43,360
 Both go onto USB sticks, and
 the offline install reads them.
 
 12
-00:00:43,157 --> 00:00:46,919
+00:00:44,860 --> 00:00:48,680
 Offline, Argo CD works
 exactly as everywhere else.
 
 13
-00:00:47,519 --> 00:00:49,848
+00:00:49,180 --> 00:00:52,110
 Only where the files come from changes.
 
 14
-00:00:50,448 --> 00:00:53,413
+00:00:52,610 --> 00:00:55,745
 There is no registry and
 no Git server to run.
 
 15
-00:00:54,013 --> 00:00:56,716
+00:00:56,245 --> 00:00:59,231
 Helm charts sit beside the manifests,
 
 16
-00:00:56,716 --> 00:01:00,661
+00:00:59,231 --> 00:01:03,590
 and one small pod serves the
 configuration to Argo CD.
 
 17
-00:01:01,261 --> 00:01:05,055
+00:01:04,090 --> 00:01:08,352
 Container images are imported straight
 into the runtime, and pinned,
 
 18
-00:01:05,055 --> 00:01:06,784
+00:01:08,352 --> 00:01:10,295
 so they are never cleaned away.
 
 19
-00:01:07,384 --> 00:01:10,226
+00:01:10,795 --> 00:01:14,041
 Certificates come from the
 community's own authority,
 
 20
-00:01:10,226 --> 00:01:13,014
+00:01:14,041 --> 00:01:17,225
 which can only vouch for
 the community's own domain.
 
 21
-00:01:13,614 --> 00:01:15,362
+00:01:17,725 --> 00:01:19,572
 And phones find the community,
 
 22
-00:01:15,362 --> 00:01:18,858
+00:01:19,572 --> 00:01:23,265
 because the node answers for
 its names on the local network.
 
 23
-00:01:20,458 --> 00:01:23,262
+00:01:24,765 --> 00:01:27,945
 In the drill, the install
 took twenty-three minutes,
 
 24
-00:01:23,262 --> 00:01:25,095
+00:01:27,945 --> 00:01:30,025
 and restoring the data took seven.
 
 25
-00:01:25,695 --> 00:01:29,465
+00:01:30,525 --> 00:01:34,720
 Members sign in as before, with
 the passkeys they already have.
 
 26
-00:01:30,065 --> 00:01:32,756
+00:01:35,220 --> 00:01:38,132
 An offline community
 leaves the update rings:
 
 27
-00:01:32,756 --> 00:01:35,208
+00:01:38,132 --> 00:01:40,785
 new versions arrive with the next bundle.
 
 28
-00:01:37,008 --> 00:01:39,214
+00:01:42,485 --> 00:01:44,370
 That was SmallWorlds from underneath.
 
 29
-00:01:39,814 --> 00:01:42,150
-It is still a prototype,
-it is open source,
+00:01:44,870 --> 00:01:46,964
+It is a young project, it is open source,
 
 30
-00:01:42,150 --> 00:01:44,757
+00:01:46,964 --> 00:01:49,415
 and every operator who
 tries it makes it better.
 
 31
-00:01:45,357 --> 00:01:48,917
+00:01:49,915 --> 00:01:53,080
 Everything shown here is in the
 repository and its handbook.
 
 32
-00:01:49,517 --> 00:01:50,768
+00:01:53,580 --> 00:01:54,555
 SmallWorlds.
 
 33
-00:01:51,168 --> 00:01:54,379
+00:01:54,855 --> 00:01:57,750
 Every community in control
 of its digital world.

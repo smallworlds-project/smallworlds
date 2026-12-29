@@ -1,13 +1,13 @@
 """The voice of the Shorts: Breeze TTS 2, cloning one designed voice so that it stays the same.
 
     python breeze.py speak  <work dir>    in Breeze's environment; BREEZE_APP = folder of the reader's app.py
-    python breeze.py cut    <work dir>    in an environment with transformers, librosa and Whisper large-v3-turbo
+    python breeze.py cut    <work dir> [name ...]    in an environment with transformers, librosa and Whisper large-v3-turbo
 
-The work dir holds ref.wav, ref.txt and sentences.json ({video: [sentence, ...]}, from
+The work dir holds ref.wav, ref.txt and sentences.json ({name: [sentence, ...]}, from
 `node voiceover.js <video> --sentences`). `speak` reads each narration in one go, because a sentence
 spoken on its own loses its flow, and writes TAKES takes. `cut` finds the sentences by Whisper's word
 times, cuts in the pause between them, transcribes every piece again, and writes the best take whose
-sentences all came back word for word to voice/<video>/NN.wav.
+sentences all came back word for word to voice/<name>/NN.wav.
 """
 import difflib, json, os, re, sys
 from pathlib import Path
@@ -20,6 +20,8 @@ TAKES, SEED = int(os.environ.get("TAKES", "4")), int(os.environ.get("SEED", "202
 STYLE = ("Speak naturally and fluently, credible and convincing, with a quiet spark of enthusiasm. "
          "Like a real person talking to a friend, not like an advert.")
 SENTENCES = json.loads((W / "sentences.json").read_text())
+if sys.argv[3:]:  # only these names, to share the work between processes
+    SENTENCES = {k: v for k, v in SENTENCES.items() if k in sys.argv[3:]}
 
 
 def speak():
@@ -32,17 +34,29 @@ def speak():
     ref = {"instruction": STYLE, "ref_audio_path": str(W / "ref.wav"), "ref_text": (W / "ref.txt").read_text().strip()}
     (W / "takes").mkdir(exist_ok=True)
     videos = list(SENTENCES)
-    for take in range(TAKES):
-        clips = app.ENGINE.generate([{**ref, "text": " ".join(SENTENCES[v])} for v in videos], SEED + take, 900)
-        for v, a in zip(videos, clips):
-            sf.write(W / "takes" / f"{v}.{SEED + take}.wav", a, app.SR, subtype="PCM_16")
+    # Many texts in one batch are far quicker than one batch per take; the longest first, 16 fit into 24 GB.
+    jobs = sorted(((v, t) for v in videos for t in range(TAKES)), key=lambda j: -len(" ".join(SENTENCES[j[0]])))
+    for k in range(0, len(jobs), 16):
+        part = jobs[k:k + 16]
+        longest = len(" ".join(SENTENCES[part[0][0]]))
+        clips = app.ENGINE.generate([{**ref, "text": " ".join(SENTENCES[v])} for v, _ in part], SEED + k,
+                                    min(1500, int(longest / 9 * 12.5) + 60))
+        for (v, t), a in zip(part, clips):
+            sf.write(W / "takes" / f"{v}.{t}.wav", a, app.SR, subtype="PCM_16")
 
 
-NUM = {"23": "twenty three", "28": "twenty eight", "7": "seven", "0": "zero", "3": "three", "1": "one"}
+ONES = "zero one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen sixteen seventeen eighteen nineteen".split()
+TENS = "twenty thirty forty fifty sixty seventy eighty ninety".split()
+
+
+def number(d):
+    n = int(d)
+    return ONES[n] if n < 20 else (TENS[n // 10 - 2] + (" " + ONES[n % 10] if n % 10 else "")) if n < 100 else d
 
 
 def words(s):
-    s = re.sub(r"\d+", lambda m: f" {NUM.get(m[0], m[0])} ", s.lower().replace("’", "'").replace("smallworlds", "small worlds"))
+    s = re.sub(r"€(\d+)", r"\1 euros", s)
+    s = re.sub(r"\d+", lambda m: f" {number(m[0])} ", s.lower().replace("’", "'").replace("smallworlds", "small worlds").replace("neighborhood", "neighbourhood"))
     return re.findall(r"[a-z0-9']+", s)
 
 
@@ -83,36 +97,49 @@ def cut():
             hop = int(sr * 0.005)
             db = 20 * np.log10(librosa.feature.rms(y=a, frame_length=hop * 4, hop_length=hop)[0] + 1e-6)
             quiet = db < np.percentile(db, 95) - 32
-            cuts = [0]
-            for i in range(1, len(sents)):
-                lo, hi = int((min(last[i - 1], first[i]) - 0.35) / 0.005), int((max(last[i - 1], first[i]) + 0.35) / 0.005)
-                lo, hi = max(lo, int(cuts[-1] / hop) + 20), min(hi, len(db))
-                runs, start = [], None
-                for j in range(lo, hi + 1):
-                    if j < hi and quiet[j]:
-                        start = j if start is None else start
-                    elif start is not None:
-                        runs.append((j - start, start)); start = None
-                n, s = max(runs) if runs else (0, lo + int(np.argmin(db[lo:hi])))
-                cuts.append((s + n // 2) * hop)
-            cuts.append(len(a))
-            pieces, bad = [], []
-            for i, s in enumerate(sents):
-                p = a[cuts[i]:cuts[i + 1]]
-                loud = np.flatnonzero(db[cuts[i] // hop:cuts[i + 1] // hop] > np.percentile(db, 95) - 38)
-                b, e = max(0, loud[0] * hop - int(0.04 * sr)), min(len(p), loud[-1] * hop + int(0.09 * sr))
-                p = p[b:e].copy(); n = int(0.012 * sr)
-                p[:n] *= np.linspace(0, 1, n); p[-n:] *= np.linspace(1, 0, n)
-                pieces.append(p)
-            pad = np.zeros(8000, dtype=np.float32)
-            texts = asr([{"raw": np.concatenate([pad, librosa.resample(p, orig_sr=sr, target_sr=16000), pad]), "sampling_rate": 16000}
-                         for p in pieces], generate_kwargs=kw, batch_size=16)
-            bad = [(s, t["text"].strip()) for s, t in zip(sents, texts) if joined(s) != joined(t["text"])]
+            # Whisper's times are rough: search widely first, more closely if a sentence came out wrong.
+            tries = []
+            for near in (0.35, 0.2, 0.1, 0.05):
+                cuts, tight = [0], []
+                for i in range(1, len(sents)):
+                    lo, hi = int((min(last[i - 1], first[i]) - near) / 0.005), int((max(last[i - 1], first[i]) + near) / 0.005)
+                    lo = max(lo, int(cuts[-1] / hop) + 20); hi = min(max(hi, lo + 2), len(db))
+                    runs, start = [], None
+                    for j in range(lo, hi + 1):
+                        if j < hi and quiet[j]:
+                            start = j if start is None else start
+                        elif start is not None:
+                            runs.append((j - start, start)); start = None
+                    n, s = max(runs) if runs else (0, lo + int(np.argmin(db[lo:hi])))
+                    cuts.append((s + n // 2) * hop)
+                    if n < 12:  # under 60 ms: the voice runs on, so this place gets no trimming and no pause
+                        tight.append(i)
+                cuts.append(len(a))
+                pieces = []
+                for i, s in enumerate(sents):
+                    p = a[cuts[i]:cuts[i + 1]]
+                    loud = np.flatnonzero(db[cuts[i] // hop:cuts[i + 1] // hop] > np.percentile(db, 95) - 38)
+                    b, e = max(0, loud[0] * hop - int(0.04 * sr)), min(len(p), loud[-1] * hop + int(0.09 * sr))
+                    b, e = 0 if i in tight else b, len(p) if i + 1 in tight else e
+                    p = p[b:e].copy(); n = int(0.012 * sr)
+                    if i not in tight:
+                        p[:n] *= np.linspace(0, 1, n)
+                    if i + 1 not in tight:
+                        p[-n:] *= np.linspace(1, 0, n)
+                    pieces.append(p)
+                pad = np.zeros(8000, dtype=np.float32)
+                texts = asr([{"raw": np.concatenate([pad, librosa.resample(p, orig_sr=sr, target_sr=16000), pad]), "sampling_rate": 16000}
+                             for p in pieces], generate_kwargs=kw, batch_size=16)
+                bad = [(s, t["text"].strip()) for s, t in zip(sents, texts) if joined(s) != joined(t["text"])]
+                tries.append((len(bad), len(tight), len(tries), bad, pieces, tight))
+                if not bad and not tight:
+                    break
+            _, _, _, bad, pieces, tight = min(tries, key=lambda t: t[:3])
             pitch = f0(a, sr); secs = sum(map(len, pieces)) / sr
             off = abs(12 * np.log2(pitch / ref_f0))
-            print(f"{file.name}: {secs:.1f} s spoken, pitch {pitch:.0f} Hz (reference {ref_f0:.0f}), {len(bad)} differ {bad}", flush=True)
-            if best is None or (len(bad), off) < best[0]:
-                best = ((len(bad), off), file.name, pieces, sr)
+            print(f"{file.name}: {secs:.1f} s spoken, pitch {pitch:.0f} Hz (reference {ref_f0:.0f}), {len(bad)} differ {bad}, {len(tight)} without a pause {[sents[i] for i in tight]}", flush=True)
+            if best is None or (len(bad), len(tight), off) < best[0]:
+                best = ((len(bad), len(tight), off), file.name, pieces, sr, tight)
         if best is None:
             sys.exit(f"{video}: no usable take, try another SEED")
         out = W / "voice" / video
@@ -120,7 +147,8 @@ def cut():
         for i, p in enumerate(best[2]):
             sf.write(out / f"{i:02d}.wav", p, best[3], subtype="PCM_16")
         (out / "sentences.json").write_text(json.dumps(sents))
-        print(f"==> {video}: {best[1]}, {best[0][0]} sentences differ", flush=True)
+        (out / "tight.json").write_text(json.dumps(best[4]))
+        print(f"==> {video}: {best[1]}, {best[0][0]} sentences differ, {best[0][1]} without a pause", flush=True)
 
 
 {"speak": speak, "cut": cut}[MODE]()

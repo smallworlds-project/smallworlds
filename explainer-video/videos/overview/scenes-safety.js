@@ -90,6 +90,7 @@
   flow(s.$('.l-gst'), word('safety', 'guests', 'share links'), s.t1, 70);
   tl.to(s.$('.ln-gst .st'), { scale: 1, duration: 0.35, ease: 'back.out(3)' }, word('safety', 'guests', 'join calls'));
   // three doors
+  hide(s.$('.toggle'), T('doors') - 0.2); // it would cover the word "Operator"
   [['guests', '.ln-gst', 'rgba(255,211,78,.8)'], ['members', '.ln-mem', 'rgba(19,213,245,.8)'], ['operator', '.ln-op', 'rgba(41,223,197,.8)']].forEach(([w, l, col]) => {
     const at = word('safety', 'doors', w) - 0.15;
     tl.to(s.$(`${l} .dname`), { autoAlpha: 1, duration: 0.3 }, at);
