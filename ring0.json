@@ -1,36 +1,28 @@
 {
  "schema": 1,
- "updated": "2026-12-29T23:20:05Z",
+ "updated": "2026-12-29T23:26:14Z",
  "repository": "smallworlds-project/smallworlds",
  "branch": "main",
  "head": {
-  "commit": "f482d16f0afb27f6879b0c16d190c33eeeebbe36",
-  "state": "pending",
-  "description": "Ring 0 is syncing and verifying this commit",
-  "date": "2026-12-29T23:09:19Z"
+  "commit": "519a604510662ef9d2bbc3b895ae7fea4ea7b9fd",
+  "state": null,
+  "description": null,
+  "date": null
  },
  "now": {
   "state": "updating",
-  "commit": "f482d16f0afb27f6879b0c16d190c33eeeebbe36",
+  "commit": "519a604510662ef9d2bbc3b895ae7fea4ea7b9fd",
   "pull": {
-   "number": 352,
-   "title": "Update keycloak to v26.8.4 (#352)",
+   "number": 353,
+   "title": "Update Docker image ghcr.io/bulwarkmail/webmail to v1.26.3 (#353)",
    "cards": [
-    "repository"
+    "bulwark"
    ]
   },
-  "step": "quiet",
-  "step_since": "2026-12-29T23:19:21Z",
-  "started": "2026-12-29T23:09:19Z",
+  "step": "waiting",
+  "step_since": null,
+  "started": null,
   "queued": [
-   {
-    "number": 353,
-    "title": "Update Docker image ghcr.io/bulwarkmail/webmail to v1.26.3",
-    "cards": [
-     "bulwark"
-    ],
-    "since": "2026-12-29T22:13:39Z"
-   },
    {
     "number": 354,
     "title": "Update Helm chart kube-prometheus-stack to v96.11.0",
@@ -49,7 +41,7 @@
    }
   ],
   "stuck": null,
-  "action": "merged #352",
+  "action": "merged #353",
   "waiting": null
  },
  "applications": [
@@ -634,6 +626,17 @@
  ],
  "commits": [
   {
+   "commit": "519a604510662ef9d2bbc3b895ae7fea4ea7b9fd",
+   "title": "Update Docker image ghcr.io/bulwarkmail/webmail to v1.26.3 (#353)",
+   "author": "renovate[bot]",
+   "date": "2026-12-29T23:24:25Z",
+   "pull": 353,
+   "cards": [
+    "bulwark"
+   ],
+   "verdict": null
+  },
+  {
    "commit": "f482d16f0afb27f6879b0c16d190c33eeeebbe36",
    "title": "Update keycloak to v26.8.4 (#352)",
    "author": "renovate[bot]",
@@ -643,9 +646,9 @@
     "repository"
    ],
    "verdict": {
-    "state": "pending",
-    "description": "Ring 0 is syncing and verifying this commit",
-    "date": "2026-12-29T23:09:19Z"
+    "state": "success",
+    "description": "Ring 0: converged, load settled after 2 min, smoke 17 hosts, e2e 56 passed, 9 skipped; data 4/4 apps intact, storage: Garage v2.6.0, rclone\u2026",
+    "date": "2026-12-29T23:24:21Z"
    }
   },
   {
@@ -998,43 +1001,9 @@
     "description": "Ring 0: backup 1 databases, converged, load settled after 2 min, smoke 17 hosts, e2e 56 passed, 9 skipped; data 4/4 apps intact, storage: G\u2026",
     "date": "2026-12-22T18:52:59Z"
    }
-  },
-  {
-   "commit": "dcd7d196443ad5ba4cdfaac4d408a6b1f029da78",
-   "title": "Update Docker image python to 614f360 (#329)",
-   "author": "renovate[bot]",
-   "date": "2026-12-22T18:02:12Z",
-   "pull": 329,
-   "cards": [
-    "canary-follower",
-    "immich",
-    "join",
-    "operator-board",
-    "pod-gateway"
-   ],
-   "verdict": {
-    "state": "success",
-    "description": "Ring 0: backup 1 databases, converged, load settled after 2 min, smoke 17 hosts, e2e 56 passed, 9 skipped; data 4/4 apps intact, storage: G\u2026",
-    "date": "2026-12-22T18:26:07Z"
-   }
   }
  ],
  "pulls": [
-  {
-   "number": 353,
-   "title": "Update Docker image ghcr.io/bulwarkmail/webmail to v1.26.3",
-   "author": "renovate[bot]",
-   "created": "2026-12-29T22:13:39Z",
-   "draft": false,
-   "queued": true,
-   "rejected": false,
-   "labels": [
-    "ring0-queue"
-   ],
-   "cards": [
-    "bulwark"
-   ]
-  },
   {
    "number": 354,
    "title": "Update Helm chart kube-prometheus-stack to v96.11.0",
