@@ -1,30 +1,28 @@
 {
  "schema": 1,
- "updated": "2026-12-29T23:44:44Z",
+ "updated": "2026-12-29T23:48:49Z",
  "repository": "smallworlds-project/smallworlds",
  "branch": "main",
  "head": {
-  "commit": "519a604510662ef9d2bbc3b895ae7fea4ea7b9fd",
-  "state": "success",
-  "description": "Ring 0: converged, load settled after 1 min, smoke 17 hosts, e2e 56 passed, 9 skipped; data 4/4 apps intact, storage: Garage v2.6.0, rclone\u2026",
-  "date": "2026-12-29T23:43:30Z"
+  "commit": "670871a0809f68a0aba26c70be2829188553d8da",
+  "state": null,
+  "description": null,
+  "date": null
  },
  "now": {
   "state": "updating",
-  "commit": "519a604510662ef9d2bbc3b895ae7fea4ea7b9fd",
-  "pull": null,
-  "step": "merge",
+  "commit": "670871a0809f68a0aba26c70be2829188553d8da",
+  "pull": {
+   "number": 354,
+   "title": "Update Helm chart kube-prometheus-stack to v96.11.0 (#354)",
+   "cards": [
+    "kube-prometheus-stack"
+   ]
+  },
+  "step": "waiting",
   "step_since": null,
   "started": null,
   "queued": [
-   {
-    "number": 354,
-    "title": "Update Helm chart kube-prometheus-stack to v96.11.0",
-    "cards": [
-     "kube-prometheus-stack"
-    ],
-    "since": "2026-12-29T22:13:49Z"
-   },
    {
     "number": 355,
     "title": "Update Helm chart traefik to v43.4.0",
@@ -35,8 +33,8 @@
    }
   ],
   "stuck": null,
-  "action": "merged #353",
-  "waiting": "no queued update is ready"
+  "action": "merged #354",
+  "waiting": null
  },
  "applications": [
   {
@@ -620,6 +618,17 @@
  ],
  "commits": [
   {
+   "commit": "670871a0809f68a0aba26c70be2829188553d8da",
+   "title": "Update Helm chart kube-prometheus-stack to v96.11.0 (#354)",
+   "author": "renovate[bot]",
+   "date": "2026-12-29T23:48:40Z",
+   "pull": 354,
+   "cards": [
+    "kube-prometheus-stack"
+   ],
+   "verdict": null
+  },
+  {
    "commit": "519a604510662ef9d2bbc3b895ae7fea4ea7b9fd",
    "title": "Update Docker image ghcr.io/bulwarkmail/webmail to v1.26.3 (#353)",
    "author": "renovate[bot]",
@@ -984,39 +993,9 @@
     "description": "Ring 0: converged, load settled after 2 min, smoke 17 hosts, e2e 56 passed, 9 skipped; data 4/4 apps intact, storage: Garage v2.6.0, rclone\u2026",
     "date": "2026-12-22T19:19:04Z"
    }
-  },
-  {
-   "commit": "9821deea4fcfbb3f0e49f12e3c460acc5a082cfc",
-   "title": "Update Docker image quay.io/keycloak/keycloak to 2fb894a (#330)",
-   "author": "renovate[bot]",
-   "date": "2026-12-22T18:31:18Z",
-   "pull": 330,
-   "cards": [
-    "keycloak"
-   ],
-   "verdict": {
-    "state": "success",
-    "description": "Ring 0: backup 1 databases, converged, load settled after 2 min, smoke 17 hosts, e2e 56 passed, 9 skipped; data 4/4 apps intact, storage: G\u2026",
-    "date": "2026-12-22T18:52:59Z"
-   }
   }
  ],
  "pulls": [
-  {
-   "number": 354,
-   "title": "Update Helm chart kube-prometheus-stack to v96.11.0",
-   "author": "renovate[bot]",
-   "created": "2026-12-29T22:13:49Z",
-   "draft": false,
-   "queued": true,
-   "rejected": false,
-   "labels": [
-    "ring0-queue"
-   ],
-   "cards": [
-    "kube-prometheus-stack"
-   ]
-  },
   {
    "number": 355,
    "title": "Update Helm chart traefik to v43.4.0",
