@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-29T22:41:03Z",
+ "updated": "2026-12-29T22:43:07Z",
  "repository": "smallworlds-project/smallworlds",
  "branch": "main",
  "head": {
@@ -330,7 +330,7 @@
    "source": "base",
    "chart": null,
    "version": null,
-   "revision": "658d698575be96a94b15dc82624a8f637f1674d8",
+   "revision": "a2612dd9b78402439ea210ef280cfd23b65411b0",
    "images": [
     "docker.io/grafana/alloy:v1.23.0@sha256:b209f37fad4426ba7ce4bc9911a5b4db3d369502543558845c7d3699fd48fb74",
     "docker.io/grafana/loki:3.7.11@sha256:4c86f2ad5003304c8da84d29da2279b04eb999d716f8089c88e4fa4a44b0781e"
@@ -386,7 +386,7 @@
    "source": "base",
    "chart": null,
    "version": null,
-   "revision": "658d698575be96a94b15dc82624a8f637f1674d8",
+   "revision": "a2612dd9b78402439ea210ef280cfd23b65411b0",
    "images": [
     "docker.io/velero/velero:v1.18.2",
     "velero/velero-plugin-for-aws:v1.15.0@sha256:cb8fdbefc54e2d99b124f6611bc8cad31a1e546689dfb2a32c9307339c492750"
@@ -425,7 +425,7 @@
    "source": "base",
    "chart": null,
    "version": null,
-   "revision": "658d698575be96a94b15dc82624a8f637f1674d8",
+   "revision": "a2612dd9b78402439ea210ef280cfd23b65411b0",
    "images": [
     "python:3.15-slim@sha256:0f67aa500f18586fe4e9bb124c4431661e28e5254fddab76027fc8b8fc751b8a"
    ],
