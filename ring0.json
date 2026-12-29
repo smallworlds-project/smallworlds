@@ -1,27 +1,21 @@
 {
  "schema": 1,
- "updated": "2026-12-29T15:58:12Z",
+ "updated": "2026-12-29T16:02:18Z",
  "repository": "smallworlds-project/smallworlds",
  "branch": "main",
  "head": {
   "commit": "199fdf7b3b6857e905715acb0f36d2b861115ef2",
-  "state": "pending",
-  "description": "Ring 0 is syncing and verifying this commit",
-  "date": "2026-12-29T15:46:15Z"
+  "state": "success",
+  "description": "Ring 0: converged, load settled after 2 min, smoke 17 hosts, e2e 56 passed, 9 skipped; data 4/4 apps intact, storage: Garage v2.6.0, rclone\u2026",
+  "date": "2026-12-29T16:01:19Z"
  },
  "now": {
-  "state": "updating",
+  "state": "up-to-date",
   "commit": "199fdf7b3b6857e905715acb0f36d2b861115ef2",
-  "pull": {
-   "number": 349,
-   "title": "Seven YouTube Shorts, a new voice for all videos, and a friendlier status notice",
-   "cards": [
-    "repository"
-   ]
-  },
-  "step": "quiet",
-  "step_since": "2026-12-29T15:56:18Z",
-  "started": "2026-12-29T15:46:15Z",
+  "pull": null,
+  "step": null,
+  "step_since": null,
+  "started": null,
   "queued": [],
   "stuck": null,
   "action": "merged #348",
@@ -618,9 +612,9 @@
     "repository"
    ],
    "verdict": {
-    "state": "pending",
-    "description": "Ring 0 is syncing and verifying this commit",
-    "date": "2026-12-29T15:46:15Z"
+    "state": "success",
+    "description": "Ring 0: converged, load settled after 2 min, smoke 17 hosts, e2e 56 passed, 9 skipped; data 4/4 apps intact, storage: Garage v2.6.0, rclone\u2026",
+    "date": "2026-12-29T16:01:19Z"
    }
   },
   {
