@@ -1,13 +1,13 @@
 {
  "schema": 1,
- "updated": "2026-12-29T23:07:45Z",
+ "updated": "2026-12-29T23:09:49Z",
  "repository": "smallworlds-project/smallworlds",
  "branch": "main",
  "head": {
   "commit": "f482d16f0afb27f6879b0c16d190c33eeeebbe36",
-  "state": null,
-  "description": null,
-  "date": null
+  "state": "pending",
+  "description": "Ring 0 is syncing and verifying this commit",
+  "date": "2026-12-29T23:09:19Z"
  },
  "now": {
   "state": "updating",
@@ -19,9 +19,9 @@
     "repository"
    ]
   },
-  "step": "waiting",
-  "step_since": null,
-  "started": null,
+  "step": "sync",
+  "step_since": "2026-12-29T23:09:20Z",
+  "started": "2026-12-29T23:09:19Z",
   "queued": [
    {
     "number": 353,
@@ -196,7 +196,7 @@
    "source": "base",
    "chart": null,
    "version": null,
-   "revision": "a2612dd9b78402439ea210ef280cfd23b65411b0",
+   "revision": "f482d16f0afb27f6879b0c16d190c33eeeebbe36",
    "images": [
     "rclone/rclone:1.76@sha256:62dae32d3bf7a5d665b6bdb184ae8a154f94a4ef3481de0172d9f25768166134"
    ],
@@ -364,9 +364,9 @@
    "revision": "38f53eef95651004a5f6567598f211462d81ec16",
    "images": [],
    "operation": {
-    "phase": "Succeeded",
-    "finished": "2026-12-29T22:44:52Z",
-    "message": null
+    "phase": "Running",
+    "finished": null,
+    "message": "waiting for healthy state of /Namespace/bulwark and 39 more resources"
    },
    "wave": 0
   },
@@ -642,7 +642,11 @@
    "cards": [
     "repository"
    ],
-   "verdict": null
+   "verdict": {
+    "state": "pending",
+    "description": "Ring 0 is syncing and verifying this commit",
+    "date": "2026-12-29T23:09:19Z"
+   }
   },
   {
    "commit": "a2612dd9b78402439ea210ef280cfd23b65411b0",
