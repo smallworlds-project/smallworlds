@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-29T22:08:39Z",
+ "updated": "2026-12-29T22:14:49Z",
  "repository": "smallworlds-project/smallworlds",
  "branch": "main",
  "head": {
@@ -10,13 +10,66 @@
   "date": "2026-12-29T16:01:19Z"
  },
  "now": {
-  "state": "up-to-date",
+  "state": "updating",
   "commit": "199fdf7b3b6857e905715acb0f36d2b861115ef2",
   "pull": null,
-  "step": null,
+  "step": "merge",
   "step_since": null,
   "started": null,
-  "queued": [],
+  "queued": [
+   {
+    "number": 350,
+    "title": "Update Docker image python to 0f67aa5",
+    "cards": [
+     "canary-follower",
+     "immich",
+     "join",
+     "operator-board",
+     "pod-gateway"
+    ],
+    "since": "2026-12-29T22:13:09Z"
+   },
+   {
+    "number": 351,
+    "title": "Update gallery to v6.0.1",
+    "cards": [
+     "immich"
+    ],
+    "since": "2026-12-29T22:13:19Z"
+   },
+   {
+    "number": 352,
+    "title": "Update keycloak to v26.8.4",
+    "cards": [
+     "repository"
+    ],
+    "since": "2026-12-29T22:13:29Z"
+   },
+   {
+    "number": 353,
+    "title": "Update Docker image ghcr.io/bulwarkmail/webmail to v1.26.3",
+    "cards": [
+     "bulwark"
+    ],
+    "since": "2026-12-29T22:13:39Z"
+   },
+   {
+    "number": 354,
+    "title": "Update Helm chart kube-prometheus-stack to v96.11.0",
+    "cards": [
+     "kube-prometheus-stack"
+    ],
+    "since": "2026-12-29T22:13:49Z"
+   },
+   {
+    "number": 355,
+    "title": "Update Helm chart traefik to v43.4.0",
+    "cards": [
+     "traefik"
+    ],
+    "since": "2026-12-29T22:13:58Z"
+   }
+  ],
   "stuck": null,
   "action": "merged #348",
   "waiting": "no queued update is ready"
@@ -984,5 +1037,100 @@
    }
   }
  ],
- "pulls": []
+ "pulls": [
+  {
+   "number": 350,
+   "title": "Update Docker image python to 0f67aa5",
+   "author": "renovate[bot]",
+   "created": "2026-12-29T22:13:09Z",
+   "draft": false,
+   "queued": true,
+   "rejected": false,
+   "labels": [
+    "ring0-queue"
+   ],
+   "cards": [
+    "canary-follower",
+    "immich",
+    "join",
+    "operator-board",
+    "pod-gateway"
+   ]
+  },
+  {
+   "number": 351,
+   "title": "Update gallery to v6.0.1",
+   "author": "renovate[bot]",
+   "created": "2026-12-29T22:13:19Z",
+   "draft": false,
+   "queued": true,
+   "rejected": false,
+   "labels": [
+    "ring0-queue"
+   ],
+   "cards": [
+    "immich"
+   ]
+  },
+  {
+   "number": 352,
+   "title": "Update keycloak to v26.8.4",
+   "author": "renovate[bot]",
+   "created": "2026-12-29T22:13:29Z",
+   "draft": false,
+   "queued": true,
+   "rejected": false,
+   "labels": [
+    "ring0-queue"
+   ],
+   "cards": [
+    "repository"
+   ]
+  },
+  {
+   "number": 353,
+   "title": "Update Docker image ghcr.io/bulwarkmail/webmail to v1.26.3",
+   "author": "renovate[bot]",
+   "created": "2026-12-29T22:13:39Z",
+   "draft": false,
+   "queued": true,
+   "rejected": false,
+   "labels": [
+    "ring0-queue"
+   ],
+   "cards": [
+    "bulwark"
+   ]
+  },
+  {
+   "number": 354,
+   "title": "Update Helm chart kube-prometheus-stack to v96.11.0",
+   "author": "renovate[bot]",
+   "created": "2026-12-29T22:13:49Z",
+   "draft": false,
+   "queued": true,
+   "rejected": false,
+   "labels": [
+    "ring0-queue"
+   ],
+   "cards": [
+    "kube-prometheus-stack"
+   ]
+  },
+  {
+   "number": 355,
+   "title": "Update Helm chart traefik to v43.4.0",
+   "author": "renovate[bot]",
+   "created": "2026-12-29T22:13:58Z",
+   "draft": false,
+   "queued": true,
+   "rejected": false,
+   "labels": [
+    "ring0-queue"
+   ],
+   "cards": [
+    "traefik"
+   ]
+  }
+ ]
 }
