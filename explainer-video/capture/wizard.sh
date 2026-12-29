@@ -7,11 +7,13 @@
 # answered in the browser with the wizard's own success messages (wizard.mjs).
 #
 #   explainer-video/capture/wizard.sh   → videos/ops1-built/shots/wizard-*.png
+#   WIZARD_WALK=globe.mjs WIZARD_OUT=<dir> explainer-video/capture/wizard.sh   → the Short "Build your own cloud"
 set -euo pipefail
 
 here="$(cd "$(dirname "$0")" && pwd)"
 repo="$(cd "$here/../.." && pwd)"
-out="$here/../videos/ops1-built/shots"
+out="${WIZARD_OUT:-$here/../videos/ops1-built/shots}"
+walk="${WIZARD_WALK:-wizard.mjs}" # globe.mjs records the growing world instead
 playwright="$repo/e2e-tests/node_modules/playwright"
 mkdir -p "$out"
 
@@ -81,4 +83,4 @@ for _ in $(seq 1 60); do
 done
 [[ -n "$url" ]] || { cat "$log" >&2; exit 1; }
 
-PLAYWRIGHT_MODULE="$playwright/index.mjs" node "$here/wizard.mjs" "$url" "$out" "$scratch"
+PLAYWRIGHT_MODULE="$playwright/index.mjs" node "$here/$walk" "$url" "$out" "$scratch"

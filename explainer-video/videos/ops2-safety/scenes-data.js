@@ -25,6 +25,13 @@
       </svg>
       <div class="secretchip rep" style="left:1170px;top:730px;color:var(--cyan)">replicator</div>
     </div>
+    <div class="nas">
+      <div class="card dest n1" style="left:120px;top:650px">${ico('cloud').replace('class="ico"', 'class="ico big"')}<h4>Your storage provider</h4><small>the live files and database backups</small></div>
+      <div class="card dest n2" style="left:1420px;top:650px">${ico('home').replace('class="ico"', 'class="ico big"')}<h4>Your NAS at home</h4><small>encrypted, with every earlier version</small></div>
+      <svg class="abs" style="left:0;top:0;overflow:visible" width="1920" height="1080"><path class="np" d="M508 770 L1412 770" fill="none" stroke="rgba(41,223,197,.8)" stroke-width="5" stroke-dasharray="12 10"/></svg>
+      <div class="secretchip nc1" style="left:790px;top:715px;color:var(--teal)">the NAS pulls, every day</div>
+      <div class="secretchip nc2" style="left:790px;top:800px;color:#ffd0c9">no way in from the cluster</div>
+    </div>
     <div class="upd">
       <div class="gatecard uc" style="left:120px;top:330px">${ico('sync', 'color:var(--violet)')}Photos 2.3 → 2.4</div>
       <div class="gatecard g1" style="left:760px;top:320px;height:84px">${ico('db', 'color:var(--sun)')}<span class="gl">Backup first</span></div>
@@ -60,8 +67,14 @@
   rise(s.$('.d2'), word('data', 'offsite', 'second') - 0.2);
   fade(s.$('.ar2'), of + 0.3); flow(s.$('.ar2'), of + 0.3, cue('data', 'preupdate').start, 40);
   fade(s.$('.rep'), word('data', 'offsite', 'replicator'));
+  // The Operator's own NAS (doc/storage-and-backup.md §10) pulls from the provider.
+  const na = cue('data', 'nas').start;
+  hide(s.$('.lower'), na - 0.35);
+  rise(s.$('.n1'), na); rise(s.$('.n2'), word('data', 'nas', 'your own') - 0.2);
+  fade(s.$('.np'), word('data', 'nas', 'pull') - 0.2); flow(s.$('.np'), word('data', 'nas', 'pull') - 0.2, cue('data', 'preupdate').start, 40);
+  fade(s.$('.nc1'), word('data', 'nas', 'pull')); fade(s.$('.nc2'), word('data', 'nasown', 'cluster') - 0.2);
   const pu = cue('data', 'preupdate').start;
-  hide([s.$('.week'), s.$('.lower')], pu - 0.4);
+  hide([s.$('.week'), s.$('.nas')], pu - 0.4);
   // Before an update: a backup, then the update passes; a failed backup holds it.
   const uc = s.$('.uc');
   pop(uc, pu); pop(s.$('.g1'), pu + 0.3); pop(s.$('.ap'), pu + 0.5);

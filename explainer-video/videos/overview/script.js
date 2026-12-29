@@ -4,9 +4,11 @@
 // for the voice; `pause` adds silence before a line, `hold` after it.
 module.exports = {
   title: "SmallWorlds — Your community's own digital world",
+  voice: 'breeze',
   lines: [
     // 1. The problem
-    { scene: 'problem', part: 'ours', text: 'Our photos. Our files. Our conversations.' },
+    { scene: 'problem', part: 'slogan', text: 'Who owns your digital life?', hold: 0.4 },
+    { scene: 'problem', part: 'ours', text: 'Our photos, our files, our conversations.' },
     { scene: 'problem', part: 'servers', text: 'More and more of our lives sits on the servers of a few large corporations.' },
     { scene: 'problem', part: 'terms', text: 'They set the terms, and they can change them overnight.' },
     { scene: 'problem', part: 'closest', text: "Even what we share with the people closest to us passes through someone else's hands.", hold: 0.6 },
@@ -25,7 +27,7 @@ module.exports = {
     { scene: 'day', part: 'grandma', text: 'After the holidays, she sends grandma a link to the album, and grandma simply opens it.', hold: 0.4 },
     { scene: 'day', part: 'files', text: 'Down the road, the choir keeps its sheet music in shared folders, and edits its budget together, right in the browser.' },
     { scene: 'day', part: 'call', text: 'On Thursday evening they meet on a video call, and a guest from another choir joins with a simple link.' },
-    { scene: 'day', part: 'board', text: 'The children sketch the stage plan on a shared whiteboard.' },
+    { scene: 'day', part: 'board', text: 'The children sketch the stage plan on a whiteboard.' },
     { scene: 'day', part: 'mail', text: "Whoever wants one gets an email address with the community's own name." },
     { scene: 'day', part: 'dash', text: 'And everything sits behind one dashboard: one place, one sign-in, all your apps.', hold: 0.8 },
 
@@ -70,7 +72,7 @@ module.exports = {
     { scene: 'safety', part: 'doors', text: 'Three doors: one for guests, one for members, and one for the operator.', hold: 0.8 },
 
     // 8. Close
-    { scene: 'close', part: 'prototype', text: 'SmallWorlds is still a prototype, and it is growing fast.' },
+    { scene: 'close', part: 'young', text: 'SmallWorlds is a young project, and it is growing fast.' },
     { scene: 'close', part: 'person', text: 'Every small world needs one person who looks after it, and the tools are built to make that job light.' },
     { scene: 'close', part: 'help', text: 'It is open source, and everyone who wants to help is welcome.' },
     { scene: 'close', part: 'series', text: 'If you would like to run a small world yourself, the operator series shows how it works underneath.' },

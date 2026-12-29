@@ -3,7 +3,7 @@
   // ---------- 1. The problem ----------
   const s = scene('problem', `
     <div class="kicker">Why</div>
-    <div class="headline">Who owns our<br><em style="color:var(--coral)">digital life</em>?</div>
+    <div class="headline">Who owns your<br><em style="color:var(--coral)">digital life</em>?</div>
     <svg class="abs" width="1920" height="1080" style="left:0;top:0">
       <g fill="none" stroke-linecap="round" stroke-width="9" stroke-dasharray="0 30">
         <path class="stream" stroke="#13d5f5" d="M540 462 C 800 462 900 560 1150 600"/>
@@ -28,11 +28,10 @@
     </div>
     <div class="abs person p-you" style="left:250px;top:850px"><div class="face" style="background:var(--cyan)">${ico('user')}</div><span>You</span></div>
     <div class="abs person p-gran" style="left:750px;top:850px"><div class="face" style="background:var(--sun)">${ico('heart')}</div><span>Grandma</span></div>`);
-  const ours = cue('problem', 'ours');
-  rise(s.$('.headline'), 0.25);
+  rise(s.$('.headline'), cue('problem', 'slogan').start - 0.3);
   fade(s.$('.kicker'), 0.15);
   tl.fromTo(s.$$('.tower'), { yPercent: 100 }, { yPercent: 0, duration: 1.1, stagger: 0.12, ease: 'power4.out' }, 0.3);
-  s.$$('.item').forEach((it, k) => slide(it, ours.sents[k].start - 0.1, -60));
+  s.$$('.item').forEach((it, k) => slide(it, word('problem', 'ours', ['photos', 'files', 'conversations'][k]) - 0.3, -60));
   const cs = cue('problem', 'servers').start;
   fade(s.$$('.stream'), cs + 0.4, { stagger: 0.15 });
   flow(s.$$('.stream'), cs + 0.4, s.t1, 110);

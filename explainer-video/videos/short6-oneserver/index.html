@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>SmallWorlds — What can one single server run?</title>
+<link rel="stylesheet" href="../../src/style.css">
+<link rel="stylesheet" href="../../src/short.css">
+</head>
+<body>
+<div id="stage">
+  <canvas id="bg" width="1080" height="1920"></canvas>
+  <div id="vignette"></div>
+</div>
+<script src="../../node_modules/gsap/dist/gsap.min.js"></script>
+<script src="../../build/short6-oneserver/timeline.js"></script>
+<script src="shots/ring0-boxes.js"></script>
+<script>window.MOOD = { hook: ['#6b5212', '#123a7a'], board: ['#0e5a6b', '#3a2a7a'], platform: ['#4a2f8a', '#123a7a'], count: ['#0d5f4f', '#1a2f74'], robots: ['#12506a', '#2a2a7c'], end: ['#0e5a6b', '#123a7a'] };</script>
+<script src="../../src/core.js"></script>
+<script src="../../src/shot.js"></script>
+<script src="../../src/short.js"></script>
+<script src="scenes.js"></script>
+<script>
+  // In a browser: index.html?t=12 shows second 12, ?play plays (without sound).
+  const q = new URLSearchParams(location.search);
+  Promise.all([document.fonts.ready, ...[...document.images].map((i) => i.decode())]).then(() => {
+    window.seek(Number(q.get('t') || 0));
+    window.READY = true;
+    if (q.has('play')) {
+      const t0 = performance.now() - Number(q.get('t') || 0) * 1000;
+      (function loop() { window.seek(((performance.now() - t0) / 1000) % PLAN.total); requestAnimationFrame(loop); })();
+    }
+  });
+</script>
+</body>
+</html>

@@ -1,0 +1,61 @@
+1
+00:00:00,200 --> 00:00:02,350
+Who owns your digital life?
+
+2
+00:00:02,820 --> 00:00:04,865
+Where are your family photos right now?
+
+3
+00:00:05,185 --> 00:00:07,165
+Probably on someone else's computer.
+
+4
+00:00:07,665 --> 00:00:09,060
+What if they lived on your own?
+
+5
+00:00:09,560 --> 00:00:10,615
+Photos.
+
+6
+00:00:10,835 --> 00:00:11,510
+Files.
+
+7
+00:00:11,730 --> 00:00:12,885
+Video calls.
+
+8
+00:00:13,105 --> 00:00:14,420
+A shared whiteboard.
+
+9
+00:00:14,640 --> 00:00:15,790
+Even mail.
+
+10
+00:00:16,010 --> 00:00:18,445
+One sign-in opens all of it.
+
+11
+00:00:19,145 --> 00:00:22,885
+It runs on a rented server,
+or on a computer at home.
+
+12
+00:00:23,205 --> 00:00:24,340
+Open source.
+
+13
+00:00:24,560 --> 00:00:25,450
+No ads.
+
+14
+00:00:26,150 --> 00:00:27,520
+SmallWorlds.
+
+15
+00:00:27,740 --> 00:00:31,270
+Every community in control
+of its digital world.

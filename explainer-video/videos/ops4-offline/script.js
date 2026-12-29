@@ -1,6 +1,7 @@
 // Operator series, episode 4: a community without internet.
 module.exports = {
   title: 'Operating a SmallWorlds cluster — 4. A community without internet',
+  voice: 'breeze',
   lines: [
     { scene: 'intro', part: 'this', pause: 1.5, text: 'Episode four: a community without internet.' },
     { scene: 'intro', part: 'why', text: 'A family or a group on one network should keep its photos, files and calls when the internet is gone, and be able to set everything up again without it.', hold: 0.4 },
@@ -26,7 +27,7 @@ module.exports = {
 
     // Close of the series
     { scene: 'close', part: 'that', text: 'That was SmallWorlds from underneath.' },
-    { scene: 'close', part: 'proto', text: 'It is still a prototype, it is open source, and every operator who tries it makes it better.' },
+    { scene: 'close', part: 'proto', text: 'It is a young project, it is open source, and every operator who tries it makes it better.' },
     { scene: 'close', part: 'repo', text: 'Everything shown here is in the repository and its handbook.' },
     { scene: 'close', part: 'tagline', text: 'SmallWorlds. Every community in control of its digital world.' },
   ],

@@ -10,7 +10,7 @@ single-node Kubernetes cluster, and Argo CD keeps everything on it in the state
 declared in Git.
 
 > [!WARNING]
-> **Prototype — not production-ready.** SmallWorlds is still in an early prototyping state. It is intended for experimentation and evaluation only, and is **not yet suitable for production environments**. Expect breaking changes, incomplete hardening, and no stability or upgrade guarantees. Use at your own risk.
+> **A young project: your server, your responsibility.** SmallWorlds runs a real community today, but it changes quickly and gives no guarantees. You are in charge of your own infrastructure, including its backups, updates and risks. Start small, and keep a second copy of anything you can't afford to lose.
 
 <p align="center">
   <img src="screenshots/screen_dashboard.png" alt="SmallWorlds dashboard showing running applications and infrastructure" width="800"><br>
@@ -19,10 +19,10 @@ declared in Git.
 
 ## See it first
 
-- [Overview video](https://www.youtube.com/watch?v=SlmCuCO0QyM) (4:38): what a
+- [Overview video](https://www.youtube.com/watch?v=uN1HWzSi2pQ) (4:40): what a
   community gets, where it runs and how it stays safe.
-- *Operating a SmallWorlds cluster*, four short episodes for the person who runs
-  one, on the [SmallWorlds YouTube channel](https://www.youtube.com/@SmallWorlds-j3q).
+- Four short episodes for the operator, the person who runs a community's
+  server, on the [SmallWorlds YouTube channel](https://www.youtube.com/@SmallWorlds-j3q).
 - The [SmallWorlds Lightning Talk](https://rawcdn.githack.com/smallworlds-project/smallworlds/ddfb5de/lightning_talk.html).
 - The [Ring 0 board](https://smallworlds-project.github.io/smallworlds/): every
   update, tried on a canary cluster before any community is offered it.

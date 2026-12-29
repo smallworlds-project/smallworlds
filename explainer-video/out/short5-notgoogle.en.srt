@@ -1,0 +1,59 @@
+1
+00:00:00,200 --> 00:00:02,350
+Who owns your digital life?
+
+2
+00:00:02,820 --> 00:00:04,810
+This is not Google Photos.
+
+3
+00:00:05,130 --> 00:00:06,720
+It runs on our own server.
+
+4
+00:00:07,220 --> 00:00:08,690
+Your phone backs up to it.
+
+5
+00:00:09,010 --> 00:00:12,065
+Timeline, albums, sharing: all there.
+
+6
+00:00:12,565 --> 00:00:13,420
+And your files?
+
+7
+00:00:13,640 --> 00:00:14,650
+Same server.
+
+8
+00:00:15,150 --> 00:00:16,650
+A whiteboard for your plans?
+
+9
+00:00:16,970 --> 00:00:17,965
+Same server.
+
+10
+00:00:18,465 --> 00:00:19,480
+Video calls?
+
+11
+00:00:19,700 --> 00:00:20,610
+Same server.
+
+12
+00:00:21,110 --> 00:00:22,610
+All of it open source.
+
+13
+00:00:22,930 --> 00:00:25,830
+No ads, and no storage plan to outgrow.
+
+14
+00:00:26,530 --> 00:00:27,490
+SmallWorlds.
+
+15
+00:00:27,710 --> 00:00:28,640
+Try it yourself.

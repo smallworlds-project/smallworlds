@@ -1,0 +1,36 @@
+/* YouTube Shorts: 1080×1920. YouTube's own buttons cover the right edge of the lower
+   half and the bottom fifth, so pictures stay above y 1290 and captions above y 1520. */
+#stage { width: 1080px; height: 1920px; }
+.hook { position: absolute; left: 70px; width: 940px; text-align: center; font: 800 112px/1.04 var(--display); letter-spacing: -.035em; }
+.hook em { font-style: normal; color: var(--sun); } .hook.bad em { color: var(--coral); } .hook.good em { color: var(--teal); }
+.ctr { position: absolute; left: 0; width: 1080px; display: flex; justify-content: center; }
+.title { position: absolute; left: 70px; width: 940px; text-align: center; font: 800 72px/1.08 var(--display); letter-spacing: -.025em; }
+.title em { font-style: normal; color: var(--teal); }
+#captions { position: absolute; left: 90px; width: 900px; top: 1345px; height: 170px; }
+#captions .cap { position: absolute; left: 0; right: 0; top: 0; height: 170px; display: grid; place-items: center; text-align: center;
+  font: 800 62px/1.18 var(--display); letter-spacing: -.015em; color: #fff; text-shadow: 0 4px 18px rgba(0,0,0,.9), 0 0 4px rgba(0,0,0,.9); visibility: hidden; }
+#captions .cap p { text-wrap: balance; word-spacing: .06em; }
+#sbrand { position: absolute; left: 0; width: 1080px; top: 118px; display: flex; justify-content: center; align-items: center; gap: 14px; font: 700 34px/1 var(--display); color: rgba(255,255,255,.85); }
+.ptile { position: absolute; border-radius: 18px; overflow: hidden; }
+.ptile svg { display: block; width: 100%; height: 100%; }
+.phoneframe { position: absolute; border-radius: 56px; border: 13px solid #22355a; background: #0a1a36; box-shadow: 0 40px 110px rgba(0,0,0,.6); }
+.bigrow { position: absolute; left: 110px; width: 860px; height: 162px; display: flex; align-items: center; gap: 34px; padding: 0 36px; }
+.bigrow i { width: 104px; height: 104px; border-radius: 28px; display: grid; place-items: center; font-size: 60px; font-style: normal; color: #071d3b; flex: none; }
+.bigrow b { display: block; font: 800 46px/1 var(--display); }
+.bigrow small { display: block; margin-top: 12px; font: 500 30px/1 var(--sans); color: var(--mute); }
+.bigrow .tickc { margin-left: auto; width: 64px; height: 64px; border-radius: 50%; background: var(--ok); color: #052032; display: grid; place-items: center; font-size: 42px; flex: none; }
+.bigchip { display: inline-flex; align-items: center; gap: 18px; padding: 24px 38px; border-radius: 999px; border: 2.5px solid currentColor; background: rgba(4,18,43,.7); font: 800 46px/1 var(--display); white-space: nowrap; }
+.lab { position: absolute; text-align: center; font: 700 38px/1.15 var(--display); }
+.lab small { display: block; margin-top: 8px; font: 500 29px/1.2 var(--sans); color: var(--mute); }
+.endmark { font: 800 146px/1 var(--display); letter-spacing: -.035em; text-align: center; }
+.endmark b { color: var(--cyan); }
+#captions, #sbrand { z-index: 5; } .scene { z-index: 1; }
+.term { background: #050d1d; border: 3px solid #22355a; border-radius: 28px; overflow: hidden; padding-bottom: 30px; box-shadow: 0 40px 110px rgba(0,0,0,.6); }
+.term .tbar { height: 62px; background: #13233f; display: flex; align-items: center; gap: 14px; padding-left: 28px; margin-bottom: 26px; }
+.term .tbar i { width: 20px; height: 20px; border-radius: 50%; background: #ff6554; } .term .tbar i + i { background: #ffd34e; } .term .tbar i + i + i { background: #3ee08f; }
+.term p { margin: 0; padding: 12px 40px; font: 700 50px/1.2 var(--mono); color: #fff; white-space: pre; min-height: 84px; box-sizing: border-box; }
+.term u { text-decoration: none; color: var(--teal); }
+.tile2 { position: absolute; width: 440px; height: 218px; border-radius: 34px; padding: 30px 32px; box-sizing: border-box; background: rgba(16,34,66,.92); border: 2.5px solid #2b4674; }
+.tile2 i { float: left; width: 88px; height: 88px; border-radius: 24px; display: grid; place-items: center; font-size: 54px; color: #071d3b; margin-right: 22px; }
+.tile2 b { display: block; font: 800 42px/1.05 var(--display); padding-top: 6px; } .tile2 small { display: block; clear: both; padding-top: 24px; font: 600 30px/1 var(--mono); color: #a9c3ea; white-space: nowrap; }
+.tile2 em { position: absolute; right: 24px; top: 24px; width: 22px; height: 22px; border-radius: 50%; background: var(--ok); box-shadow: 0 0 18px var(--ok); }

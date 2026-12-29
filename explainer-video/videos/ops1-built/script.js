@@ -1,6 +1,7 @@
 // Operator series, episode 1: how it is built and installed.
 module.exports = {
   title: 'Operating a SmallWorlds cluster — 1. How it is built and installed',
+  voice: 'breeze',
   lines: [
     // Title and who this is for
     { scene: 'intro', part: 'series', text: 'This series is for the person who runs a small world: the operator.' },
