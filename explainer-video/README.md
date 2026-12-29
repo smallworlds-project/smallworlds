@@ -6,11 +6,11 @@ voice (Breeze TTS 2; Kokoro through sherpa-onnx without a GPU), and ffmpeg for t
 
 | Video | Folder | For |
 |---|---|---|
-| [Your community's own digital world](https://www.youtube.com/watch?v=SlmCuCO0QyM) (4:40) | `videos/overview/` | anyone new to SmallWorlds |
-| Operating a SmallWorlds cluster — [1. How it is built and installed](https://www.youtube.com/watch?v=UUzfy5GgXNU) (3:27) | `videos/ops1-built/` | operators |
-| … [2. Members, data and safety](https://www.youtube.com/watch?v=14mJ1rjMlj0) (2:45) | `videos/ops2-safety/` | operators |
-| … [3. Updates you decide on](https://www.youtube.com/watch?v=YR_JC0546Yg) (2:44) | `videos/ops3-updates/` | operators |
-| … [4. A community without internet](https://www.youtube.com/watch?v=3pfuS2prmjk) (2:00) | `videos/ops4-offline/` | operators |
+| [Who owns your digital life? Meet SmallWorlds](https://www.youtube.com/watch?v=uN1HWzSi2pQ) (4:40) | `videos/overview/` | anyone new to SmallWorlds |
+| For operators — [1. Your own cloud on one server: how it is built](https://www.youtube.com/watch?v=33kXADVH_Ys) (3:27) | `videos/ops1-built/` | operators |
+| … [2. Passkeys, backups and a private network](https://www.youtube.com/watch?v=Zp1CGIc5A9E) (2:45) | `videos/ops2-safety/` | operators |
+| … [3. Self-hosted updates that prove themselves first](https://www.youtube.com/watch?v=zE1s9jcjW70) (2:44) | `videos/ops3-updates/` | operators |
+| … [4. Running a community without internet](https://www.youtube.com/watch?v=Ovk85aVFw1w) (2:00) | `videos/ops4-offline/` | operators |
 
 Seven YouTube Shorts (vertical, 1080×1920, 30 fps, captions burnt into the picture). The first four
 lead to the overview, the last three to trying it (they end on the two commands):

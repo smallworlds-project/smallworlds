@@ -19,10 +19,10 @@ declared in Git.
 
 ## See it first
 
-- [Overview video](https://www.youtube.com/watch?v=SlmCuCO0QyM) (4:40): what a
+- [Overview video](https://www.youtube.com/watch?v=uN1HWzSi2pQ) (4:40): what a
   community gets, where it runs and how it stays safe.
-- *Operating a SmallWorlds cluster*, four short episodes for the person who runs
-  one, on the [SmallWorlds YouTube channel](https://www.youtube.com/@SmallWorlds-j3q).
+- Four short episodes for the operator, the person who runs a community's
+  server, on the [SmallWorlds YouTube channel](https://www.youtube.com/@SmallWorlds-j3q).
 - The [SmallWorlds Lightning Talk](https://rawcdn.githack.com/smallworlds-project/smallworlds/ddfb5de/lightning_talk.html).
 - The [Ring 0 board](https://smallworlds-project.github.io/smallworlds/): every
   update, tried on a canary cluster before any community is offered it.
