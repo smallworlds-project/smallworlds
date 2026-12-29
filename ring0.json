@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-29T11:05:21Z",
+ "updated": "2026-12-29T11:56:06Z",
  "repository": "smallworlds-project/smallworlds",
  "branch": "main",
  "head": {
@@ -986,5 +986,19 @@
    }
   }
  ],
- "pulls": []
+ "pulls": [
+  {
+   "number": 349,
+   "title": "Seven YouTube Shorts, and a friendlier status notice",
+   "author": "stephan271",
+   "created": "2026-12-29T11:55:24Z",
+   "draft": false,
+   "queued": false,
+   "rejected": false,
+   "labels": [],
+   "cards": [
+    "repository"
+   ]
+  }
+ ]
 }
