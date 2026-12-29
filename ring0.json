@@ -1,13 +1,13 @@
 {
  "schema": 1,
- "updated": "2026-12-29T22:43:07Z",
+ "updated": "2026-12-29T22:45:10Z",
  "repository": "smallworlds-project/smallworlds",
  "branch": "main",
  "head": {
   "commit": "a2612dd9b78402439ea210ef280cfd23b65411b0",
-  "state": null,
-  "description": null,
-  "date": null
+  "state": "pending",
+  "description": "Ring 0 is syncing and verifying this commit",
+  "date": "2026-12-29T22:44:07Z"
  },
  "now": {
   "state": "updating",
@@ -19,9 +19,9 @@
     "immich"
    ]
   },
-  "step": "waiting",
-  "step_since": null,
-  "started": null,
+  "step": "sync",
+  "step_since": "2026-12-29T22:44:23Z",
+  "started": "2026-12-29T22:44:07Z",
   "queued": [
    {
     "number": 352,
@@ -373,7 +373,7 @@
    "images": [],
    "operation": {
     "phase": "Succeeded",
-    "finished": "2026-12-29T22:19:10Z",
+    "finished": "2026-12-29T22:44:52Z",
     "message": null
    },
    "wave": 0
@@ -650,7 +650,11 @@
    "cards": [
     "immich"
    ],
-   "verdict": null
+   "verdict": {
+    "state": "pending",
+    "description": "Ring 0 is syncing and verifying this commit",
+    "date": "2026-12-29T22:44:07Z"
+   }
   },
   {
    "commit": "658d698575be96a94b15dc82624a8f637f1674d8",
