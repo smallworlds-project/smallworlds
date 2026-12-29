@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-29T13:57:58Z",
+ "updated": "2026-12-29T14:08:10Z",
  "repository": "smallworlds-project/smallworlds",
  "branch": "main",
  "head": {
@@ -989,7 +989,7 @@
  "pulls": [
   {
    "number": 349,
-   "title": "Seven YouTube Shorts, and a friendlier status notice",
+   "title": "Seven YouTube Shorts, a new voice for all videos, and a friendlier status notice",
    "author": "stephan271",
    "created": "2026-12-29T11:55:24Z",
    "draft": false,
