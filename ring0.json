@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-29T22:22:34Z",
+ "updated": "2026-12-29T22:24:38Z",
  "repository": "smallworlds-project/smallworlds",
  "branch": "main",
  "head": {
@@ -23,8 +23,8 @@
     "pod-gateway"
    ]
   },
-  "step": "converge",
-  "step_since": "2026-12-29T22:19:44Z",
+  "step": "checks",
+  "step_since": "2026-12-29T22:24:19Z",
   "started": "2026-12-29T22:18:05Z",
   "queued": [
    {
@@ -600,9 +600,9 @@
     "rclone/rclone:1.76@sha256:62dae32d3bf7a5d665b6bdb184ae8a154f94a4ef3481de0172d9f25768166134"
    ],
    "operation": {
-    "phase": "Running",
-    "finished": null,
-    "message": "waiting for completion of hook batch/Job/nextcloud-oidc-config"
+    "phase": "Succeeded",
+    "finished": "2026-12-29T22:22:34Z",
+    "message": null
    },
    "wave": 1
   },
