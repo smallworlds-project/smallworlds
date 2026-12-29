@@ -1,0 +1,55 @@
+1
+00:00:00,200 --> 00:00:02,350
+Who owns your digital life?
+
+2
+00:00:02,820 --> 00:00:04,465
+Self-hosting is fun.
+
+3
+00:00:04,685 --> 00:00:06,555
+Until you press update.
+
+4
+00:00:08,055 --> 00:00:11,965
+So we run a cluster whose
+only job is to go first.
+
+5
+00:00:12,285 --> 00:00:17,380
+We call it Ring Zero, and
+it holds only example data.
+
+6
+00:00:17,880 --> 00:00:23,410
+Every update is installed there, tested
+with real sign-ins, and watched.
+
+7
+00:00:23,730 --> 00:00:26,540
+If it fails, it is never offered to you.
+
+8
+00:00:27,040 --> 00:00:29,585
+If it passes, you decide when.
+
+9
+00:00:29,905 --> 00:00:33,145
+One button at a time, your server follows.
+
+10
+00:00:33,645 --> 00:00:35,155
+And anyone can watch.
+
+11
+00:00:35,475 --> 00:00:36,735
+The board is public.
+
+12
+00:00:37,535 --> 00:00:38,635
+SmallWorlds.
+
+13
+00:00:38,855 --> 00:00:42,005
+Every community in control
+of its digital world.

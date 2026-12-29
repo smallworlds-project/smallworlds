@@ -1,0 +1,25 @@
+her || h ɜː ɹ
+or || ɔː ɹ
+else's || ˈ ɛ l s ᵻ z
+mira's || mˈ ɪ ɹ ə z
+username || jˈ uː z ɚ nˌ e ɪ m
+whiteboard || wˈ a ɪ t b oː ɹ d
+passkey || pˈ æ s   kˈ iː
+passkeys || pˈ æ s   kˈ iː z
+smallworlds || s mˈ ɔː l wˌ ɜː l d z
+family's || fˈ æ m l i z
+community's || k ə mˈ j uː n ɪ ɾ i z
+member's || mˈ ɛ m b ɚ z
+operator's || ˈ ɑː p ɚ ɹˌ e ɪ ɾ ɚ z
+cluster's || k lˈ ʌ s t ɚ z
+link's || lˈ ɪ ŋ k s
+syncs || sˈ ɪ ŋ k s
+runtime || ɹˈ ʌ n t a ɪ m
+hetzner || hˈ ɛ t s n ɚ
+contabo || k ɑː n tˈ ɑː b o ʊ
+tailscale || tˈ e ɪ l s k e ɪ l
+headscale || hˈ ɛ d s k e ɪ l
+kubernetes || kˌ uː b ɚ nˈ ɛ ɾ i z
+keycloak || kˈ iː k l o ʊ k
+postgres || pˈ o ʊ s t ɡ ɹ ɛ s
+members' || mˈ ɛ m b ɚ z

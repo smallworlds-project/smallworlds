@@ -10,7 +10,7 @@ single-node Kubernetes cluster, and Argo CD keeps everything on it in the state
 declared in Git.
 
 > [!WARNING]
-> **Prototype — not production-ready.** SmallWorlds is still in an early prototyping state. It is intended for experimentation and evaluation only, and is **not yet suitable for production environments**. Expect breaking changes, incomplete hardening, and no stability or upgrade guarantees. Use at your own risk.
+> **A young project: your server, your responsibility.** SmallWorlds runs a real community today, but it changes quickly and gives no guarantees. You are in charge of your own infrastructure, including its backups, updates and risks. Start small, and keep a second copy of anything you can't afford to lose.
 
 <p align="center">
   <img src="screenshots/screen_dashboard.png" alt="SmallWorlds dashboard showing running applications and infrastructure" width="800"><br>

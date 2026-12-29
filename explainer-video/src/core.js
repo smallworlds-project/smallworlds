@@ -2,6 +2,7 @@
 // frame (window.seek), the painted background and small animation helpers.
 // Nothing runs by itself: every frame is a pure function of time.
 const PLAN = window.PLAN;
+const [VW, VH] = PLAN.size || [1920, 1080]; // a Short is 1080×1920
 const stage = document.getElementById('stage');
 const tl = gsap.timeline({ paused: true, defaults: { ease: 'power3.out' } });
 gsap.ticker.lagSmoothing(0);
@@ -107,7 +108,9 @@ function scene(name, html) {
   el.innerHTML = html;
   stage.appendChild(el);
   const first = s.start === 0, last = name === sceneNames[sceneNames.length - 1];
-  tl.fromTo(el, { autoAlpha: 0, scale: 1.04 }, { autoAlpha: 1, scale: 1, duration: first ? 0.9 : 0.55, ease: 'power2.out' }, s.start);
+  // A Short shows its hook from the very first frame.
+  if (first && PLAN.short) gsap.set(el, { autoAlpha: 1 });
+  else tl.fromTo(el, { autoAlpha: 0, scale: 1.04 }, { autoAlpha: 1, scale: 1, duration: first ? 0.9 : 0.55, ease: 'power2.out' }, s.start);
   if (!last) tl.to(el, { autoAlpha: 0, scale: 0.97, duration: 0.36, ease: 'power2.in' }, s.end - 0.36);
   return { el, t0: s.start, t1: s.end, $: (q) => el.querySelector(q), $$: (q) => [...el.querySelectorAll(q)] };
 }
@@ -171,10 +174,10 @@ function mood(t) {
   return [mix(prev[0], cur[0], k), mix(prev[1], cur[1], k)];
 }
 function drawBg(t) {
-  const g = ctx.createLinearGradient(0, 0, 0, 1080);
+  const g = ctx.createLinearGradient(0, 0, 0, VH);
   g.addColorStop(0, '#04122b'); g.addColorStop(1, '#020916');
   ctx.globalCompositeOperation = 'source-over';
-  ctx.fillStyle = g; ctx.fillRect(0, 0, 1920, 1080);
+  ctx.fillStyle = g; ctx.fillRect(0, 0, VW, VH);
   const [m1, m2] = mood(t);
   ctx.globalCompositeOperation = 'lighter';
   const blobs = [
@@ -182,13 +185,14 @@ function drawBg(t) {
     [1500 + Math.cos(t * 0.08) * 240, 820 + Math.sin(t * 0.1) * 140, 900, m2, 0.8],
     [1100 + Math.sin(t * 0.07 + 2) * 300, 180 + Math.cos(t * 0.06) * 90, 560, m2, 0.4],
   ];
-  for (const [x, y, rad, c, a] of blobs) {
+  for (const [bx, by, rad, c, a] of blobs) {
+    const x = bx * VW / 1920, y = by * VH / 1080;
     const rg = ctx.createRadialGradient(x, y, 0, x, y, rad);
     rg.addColorStop(0, `rgba(${c[0]},${c[1]},${c[2]},${a})`); rg.addColorStop(1, 'rgba(0,0,0,0)');
-    ctx.fillStyle = rg; ctx.fillRect(0, 0, 1920, 1080);
+    ctx.fillStyle = rg; ctx.fillRect(0, 0, VW, VH);
   }
   for (const s of stars) {
-    const x = (s.x - t * 5 * s.z + 19200) % 1920, y = s.y + Math.sin(t * 0.2 + s.p) * 3 * s.z;
+    const x = (s.x - t * 5 * s.z + 19200) % 1920 * VW / 1920, y = s.y * VH / 1080 + Math.sin(t * 0.2 + s.p) * 3 * s.z;
     const a = (0.3 + 0.55 * (0.5 + 0.5 * Math.sin(t * (0.8 + s.z) + s.p))) * s.z;
     ctx.fillStyle = `rgba(200,225,255,${a.toFixed(3)})`;
     ctx.beginPath(); ctx.arc(x, y, s.s * s.z, 0, 6.2832); ctx.fill();

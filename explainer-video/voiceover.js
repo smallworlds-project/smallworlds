@@ -1,5 +1,6 @@
 #!/usr/bin/env node
-// The narration, offline: sherpa-onnx with Kokoro (speaker bm_george).
+// The narration, offline: sherpa-onnx with Kokoro (speaker bm_george), or for a Short
+// the sentences voice/breeze.py has spoken into build/<video>/voice/ (see README.md).
 //
 //   node voiceover.js <video>        e.g. node voiceover.js overview
 //
@@ -7,6 +8,8 @@
 //   narration.wav   the whole voice track, pauses included
 //   timeline.js     window.PLAN: when each scene, line and sentence is spoken
 // and out/<video>.en.srt beside the video.
+//   node voiceover.js <video> --sentences   only prints what is to be spoken, as JSON
+//   VOICE=kokoro node voiceover.js <short>  a Short with the Kokoro voice
 //
 // Each sentence is synthesised on its own and the pauses are inserted here,
 // because Kokoro's own pauses between sentences are too short for a calm read.
@@ -15,35 +18,59 @@ const path = require('path');
 const sherpa = require('sherpa-onnx-node');
 
 const VIDEO = process.argv[2] || 'overview';
-const { title, lines } = require(`./videos/${VIDEO}/script.js`);
+const { title, lines, short } = require(`./videos/${VIDEO}/script.js`);
 const SPEED = Number(process.env.VOICE_SPEED || 1.0);
 const SPEAKER = 9; // bm_george
 // Pauses in seconds: after a fragment of up to three words, after a sentence, between scenes.
-const GAP = { short: 0.4, sentence: 0.6, scene: 1.2 };
-const LEAD = 0.8, PRE_ROLL = 0.45, TAIL = 3.0, FPS = 24;
+// A YouTube Short (`short: true` in its script) is vertical, starts at once and moves faster.
+const GAP = short ? { short: 0.22, sentence: 0.32, scene: 0.5 } : { short: 0.4, sentence: 0.6, scene: 1.2 };
+const LEAD = short ? 0.2 : 0.8, PRE_ROLL = short ? 0.3 : 0.45, TAIL = short ? 2.2 : 3.0, FPS = short ? 30 : 24;
+
+const split = (s) => s.split(/(?<=[.!?:])\s+(?=[A-Z0-9"“])/);
+const words = (s) => s.trim().split(/\s+/).length;
+const toSay = lines.flatMap((l) => split(l.say || l.text));
+if (process.argv.includes('--sentences')) { console.log(JSON.stringify(toSay)); process.exit(); }
+
+// Sentences spoken beforehand; they must be those of the script as it is now.
+function recorded() {
+  const dir = path.join(__dirname, 'build', VIDEO, 'voice'), list = path.join(dir, 'sentences.json');
+  if (!fs.existsSync(list)) throw new Error(`no voice in ${dir}: see README.md (the voice of the Shorts), or VOICE=kokoro`);
+  if (JSON.stringify(JSON.parse(fs.readFileSync(list, 'utf8'))) !== JSON.stringify(toSay)) throw new Error('script.js has changed since voice/breeze.py spoke it');
+  let i = 0;
+  return () => sherpa.readWave(path.join(dir, String(i++).padStart(2, '0') + '.wav'));
+}
 
 // sherpa-onnx 2 no longer ships espeak-ng (its `dataDir` is ignored): Kokoro reads
 // its phonemes from a lexicon, `lexicon-en-us.txt` from the same "tts-models" release.
+function kokoro() {
 const modelRoot = path.join(__dirname, 'build/model');
 const modelDir = path.join(modelRoot, 'kokoro-en-v0_19');
 const lexicon = path.join(modelRoot, 'lexicon-en-us.txt');
 if (!fs.existsSync(lexicon)) throw new Error(`missing ${lexicon}: see README.md (Requirements)`);
+// The model skips a word it has no pronunciation for and only mentions it on stderr.
+// Words missing from that lexicon are written in lexicon-extra.txt; any other stops here.
+const extra = path.join(__dirname, 'lexicon-extra.txt');
+const known = new Set([lexicon, extra].flatMap((f) => fs.readFileSync(f, 'utf8').split('\n').map((l) => l.split(' || ')[0])));
+const unknown = [...new Set(lines.flatMap((l) => (l.say || l.text).toLowerCase().replace(/’/g, "'").match(/[a-z]+(?:'[a-z]*)*/g) || []))].filter((w) => !known.has(w));
+if (unknown.length) throw new Error(`no pronunciation for: ${unknown.join(', ')} (add them to lexicon-extra.txt, or use "say")`);
+const merged = path.join(modelRoot, 'lexicon-merged.txt');
+fs.writeFileSync(merged, [extra, lexicon].map((f) => fs.readFileSync(f, 'utf8').trim()).join('\n') + '\n');
 const tts = new sherpa.OfflineTts({
   model: {
     kokoro: {
       model: path.join(modelDir, 'model.onnx'),
       voices: path.join(modelDir, 'voices.bin'),
       tokens: path.join(modelDir, 'tokens.txt'),
-      lexicon,
+      lexicon: merged,
     },
     numThreads: 4,
     provider: 'cpu',
   },
   maxNumSentences: 1,
 });
-
-const split = (s) => s.split(/(?<=[.!?:])\s+(?=[A-Z0-9"“])/);
-const words = (s) => s.trim().split(/\s+/).length;
+return (text) => tts.generate({ text, sid: SPEAKER, speed: SPEED });
+}
+const speak = (process.env.VOICE || (short ? 'breeze' : 'kokoro')) === 'kokoro' ? kokoro() : recorded();
 
 let sr = 24000;
 const chunks = [];
@@ -56,7 +83,7 @@ const spoken = lines.map((line) => {
   const shown = split(line.text), said = split(line.say || line.text);
   if (shown.length !== said.length) throw new Error(`"say" must have as many sentences as "text": ${line.text}`);
   return said.map((s, i) => {
-    const a = tts.generate({ text: s, sid: SPEAKER, speed: SPEED });
+    const a = speak(s);
     sr = a.sampleRate;
     return { text: shown[i], samples: a.samples };
   });
@@ -96,7 +123,7 @@ const all = new Float32Array(chunks.reduce((n, c) => n + c.length, 0));
 let o = 0;
 for (const c of chunks) { all.set(c, o); o += c.length; }
 sherpa.writeWave(path.join(outDir, 'narration.wav'), { samples: all, sampleRate: sr });
-const plan = { video: VIDEO, title, fps: FPS, total, scenes, cues };
+const plan = { video: VIDEO, title, fps: FPS, total, scenes, cues, ...(short && { short: true, size: [1080, 1920] }) };
 fs.writeFileSync(path.join(outDir, 'timeline.js'), 'window.PLAN = ' + JSON.stringify(plan) + ';\n');
 
 // Subtitles: one entry per sentence, at most two lines of about 42 characters;

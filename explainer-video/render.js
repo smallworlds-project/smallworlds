@@ -18,7 +18,7 @@ const build = path.join(__dirname, 'build', VIDEO);
 const planFile = path.join(build, 'timeline.js');
 if (!fs.existsSync(planFile)) { console.error(`No timeline: run "node voiceover.js ${VIDEO}" first.`); process.exit(1); }
 const plan = JSON.parse(fs.readFileSync(planFile, 'utf8').replace(/^window\.PLAN = /, '').replace(/;\s*$/, ''));
-const FPS = plan.fps, W = 1920, H = 1080;
+const FPS = plan.fps, [W, H] = plan.size || [1920, 1080];
 const frames = Math.round(plan.total * FPS);
 const url = 'file://' + path.join(__dirname, 'videos', VIDEO, 'index.html');
 const arg = (name) => { const i = process.argv.indexOf(name); return i > 0 ? process.argv[i + 1] : null; };
