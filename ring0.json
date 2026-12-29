@@ -1,19 +1,25 @@
 {
  "schema": 1,
- "updated": "2026-12-29T15:09:09Z",
+ "updated": "2026-12-29T15:43:49Z",
  "repository": "smallworlds-project/smallworlds",
  "branch": "main",
  "head": {
-  "commit": "3089e628ecd136f5437411bcf8c88ec5a2320c65",
-  "state": "success",
-  "description": "Ring 0: converged, load settled after 2 min, smoke 17 hosts, e2e 56 passed, 9 skipped; data 4/4 apps intact, storage: Garage v2.6.0, rclone\u2026",
-  "date": "2026-12-26T04:22:50Z"
+  "commit": "199fdf7b3b6857e905715acb0f36d2b861115ef2",
+  "state": null,
+  "description": null,
+  "date": null
  },
  "now": {
-  "state": "up-to-date",
-  "commit": "3089e628ecd136f5437411bcf8c88ec5a2320c65",
-  "pull": null,
-  "step": null,
+  "state": "updating",
+  "commit": "199fdf7b3b6857e905715acb0f36d2b861115ef2",
+  "pull": {
+   "number": 349,
+   "title": "Seven YouTube Shorts, a new voice for all videos, and a friendlier status notice",
+   "cards": [
+    "repository"
+   ]
+  },
+  "step": "waiting",
   "step_since": null,
   "started": null,
   "queued": [],
@@ -289,7 +295,7 @@
    "source": "base",
    "chart": null,
    "version": null,
-   "revision": "3089e628ecd136f5437411bcf8c88ec5a2320c65",
+   "revision": "199fdf7b3b6857e905715acb0f36d2b861115ef2",
    "images": [
     "docker.io/grafana/alloy:v1.23.0@sha256:b209f37fad4426ba7ce4bc9911a5b4db3d369502543558845c7d3699fd48fb74",
     "docker.io/grafana/loki:3.7.11@sha256:4c86f2ad5003304c8da84d29da2279b04eb999d716f8089c88e4fa4a44b0781e"
@@ -345,7 +351,7 @@
    "source": "base",
    "chart": null,
    "version": null,
-   "revision": "3089e628ecd136f5437411bcf8c88ec5a2320c65",
+   "revision": "199fdf7b3b6857e905715acb0f36d2b861115ef2",
    "images": [
     "docker.io/velero/velero:v1.18.2",
     "velero/velero-plugin-for-aws:v1.15.0@sha256:cb8fdbefc54e2d99b124f6611bc8cad31a1e546689dfb2a32c9307339c492750"
@@ -384,7 +390,7 @@
    "source": "base",
    "chart": null,
    "version": null,
-   "revision": "3089e628ecd136f5437411bcf8c88ec5a2320c65",
+   "revision": "199fdf7b3b6857e905715acb0f36d2b861115ef2",
    "images": [
     "python:3.15-slim@sha256:614f36057c9e5cc2d5e0f537d9e6986170e27bc010d05aefe969ab3e11da9f5f"
    ],
@@ -600,6 +606,50 @@
   }
  ],
  "commits": [
+  {
+   "commit": "199fdf7b3b6857e905715acb0f36d2b861115ef2",
+   "title": "Seven YouTube Shorts, a new voice for all videos, and a friendlier status notice",
+   "author": "stephan271",
+   "date": "2026-12-29T15:41:45Z",
+   "pull": 349,
+   "cards": [
+    "repository"
+   ],
+   "verdict": null
+  },
+  {
+   "commit": "b9a9aa135b6fb4be9edd3f725d72d994636c1475",
+   "title": "explainer-video: link the new uploads",
+   "author": "stephan271",
+   "date": "2026-12-29T15:10:20Z",
+   "pull": null,
+   "cards": [
+    "repository"
+   ],
+   "verdict": null
+  },
+  {
+   "commit": "b66e719178599dfa988b2754a5bae641092fffc8",
+   "title": "explainer-video: the long videos get the Shorts' voice",
+   "author": "stephan271",
+   "date": "2026-12-29T14:07:17Z",
+   "pull": null,
+   "cards": [
+    "repository"
+   ],
+   "verdict": null
+  },
+  {
+   "commit": "4201582e73ea1c0ba0393b52ca31b5116590c07b",
+   "title": "explainer-video: seven YouTube Shorts, and a new status notice",
+   "author": "stephan271",
+   "date": "2026-12-29T11:55:09Z",
+   "pull": null,
+   "cards": [
+    "repository"
+   ],
+   "verdict": null
+  },
   {
    "commit": "3089e628ecd136f5437411bcf8c88ec5a2320c65",
    "title": "Update Helm chart kube-prometheus-stack to v96.9.4 (#348)",
@@ -932,73 +982,7 @@
     "description": "Ring 0: converged, load settled after 3 min, smoke 17 hosts, e2e 56 passed, 9 skipped; data 4/4 apps intact, storage: Garage v2.6.0, rclone\u2026",
     "date": "2026-12-21T20:12:35Z"
    }
-  },
-  {
-   "commit": "890f25f2e0af7c822fe92b71d7d9249f69181f26",
-   "title": "backup: keep the ring1-* names",
-   "author": "stephan271",
-   "date": "2026-12-21T19:50:48Z",
-   "pull": null,
-   "cards": [
-    "repository"
-   ],
-   "verdict": null
-  },
-  {
-   "commit": "a15bc404bee8c97c830b0fa9bccabb390c228532",
-   "title": "backup: run the NAS pull for any community",
-   "author": "stephan271",
-   "date": "2026-12-21T19:47:35Z",
-   "pull": null,
-   "cards": [
-    "repository"
-   ],
-   "verdict": null
-  },
-  {
-   "commit": "ba31a789f9219e2bbb1f4384d3084e4b5ed3bb01",
-   "title": "Update Helm chart kube-prometheus-stack to v96.8.1 (#325)",
-   "author": "renovate[bot]",
-   "date": "2026-12-21T17:01:32Z",
-   "pull": 325,
-   "cards": [
-    "kube-prometheus-stack"
-   ],
-   "verdict": {
-    "state": "success",
-    "description": "Ring 0: converged, load settled after 2 min, smoke 17 hosts, e2e 56 passed, 9 skipped; data 4/4 apps intact, storage: Garage v2.6.0, rclone\u2026",
-    "date": "2026-12-21T17:22:51Z"
-   }
-  },
-  {
-   "commit": "7f936dc7644b864f08ee3611e8fe92392a850e9e",
-   "title": "Update Helm chart cert-manager to v1.22.0 (#324)",
-   "author": "renovate[bot]",
-   "date": "2026-12-21T16:41:23Z",
-   "pull": 324,
-   "cards": [
-    "cert-manager"
-   ],
-   "verdict": {
-    "state": "success",
-    "description": "Ring 0: converged, load settled after 2 min, smoke 17 hosts, e2e 56 passed, 9 skipped; data 4/4 apps intact, storage: Garage v2.6.0, rclone\u2026",
-    "date": "2026-12-21T17:01:27Z"
-   }
   }
  ],
- "pulls": [
-  {
-   "number": 349,
-   "title": "Seven YouTube Shorts, a new voice for all videos, and a friendlier status notice",
-   "author": "stephan271",
-   "created": "2026-12-29T11:55:24Z",
-   "draft": false,
-   "queued": false,
-   "rejected": false,
-   "labels": [],
-   "cards": [
-    "repository"
-   ]
-  }
- ]
+ "pulls": []
 }
