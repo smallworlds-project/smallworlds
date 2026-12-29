@@ -1,34 +1,32 @@
 {
  "schema": 1,
- "updated": "2026-12-29T22:14:49Z",
+ "updated": "2026-12-29T22:16:53Z",
  "repository": "smallworlds-project/smallworlds",
  "branch": "main",
  "head": {
-  "commit": "199fdf7b3b6857e905715acb0f36d2b861115ef2",
-  "state": "success",
-  "description": "Ring 0: converged, load settled after 2 min, smoke 17 hosts, e2e 56 passed, 9 skipped; data 4/4 apps intact, storage: Garage v2.6.0, rclone\u2026",
-  "date": "2026-12-29T16:01:19Z"
+  "commit": "658d698575be96a94b15dc82624a8f637f1674d8",
+  "state": null,
+  "description": null,
+  "date": null
  },
  "now": {
   "state": "updating",
-  "commit": "199fdf7b3b6857e905715acb0f36d2b861115ef2",
-  "pull": null,
-  "step": "merge",
+  "commit": "658d698575be96a94b15dc82624a8f637f1674d8",
+  "pull": {
+   "number": 350,
+   "title": "Update Docker image python to 0f67aa5 (#350)",
+   "cards": [
+    "canary-follower",
+    "immich",
+    "join",
+    "operator-board",
+    "pod-gateway"
+   ]
+  },
+  "step": "waiting",
   "step_since": null,
   "started": null,
   "queued": [
-   {
-    "number": 350,
-    "title": "Update Docker image python to 0f67aa5",
-    "cards": [
-     "canary-follower",
-     "immich",
-     "join",
-     "operator-board",
-     "pod-gateway"
-    ],
-    "since": "2026-12-29T22:13:09Z"
-   },
    {
     "number": 351,
     "title": "Update gallery to v6.0.1",
@@ -71,8 +69,8 @@
    }
   ],
   "stuck": null,
-  "action": "merged #348",
-  "waiting": "no queued update is ready"
+  "action": "merged #350",
+  "waiting": null
  },
  "applications": [
   {
@@ -400,7 +398,7 @@
    "source": "base",
    "chart": null,
    "version": null,
-   "revision": "199fdf7b3b6857e905715acb0f36d2b861115ef2",
+   "revision": "658d698575be96a94b15dc82624a8f637f1674d8",
    "images": [
     "docker.io/velero/velero:v1.18.2",
     "velero/velero-plugin-for-aws:v1.15.0@sha256:cb8fdbefc54e2d99b124f6611bc8cad31a1e546689dfb2a32c9307339c492750"
@@ -655,6 +653,21 @@
   }
  ],
  "commits": [
+  {
+   "commit": "658d698575be96a94b15dc82624a8f637f1674d8",
+   "title": "Update Docker image python to 0f67aa5 (#350)",
+   "author": "renovate[bot]",
+   "date": "2026-12-29T22:16:35Z",
+   "pull": 350,
+   "cards": [
+    "canary-follower",
+    "immich",
+    "join",
+    "operator-board",
+    "pod-gateway"
+   ],
+   "verdict": null
+  },
   {
    "commit": "199fdf7b3b6857e905715acb0f36d2b861115ef2",
    "title": "Seven YouTube Shorts, a new voice for all videos, and a friendlier status notice",
@@ -1020,43 +1033,9 @@
     "description": "Ring 0: converged, load settled after 3 min, smoke 17 hosts, e2e 56 passed, 9 skipped; data 4/4 apps intact, storage: Garage v2.6.0, rclone\u2026",
     "date": "2026-12-21T20:35:39Z"
    }
-  },
-  {
-   "commit": "c308543d3640ca869cd81babef5424488d5cabfe",
-   "title": "NAS pull: encrypted offsite copy for external object storage (ADR 0072)",
-   "author": "stephan271",
-   "date": "2026-12-21T19:54:15Z",
-   "pull": 318,
-   "cards": [
-    "repository"
-   ],
-   "verdict": {
-    "state": "success",
-    "description": "Ring 0: converged, load settled after 3 min, smoke 17 hosts, e2e 56 passed, 9 skipped; data 4/4 apps intact, storage: Garage v2.6.0, rclone\u2026",
-    "date": "2026-12-21T20:12:35Z"
-   }
   }
  ],
  "pulls": [
-  {
-   "number": 350,
-   "title": "Update Docker image python to 0f67aa5",
-   "author": "renovate[bot]",
-   "created": "2026-12-29T22:13:09Z",
-   "draft": false,
-   "queued": true,
-   "rejected": false,
-   "labels": [
-    "ring0-queue"
-   ],
-   "cards": [
-    "canary-follower",
-    "immich",
-    "join",
-    "operator-board",
-    "pod-gateway"
-   ]
-  },
   {
    "number": 351,
    "title": "Update gallery to v6.0.1",
