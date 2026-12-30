@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-30T06:48:39Z",
+ "updated": "2026-12-30T06:50:43Z",
  "repository": "smallworlds-project/smallworlds",
  "branch": "main",
  "head": {
@@ -307,11 +307,11 @@
    "name": "operator-board",
    "group": "platform",
    "health": "Healthy",
-   "sync": "Synced",
+   "sync": "Unknown",
    "source": "overlay",
    "chart": null,
    "version": null,
-   "revision": "38f53eef95651004a5f6567598f211462d81ec16",
+   "revision": "HEAD",
    "images": [
     "python:3.15-slim@sha256:0f67aa500f18586fe4e9bb124c4431661e28e5254fddab76027fc8b8fc751b8a"
    ],
@@ -325,7 +325,7 @@
   {
    "name": "smallworlds-root",
    "group": "machinery",
-   "health": "Degraded",
+   "health": "Healthy",
    "sync": "Synced",
    "source": "overlay",
    "chart": null,
@@ -420,11 +420,11 @@
    "name": "forgejo",
    "group": "apps",
    "health": "Healthy",
-   "sync": "Synced",
+   "sync": "Unknown",
    "source": "overlay",
    "chart": null,
    "version": null,
-   "revision": "38f53eef95651004a5f6567598f211462d81ec16",
+   "revision": "HEAD",
    "images": [
     "code.forgejo.org/forgejo/forgejo:15.0.14-rootless",
     "docker.io/redis:8.12-alpine@sha256:7c001f908c1ff6b7cb87fabf75dce17abea4de0f4a4a1e26d94a43a7c2a4ddb2",
@@ -510,7 +510,7 @@
   {
    "name": "member-network",
    "group": "platform",
-   "health": "Degraded",
+   "health": "Healthy",
    "sync": "Synced",
    "source": "overlay",
    "chart": null,
