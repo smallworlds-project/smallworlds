@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-30T06:40:06Z",
+ "updated": "2026-12-30T06:46:35Z",
  "repository": "smallworlds-project/smallworlds",
  "branch": "main",
  "head": {
@@ -18,8 +18,8 @@
   "started": null,
   "queued": [],
   "stuck": null,
-  "action": "merged #355",
-  "waiting": "no queued update is ready"
+  "action": null,
+  "waiting": null
  },
  "applications": [
   {
@@ -325,7 +325,7 @@
   {
    "name": "smallworlds-root",
    "group": "machinery",
-   "health": "Healthy",
+   "health": "Degraded",
    "sync": "Synced",
    "source": "overlay",
    "chart": null,
@@ -510,7 +510,7 @@
   {
    "name": "member-network",
    "group": "platform",
-   "health": "Healthy",
+   "health": "Degraded",
    "sync": "Synced",
    "source": "overlay",
    "chart": null,
