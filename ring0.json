@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-30T06:46:35Z",
+ "updated": "2026-12-30T06:48:39Z",
  "repository": "smallworlds-project/smallworlds",
  "branch": "main",
  "head": {
@@ -19,7 +19,7 @@
   "queued": [],
   "stuck": null,
   "action": null,
-  "waiting": null
+  "waiting": "no queued update is ready"
  },
  "applications": [
   {
@@ -218,11 +218,11 @@
    "name": "headscale",
    "group": "platform",
    "health": "Healthy",
-   "sync": "Synced",
+   "sync": "Unknown",
    "source": "overlay",
    "chart": null,
    "version": null,
-   "revision": "38f53eef95651004a5f6567598f211462d81ec16",
+   "revision": "HEAD",
    "images": [
     "docker.io/alpine/k8s:1.38.0@sha256:458c9a0c7d1d2b41405b932f03a55d0564b303d29ef65b6e7fbfdd0c989b47a9",
     "docker.io/headscale/headscale:v0.29.9@sha256:283bc78297214ae91da36c90ac0ee71c81a98afc2d47e0f4bd1eecde049ae1c8",
@@ -239,11 +239,11 @@
    "name": "keycloak",
    "group": "platform",
    "health": "Healthy",
-   "sync": "Synced",
+   "sync": "Unknown",
    "source": "overlay",
    "chart": null,
    "version": null,
-   "revision": "38f53eef95651004a5f6567598f211462d81ec16",
+   "revision": "HEAD",
    "images": [
     "ghcr.io/cloudnative-pg/cloudnative-pg:1.31.0",
     "ghcr.io/cloudnative-pg/plugin-barman-cloud-sidecar:v0.14.0",
@@ -444,11 +444,11 @@
    "name": "immich",
    "group": "apps",
    "health": "Healthy",
-   "sync": "Synced",
+   "sync": "Unknown",
    "source": "overlay",
    "chart": null,
    "version": null,
-   "revision": "38f53eef95651004a5f6567598f211462d81ec16",
+   "revision": "HEAD",
    "images": [
     "docker.io/redis:8.12-alpine@sha256:7c001f908c1ff6b7cb87fabf75dce17abea4de0f4a4a1e26d94a43a7c2a4ddb2",
     "ghcr.io/cloudnative-pg/cloudnative-pg:1.31.0",
@@ -533,11 +533,11 @@
    "name": "nextcloud",
    "group": "apps",
    "health": "Healthy",
-   "sync": "Synced",
+   "sync": "Unknown",
    "source": "overlay",
    "chart": null,
    "version": null,
-   "revision": "38f53eef95651004a5f6567598f211462d81ec16",
+   "revision": "HEAD",
    "images": [
     "docker.io/alpine/k8s:1.37.3@sha256:13dc944ef9f90986517337e9145e0f25457a825ff2b5c285e06252542326e5aa",
     "docker.io/alpine/k8s:1.38.0@sha256:458c9a0c7d1d2b41405b932f03a55d0564b303d29ef65b6e7fbfdd0c989b47a9",
@@ -578,11 +578,11 @@
    "name": "stalwart",
    "group": "apps",
    "health": "Healthy",
-   "sync": "Synced",
+   "sync": "Unknown",
    "source": "overlay",
    "chart": null,
    "version": null,
-   "revision": "38f53eef95651004a5f6567598f211462d81ec16",
+   "revision": "HEAD",
    "images": [
     "docker.io/alpine/k8s:1.38.0@sha256:458c9a0c7d1d2b41405b932f03a55d0564b303d29ef65b6e7fbfdd0c989b47a9",
     "ghcr.io/cloudnative-pg/cloudnative-pg:1.31.0",
