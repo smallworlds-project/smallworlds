@@ -1,34 +1,31 @@
 {
  "schema": 1,
- "updated": "2026-12-30T00:09:23Z",
+ "updated": "2026-12-30T00:15:31Z",
  "repository": "smallworlds-project/smallworlds",
  "branch": "main",
  "head": {
-  "commit": "670871a0809f68a0aba26c70be2829188553d8da",
-  "state": "success",
-  "description": "Ring 0: converged, load settled after 2 min, smoke 17 hosts, e2e 56 passed, 9 skipped; data 4/4 apps intact, storage: Garage v2.6.0, rclone\u2026",
-  "date": "2026-12-30T00:09:03Z"
+  "commit": "fabf98c4d467f5cd1d4f440b2dab0b2cb5e16f49",
+  "state": null,
+  "description": null,
+  "date": null
  },
  "now": {
   "state": "updating",
-  "commit": "670871a0809f68a0aba26c70be2829188553d8da",
-  "pull": null,
-  "step": "merge",
+  "commit": "fabf98c4d467f5cd1d4f440b2dab0b2cb5e16f49",
+  "pull": {
+   "number": 355,
+   "title": "Update Helm chart traefik to v43.4.0 (#355)",
+   "cards": [
+    "traefik"
+   ]
+  },
+  "step": "waiting",
   "step_since": null,
   "started": null,
-  "queued": [
-   {
-    "number": 355,
-    "title": "Update Helm chart traefik to v43.4.0",
-    "cards": [
-     "traefik"
-    ],
-    "since": "2026-12-29T22:13:58Z"
-   }
-  ],
+  "queued": [],
   "stuck": null,
-  "action": "merged #354",
-  "waiting": "no queued update is ready"
+  "action": "merged #355",
+  "waiting": null
  },
  "applications": [
   {
@@ -117,7 +114,7 @@
    "source": "base",
    "chart": null,
    "version": null,
-   "revision": "670871a0809f68a0aba26c70be2829188553d8da",
+   "revision": "fabf98c4d467f5cd1d4f440b2dab0b2cb5e16f49",
    "images": [
     "ghcr.io/cloudnative-pg/plugin-barman-cloud:v0.14.0"
    ],
@@ -174,7 +171,7 @@
    "source": "base",
    "chart": null,
    "version": null,
-   "revision": "670871a0809f68a0aba26c70be2829188553d8da",
+   "revision": "fabf98c4d467f5cd1d4f440b2dab0b2cb5e16f49",
    "images": [
     "rclone/rclone:1.76@sha256:62dae32d3bf7a5d665b6bdb184ae8a154f94a4ef3481de0172d9f25768166134"
    ],
@@ -612,6 +609,17 @@
  ],
  "commits": [
   {
+   "commit": "fabf98c4d467f5cd1d4f440b2dab0b2cb5e16f49",
+   "title": "Update Helm chart traefik to v43.4.0 (#355)",
+   "author": "renovate[bot]",
+   "date": "2026-12-30T00:14:12Z",
+   "pull": 355,
+   "cards": [
+    "traefik"
+   ],
+   "verdict": null
+  },
+  {
    "commit": "670871a0809f68a0aba26c70be2829188553d8da",
    "title": "Update Helm chart kube-prometheus-stack to v96.11.0 (#354)",
    "author": "renovate[bot]",
@@ -976,38 +984,7 @@
     "description": "Ring 0: converged, load settled after 2 min, smoke 17 hosts, e2e 56 passed, 9 skipped; data 4/4 apps intact, storage: Garage v2.6.0, rclone\u2026",
     "date": "2026-12-23T04:03:29Z"
    }
-  },
-  {
-   "commit": "2a1e831b0acc75dc6d414323a6d93b143ce1ef58",
-   "title": "Update Helm chart kube-prometheus-stack to v96.9.0 (#332)",
-   "author": "renovate[bot]",
-   "date": "2026-12-22T18:58:12Z",
-   "pull": 332,
-   "cards": [
-    "kube-prometheus-stack"
-   ],
-   "verdict": {
-    "state": "success",
-    "description": "Ring 0: converged, load settled after 2 min, smoke 17 hosts, e2e 56 passed, 9 skipped; data 4/4 apps intact, storage: Garage v2.6.0, rclone\u2026",
-    "date": "2026-12-22T19:19:04Z"
-   }
   }
  ],
- "pulls": [
-  {
-   "number": 355,
-   "title": "Update Helm chart traefik to v43.4.0",
-   "author": "renovate[bot]",
-   "created": "2026-12-29T22:13:58Z",
-   "draft": false,
-   "queued": true,
-   "rejected": false,
-   "labels": [
-    "ring0-queue"
-   ],
-   "cards": [
-    "traefik"
-   ]
-  }
- ]
+ "pulls": []
 }
