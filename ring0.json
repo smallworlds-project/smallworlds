@@ -1,30 +1,28 @@
 {
  "schema": 1,
- "updated": "2026-12-31T13:37:48Z",
+ "updated": "2026-12-31T13:41:54Z",
  "repository": "smallworlds-project/smallworlds",
  "branch": "main",
  "head": {
-  "commit": "e58dcbd9087e3fe263bcc6891d2fe0ec4f6ad59f",
-  "state": "success",
-  "description": "Ring 0: converged, load settled after 3 min, smoke 17 hosts, e2e 56 passed, 9 skipped; data 4/4 apps intact, storage: Garage v2.6.0, rclone\u2026",
-  "date": "2026-12-31T13:36:08Z"
+  "commit": "64c6343c4734684e38c74713ee4f5a054de1443a",
+  "state": null,
+  "description": null,
+  "date": null
  },
  "now": {
   "state": "updating",
-  "commit": "e58dcbd9087e3fe263bcc6891d2fe0ec4f6ad59f",
-  "pull": null,
-  "step": "merge",
+  "commit": "64c6343c4734684e38c74713ee4f5a054de1443a",
+  "pull": {
+   "number": 357,
+   "title": "Update Helm chart kube-prometheus-stack to v96.11.1 (#357)",
+   "cards": [
+    "kube-prometheus-stack"
+   ]
+  },
+  "step": "waiting",
   "step_since": null,
   "started": null,
   "queued": [
-   {
-    "number": 357,
-    "title": "Update Helm chart kube-prometheus-stack to v96.11.1",
-    "cards": [
-     "kube-prometheus-stack"
-    ],
-    "since": "2026-12-31T13:11:00Z"
-   },
    {
     "number": 358,
     "title": "Update Docker image stalwartlabs/stalwart to v1.4.0",
@@ -35,8 +33,8 @@
    }
   ],
   "stuck": null,
-  "action": "merged #356",
-  "waiting": "no queued update is ready"
+  "action": "merged #357",
+  "waiting": null
  },
  "applications": [
   {
@@ -620,6 +618,17 @@
  ],
  "commits": [
   {
+   "commit": "64c6343c4734684e38c74713ee4f5a054de1443a",
+   "title": "Update Helm chart kube-prometheus-stack to v96.11.1 (#357)",
+   "author": "renovate[bot]",
+   "date": "2026-12-31T13:41:18Z",
+   "pull": 357,
+   "cards": [
+    "kube-prometheus-stack"
+   ],
+   "verdict": null
+  },
+  {
    "commit": "e58dcbd9087e3fe263bcc6891d2fe0ec4f6ad59f",
    "title": "Update Docker image ghcr.io/bulwarkmail/webmail to v1.26.4 (#356)",
    "author": "renovate[bot]",
@@ -972,51 +981,9 @@
     "description": "Ring 0: converged, load settled after 3 min, smoke 17 hosts, e2e 56 passed, 9 skipped; data 4/4 apps intact, storage: Garage v2.6.0, rclone\u2026",
     "date": "2026-12-23T04:56:39Z"
    }
-  },
-  {
-   "commit": "81e81d2b001aa2dc5b148fc6a6cdb910804e065d",
-   "title": "Update Docker image docker.io/alpine/k8s to v1.38.0 (#334)",
-   "author": "renovate[bot]",
-   "date": "2026-12-23T04:08:42Z",
-   "pull": 334,
-   "cards": [
-    "bulwark",
-    "canary-follower",
-    "euro-office",
-    "forgejo",
-    "headscale",
-    "immich",
-    "jitsi",
-    "join",
-    "keycloak",
-    "member-network",
-    "nextcloud",
-    "smallworlds-root",
-    "stalwart"
-   ],
-   "verdict": {
-    "state": "success",
-    "description": "Ring 0: backup 5 databases, converged, load settled after 3 min, smoke 17 hosts, e2e 56 passed, 9 skipped; data 4/4 apps intact, storage: G\u2026",
-    "date": "2026-12-23T04:31:01Z"
-   }
   }
  ],
  "pulls": [
-  {
-   "number": 357,
-   "title": "Update Helm chart kube-prometheus-stack to v96.11.1",
-   "author": "renovate[bot]",
-   "created": "2026-12-31T13:11:00Z",
-   "draft": false,
-   "queued": true,
-   "rejected": false,
-   "labels": [
-    "ring0-queue"
-   ],
-   "cards": [
-    "kube-prometheus-stack"
-   ]
-  },
   {
    "number": 358,
    "title": "Update Docker image stalwartlabs/stalwart to v1.4.0",
