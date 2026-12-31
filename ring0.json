@@ -1,31 +1,25 @@
 {
  "schema": 1,
- "updated": "2026-12-31T14:27:07Z",
+ "updated": "2026-12-31T14:31:13Z",
  "repository": "smallworlds-project/smallworlds",
  "branch": "main",
  "head": {
   "commit": "c6bd6e45a6c87554260e91517206a71e1773dee3",
-  "state": "pending",
-  "description": "Ring 0 is syncing and verifying this commit",
-  "date": "2026-12-31T14:13:07Z"
+  "state": "success",
+  "description": "Ring 0: backup 1 databases, converged, load settled after 2 min, smoke 17 hosts, e2e 56 passed, 9 skipped; data 4/4 apps intact, storage: G\u2026",
+  "date": "2026-12-31T14:30:05Z"
  },
  "now": {
-  "state": "updating",
+  "state": "up-to-date",
   "commit": "c6bd6e45a6c87554260e91517206a71e1773dee3",
-  "pull": {
-   "number": 358,
-   "title": "Update Docker image stalwartlabs/stalwart to v1.4.0 (#358)",
-   "cards": [
-    "stalwart"
-   ]
-  },
-  "step": "quiet",
-  "step_since": "2026-12-31T14:25:05Z",
-  "started": "2026-12-31T14:13:07Z",
+  "pull": null,
+  "step": null,
+  "step_since": null,
+  "started": null,
   "queued": [],
   "stuck": null,
   "action": "merged #358",
-  "waiting": null
+  "waiting": "no queued update is ready"
  },
  "applications": [
   {
@@ -618,9 +612,9 @@
     "stalwart"
    ],
    "verdict": {
-    "state": "pending",
-    "description": "Ring 0 is syncing and verifying this commit",
-    "date": "2026-12-31T14:13:07Z"
+    "state": "success",
+    "description": "Ring 0: backup 1 databases, converged, load settled after 2 min, smoke 17 hosts, e2e 56 passed, 9 skipped; data 4/4 apps intact, storage: G\u2026",
+    "date": "2026-12-31T14:30:05Z"
    }
   },
   {
