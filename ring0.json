@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-31T13:27:35Z",
+ "updated": "2026-12-31T13:31:41Z",
  "repository": "smallworlds-project/smallworlds",
  "branch": "main",
  "head": {
@@ -19,8 +19,8 @@
     "bulwark"
    ]
   },
-  "step": "checks",
-  "step_since": "2026-12-31T13:25:36Z",
+  "step": "quiet",
+  "step_since": "2026-12-31T13:31:07Z",
   "started": "2026-12-31T13:17:30Z",
   "queued": [
    {
@@ -189,7 +189,9 @@
    "chart": null,
    "version": null,
    "revision": "e58dcbd9087e3fe263bcc6891d2fe0ec4f6ad59f",
-   "images": [],
+   "images": [
+    "rclone/rclone:1.76@sha256:62dae32d3bf7a5d665b6bdb184ae8a154f94a4ef3481de0172d9f25768166134"
+   ],
    "operation": {
     "phase": "Succeeded",
     "finished": "2026-12-31T13:18:54Z",
