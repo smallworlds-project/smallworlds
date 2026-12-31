@@ -1,30 +1,28 @@
 {
  "schema": 1,
- "updated": "2026-12-31T13:11:04Z",
+ "updated": "2026-12-31T13:13:08Z",
  "repository": "smallworlds-project/smallworlds",
  "branch": "main",
  "head": {
-  "commit": "fabf98c4d467f5cd1d4f440b2dab0b2cb5e16f49",
-  "state": "success",
-  "description": "Ring 0: converged, load settled after 2 min, smoke 17 hosts, e2e 56 passed, 9 skipped; data 4/4 apps intact, storage: Garage v2.6.0, rclone\u2026",
-  "date": "2026-12-30T00:33:53Z"
+  "commit": "e58dcbd9087e3fe263bcc6891d2fe0ec4f6ad59f",
+  "state": null,
+  "description": null,
+  "date": null
  },
  "now": {
   "state": "updating",
-  "commit": "fabf98c4d467f5cd1d4f440b2dab0b2cb5e16f49",
-  "pull": null,
-  "step": "merge",
+  "commit": "e58dcbd9087e3fe263bcc6891d2fe0ec4f6ad59f",
+  "pull": {
+   "number": 356,
+   "title": "Update Docker image ghcr.io/bulwarkmail/webmail to v1.26.4 (#356)",
+   "cards": [
+    "bulwark"
+   ]
+  },
+  "step": "waiting",
   "step_since": null,
   "started": null,
   "queued": [
-   {
-    "number": 356,
-    "title": "Update Docker image ghcr.io/bulwarkmail/webmail to v1.26.4",
-    "cards": [
-     "bulwark"
-    ],
-    "since": "2026-12-31T13:10:51Z"
-   },
    {
     "number": 357,
     "title": "Update Helm chart kube-prometheus-stack to v96.11.1",
@@ -32,11 +30,19 @@
      "kube-prometheus-stack"
     ],
     "since": "2026-12-31T13:11:00Z"
+   },
+   {
+    "number": 358,
+    "title": "Update Docker image stalwartlabs/stalwart to v1.4.0",
+    "cards": [
+     "stalwart"
+    ],
+    "since": "2026-12-31T13:11:09Z"
    }
   ],
   "stuck": null,
-  "action": null,
-  "waiting": "no queued update is ready"
+  "action": "merged #356",
+  "waiting": null
  },
  "applications": [
   {
@@ -362,7 +368,7 @@
    "source": "base",
    "chart": null,
    "version": null,
-   "revision": "fabf98c4d467f5cd1d4f440b2dab0b2cb5e16f49",
+   "revision": "e58dcbd9087e3fe263bcc6891d2fe0ec4f6ad59f",
    "images": [
     "docker.io/velero/velero:v1.18.2",
     "velero/velero-plugin-for-aws:v1.15.0@sha256:cb8fdbefc54e2d99b124f6611bc8cad31a1e546689dfb2a32c9307339c492750"
@@ -401,7 +407,7 @@
    "source": "base",
    "chart": null,
    "version": null,
-   "revision": "fabf98c4d467f5cd1d4f440b2dab0b2cb5e16f49",
+   "revision": "e58dcbd9087e3fe263bcc6891d2fe0ec4f6ad59f",
    "images": [
     "python:3.15-slim@sha256:0f67aa500f18586fe4e9bb124c4431661e28e5254fddab76027fc8b8fc751b8a"
    ],
@@ -617,6 +623,17 @@
   }
  ],
  "commits": [
+  {
+   "commit": "e58dcbd9087e3fe263bcc6891d2fe0ec4f6ad59f",
+   "title": "Update Docker image ghcr.io/bulwarkmail/webmail to v1.26.4 (#356)",
+   "author": "renovate[bot]",
+   "date": "2026-12-31T13:12:26Z",
+   "pull": 356,
+   "cards": [
+    "bulwark"
+   ],
+   "verdict": null
+  },
   {
    "commit": "fabf98c4d467f5cd1d4f440b2dab0b2cb5e16f49",
    "title": "Update Helm chart traefik to v43.4.0 (#355)",
@@ -982,39 +999,9 @@
     "description": "Ring 0: backup 5 databases, converged, load settled after 3 min, smoke 17 hosts, e2e 56 passed, 9 skipped; data 4/4 apps intact, storage: G\u2026",
     "date": "2026-12-23T04:31:01Z"
    }
-  },
-  {
-   "commit": "214aba06e8cd6bab25db35f2078e297093c7a356",
-   "title": "Update Helm chart kube-prometheus-stack to v96.9.1 (#333)",
-   "author": "renovate[bot]",
-   "date": "2026-12-23T03:42:35Z",
-   "pull": 333,
-   "cards": [
-    "kube-prometheus-stack"
-   ],
-   "verdict": {
-    "state": "success",
-    "description": "Ring 0: converged, load settled after 2 min, smoke 17 hosts, e2e 56 passed, 9 skipped; data 4/4 apps intact, storage: Garage v2.6.0, rclone\u2026",
-    "date": "2026-12-23T04:03:29Z"
-   }
   }
  ],
  "pulls": [
-  {
-   "number": 356,
-   "title": "Update Docker image ghcr.io/bulwarkmail/webmail to v1.26.4",
-   "author": "renovate[bot]",
-   "created": "2026-12-31T13:10:51Z",
-   "draft": false,
-   "queued": true,
-   "rejected": false,
-   "labels": [
-    "ring0-queue"
-   ],
-   "cards": [
-    "bulwark"
-   ]
-  },
   {
    "number": 357,
    "title": "Update Helm chart kube-prometheus-stack to v96.11.1",
@@ -1028,6 +1015,21 @@
    ],
    "cards": [
     "kube-prometheus-stack"
+   ]
+  },
+  {
+   "number": 358,
+   "title": "Update Docker image stalwartlabs/stalwart to v1.4.0",
+   "author": "renovate[bot]",
+   "created": "2026-12-31T13:11:09Z",
+   "draft": false,
+   "queued": true,
+   "rejected": false,
+   "labels": [
+    "ring0-queue"
+   ],
+   "cards": [
+    "stalwart"
    ]
   }
  ]
