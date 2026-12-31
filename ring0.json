@@ -1,13 +1,13 @@
 {
  "schema": 1,
- "updated": "2026-12-31T13:46:00Z",
+ "updated": "2026-12-31T13:48:03Z",
  "repository": "smallworlds-project/smallworlds",
  "branch": "main",
  "head": {
   "commit": "64c6343c4734684e38c74713ee4f5a054de1443a",
-  "state": null,
-  "description": null,
-  "date": null
+  "state": "pending",
+  "description": "Ring 0 is syncing and verifying this commit",
+  "date": "2026-12-31T13:46:22Z"
  },
  "now": {
   "state": "updating",
@@ -19,9 +19,9 @@
     "kube-prometheus-stack"
    ]
   },
-  "step": "waiting",
-  "step_since": null,
-  "started": null,
+  "step": "converge",
+  "step_since": "2026-12-31T13:47:48Z",
+  "started": "2026-12-31T13:46:22Z",
   "queued": [
    {
     "number": 358,
@@ -52,9 +52,9 @@
     "quay.io/jetstack/cert-manager-webhook:v1.22.0"
    ],
    "operation": {
-    "phase": "Succeeded",
-    "finished": "2026-12-31T13:19:45Z",
-    "message": null
+    "phase": "Running",
+    "finished": null,
+    "message": "waiting for healthy state of /ServiceAccount/cert-manager and 43 more resources"
    },
    "wave": -10
   },
@@ -72,7 +72,7 @@
    ],
    "operation": {
     "phase": "Succeeded",
-    "finished": "2026-12-31T13:19:04Z",
+    "finished": "2026-12-31T13:47:55Z",
     "message": null
    },
    "wave": -10
@@ -90,8 +90,8 @@
     "docker.io/traefik:v3.8.3"
    ],
    "operation": {
-    "phase": "Succeeded",
-    "finished": "2026-12-31T13:19:26Z",
+    "phase": "Running",
+    "finished": null,
     "message": null
    },
    "wave": -10
@@ -110,7 +110,7 @@
    ],
    "operation": {
     "phase": "Succeeded",
-    "finished": "2026-12-31T13:19:00Z",
+    "finished": "2026-12-31T13:47:53Z",
     "message": null
    },
    "wave": -9
@@ -129,7 +129,7 @@
    ],
    "operation": {
     "phase": "Succeeded",
-    "finished": "2026-12-31T13:19:03Z",
+    "finished": "2026-12-31T13:47:55Z",
     "message": null
    },
    "wave": -9
@@ -148,7 +148,7 @@
    ],
    "operation": {
     "phase": "Succeeded",
-    "finished": "2026-12-31T13:19:05Z",
+    "finished": "2026-12-31T13:47:58Z",
     "message": null
    },
    "wave": -5
@@ -167,7 +167,7 @@
    ],
    "operation": {
     "phase": "Succeeded",
-    "finished": "2026-12-31T13:19:09Z",
+    "finished": "2026-12-31T13:47:58Z",
     "message": null
    },
    "wave": -5
@@ -186,7 +186,7 @@
    ],
    "operation": {
     "phase": "Succeeded",
-    "finished": "2026-12-31T13:18:54Z",
+    "finished": "2026-12-31T13:47:47Z",
     "message": null
    },
    "wave": 0
@@ -205,7 +205,7 @@
    ],
    "operation": {
     "phase": "Succeeded",
-    "finished": "2026-12-31T13:19:18Z",
+    "finished": "2026-12-31T13:47:54Z",
     "message": null
    },
    "wave": 0
@@ -223,9 +223,9 @@
     "ghcr.io/euro-office/documentserver:v9.3.4-hotfix.1@sha256:889e681923d2dcc8bdfb92fe128d10e185fcff880d302b6a0c0c7bf339499290"
    ],
    "operation": {
-    "phase": "Succeeded",
-    "finished": "2026-12-31T13:19:32Z",
-    "message": null
+    "phase": "Running",
+    "finished": null,
+    "message": "waiting for healthy state of /ServiceAccount/euro-office-secret-init and 2 more resources"
    },
    "wave": 0
   },
@@ -244,8 +244,8 @@
     "docker.io/tailscale/tailscale:v1.106.6@sha256:b6f00ab1c0a8423591e587847c58ac21f64c043fc644a161a7f85791dbd94f45"
    ],
    "operation": {
-    "phase": "Succeeded",
-    "finished": "2026-12-31T13:19:36Z",
+    "phase": "Running",
+    "finished": null,
     "message": null
    },
    "wave": 0
@@ -266,9 +266,9 @@
     "quay.io/keycloak/keycloak@sha256:d6fa62cdbf02f731d58ecc23d26dc90d3696a7bd839d6452189ad19b454bb165"
    ],
    "operation": {
-    "phase": "Succeeded",
-    "finished": "2026-12-31T13:22:02Z",
-    "message": null
+    "phase": "Running",
+    "finished": null,
+    "message": "waiting for deletion of hook /ServiceAccount/pre-update-backup and 2 more hooks"
    },
    "wave": 0
   },
@@ -279,7 +279,7 @@
    "sync": "Synced",
    "source": "chart",
    "chart": "kube-prometheus-stack",
-   "version": "96.11.0",
+   "version": "96.11.1",
    "revision": null,
    "images": [
     "docker.io/grafana/grafana:13.4.1-distroless",
@@ -292,8 +292,8 @@
     "registry.k8s.io/kube-state-metrics/kube-state-metrics:v2.21.0"
    ],
    "operation": {
-    "phase": "Succeeded",
-    "finished": "2026-12-31T13:21:08Z",
+    "phase": "Running",
+    "finished": null,
     "message": null
    },
    "wave": 0
@@ -312,8 +312,8 @@
     "docker.io/grafana/loki:3.7.11@sha256:4c86f2ad5003304c8da84d29da2279b04eb999d716f8089c88e4fa4a44b0781e"
    ],
    "operation": {
-    "phase": "Succeeded",
-    "finished": "2026-12-31T13:19:19Z",
+    "phase": "Running",
+    "finished": null,
     "message": null
    },
    "wave": 0
@@ -331,8 +331,8 @@
     "python:3.15-slim@sha256:0f67aa500f18586fe4e9bb124c4431661e28e5254fddab76027fc8b8fc751b8a"
    ],
    "operation": {
-    "phase": "Succeeded",
-    "finished": "2026-12-31T13:19:24Z",
+    "phase": "Running",
+    "finished": null,
     "message": null
    },
    "wave": 0
@@ -349,7 +349,7 @@
    "images": [],
    "operation": {
     "phase": "Succeeded",
-    "finished": "2026-12-31T13:18:11Z",
+    "finished": "2026-12-31T13:47:08Z",
     "message": null
    },
    "wave": 0
@@ -387,9 +387,9 @@
     "ghcr.io/bulwarkmail/webmail:1.26.4@sha256:10d73a087b6bb1843372854cc3906f77c7b167d31dbba9bdb0dd8f0c27b1f632"
    ],
    "operation": {
-    "phase": "Succeeded",
-    "finished": "2026-12-31T13:20:30Z",
-    "message": null
+    "phase": "Running",
+    "finished": null,
+    "message": "waiting for healthy state of /ServiceAccount/setup-sa and 2 more resources"
    },
    "wave": 1
   },
@@ -407,7 +407,7 @@
    ],
    "operation": {
     "phase": "Succeeded",
-    "finished": "2026-12-31T13:19:07Z",
+    "finished": "2026-12-31T13:47:59Z",
     "message": null
    },
    "wave": 1
@@ -426,7 +426,7 @@
    ],
    "operation": {
     "phase": "Succeeded",
-    "finished": "2026-12-31T13:18:59Z",
+    "finished": "2026-12-31T13:47:51Z",
     "message": null
    },
    "wave": 1
@@ -449,9 +449,9 @@
     "rclone/rclone:1.76@sha256:62dae32d3bf7a5d665b6bdb184ae8a154f94a4ef3481de0172d9f25768166134"
    ],
    "operation": {
-    "phase": "Succeeded",
-    "finished": "2026-12-31T13:21:51Z",
-    "message": null
+    "phase": "Running",
+    "finished": null,
+    "message": "waiting for deletion of hook /ServiceAccount/pre-update-backup and 2 more hooks"
    },
    "wave": 1
   },
@@ -474,8 +474,8 @@
     "rclone/rclone:1.76@sha256:62dae32d3bf7a5d665b6bdb184ae8a154f94a4ef3481de0172d9f25768166134"
    ],
    "operation": {
-    "phase": "Succeeded",
-    "finished": "2026-12-31T13:21:52Z",
+    "phase": "Running",
+    "finished": null,
     "message": null
    },
    "wave": 1
@@ -497,9 +497,9 @@
     "ghcr.io/jitsi/web:stable-11653"
    ],
    "operation": {
-    "phase": "Succeeded",
-    "finished": "2026-12-31T13:20:32Z",
-    "message": null
+    "phase": "Running",
+    "finished": null,
+    "message": "waiting for healthy state of /ServiceAccount/setup-sa and 2 more resources"
    },
    "wave": 1
   },
@@ -516,9 +516,9 @@
     "python:3.15-slim@sha256:0f67aa500f18586fe4e9bb124c4431661e28e5254fddab76027fc8b8fc751b8a"
    ],
    "operation": {
-    "phase": "Succeeded",
-    "finished": "2026-12-31T13:21:54Z",
-    "message": null
+    "phase": "Running",
+    "finished": null,
+    "message": "waiting for healthy state of /ServiceAccount/setup-sa and 2 more resources"
    },
    "wave": 1
   },
@@ -538,8 +538,8 @@
     "docker.io/tailscale/tailscale:v1.106.6@sha256:b6f00ab1c0a8423591e587847c58ac21f64c043fc644a161a7f85791dbd94f45"
    ],
    "operation": {
-    "phase": "Succeeded",
-    "finished": "2026-12-31T13:21:59Z",
+    "phase": "Running",
+    "finished": null,
     "message": null
    },
    "wave": 1
@@ -564,8 +564,8 @@
     "rclone/rclone:1.76@sha256:62dae32d3bf7a5d665b6bdb184ae8a154f94a4ef3481de0172d9f25768166134"
    ],
    "operation": {
-    "phase": "Succeeded",
-    "finished": "2026-12-31T13:22:09Z",
+    "phase": "Running",
+    "finished": null,
     "message": null
    },
    "wave": 1
@@ -583,8 +583,8 @@
     "python:3.15-slim@sha256:0f67aa500f18586fe4e9bb124c4431661e28e5254fddab76027fc8b8fc751b8a"
    ],
    "operation": {
-    "phase": "Succeeded",
-    "finished": "2026-12-31T13:19:57Z",
+    "phase": "Running",
+    "finished": null,
     "message": null
    },
    "wave": 1
@@ -609,8 +609,8 @@
     "stalwartlabs/stalwart:v1.3.2@sha256:387e8b7a1ff8b51356c67b7f9df2e4832d6f9015ed17237324a5d0207619028a"
    ],
    "operation": {
-    "phase": "Succeeded",
-    "finished": "2026-12-31T13:21:18Z",
+    "phase": "Running",
+    "finished": null,
     "message": null
    },
    "wave": 1
@@ -626,7 +626,11 @@
    "cards": [
     "kube-prometheus-stack"
    ],
-   "verdict": null
+   "verdict": {
+    "state": "pending",
+    "description": "Ring 0 is syncing and verifying this commit",
+    "date": "2026-12-31T13:46:22Z"
+   }
   },
   {
    "commit": "e58dcbd9087e3fe263bcc6891d2fe0ec4f6ad59f",
