@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2027-01-01T13:52:05Z",
+ "updated": "2027-01-01T13:54:08Z",
  "repository": "smallworlds-project/smallworlds",
  "branch": "main",
  "head": {
@@ -22,7 +22,16 @@
   "step": "waiting",
   "step_since": null,
   "started": null,
-  "queued": [],
+  "queued": [
+   {
+    "number": 360,
+    "title": "Update dependency tsx to v4.23.17",
+    "cards": [
+     "canary-follower"
+    ],
+    "since": "2027-01-01T13:52:18Z"
+   }
+  ],
   "stuck": null,
   "action": "merged #359",
   "waiting": null
@@ -114,7 +123,7 @@
    "source": "base",
    "chart": null,
    "version": null,
-   "revision": "c6bd6e45a6c87554260e91517206a71e1773dee3",
+   "revision": "92d874f6f9493c1e17f14f98756917672da13e2d",
    "images": [
     "ghcr.io/cloudnative-pg/plugin-barman-cloud:v0.14.0"
    ],
@@ -297,7 +306,7 @@
    "source": "base",
    "chart": null,
    "version": null,
-   "revision": "c6bd6e45a6c87554260e91517206a71e1773dee3",
+   "revision": "92d874f6f9493c1e17f14f98756917672da13e2d",
    "images": [
     "docker.io/grafana/alloy:v1.23.0@sha256:b209f37fad4426ba7ce4bc9911a5b4db3d369502543558845c7d3699fd48fb74",
     "docker.io/grafana/loki:3.7.11@sha256:4c86f2ad5003304c8da84d29da2279b04eb999d716f8089c88e4fa4a44b0781e"
@@ -392,7 +401,7 @@
    "source": "base",
    "chart": null,
    "version": null,
-   "revision": "c6bd6e45a6c87554260e91517206a71e1773dee3",
+   "revision": "92d874f6f9493c1e17f14f98756917672da13e2d",
    "images": [
     "python:3.15-slim@sha256:0f67aa500f18586fe4e9bb124c4431661e28e5254fddab76027fc8b8fc751b8a"
    ],
@@ -974,5 +983,21 @@
    }
   }
  ],
- "pulls": []
+ "pulls": [
+  {
+   "number": 360,
+   "title": "Update dependency tsx to v4.23.17",
+   "author": "renovate[bot]",
+   "created": "2027-01-01T13:52:18Z",
+   "draft": false,
+   "queued": true,
+   "rejected": false,
+   "labels": [
+    "ring0-queue"
+   ],
+   "cards": [
+    "canary-follower"
+   ]
+  }
+ ]
 }
