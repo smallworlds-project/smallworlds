@@ -1,13 +1,13 @@
 {
  "schema": 1,
- "updated": "2027-01-01T13:54:08Z",
+ "updated": "2027-01-01T13:56:12Z",
  "repository": "smallworlds-project/smallworlds",
  "branch": "main",
  "head": {
   "commit": "92d874f6f9493c1e17f14f98756917672da13e2d",
-  "state": null,
-  "description": null,
-  "date": null
+  "state": "pending",
+  "description": "Ring 0 is syncing and verifying this commit",
+  "date": "2027-01-01T13:55:42Z"
  },
  "now": {
   "state": "updating",
@@ -19,9 +19,9 @@
     "kube-prometheus-stack"
    ]
   },
-  "step": "waiting",
-  "step_since": null,
-  "started": null,
+  "step": "sync",
+  "step_since": "2027-01-01T13:55:42Z",
+  "started": "2027-01-01T13:55:41Z",
   "queued": [
    {
     "number": 360,
@@ -276,10 +276,10 @@
    "name": "kube-prometheus-stack",
    "group": "platform",
    "health": "Healthy",
-   "sync": "Synced",
+   "sync": "OutOfSync",
    "source": "chart",
    "chart": "kube-prometheus-stack",
-   "version": "96.11.1",
+   "version": "96.11.2",
    "revision": null,
    "images": [
     "docker.io/grafana/grafana:13.4.1-distroless",
@@ -292,8 +292,8 @@
     "registry.k8s.io/kube-state-metrics/kube-state-metrics:v2.21.0"
    ],
    "operation": {
-    "phase": "Succeeded",
-    "finished": "2026-12-31T14:16:44Z",
+    "phase": "Running",
+    "finished": null,
     "message": null
    },
    "wave": 0
@@ -348,9 +348,9 @@
    "revision": "38f53eef95651004a5f6567598f211462d81ec16",
    "images": [],
    "operation": {
-    "phase": "Succeeded",
-    "finished": "2026-12-31T14:13:56Z",
-    "message": null
+    "phase": "Running",
+    "finished": null,
+    "message": "waiting for healthy state of argoproj.io/Application/garage and 1 more resources"
    },
    "wave": 0
   },
@@ -626,7 +626,11 @@
    "cards": [
     "kube-prometheus-stack"
    ],
-   "verdict": null
+   "verdict": {
+    "state": "pending",
+    "description": "Ring 0 is syncing and verifying this commit",
+    "date": "2027-01-01T13:55:42Z"
+   }
   },
   {
    "commit": "c6bd6e45a6c87554260e91517206a71e1773dee3",
