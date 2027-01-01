@@ -1,39 +1,30 @@
 {
  "schema": 1,
- "updated": "2027-01-01T14:08:32Z",
+ "updated": "2027-01-01T14:12:38Z",
  "repository": "smallworlds-project/smallworlds",
  "branch": "main",
  "head": {
-  "commit": "92d874f6f9493c1e17f14f98756917672da13e2d",
-  "state": "pending",
-  "description": "Ring 0 is syncing and verifying this commit",
-  "date": "2027-01-01T13:55:42Z"
+  "commit": "540f287de6d6e2be42d732c1285ef1045cc8df6c",
+  "state": null,
+  "description": null,
+  "date": null
  },
  "now": {
   "state": "updating",
-  "commit": "92d874f6f9493c1e17f14f98756917672da13e2d",
+  "commit": "540f287de6d6e2be42d732c1285ef1045cc8df6c",
   "pull": {
-   "number": 359,
-   "title": "Update Helm chart kube-prometheus-stack to v96.11.2 (#359)",
+   "number": 360,
+   "title": "Update dependency tsx to v4.23.17 (#360)",
    "cards": [
-    "kube-prometheus-stack"
+    "canary-follower"
    ]
   },
-  "step": "quiet",
-  "step_since": "2027-01-01T14:06:54Z",
-  "started": "2027-01-01T13:55:41Z",
-  "queued": [
-   {
-    "number": 360,
-    "title": "Update dependency tsx to v4.23.17",
-    "cards": [
-     "canary-follower"
-    ],
-    "since": "2027-01-01T13:52:18Z"
-   }
-  ],
+  "step": "waiting",
+  "step_since": null,
+  "started": null,
+  "queued": [],
   "stuck": null,
-  "action": "merged #359",
+  "action": "merged #360",
   "waiting": null
  },
  "applications": [
@@ -618,6 +609,17 @@
  ],
  "commits": [
   {
+   "commit": "540f287de6d6e2be42d732c1285ef1045cc8df6c",
+   "title": "Update dependency tsx to v4.23.17 (#360)",
+   "author": "renovate[bot]",
+   "date": "2027-01-01T14:11:58Z",
+   "pull": 360,
+   "cards": [
+    "canary-follower"
+   ],
+   "verdict": null
+  },
+  {
    "commit": "92d874f6f9493c1e17f14f98756917672da13e2d",
    "title": "Update Helm chart kube-prometheus-stack to v96.11.2 (#359)",
    "author": "renovate[bot]",
@@ -627,9 +629,9 @@
     "kube-prometheus-stack"
    ],
    "verdict": {
-    "state": "pending",
-    "description": "Ring 0 is syncing and verifying this commit",
-    "date": "2027-01-01T13:55:42Z"
+    "state": "success",
+    "description": "Ring 0: converged, load settled after 3 min, smoke 17 hosts, e2e 56 passed, 9 skipped; data 4/4 apps intact, storage: Garage v2.6.0, rclone\u2026",
+    "date": "2027-01-01T14:11:54Z"
    }
   },
   {
@@ -970,38 +972,7 @@
     "description": "Ring 0: converged, load settled after 2 min, smoke 17 hosts, e2e 56 passed, 9 skipped; data 4/4 apps intact, storage: Garage v2.6.0, rclone\u2026",
     "date": "2026-12-23T17:33:48Z"
    }
-  },
-  {
-   "commit": "01b74791835fb7307f1f769dfbde5b5f3be1ad15",
-   "title": "Update Docker image quay.io/keycloak/keycloak to d6fa62c (#337)",
-   "author": "renovate[bot]",
-   "date": "2026-12-23T16:46:02Z",
-   "pull": 337,
-   "cards": [
-    "keycloak"
-   ],
-   "verdict": {
-    "state": "success",
-    "description": "Ring 0: backup 1 databases, converged, load settled after 2 min, smoke 17 hosts, e2e 56 passed, 9 skipped; data 4/4 apps intact, storage: G\u2026",
-    "date": "2026-12-23T17:07:00Z"
-   }
   }
  ],
- "pulls": [
-  {
-   "number": 360,
-   "title": "Update dependency tsx to v4.23.17",
-   "author": "renovate[bot]",
-   "created": "2027-01-01T13:52:18Z",
-   "draft": false,
-   "queued": true,
-   "rejected": false,
-   "labels": [
-    "ring0-queue"
-   ],
-   "cards": [
-    "canary-follower"
-   ]
-  }
- ]
+ "pulls": []
 }
