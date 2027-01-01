@@ -1,34 +1,31 @@
 {
  "schema": 1,
- "updated": "2027-01-01T18:27:28Z",
+ "updated": "2027-01-01T18:33:36Z",
  "repository": "smallworlds-project/smallworlds",
  "branch": "main",
  "head": {
-  "commit": "8ee2a4f5c75ef117de63555e674fa713b4e3f933",
-  "state": "success",
-  "description": "Ring 0: converged, load settled after 2 min, smoke 17 hosts, e2e 56 passed, 9 skipped; data 4/4 apps intact, storage: Garage v2.6.0, rclone\u2026",
-  "date": "2027-01-01T18:27:13Z"
+  "commit": "32c2a7314391db6819c31112dd53b8629568146a",
+  "state": null,
+  "description": null,
+  "date": null
  },
  "now": {
   "state": "updating",
-  "commit": "8ee2a4f5c75ef117de63555e674fa713b4e3f933",
-  "pull": null,
-  "step": "merge",
+  "commit": "32c2a7314391db6819c31112dd53b8629568146a",
+  "pull": {
+   "number": 362,
+   "title": "Update Helm chart kube-prometheus-stack to v96.13.0 (#362)",
+   "cards": [
+    "kube-prometheus-stack"
+   ]
+  },
+  "step": "waiting",
   "step_since": null,
   "started": null,
-  "queued": [
-   {
-    "number": 362,
-    "title": "Update Helm chart kube-prometheus-stack to v96.13.0",
-    "cards": [
-     "kube-prometheus-stack"
-    ],
-    "since": "2027-01-01T18:03:33Z"
-   }
-  ],
+  "queued": [],
   "stuck": null,
-  "action": "merged #361",
-  "waiting": "no queued update is ready"
+  "action": "merged #362",
+  "waiting": null
  },
  "applications": [
   {
@@ -117,7 +114,7 @@
    "source": "base",
    "chart": null,
    "version": null,
-   "revision": "8ee2a4f5c75ef117de63555e674fa713b4e3f933",
+   "revision": "32c2a7314391db6819c31112dd53b8629568146a",
    "images": [
     "ghcr.io/cloudnative-pg/plugin-barman-cloud:v0.14.0"
    ],
@@ -174,7 +171,7 @@
    "source": "base",
    "chart": null,
    "version": null,
-   "revision": "8ee2a4f5c75ef117de63555e674fa713b4e3f933",
+   "revision": "32c2a7314391db6819c31112dd53b8629568146a",
    "images": [
     "rclone/rclone:1.76@sha256:62dae32d3bf7a5d665b6bdb184ae8a154f94a4ef3481de0172d9f25768166134"
    ],
@@ -356,7 +353,7 @@
    "source": "base",
    "chart": null,
    "version": null,
-   "revision": "8ee2a4f5c75ef117de63555e674fa713b4e3f933",
+   "revision": "32c2a7314391db6819c31112dd53b8629568146a",
    "images": [
     "docker.io/velero/velero:v1.18.2",
     "velero/velero-plugin-for-aws:v1.15.0@sha256:cb8fdbefc54e2d99b124f6611bc8cad31a1e546689dfb2a32c9307339c492750"
@@ -395,7 +392,7 @@
    "source": "base",
    "chart": null,
    "version": null,
-   "revision": "8ee2a4f5c75ef117de63555e674fa713b4e3f933",
+   "revision": "32c2a7314391db6819c31112dd53b8629568146a",
    "images": [
     "python:3.15-slim@sha256:0f67aa500f18586fe4e9bb124c4431661e28e5254fddab76027fc8b8fc751b8a"
    ],
@@ -611,6 +608,17 @@
   }
  ],
  "commits": [
+  {
+   "commit": "32c2a7314391db6819c31112dd53b8629568146a",
+   "title": "Update Helm chart kube-prometheus-stack to v96.13.0 (#362)",
+   "author": "renovate[bot]",
+   "date": "2027-01-01T18:32:22Z",
+   "pull": 362,
+   "cards": [
+    "kube-prometheus-stack"
+   ],
+   "verdict": null
+  },
   {
    "commit": "8ee2a4f5c75ef117de63555e674fa713b4e3f933",
    "title": "Update dependency tsx to v4.23.18 (#361)",
@@ -963,39 +971,7 @@
     "description": "Ring 0: converged, load settled after 2 min, smoke 17 hosts, e2e 56 passed, 9 skipped; data 4/4 apps intact, storage: Garage v2.6.0, rclone\u2026",
     "date": "2026-12-24T08:57:44Z"
    }
-  },
-  {
-   "commit": "5110299afd4ba8d7241d319193f658310727fb32",
-   "title": "Update Gallery to v6.0.0 (Immich v4.0.1) (#340)",
-   "author": "smallworlds-steward[bot]",
-   "date": "2026-12-24T03:40:43Z",
-   "pull": 340,
-   "cards": [
-    "immich",
-    "repository"
-   ],
-   "verdict": {
-    "state": "success",
-    "description": "Ring 0: backup 1 databases, converged, load settled after 3 min, smoke 17 hosts, e2e 56 passed, 9 skipped; data 4/4 apps intact, storage: G\u2026",
-    "date": "2026-12-24T04:03:23Z"
-   }
   }
  ],
- "pulls": [
-  {
-   "number": 362,
-   "title": "Update Helm chart kube-prometheus-stack to v96.13.0",
-   "author": "renovate[bot]",
-   "created": "2027-01-01T18:03:33Z",
-   "draft": false,
-   "queued": true,
-   "rejected": false,
-   "labels": [
-    "ring0-queue"
-   ],
-   "cards": [
-    "kube-prometheus-stack"
-   ]
-  }
- ]
+ "pulls": []
 }
