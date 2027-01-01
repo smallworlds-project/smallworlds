@@ -1,34 +1,31 @@
 {
  "schema": 1,
- "updated": "2027-01-01T21:18:36Z",
+ "updated": "2027-01-01T21:22:42Z",
  "repository": "smallworlds-project/smallworlds",
  "branch": "main",
  "head": {
-  "commit": "32c2a7314391db6819c31112dd53b8629568146a",
-  "state": "success",
-  "description": "Ring 0: converged, load settled after 2 min, smoke 17 hosts, e2e 56 passed, 9 skipped; data 4/4 apps intact, storage: Garage v2.6.0, rclone\u2026",
-  "date": "2027-01-01T18:54:21Z"
+  "commit": "6317cca3f0142f9ccdbc91741aa4549518f5e82e",
+  "state": null,
+  "description": null,
+  "date": null
  },
  "now": {
   "state": "updating",
-  "commit": "32c2a7314391db6819c31112dd53b8629568146a",
-  "pull": null,
-  "step": "merge",
+  "commit": "6317cca3f0142f9ccdbc91741aa4549518f5e82e",
+  "pull": {
+   "number": 363,
+   "title": "Update Helm chart kube-prometheus-stack to v96.13.1 (#363)",
+   "cards": [
+    "kube-prometheus-stack"
+   ]
+  },
+  "step": "waiting",
   "step_since": null,
   "started": null,
-  "queued": [
-   {
-    "number": 363,
-    "title": "Update Helm chart kube-prometheus-stack to v96.13.1",
-    "cards": [
-     "kube-prometheus-stack"
-    ],
-    "since": "2027-01-01T21:17:10Z"
-   }
-  ],
+  "queued": [],
   "stuck": null,
-  "action": "merged #362",
-  "waiting": "no queued update is ready"
+  "action": "merged #363",
+  "waiting": null
  },
  "applications": [
   {
@@ -612,6 +609,17 @@
  ],
  "commits": [
   {
+   "commit": "6317cca3f0142f9ccdbc91741aa4549518f5e82e",
+   "title": "Update Helm chart kube-prometheus-stack to v96.13.1 (#363)",
+   "author": "renovate[bot]",
+   "date": "2027-01-01T21:21:02Z",
+   "pull": 363,
+   "cards": [
+    "kube-prometheus-stack"
+   ],
+   "verdict": null
+  },
+  {
    "commit": "32c2a7314391db6819c31112dd53b8629568146a",
    "title": "Update Helm chart kube-prometheus-stack to v96.13.0 (#362)",
    "author": "renovate[bot]",
@@ -963,38 +971,7 @@
     "description": "Ring 0: backup 1 databases, converged, load settled after 2 min, smoke 17 hosts, e2e 56 passed, 9 skipped; data 4/4 apps intact, storage: G\u2026",
     "date": "2026-12-24T15:32:45Z"
    }
-  },
-  {
-   "commit": "9ad11c3464ad7837c0ef039e6dd699e8fa12d613",
-   "title": "Update Helm chart cert-manager-webhook-hetzner to v0.10.0 (#341)",
-   "author": "renovate[bot]",
-   "date": "2026-12-24T08:36:32Z",
-   "pull": 341,
-   "cards": [
-    "cert-manager-webhook-hetzner"
-   ],
-   "verdict": {
-    "state": "success",
-    "description": "Ring 0: converged, load settled after 2 min, smoke 17 hosts, e2e 56 passed, 9 skipped; data 4/4 apps intact, storage: Garage v2.6.0, rclone\u2026",
-    "date": "2026-12-24T08:57:44Z"
-   }
   }
  ],
- "pulls": [
-  {
-   "number": 363,
-   "title": "Update Helm chart kube-prometheus-stack to v96.13.1",
-   "author": "renovate[bot]",
-   "created": "2027-01-01T21:17:10Z",
-   "draft": false,
-   "queued": true,
-   "rejected": false,
-   "labels": [
-    "ring0-queue"
-   ],
-   "cards": [
-    "kube-prometheus-stack"
-   ]
-  }
- ]
+ "pulls": []
 }
