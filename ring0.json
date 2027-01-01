@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2027-01-01T17:36:20Z",
+ "updated": "2027-01-01T18:04:52Z",
  "repository": "smallworlds-project/smallworlds",
  "branch": "main",
  "head": {
@@ -10,13 +10,30 @@
   "date": "2027-01-01T14:33:04Z"
  },
  "now": {
-  "state": "up-to-date",
+  "state": "updating",
   "commit": "540f287de6d6e2be42d732c1285ef1045cc8df6c",
   "pull": null,
-  "step": null,
+  "step": "merge",
   "step_since": null,
   "started": null,
-  "queued": [],
+  "queued": [
+   {
+    "number": 361,
+    "title": "Update dependency tsx to v4.23.18",
+    "cards": [
+     "canary-follower"
+    ],
+    "since": "2027-01-01T18:03:24Z"
+   },
+   {
+    "number": 362,
+    "title": "Update Helm chart kube-prometheus-stack to v96.13.0",
+    "cards": [
+     "kube-prometheus-stack"
+    ],
+    "since": "2027-01-01T18:03:33Z"
+   }
+  ],
   "stuck": null,
   "action": "merged #360",
   "waiting": "no queued update is ready"
@@ -972,5 +989,36 @@
    }
   }
  ],
- "pulls": []
+ "pulls": [
+  {
+   "number": 361,
+   "title": "Update dependency tsx to v4.23.18",
+   "author": "renovate[bot]",
+   "created": "2027-01-01T18:03:24Z",
+   "draft": false,
+   "queued": true,
+   "rejected": false,
+   "labels": [
+    "ring0-queue"
+   ],
+   "cards": [
+    "canary-follower"
+   ]
+  },
+  {
+   "number": 362,
+   "title": "Update Helm chart kube-prometheus-stack to v96.13.0",
+   "author": "renovate[bot]",
+   "created": "2027-01-01T18:03:33Z",
+   "draft": false,
+   "queued": true,
+   "rejected": false,
+   "labels": [
+    "ring0-queue"
+   ],
+   "cards": [
+    "kube-prometheus-stack"
+   ]
+  }
+ ]
 }
