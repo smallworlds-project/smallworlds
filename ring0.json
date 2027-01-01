@@ -1,31 +1,25 @@
 {
  "schema": 1,
- "updated": "2027-01-01T14:29:04Z",
+ "updated": "2027-01-01T14:33:09Z",
  "repository": "smallworlds-project/smallworlds",
  "branch": "main",
  "head": {
   "commit": "540f287de6d6e2be42d732c1285ef1045cc8df6c",
-  "state": "pending",
-  "description": "Ring 0 is syncing and verifying this commit",
-  "date": "2027-01-01T14:17:03Z"
+  "state": "success",
+  "description": "Ring 0: converged, load settled after 2 min, smoke 17 hosts, e2e 56 passed, 9 skipped; data 4/4 apps intact, storage: Garage v2.6.0, rclone\u2026",
+  "date": "2027-01-01T14:33:04Z"
  },
  "now": {
-  "state": "updating",
+  "state": "up-to-date",
   "commit": "540f287de6d6e2be42d732c1285ef1045cc8df6c",
-  "pull": {
-   "number": 360,
-   "title": "Update dependency tsx to v4.23.17 (#360)",
-   "cards": [
-    "canary-follower"
-   ]
-  },
-  "step": "quiet",
-  "step_since": "2027-01-01T14:28:04Z",
-  "started": "2027-01-01T14:17:03Z",
+  "pull": null,
+  "step": null,
+  "step_since": null,
+  "started": null,
   "queued": [],
   "stuck": null,
   "action": "merged #360",
-  "waiting": null
+  "waiting": "no queued update is ready"
  },
  "applications": [
   {
@@ -618,9 +612,9 @@
     "canary-follower"
    ],
    "verdict": {
-    "state": "pending",
-    "description": "Ring 0 is syncing and verifying this commit",
-    "date": "2027-01-01T14:17:03Z"
+    "state": "success",
+    "description": "Ring 0: converged, load settled after 2 min, smoke 17 hosts, e2e 56 passed, 9 skipped; data 4/4 apps intact, storage: Garage v2.6.0, rclone\u2026",
+    "date": "2027-01-01T14:33:04Z"
    }
   },
   {
