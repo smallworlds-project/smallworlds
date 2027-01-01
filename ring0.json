@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2027-01-01T18:17:14Z",
+ "updated": "2027-01-01T18:21:19Z",
  "repository": "smallworlds-project/smallworlds",
  "branch": "main",
  "head": {
@@ -19,8 +19,8 @@
     "canary-follower"
    ]
   },
-  "step": "checks",
-  "step_since": "2027-01-01T18:16:42Z",
+  "step": "storage",
+  "step_since": "2027-01-01T18:21:12Z",
   "started": "2027-01-01T18:10:31Z",
   "queued": [
    {
