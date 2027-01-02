@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2027-01-02T12:22:34Z",
+ "updated": "2027-01-02T12:24:40Z",
  "repository": "smallworlds-project/smallworlds",
  "branch": "main",
  "head": {
@@ -23,8 +23,8 @@
     "smallworlds-root"
    ]
   },
-  "step": "storage",
-  "step_since": "2027-01-02T12:21:51Z",
+  "step": "quiet",
+  "step_since": "2027-01-02T12:22:51Z",
   "started": "2027-01-02T12:10:35Z",
   "queued": [],
   "stuck": null,
@@ -976,5 +976,19 @@
    }
   }
  ],
- "pulls": []
+ "pulls": [
+  {
+   "number": 373,
+   "title": "Operator steps for #371 and #372",
+   "author": "stephan271",
+   "created": "2027-01-02T12:22:52Z",
+   "draft": false,
+   "queued": false,
+   "rejected": false,
+   "labels": [],
+   "cards": [
+    "smallworlds-root"
+   ]
+  }
+ ]
 }
