@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2027-01-02T14:51:21Z",
+ "updated": "2027-01-02T15:01:49Z",
  "repository": "smallworlds-project/smallworlds",
  "branch": "main",
  "head": {
@@ -218,11 +218,11 @@
    "name": "headscale",
    "group": "platform",
    "health": "Healthy",
-   "sync": "Unknown",
+   "sync": "Synced",
    "source": "overlay",
    "chart": null,
    "version": null,
-   "revision": "HEAD",
+   "revision": "35fec708a6b9207a48af5c5d51c2b3aba0c3f257",
    "images": [
     "docker.io/alpine/k8s:1.38.0@sha256:458c9a0c7d1d2b41405b932f03a55d0564b303d29ef65b6e7fbfdd0c989b47a9",
     "docker.io/headscale/headscale:v0.29.9@sha256:283bc78297214ae91da36c90ac0ee71c81a98afc2d47e0f4bd1eecde049ae1c8",
@@ -401,11 +401,11 @@
    "name": "excalidraw",
    "group": "apps",
    "health": "Healthy",
-   "sync": "Unknown",
+   "sync": "Synced",
    "source": "overlay",
    "chart": null,
    "version": null,
-   "revision": "HEAD",
+   "revision": "35fec708a6b9207a48af5c5d51c2b3aba0c3f257",
    "images": [
     "excalidraw/excalidraw:latest@sha256:f7ee194addd607bf831d2af0f0a34463dd4225e426cf35199ef0b12a803398e9"
    ],
@@ -420,11 +420,11 @@
    "name": "forgejo",
    "group": "apps",
    "health": "Healthy",
-   "sync": "Unknown",
+   "sync": "Synced",
    "source": "overlay",
    "chart": null,
    "version": null,
-   "revision": "HEAD",
+   "revision": "35fec708a6b9207a48af5c5d51c2b3aba0c3f257",
    "images": [
     "code.forgejo.org/forgejo/forgejo:15.0.14-rootless",
     "docker.io/redis:8.12-alpine@sha256:7c001f908c1ff6b7cb87fabf75dce17abea4de0f4a4a1e26d94a43a7c2a4ddb2",
