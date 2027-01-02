@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2027-01-02T10:12:30Z",
+ "updated": "2027-01-02T11:03:48Z",
  "repository": "smallworlds-project/smallworlds",
  "branch": "main",
  "head": {
@@ -976,5 +976,19 @@
    }
   }
  ],
- "pulls": []
+ "pulls": [
+  {
+   "number": 369,
+   "title": "nas-backup: let the NAS have a read-only storage key of its own",
+   "author": "stephan271",
+   "created": "2027-01-02T11:02:07Z",
+   "draft": false,
+   "queued": false,
+   "rejected": false,
+   "labels": [],
+   "cards": [
+    "repository"
+   ]
+  }
+ ]
 }
