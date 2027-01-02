@@ -1,19 +1,25 @@
 {
  "schema": 1,
- "updated": "2027-01-02T13:35:55Z",
+ "updated": "2027-01-02T13:38:03Z",
  "repository": "smallworlds-project/smallworlds",
  "branch": "main",
  "head": {
-  "commit": "2114123ecc7be8f52514c9e922ce0a0fa970d18d",
-  "state": "success",
-  "description": "Ring 0: backup 3 databases, converged, load settled after 1 min, smoke 17 hosts, e2e 56 passed, 9 skipped; data 4/4 apps intact, storage: G\u2026",
-  "date": "2027-01-02T12:52:38Z"
+  "commit": "08fd9694ddf4639b7f57bace6bbf0a48e4b20919",
+  "state": null,
+  "description": null,
+  "date": null
  },
  "now": {
-  "state": "up-to-date",
-  "commit": "2114123ecc7be8f52514c9e922ce0a0fa970d18d",
-  "pull": null,
-  "step": null,
+  "state": "updating",
+  "commit": "08fd9694ddf4639b7f57bace6bbf0a48e4b20919",
+  "pull": {
+   "number": 373,
+   "title": "Operator steps for #371 and #372",
+   "cards": [
+    "smallworlds-root"
+   ]
+  },
+  "step": "waiting",
   "step_since": null,
   "started": null,
   "queued": [],
@@ -603,6 +609,28 @@
  ],
  "commits": [
   {
+   "commit": "08fd9694ddf4639b7f57bace6bbf0a48e4b20919",
+   "title": "Operator steps for #371 and #372",
+   "author": "stephan271",
+   "date": "2027-01-02T13:37:05Z",
+   "pull": 373,
+   "cards": [
+    "smallworlds-root"
+   ],
+   "verdict": null
+  },
+  {
+   "commit": "8ac5d90c84f549967806288d0267521cc2d7e42f",
+   "title": "Operator steps for the node's tag, the monitoring patch and the egress limit",
+   "author": "stephan271",
+   "date": "2027-01-02T12:22:48Z",
+   "pull": null,
+   "cards": [
+    "smallworlds-root"
+   ],
+   "verdict": null
+  },
+  {
    "commit": "2114123ecc7be8f52514c9e922ce0a0fa970d18d",
    "title": "Limit what the internet-facing applications may connect to",
    "author": "stephan271",
@@ -938,51 +966,7 @@
     "description": "Ring 0: converged, load settled after 2 min, smoke 17 hosts, e2e 56 passed, 9 skipped; data 4/4 apps intact, storage: Garage v2.6.0, rclone\u2026",
     "date": "2027-01-01T18:27:13Z"
    }
-  },
-  {
-   "commit": "540f287de6d6e2be42d732c1285ef1045cc8df6c",
-   "title": "Update dependency tsx to v4.23.17 (#360)",
-   "author": "renovate[bot]",
-   "date": "2027-01-01T14:11:58Z",
-   "pull": 360,
-   "cards": [
-    "canary-follower"
-   ],
-   "verdict": {
-    "state": "success",
-    "description": "Ring 0: converged, load settled after 2 min, smoke 17 hosts, e2e 56 passed, 9 skipped; data 4/4 apps intact, storage: Garage v2.6.0, rclone\u2026",
-    "date": "2027-01-01T14:33:04Z"
-   }
-  },
-  {
-   "commit": "92d874f6f9493c1e17f14f98756917672da13e2d",
-   "title": "Update Helm chart kube-prometheus-stack to v96.11.2 (#359)",
-   "author": "renovate[bot]",
-   "date": "2027-01-01T13:50:38Z",
-   "pull": 359,
-   "cards": [
-    "kube-prometheus-stack"
-   ],
-   "verdict": {
-    "state": "success",
-    "description": "Ring 0: converged, load settled after 3 min, smoke 17 hosts, e2e 56 passed, 9 skipped; data 4/4 apps intact, storage: Garage v2.6.0, rclone\u2026",
-    "date": "2027-01-01T14:11:54Z"
-   }
   }
  ],
- "pulls": [
-  {
-   "number": 373,
-   "title": "Operator steps for #371 and #372",
-   "author": "stephan271",
-   "created": "2027-01-02T12:22:52Z",
-   "draft": false,
-   "queued": false,
-   "rejected": false,
-   "labels": [],
-   "cards": [
-    "smallworlds-root"
-   ]
-  }
- ]
+ "pulls": []
 }
