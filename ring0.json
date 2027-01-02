@@ -1,27 +1,27 @@
 {
  "schema": 1,
- "updated": "2027-01-02T15:41:50Z",
+ "updated": "2027-01-02T15:46:06Z",
  "repository": "smallworlds-project/smallworlds",
  "branch": "main",
  "head": {
-  "commit": "d776aa503d2fe6116b34237533add9c96387d6c6",
-  "state": "pending",
-  "description": "Ring 0 is syncing and verifying this commit",
-  "date": "2027-01-02T15:26:13Z"
+  "commit": "7319f59e66fd6f2a584bafeeef8a3d04fc77105c",
+  "state": null,
+  "description": null,
+  "date": null
  },
  "now": {
   "state": "updating",
-  "commit": "d776aa503d2fe6116b34237533add9c96387d6c6",
+  "commit": "7319f59e66fd6f2a584bafeeef8a3d04fc77105c",
   "pull": {
-   "number": 376,
-   "title": "Update Helm chart kube-prometheus-stack to v96.14.0 (#376)",
+   "number": 375,
+   "title": "Move the explainer videos out, and keep the repository small",
    "cards": [
-    "kube-prometheus-stack"
+    "repository"
    ]
   },
-  "step": "quiet",
-  "step_since": "2027-01-02T15:39:54Z",
-  "started": "2027-01-02T15:26:13Z",
+  "step": "waiting",
+  "step_since": null,
+  "started": null,
   "queued": [],
   "stuck": null,
   "action": "merged #376",
@@ -114,7 +114,7 @@
    "source": "base",
    "chart": null,
    "version": null,
-   "revision": "d776aa503d2fe6116b34237533add9c96387d6c6",
+   "revision": "bbac08cd53bf77d362140181cd606d7eb2f70cf9",
    "images": [
     "ghcr.io/cloudnative-pg/plugin-barman-cloud:v0.14.0"
    ],
@@ -297,7 +297,7 @@
    "source": "base",
    "chart": null,
    "version": null,
-   "revision": "d776aa503d2fe6116b34237533add9c96387d6c6",
+   "revision": "bbac08cd53bf77d362140181cd606d7eb2f70cf9",
    "images": [
     "docker.io/grafana/alloy:v1.23.0@sha256:b209f37fad4426ba7ce4bc9911a5b4db3d369502543558845c7d3699fd48fb74",
     "docker.io/grafana/loki:3.7.11@sha256:4c86f2ad5003304c8da84d29da2279b04eb999d716f8089c88e4fa4a44b0781e"
@@ -353,7 +353,7 @@
    "source": "base",
    "chart": null,
    "version": null,
-   "revision": "d776aa503d2fe6116b34237533add9c96387d6c6",
+   "revision": "bbac08cd53bf77d362140181cd606d7eb2f70cf9",
    "images": [
     "docker.io/velero/velero:v1.18.2",
     "velero/velero-plugin-for-aws:v1.15.0@sha256:cb8fdbefc54e2d99b124f6611bc8cad31a1e546689dfb2a32c9307339c492750"
@@ -608,6 +608,28 @@
  ],
  "commits": [
   {
+   "commit": "7319f59e66fd6f2a584bafeeef8a3d04fc77105c",
+   "title": "Move the explainer videos out, and keep the repository small",
+   "author": "stephan271",
+   "date": "2027-01-02T15:45:01Z",
+   "pull": 375,
+   "cards": [
+    "repository"
+   ],
+   "verdict": null
+  },
+  {
+   "commit": "bbac08cd53bf77d362140181cd606d7eb2f70cf9",
+   "title": "canary-follower: name the format of /metrics, so its alerts can fire",
+   "author": "stephan271",
+   "date": "2027-01-02T15:44:34Z",
+   "pull": 374,
+   "cards": [
+    "canary-follower"
+   ],
+   "verdict": null
+  },
+  {
    "commit": "d776aa503d2fe6116b34237533add9c96387d6c6",
    "title": "Update Helm chart kube-prometheus-stack to v96.14.0 (#376)",
    "author": "renovate[bot]",
@@ -617,10 +639,32 @@
     "kube-prometheus-stack"
    ],
    "verdict": {
-    "state": "pending",
-    "description": "Ring 0 is syncing and verifying this commit",
-    "date": "2027-01-02T15:26:13Z"
+    "state": "success",
+    "description": "Ring 0: converged, load settled after 2 min, smoke 17 hosts, e2e 55 passed, 1 flaky, 9 skipped; data 4/4 apps intact, storage: Garage v2.6.\u2026",
+    "date": "2027-01-02T15:44:54Z"
    }
+  },
+  {
+   "commit": "4e0cbe464cdbdc45d375a8dc52fa20c257d02a9b",
+   "title": "Move the explainer videos out, and keep the repository small",
+   "author": "stephan271",
+   "date": "2027-01-02T15:15:14Z",
+   "pull": null,
+   "cards": [
+    "repository"
+   ],
+   "verdict": null
+  },
+  {
+   "commit": "ab8cd750ff1c3ccfad04bbcc598eb7cf2a8ecd40",
+   "title": "canary-follower: name the format of /metrics",
+   "author": "stephan271",
+   "date": "2027-01-02T14:32:06Z",
+   "pull": null,
+   "cards": [
+    "canary-follower"
+   ],
+   "verdict": null
   },
   {
    "commit": "08fd9694ddf4639b7f57bace6bbf0a48e4b20919",
@@ -912,91 +956,7 @@
     "description": "Ring 0: converged, load settled after 2 min, smoke 17 hosts, e2e 56 passed, 9 skipped; data 4/4 apps intact, storage: Garage v2.6.0, rclone\u2026",
     "date": "2027-01-02T08:33:51Z"
    }
-  },
-  {
-   "commit": "267b4a41642a532ef3bc6e86325a18cf3b551046",
-   "title": "canary-follower: limit the Steward to refresh, sync and reviewed rights",
-   "author": "stephan271",
-   "date": "2027-01-02T08:10:27Z",
-   "pull": null,
-   "cards": [
-    "canary-follower",
-    "repository"
-   ],
-   "verdict": null
-  },
-  {
-   "commit": "1e9c2dd8bc7535f62d253446af2313c7082c0013",
-   "title": "Update Docker image ghcr.io/gethomepage/homepage to v2.11.1 (#364)",
-   "author": "renovate[bot]",
-   "date": "2027-01-02T03:41:33Z",
-   "pull": 364,
-   "cards": [
-    "dashboard"
-   ],
-   "verdict": {
-    "state": "success",
-    "description": "Ring 0: converged, load settled after 2 min, smoke 17 hosts, e2e 56 passed, 9 skipped; data 4/4 apps intact, storage: Garage v2.6.0, rclone\u2026",
-    "date": "2027-01-02T04:02:36Z"
-   }
-  },
-  {
-   "commit": "6317cca3f0142f9ccdbc91741aa4549518f5e82e",
-   "title": "Update Helm chart kube-prometheus-stack to v96.13.1 (#363)",
-   "author": "renovate[bot]",
-   "date": "2027-01-01T21:21:02Z",
-   "pull": 363,
-   "cards": [
-    "kube-prometheus-stack"
-   ],
-   "verdict": {
-    "state": "success",
-    "description": "Ring 0: converged, load settled after 2 min, smoke 17 hosts, e2e 56 passed, 9 skipped; data 4/4 apps intact, storage: Garage v2.6.0, rclone\u2026",
-    "date": "2027-01-01T21:42:33Z"
-   }
-  },
-  {
-   "commit": "32c2a7314391db6819c31112dd53b8629568146a",
-   "title": "Update Helm chart kube-prometheus-stack to v96.13.0 (#362)",
-   "author": "renovate[bot]",
-   "date": "2027-01-01T18:32:22Z",
-   "pull": 362,
-   "cards": [
-    "kube-prometheus-stack"
-   ],
-   "verdict": {
-    "state": "success",
-    "description": "Ring 0: converged, load settled after 2 min, smoke 17 hosts, e2e 56 passed, 9 skipped; data 4/4 apps intact, storage: Garage v2.6.0, rclone\u2026",
-    "date": "2027-01-01T18:54:21Z"
-   }
   }
  ],
- "pulls": [
-  {
-   "number": 374,
-   "title": "canary-follower: name the format of /metrics, so its alerts can fire",
-   "author": "stephan271",
-   "created": "2027-01-02T14:32:11Z",
-   "draft": false,
-   "queued": false,
-   "rejected": false,
-   "labels": [],
-   "cards": [
-    "canary-follower"
-   ]
-  },
-  {
-   "number": 375,
-   "title": "Move the explainer videos out, and keep the repository small",
-   "author": "stephan271",
-   "created": "2027-01-02T15:15:19Z",
-   "draft": false,
-   "queued": false,
-   "rejected": false,
-   "labels": [],
-   "cards": [
-    "repository"
-   ]
-  }
- ]
+ "pulls": []
 }
