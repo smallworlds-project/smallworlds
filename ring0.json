@@ -1,19 +1,27 @@
 {
  "schema": 1,
- "updated": "2027-01-02T08:35:37Z",
+ "updated": "2027-01-02T08:47:55Z",
  "repository": "smallworlds-project/smallworlds",
  "branch": "main",
  "head": {
-  "commit": "f06611c74bf19fe07969919ad7a387ece462909a",
-  "state": "success",
-  "description": "Ring 0: converged, load settled after 2 min, smoke 17 hosts, e2e 56 passed, 9 skipped; data 4/4 apps intact, storage: Garage v2.6.0, rclone\u2026",
-  "date": "2027-01-02T08:33:51Z"
+  "commit": "28846bbb3a961c8e097c3bf7654d1374127927d3",
+  "state": null,
+  "description": null,
+  "date": null
  },
  "now": {
-  "state": "up-to-date",
-  "commit": "f06611c74bf19fe07969919ad7a387ece462909a",
-  "pull": null,
-  "step": null,
+  "state": "updating",
+  "commit": "28846bbb3a961c8e097c3bf7654d1374127927d3",
+  "pull": {
+   "number": 367,
+   "title": "mail-provisioner: read Keycloak's users through a role of its own",
+   "cards": [
+    "keycloak",
+    "repository",
+    "stalwart"
+   ]
+  },
+  "step": "waiting",
   "step_since": null,
   "started": null,
   "queued": [],
@@ -603,6 +611,77 @@
  ],
  "commits": [
   {
+   "commit": "28846bbb3a961c8e097c3bf7654d1374127927d3",
+   "title": "mail-provisioner: read Keycloak's users through a role of its own",
+   "author": "stephan271",
+   "date": "2027-01-02T08:47:29Z",
+   "pull": 367,
+   "cards": [
+    "keycloak",
+    "repository",
+    "stalwart"
+   ],
+   "verdict": null
+  },
+  {
+   "commit": "cd13d67d1798a2c227b89bbf71d04fb4fcbce2d2",
+   "title": "Split the setup jobs' account and trim the dashboard's rights",
+   "author": "stephan271",
+   "date": "2027-01-02T08:47:01Z",
+   "pull": 366,
+   "cards": [
+    "dashboard",
+    "join",
+    "keycloak",
+    "member-network",
+    "repository",
+    "smallworlds-root",
+    "stalwart"
+   ],
+   "verdict": null
+  },
+  {
+   "commit": "780339bf509849c785eac46a62529308a623b0c6",
+   "title": "CI: install PyYAML for the script tests",
+   "author": "stephan271",
+   "date": "2027-01-02T08:34:56Z",
+   "pull": null,
+   "cards": [
+    "repository"
+   ],
+   "verdict": null
+  },
+  {
+   "commit": "76e767578224666283095d703f5ec24a7176e5a8",
+   "title": "mail-provisioner: read Keycloak's users through a role of its own",
+   "author": "stephan271",
+   "date": "2027-01-02T08:29:09Z",
+   "pull": null,
+   "cards": [
+    "keycloak",
+    "repository",
+    "stalwart"
+   ],
+   "verdict": null
+  },
+  {
+   "commit": "56a99a154b0a9416e7620de46e2b05df800db3b4",
+   "title": "Split the setup jobs' account and trim the dashboard's rights",
+   "author": "stephan271",
+   "date": "2027-01-02T08:29:04Z",
+   "pull": null,
+   "cards": [
+    "dashboard",
+    "join",
+    "keycloak",
+    "member-network",
+    "repository",
+    "smallworlds-root",
+    "stalwart"
+   ],
+   "verdict": null
+  },
+  {
    "commit": "f06611c74bf19fe07969919ad7a387ece462909a",
    "title": "canary-follower: limit the Steward to refresh, sync and reviewed rights",
    "author": "stephan271",
@@ -895,114 +974,7 @@
     "repository"
    ],
    "verdict": null
-  },
-  {
-   "commit": "4201582e73ea1c0ba0393b52ca31b5116590c07b",
-   "title": "explainer-video: seven YouTube Shorts, and a new status notice",
-   "author": "stephan271",
-   "date": "2026-12-29T11:55:09Z",
-   "pull": null,
-   "cards": [
-    "repository"
-   ],
-   "verdict": null
-  },
-  {
-   "commit": "3089e628ecd136f5437411bcf8c88ec5a2320c65",
-   "title": "Update Helm chart kube-prometheus-stack to v96.9.4 (#348)",
-   "author": "renovate[bot]",
-   "date": "2026-12-26T04:03:18Z",
-   "pull": 348,
-   "cards": [
-    "kube-prometheus-stack"
-   ],
-   "verdict": {
-    "state": "success",
-    "description": "Ring 0: converged, load settled after 2 min, smoke 17 hosts, e2e 56 passed, 9 skipped; data 4/4 apps intact, storage: Garage v2.6.0, rclone\u2026",
-    "date": "2026-12-26T04:22:50Z"
-   }
-  },
-  {
-   "commit": "f29e876d599af834c32d70d46428b55778f0c37d",
-   "title": "Update Docker image ghcr.io/bulwarkmail/webmail to v1.25.2 (#347)",
-   "author": "renovate[bot]",
-   "date": "2026-12-26T03:38:41Z",
-   "pull": 347,
-   "cards": [
-    "bulwark"
-   ],
-   "verdict": {
-    "state": "success",
-    "description": "Ring 0: converged, load settled after 2 min, smoke 17 hosts, e2e 56 passed, 9 skipped; data 4/4 apps intact, storage: Garage v2.6.0, rclone\u2026",
-    "date": "2026-12-26T03:58:09Z"
-   }
-  },
-  {
-   "commit": "bde8bda1e033845887f250a805ae3c15622bf5a1",
-   "title": "Update Helm chart jitsi-meet to v3.17.0 (#346)",
-   "author": "renovate[bot]",
-   "date": "2026-12-25T16:16:27Z",
-   "pull": 346,
-   "cards": [
-    "jitsi"
-   ],
-   "verdict": {
-    "state": "success",
-    "description": "Ring 0: converged, load settled after 2 min, smoke 17 hosts, e2e 56 passed, 9 skipped; data 4/4 apps intact, storage: Garage v2.6.0, rclone\u2026",
-    "date": "2026-12-25T16:36:41Z"
-   }
-  },
-  {
-   "commit": "f8d02acef22a0b6f7d2aeace34182d7d5cacf9e1",
-   "title": "Update Docker image docker.io/headscale/headscale to v0.29.9 (#345)",
-   "author": "renovate[bot]",
-   "date": "2026-12-25T15:51:17Z",
-   "pull": 345,
-   "cards": [
-    "headscale",
-    "member-network"
-   ],
-   "verdict": {
-    "state": "success",
-    "description": "Ring 0: converged, load settled after 2 min, smoke 17 hosts, e2e 56 passed, 9 skipped; data 4/4 apps intact, storage: Garage v2.6.0, rclone\u2026",
-    "date": "2026-12-25T16:11:18Z"
-   }
   }
  ],
- "pulls": [
-  {
-   "number": 366,
-   "title": "Split the setup jobs' account and trim the dashboard's rights",
-   "author": "stephan271",
-   "created": "2027-01-02T08:29:09Z",
-   "draft": false,
-   "queued": false,
-   "rejected": false,
-   "labels": [],
-   "cards": [
-    "dashboard",
-    "join",
-    "keycloak",
-    "member-network",
-    "repository",
-    "smallworlds-root",
-    "stalwart"
-   ]
-  },
-  {
-   "number": 367,
-   "title": "mail-provisioner: read Keycloak's users through a role of its own",
-   "author": "stephan271",
-   "created": "2027-01-02T08:29:13Z",
-   "draft": false,
-   "queued": false,
-   "rejected": false,
-   "labels": [],
-   "cards": [
-    "keycloak",
-    "repository",
-    "stalwart"
-   ]
-  }
- ]
+ "pulls": []
 }
