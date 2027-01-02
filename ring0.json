@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2027-01-02T17:06:09Z",
+ "updated": "2027-01-02T17:35:36Z",
  "repository": "smallworlds-project/smallworlds",
  "branch": "main",
  "head": {
@@ -956,5 +956,20 @@
    }
   }
  ],
- "pulls": []
+ "pulls": [
+  {
+   "number": 377,
+   "title": "Jitsi: give the video bridge an address participants can reach",
+   "author": "stephan271",
+   "created": "2027-01-02T17:34:27Z",
+   "draft": false,
+   "queued": false,
+   "rejected": false,
+   "labels": [],
+   "cards": [
+    "jitsi",
+    "repository"
+   ]
+  }
+ ]
 }
