@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2027-01-02T12:39:25Z",
+ "updated": "2027-01-02T12:41:31Z",
  "repository": "smallworlds-project/smallworlds",
  "branch": "main",
  "head": {
@@ -337,7 +337,7 @@
   {
    "name": "smallworlds-root",
    "group": "machinery",
-   "health": "Degraded",
+   "health": "Healthy",
    "sync": "Synced",
    "source": "overlay",
    "chart": null,
@@ -522,7 +522,7 @@
   {
    "name": "member-network",
    "group": "platform",
-   "health": "Degraded",
+   "health": "Healthy",
    "sync": "Synced",
    "source": "overlay",
    "chart": null,
@@ -535,9 +535,9 @@
     "docker.io/tailscale/tailscale:v1.106.6@sha256:b6f00ab1c0a8423591e587847c58ac21f64c043fc644a161a7f85791dbd94f45"
    ],
    "operation": {
-    "phase": "Failed",
-    "finished": "2027-01-02T12:38:22Z",
-    "message": "one or more synchronization tasks completed unsuccessfully"
+    "phase": "Succeeded",
+    "finished": "2027-01-02T12:41:22Z",
+    "message": null
    },
    "wave": 1
   },
