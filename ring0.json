@@ -1,13 +1,13 @@
 {
  "schema": 1,
- "updated": "2027-01-02T03:45:32Z",
+ "updated": "2027-01-02T03:47:35Z",
  "repository": "smallworlds-project/smallworlds",
  "branch": "main",
  "head": {
   "commit": "1e9c2dd8bc7535f62d253446af2313c7082c0013",
-  "state": null,
-  "description": null,
-  "date": null
+  "state": "pending",
+  "description": "Ring 0 is syncing and verifying this commit",
+  "date": "2027-01-02T03:46:37Z"
  },
  "now": {
   "state": "updating",
@@ -19,9 +19,9 @@
     "dashboard"
    ]
   },
-  "step": "waiting",
-  "step_since": null,
-  "started": null,
+  "step": "sync",
+  "step_since": "2027-01-02T03:46:38Z",
+  "started": "2027-01-02T03:46:37Z",
   "queued": [],
   "stuck": null,
   "action": "merged #364",
@@ -114,7 +114,7 @@
    "source": "base",
    "chart": null,
    "version": null,
-   "revision": "6317cca3f0142f9ccdbc91741aa4549518f5e82e",
+   "revision": "1e9c2dd8bc7535f62d253446af2313c7082c0013",
    "images": [
     "ghcr.io/cloudnative-pg/plugin-barman-cloud:v0.14.0"
    ],
@@ -185,18 +185,19 @@
   {
    "name": "dashboard",
    "group": "apps",
-   "health": "Healthy",
+   "health": "Progressing",
    "sync": "Synced",
    "source": "overlay",
    "chart": null,
    "version": null,
    "revision": "38f53eef95651004a5f6567598f211462d81ec16",
    "images": [
-    "ghcr.io/gethomepage/homepage:v2.11.0@sha256:4a82cc6e2cd63d709039a9ea8827274751a1bb04575ef354b8f7295c1d5403b3"
+    "ghcr.io/gethomepage/homepage:v2.11.0@sha256:4a82cc6e2cd63d709039a9ea8827274751a1bb04575ef354b8f7295c1d5403b3",
+    "ghcr.io/gethomepage/homepage:v2.11.1@sha256:65d652fe02e7372763dbb75cd0d2f537cdbf9c0e9faf2803b27111f0212f4b76"
    ],
    "operation": {
     "phase": "Succeeded",
-    "finished": "2027-01-01T21:27:22Z",
+    "finished": "2027-01-02T03:47:34Z",
     "message": null
    },
    "wave": 0
@@ -340,7 +341,7 @@
    "images": [],
    "operation": {
     "phase": "Succeeded",
-    "finished": "2027-01-01T21:26:41Z",
+    "finished": "2027-01-02T03:47:10Z",
     "message": null
    },
    "wave": 0
@@ -617,7 +618,11 @@
    "cards": [
     "dashboard"
    ],
-   "verdict": null
+   "verdict": {
+    "state": "pending",
+    "description": "Ring 0 is syncing and verifying this commit",
+    "date": "2027-01-02T03:46:37Z"
+   }
   },
   {
    "commit": "6317cca3f0142f9ccdbc91741aa4549518f5e82e",
