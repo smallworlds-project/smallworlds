@@ -543,10 +543,10 @@ The agent must not be able to make Ring 0 green by weakening what judges it.
   rights. An admission policy (`application-policy.yaml`) now admits a refresh
   and a sync to what git says, nothing else.
 - **Why no Secret and no `exec`, even on a cluster without member data.**
-  Ring 0's S3 key is account-wide at the shared provider, so it reaches Ring 1's
-  backups too. A Secret read or an `exec` into a pod that carries the key would
-  give a misled agent a way to delete them. This stays so until Ring 0 has a key
-  scoped to its own buckets, and even then the Steward has no need to read one.
+  When this was written, Ring 0's S3 key was account-wide at the shared provider
+  and reached Ring 1's backups. Since 2027-01-02 it is limited to Ring 0's own
+  buckets. The rule stays: Ring 0's Secrets also hold the follower's GitHub token
+  and the DNS token, and the Steward has no need to read any of them.
 
 ### 5.5 Major updates
 

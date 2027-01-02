@@ -67,6 +67,7 @@ are protected by Ring 0 having approved it, and by the same pre-update backups.
   PRs on the base repository. It holds no member data, which is what makes that
   acceptable.
 - Ring 0 and Ring 1 share an S3 provider, but Ring 0's access key must not reach
-  Ring 1's buckets.
+  Ring 1's buckets. Fulfilled since 2027-01-02: each ring has keys of its own,
+  limited by policies at the provider.
 - Immich and Collabora, which exclude Gallery and Euro-Office, are not soaked on
   Ring 0. They get fresh-install tests only, and the release notes say so.

@@ -130,20 +130,22 @@ including the cluster's own, and the cluster's networking breaks.
 
 ## 3. Rent the storage at Datalix
 
-1. Order S3-compatible object storage.
-2. Create an access key. Note four values from the Datalix panel:
+1. Order S3-compatible object storage. Note two values from the Datalix panel:
    - the **endpoint URL**, for example `https://s3.example-datalix.tld` (the
      endpoint only, without a bucket name);
-   - the **region**;
-   - the **access key ID**;
-   - the **secret access key**.
-3. Do not create any buckets. The install creates seven, all named with a
-   prefix derived from your domain (for `example.org`: `sw-example-org-…`):
-   `nextcloud`, `nextcloud-backup`, `immich`, `immich-backup`,
-   `postgres-backups`, `postgres-backups-keycloak` and `velero-backups`.
+   - the **region**.
+2. Create eight buckets, all named with a prefix derived from your domain (for
+   `example.org`: `sw-example-org-…`): `nextcloud`, `nextcloud-backup`, `immich`,
+   `immich-backup`, `postgres-backups-nextcloud`, `postgres-backups-immich`,
+   `postgres-backups-keycloak` and `velero-backups`.
+3. Create two IAM users, one for the applications and one for the backups, and
+   give each its policy from [Storage and backup](storage-and-backup.md), §11,
+   with your prefix in place of `sw-example-org`. With two keys, someone who
+   breaks into an application cannot delete your backups.
+4. Create an access key for each user. Note the **access key ID** and the
+   **secret access key** of both, and which is which.
 
-   If your key is not allowed to create buckets, create these seven by hand
-   first, with exactly those names after the prefix.
+   Do not use the account's own S3 key for the cluster: it reaches every bucket.
 
 ## 4. Create the DNS record
 
@@ -210,17 +212,19 @@ large choices, not a field in the list above:
 | Field | Enter |
 |---|---|
 | Where files and backups are kept | **At an S3 storage provider** |
-| S3 endpoint, Region, Access key ID, Secret access key | the four values from step 3 |
+| S3 endpoint, Region | the two values from step 3 |
+| Access key ID, Secret access key | the key of the **applications'** user |
 | Bucket name prefix | leave as offered |
-| Send backups to a different provider | leave closed |
+| Send backups to a different provider | open it, and give the **same** endpoint and region again, with the key of the **backups'** user |
 
 Choosing the provider removes the Backup directory field and shows the S3
 fields. If the panel has no such section at all, your checkout predates it:
 run `git pull` in the `smallworlds` directory and start `./smallworlds-setup`
 again.
 
-Press **Check this machine**. Wait for the storage check under the secret key
-to turn green before you continue; a red result means the endpoint, region or
+Press **Check this machine**. Wait for the storage checks under both secret keys
+before you continue. They turn green, or yellow with "may not list buckets",
+which is right for keys limited to their own buckets; a red result means the endpoint, region or
 key is wrong, and the install would fail later for the same reason.
 
 **Panel 3 — Your settings repository**
@@ -310,8 +314,8 @@ Two kinds of account exist, and they are easy to confuse:
    your computer still remembers an older address for the name: run
    `sudo resolvectl flush-caches` and restart the browser.
 
-4. **Look at Datalix.** The seven buckets should exist. After the first night,
-   the `…-backup`, `…-postgres-backups` and `…-velero-backups` buckets should
+4. **Look at Datalix.** After the first night,
+   the `…-backup`, `…-postgres-backups-…` and `…-velero-backups` buckets should
    contain data.
 
 5. **Turn on versioning and an expiry rule** for the buckets in the Datalix

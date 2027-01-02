@@ -1,7 +1,7 @@
 # Contain lateral movement to the databases.
 #
-# The cluster has no NetworkPolicies at all, so the pod network is flat: any
-# compromised workload can open a socket to every PostgreSQL instance in every
+# The pod network is flat unless a NetworkPolicy says otherwise, and there is no
+# default-deny: without this policy any compromised workload can open a socket to every PostgreSQL instance in every
 # other tenant. That is the whole prize behind a public application — Keycloak's
 # user table, Immich's asset index, Nextcloud's file metadata — reachable from
 # whichever app happened to have the vulnerability.

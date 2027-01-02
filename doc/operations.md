@@ -188,6 +188,7 @@ The scripts in `admin-tools/` an Operator runs, by task. Their tests are listed 
 | Rebuilds and certificates | `prepare-fresh-rebuild.sh`, `backup-certs-to-laptop.sh`, `restore-certs-from-laptop.sh`, `destroy-cluster.sh` |
 | Restores | `restore-drill.sh` (destructive drill on a disposable Hetzner cluster), `restore-immich-originals.py` (from the pod archive), `nas-backup/recover.py` (one file from the NAS pull's copy) |
 | Offsite copy, external storage | `nas-backup/` (an Operator's NAS pulls encrypted, versioned copies; `deploy.py --site` installs it; [chapter 9](storage-and-backup.md), §10) |
+| S3 keys at an external provider | `rotate-storage-key.py` (§8) |
 | Without internet | `make-offline-bundle.py` (everything an install downloads), `export-community-data.py` (the community's data, from the running cluster); [chapter 3](local-deployment.md), "Without internet" |
 | Pod archive | `pod-enroll-device.sh`, and `pod-device/` for the member's home device |
 | Overlay generators (run by the setup) | `generate_domain_patches.py`, `generate_storage_patches.py`, `generate_member_network_patches.py`, `reconcile_office_selection.py` |
@@ -198,3 +199,49 @@ The scripts in `admin-tools/` an Operator runs, by task. Their tests are listed 
 without Argo CD) predate the current tooling: the healthchecks.io heartbeat
 ([chapter 11](alerting.md), §4) replaces the first, and the second documents the
 2026-08 drills.
+
+## 8. New S3 keys at an external provider
+
+For a cluster with external object storage: to replace a key that leaked or is
+too powerful, or to go from one key to two ([chapter 9](storage-and-backup.md),
+§11). `admin-tools/rotate-storage-key.py` does it from the Operator's computer;
+it needs the Private Network, and root or passwordless `sudo` on the node.
+
+The key's source is a file on the node,
+`/var/lib/rancher/k3s/server/manifests/smallworlds-secrets.yaml`. K3s applies it
+on every start, so editing the Secret `default/smallworlds-object-storage` with
+`kubectl` lasts only until the next restart. From there the setup jobs copy the
+key into the tenants' Secrets, on a full Argo CD sync only.
+
+1. Create the new keys at the provider. Leave the old one active.
+2. Look at what would change:
+
+   ```bash
+   ./admin-tools/rotate-storage-key.py --kubeconfig FILE --ssh root@NODE plan
+   ```
+
+3. Switch. The script asks for the keys, tries each on every bucket, and changes
+   nothing if one cannot do its job or reaches the other side's buckets. Then it
+   replaces the node's file, syncs the Applications and restarts what reads the
+   key, which interrupts the applications for a moment.
+
+   ```bash
+   ./admin-tools/rotate-storage-key.py --kubeconfig FILE --ssh root@NODE --separate-backup switch
+   ```
+
+   Without `--separate-backup` one key serves both sides. `--cache` names the
+   cluster's `.smallworlds-cache.env`, if you keep one, and updates it too.
+4. `verify` makes a real backup of every database, one with Velero, and runs the
+   file backups.
+5. Delete the old key at the provider, then run `verify` **again**. Only the
+   second run proves that nothing still used the old key. Open a photo and a
+   file as well.
+
+**With two keys**, set `STORED_S3_BACKUP_ENDPOINT` and `STORED_S3_BACKUP_REGION`
+in `~/.config/smallworlds/community-setup.conf` to the provider's endpoint and
+region before the installer runs against this cluster again. Left empty, it drops
+the backup key ([chapter 9](storage-and-backup.md), §11).
+
+**A NAS** that pulls copies has a key of its own and is not touched:
+[its README](../admin-tools/nas-backup/README.md), step 4. A cluster whose
+backups go to a second provider is not covered by the script.
