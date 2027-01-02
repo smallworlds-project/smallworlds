@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2027-01-02T15:03:56Z",
+ "updated": "2027-01-02T15:16:35Z",
  "repository": "smallworlds-project/smallworlds",
  "branch": "main",
  "head": {
@@ -10,13 +10,22 @@
   "date": "2027-01-02T13:58:06Z"
  },
  "now": {
-  "state": "up-to-date",
+  "state": "updating",
   "commit": "08fd9694ddf4639b7f57bace6bbf0a48e4b20919",
   "pull": null,
-  "step": null,
+  "step": "merge",
   "step_since": null,
   "started": null,
-  "queued": [],
+  "queued": [
+   {
+    "number": 376,
+    "title": "Update Helm chart kube-prometheus-stack to v96.14.0",
+    "cards": [
+     "kube-prometheus-stack"
+    ],
+    "since": "2027-01-02T15:16:22Z"
+   }
+  ],
   "stuck": null,
   "action": null,
   "waiting": "no queued update is ready"
@@ -444,11 +453,11 @@
    "name": "immich",
    "group": "apps",
    "health": "Healthy",
-   "sync": "Unknown",
+   "sync": "Synced",
    "source": "overlay",
    "chart": null,
    "version": null,
-   "revision": "HEAD",
+   "revision": "35fec708a6b9207a48af5c5d51c2b3aba0c3f257",
    "images": [
     "docker.io/redis:8.12-alpine@sha256:7c001f908c1ff6b7cb87fabf75dce17abea4de0f4a4a1e26d94a43a7c2a4ddb2",
     "ghcr.io/cloudnative-pg/cloudnative-pg:1.31.0",
@@ -977,6 +986,34 @@
    "labels": [],
    "cards": [
     "canary-follower"
+   ]
+  },
+  {
+   "number": 375,
+   "title": "Move the explainer videos out, and keep the repository small",
+   "author": "stephan271",
+   "created": "2027-01-02T15:15:19Z",
+   "draft": false,
+   "queued": false,
+   "rejected": false,
+   "labels": [],
+   "cards": [
+    "repository"
+   ]
+  },
+  {
+   "number": 376,
+   "title": "Update Helm chart kube-prometheus-stack to v96.14.0",
+   "author": "renovate[bot]",
+   "created": "2027-01-02T15:16:22Z",
+   "draft": false,
+   "queued": true,
+   "rejected": false,
+   "labels": [
+    "ring0-queue"
+   ],
+   "cards": [
+    "kube-prometheus-stack"
    ]
   }
  ]
