@@ -37,6 +37,9 @@ plans-and-walkthroughs/ designs and walkthroughs
 .scratch/               the local issue tracker (docs/agents/issue-tracker.md)
 ```
 
+The sources of the explainer videos live in a repository of their own,
+[explainer-video](https://github.com/smallworlds-project/explainer-video).
+
 ## 2. Rules every change keeps
 
 **Contracts**
@@ -60,6 +63,11 @@ plans-and-walkthroughs/ designs and walkthroughs
   write a single owner into a pattern that recognises the base. The services
   that run in the cluster cannot import it and keep their own list:
   `FORMER_REPOS` (Canary Follower) and `FORMER_BASE_REPO_URLS` (Operator Board).
+
+- **The repository stays small.** For every application in an overlay, Kustomize
+  downloads the whole repository, not just that application's directory. Shrink a
+  screenshot before adding it, and keep recordings and video sources elsewhere.
+  `test-repository-size.py` holds the limits.
 
 **Things that must change together**
 
@@ -146,6 +154,7 @@ in a GitHub Actions workflow and acts on Ring 0 only (ADR 0063, 0064).
 | Platform services | `test-join.sh`, `test-operator-board.sh`, `test-pod-gateway.py`, `tenants/canary-follower/tests/`, `tenants/member-network/tests/` |
 | Updates and releases | `test-update-desk.sh`, `test-bump-version.sh`, `test-bump-overlay-release.sh`, `test-release-notes.py`, `test-renovate-groups.py`, `test-pre-update-backup.sh` |
 | Mail | `test-stalwart-dns-push.py` |
+| Repository size | `test-repository-size.py` |
 | Backups | `nas-backup/`: `python3 -B -m unittest` in that directory (needs `rclone` and `boto3`; tested with rclone 1.71 and 1.73, and in CI with the NAS's Python 3.11) |
 
 All under `admin-tools/` unless a path is given.
