@@ -18,6 +18,14 @@ spec:
     initdb:
       database: keycloak
       owner: keycloak
+  # Read-only, for Stalwart's mail-provisioner: mail-provisioner-access.yaml.
+  managed:
+    roles:
+      - name: mail_provisioner
+        ensure: present
+        login: true
+        passwordSecret:
+          name: keycloak-db-mail-provisioner
   # Destination, retention and region all live on the ObjectStore in
   # objectstore.yaml (docs/adr/0050).
   plugins:

@@ -1,0 +1,125 @@
+# What Stalwart's mail-provisioner may see of Keycloak: a database role of its
+# own that can read three columns of user_entity (who exists, in which realm,
+# and whether the account is enabled). It used to log in as the database owner,
+# which reads and rewrites every credential and every admin.
+#
+# Two jobs for the reason given in tenants/immich/pod-export-db-init-job.yaml:
+# the password must exist for CNPG to create the role (cnpg-cluster.yaml,
+# `managed.roles`), and the GRANT needs the role and Keycloak's tables, so it
+# can only run once the sync is through.
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: mail-provisioner-db-secret
+  annotations:
+    # No earlier wave: keycloak-setup-sa itself is created in wave 0.
+    argocd.argoproj.io/hook: Sync
+    argocd.argoproj.io/hook-delete-policy: HookSucceeded
+spec:
+  backoffLimit: 20
+  template:
+    spec:
+      serviceAccountName: keycloak-setup-sa
+      restartPolicy: OnFailure
+      containers:
+        - name: password
+          image: docker.io/alpine/k8s:1.38.0@sha256:458c9a0c7d1d2b41405b932f03a55d0564b303d29ef65b6e7fbfdd0c989b47a9
+          command:
+            - /bin/bash
+            - -c
+            - |
+              set -euo pipefail
+              EXISTING=$(kubectl get secret keycloak-db-mail-provisioner -n keycloak --ignore-not-found -o name)
+              if [[ -n "$EXISTING" ]]; then
+                echo "keycloak-db-mail-provisioner already exists, keeping it."
+                exit 0
+              fi
+              PASSWORD=$(head -c 24 /dev/urandom | od -An -tx1 | tr -d ' \n')
+              kubectl create secret generic keycloak-db-mail-provisioner -n keycloak \
+                --type=kubernetes.io/basic-auth \
+                --from-literal=username=mail_provisioner \
+                --from-literal=password="$PASSWORD"
+---
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: mail-provisioner-db-grants
+  annotations:
+    # Idempotent, so running on every sync is harmless.
+    argocd.argoproj.io/hook: PostSync
+    argocd.argoproj.io/hook-delete-policy: HookSucceeded
+spec:
+  backoffLimit: 10
+  template:
+    spec:
+      automountServiceAccountToken: false
+      restartPolicy: OnFailure
+      containers:
+        - name: grants
+          image: docker.io/postgres:19-alpine@sha256:6b82e2d3451fb17269ec8993e3aaad8e02f8d729c8c207a0a3cb83a3e938b6b8
+          command:
+            - /bin/sh
+            - -c
+            - |
+              set -eu
+              PSQL="psql -v ON_ERROR_STOP=1"
+              ready() {
+                $PSQL -At -c "SELECT EXISTS (SELECT 1 FROM pg_roles WHERE rolname = 'mail_provisioner')
+                              AND to_regclass('public.user_entity') IS NOT NULL" | grep -qx t
+              }
+              tries=0
+              until ready; do
+                tries=$((tries + 1))
+                if [ "$tries" -ge 60 ]; then
+                  echo "No role mail_provisioner, or no table user_entity, after 10 minutes."
+                  exit 1
+                fi
+                echo "Waiting for CNPG to create the role and Keycloak its tables..."
+                sleep 10
+              done
+              $PSQL <<'SQL'
+              GRANT CONNECT ON DATABASE keycloak TO mail_provisioner;
+              GRANT USAGE ON SCHEMA public TO mail_provisioner;
+              GRANT SELECT (username, realm_id, enabled) ON TABLE public.user_entity TO mail_provisioner;
+              SQL
+              echo "mail_provisioner may read username, realm_id and enabled of user_entity."
+          env:
+            - name: PGHOST
+              value: keycloak-db-rw
+            - name: PGDATABASE
+              value: keycloak
+            - name: PGUSER
+              value: keycloak
+            - name: PGPASSWORD
+              valueFrom:
+                secretKeyRef:
+                  name: keycloak-db-app
+                  key: password
+---
+# The provisioner reads its password through the API, because a pod cannot mount
+# a Secret of another namespace. Here and not in tenants/stalwart: that
+# kustomization moves everything in it to `stalwart`.
+apiVersion: rbac.authorization.k8s.io/v1
+kind: Role
+metadata:
+  name: mail-provisioner-db-password
+  namespace: keycloak
+rules:
+  - apiGroups: [""]
+    resources: ["secrets"]
+    resourceNames: ["keycloak-db-mail-provisioner"]
+    verbs: ["get"]
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata:
+  name: mail-provisioner-db-password
+  namespace: keycloak
+subjects:
+  - kind: ServiceAccount
+    name: mail-provisioner
+    namespace: stalwart
+roleRef:
+  kind: Role
+  name: mail-provisioner-db-password
+  apiGroup: rbac.authorization.k8s.io
