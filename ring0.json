@@ -1,27 +1,21 @@
 {
  "schema": 1,
- "updated": "2027-01-02T09:39:36Z",
+ "updated": "2027-01-02T09:43:43Z",
  "repository": "smallworlds-project/smallworlds",
  "branch": "main",
  "head": {
   "commit": "657c81320c2afea8f9911b3de31ac4880dbec4b7",
-  "state": "pending",
-  "description": "Ring 0 is syncing and verifying this commit",
-  "date": "2027-01-02T09:26:13Z"
+  "state": "success",
+  "description": "Ring 0: backup 1 databases, converged, load settled after 3 min, smoke 17 hosts, e2e 56 passed, 9 skipped; data 4/4 apps intact, storage: G\u2026",
+  "date": "2027-01-02T09:42:49Z"
  },
  "now": {
-  "state": "updating",
+  "state": "up-to-date",
   "commit": "657c81320c2afea8f9911b3de31ac4880dbec4b7",
-  "pull": {
-   "number": 368,
-   "title": "mail-provisioner: label its password Secret so that CNPG sees it",
-   "cards": [
-    "keycloak"
-   ]
-  },
-  "step": "quiet",
-  "step_since": "2027-01-02T09:37:49Z",
-  "started": "2027-01-02T09:26:13Z",
+  "pull": null,
+  "step": null,
+  "step_since": null,
+  "started": null,
   "queued": [],
   "stuck": null,
   "action": null,
@@ -618,9 +612,9 @@
     "keycloak"
    ],
    "verdict": {
-    "state": "pending",
-    "description": "Ring 0 is syncing and verifying this commit",
-    "date": "2027-01-02T09:26:13Z"
+    "state": "success",
+    "description": "Ring 0: backup 1 databases, converged, load settled after 3 min, smoke 17 hosts, e2e 56 passed, 9 skipped; data 4/4 apps intact, storage: G\u2026",
+    "date": "2027-01-02T09:42:49Z"
    }
   },
   {
