@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2027-01-02T14:42:52Z",
+ "updated": "2027-01-02T14:44:59Z",
  "repository": "smallworlds-project/smallworlds",
  "branch": "main",
  "head": {
@@ -260,7 +260,7 @@
   {
    "name": "kube-prometheus-stack",
    "group": "platform",
-   "health": "Degraded",
+   "health": "Healthy",
    "sync": "Synced",
    "source": "chart",
    "chart": "kube-prometheus-stack",
@@ -286,7 +286,7 @@
   {
    "name": "logging",
    "group": "platform",
-   "health": "Progressing",
+   "health": "Healthy",
    "sync": "Synced",
    "source": "base",
    "chart": null,
