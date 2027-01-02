@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2027-01-02T17:37:44Z",
+ "updated": "2027-01-02T17:39:50Z",
  "repository": "smallworlds-project/smallworlds",
  "branch": "main",
  "head": {
@@ -115,7 +115,7 @@
    "source": "base",
    "chart": null,
    "version": null,
-   "revision": "7319f59e66fd6f2a584bafeeef8a3d04fc77105c",
+   "revision": "513e340563f6e482b4889896e96011e59adad61b",
    "images": [
     "ghcr.io/cloudnative-pg/plugin-barman-cloud:v0.14.0"
    ],
@@ -354,7 +354,7 @@
    "source": "base",
    "chart": null,
    "version": null,
-   "revision": "7319f59e66fd6f2a584bafeeef8a3d04fc77105c",
+   "revision": "513e340563f6e482b4889896e96011e59adad61b",
    "images": [
     "docker.io/velero/velero:v1.18.2",
     "velero/velero-plugin-for-aws:v1.15.0@sha256:cb8fdbefc54e2d99b124f6611bc8cad31a1e546689dfb2a32c9307339c492750"
