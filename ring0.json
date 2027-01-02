@@ -1,27 +1,21 @@
 {
  "schema": 1,
- "updated": "2027-01-02T13:54:54Z",
+ "updated": "2027-01-02T13:59:07Z",
  "repository": "smallworlds-project/smallworlds",
  "branch": "main",
  "head": {
   "commit": "08fd9694ddf4639b7f57bace6bbf0a48e4b20919",
-  "state": "pending",
-  "description": "Ring 0 is syncing and verifying this commit",
-  "date": "2027-01-02T13:38:12Z"
+  "state": "success",
+  "description": "Ring 0: converged, load settled after 4 min, smoke 17 hosts, e2e 56 passed, 9 skipped; data 4/4 apps intact, storage: Garage v2.6.0, rclone\u2026",
+  "date": "2027-01-02T13:58:06Z"
  },
  "now": {
-  "state": "updating",
+  "state": "up-to-date",
   "commit": "08fd9694ddf4639b7f57bace6bbf0a48e4b20919",
-  "pull": {
-   "number": 373,
-   "title": "Operator steps for #371 and #372",
-   "cards": [
-    "smallworlds-root"
-   ]
-  },
-  "step": "quiet",
-  "step_since": "2027-01-02T13:53:06Z",
-  "started": "2027-01-02T13:38:12Z",
+  "pull": null,
+  "step": null,
+  "step_since": null,
+  "started": null,
   "queued": [],
   "stuck": null,
   "action": null,
@@ -618,9 +612,9 @@
     "smallworlds-root"
    ],
    "verdict": {
-    "state": "pending",
-    "description": "Ring 0 is syncing and verifying this commit",
-    "date": "2027-01-02T13:38:12Z"
+    "state": "success",
+    "description": "Ring 0: converged, load settled after 4 min, smoke 17 hosts, e2e 56 passed, 9 skipped; data 4/4 apps intact, storage: Garage v2.6.0, rclone\u2026",
+    "date": "2027-01-02T13:58:06Z"
    }
   },
   {
