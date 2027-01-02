@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2027-01-02T12:20:27Z",
+ "updated": "2027-01-02T12:22:34Z",
  "repository": "smallworlds-project/smallworlds",
  "branch": "main",
  "head": {
@@ -23,8 +23,8 @@
     "smallworlds-root"
    ]
   },
-  "step": "checks",
-  "step_since": "2027-01-02T12:17:20Z",
+  "step": "storage",
+  "step_since": "2027-01-02T12:21:51Z",
   "started": "2027-01-02T12:10:35Z",
   "queued": [],
   "stuck": null,
@@ -118,7 +118,7 @@
    "source": "base",
    "chart": null,
    "version": null,
-   "revision": "6eb399539841c09311b987bfee6f9e308694d259",
+   "revision": "2114123ecc7be8f52514c9e922ce0a0fa970d18d",
    "images": [
     "ghcr.io/cloudnative-pg/plugin-barman-cloud:v0.14.0"
    ],
@@ -175,7 +175,7 @@
    "source": "base",
    "chart": null,
    "version": null,
-   "revision": "6eb399539841c09311b987bfee6f9e308694d259",
+   "revision": "2114123ecc7be8f52514c9e922ce0a0fa970d18d",
    "images": [
     "rclone/rclone:1.76@sha256:62dae32d3bf7a5d665b6bdb184ae8a154f94a4ef3481de0172d9f25768166134"
    ],
@@ -301,7 +301,7 @@
    "source": "base",
    "chart": null,
    "version": null,
-   "revision": "6eb399539841c09311b987bfee6f9e308694d259",
+   "revision": "2114123ecc7be8f52514c9e922ce0a0fa970d18d",
    "images": [
     "docker.io/grafana/alloy:v1.23.0@sha256:b209f37fad4426ba7ce4bc9911a5b4db3d369502543558845c7d3699fd48fb74",
     "docker.io/grafana/loki:3.7.11@sha256:4c86f2ad5003304c8da84d29da2279b04eb999d716f8089c88e4fa4a44b0781e"
@@ -357,7 +357,7 @@
    "source": "base",
    "chart": null,
    "version": null,
-   "revision": "6eb399539841c09311b987bfee6f9e308694d259",
+   "revision": "2114123ecc7be8f52514c9e922ce0a0fa970d18d",
    "images": [
     "docker.io/velero/velero:v1.18.2",
     "velero/velero-plugin-for-aws:v1.15.0@sha256:cb8fdbefc54e2d99b124f6611bc8cad31a1e546689dfb2a32c9307339c492750"
@@ -396,7 +396,7 @@
    "source": "base",
    "chart": null,
    "version": null,
-   "revision": "6eb399539841c09311b987bfee6f9e308694d259",
+   "revision": "2114123ecc7be8f52514c9e922ce0a0fa970d18d",
    "images": [
     "python:3.15-slim@sha256:0f67aa500f18586fe4e9bb124c4431661e28e5254fddab76027fc8b8fc751b8a"
    ],
