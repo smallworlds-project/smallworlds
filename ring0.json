@@ -1,21 +1,27 @@
 {
  "schema": 1,
- "updated": "2027-01-02T11:03:48Z",
+ "updated": "2027-01-02T11:09:59Z",
  "repository": "smallworlds-project/smallworlds",
  "branch": "main",
  "head": {
-  "commit": "657c81320c2afea8f9911b3de31ac4880dbec4b7",
-  "state": "success",
-  "description": "Ring 0: backup 1 databases, converged, load settled after 3 min, smoke 17 hosts, e2e 56 passed, 9 skipped; data 4/4 apps intact, storage: G\u2026",
-  "date": "2027-01-02T09:42:49Z"
+  "commit": "b7c6706effde5b49da1939c7a4b7967095a902a8",
+  "state": "pending",
+  "description": "Ring 0 is syncing and verifying this commit",
+  "date": "2027-01-02T11:08:46Z"
  },
  "now": {
-  "state": "up-to-date",
-  "commit": "657c81320c2afea8f9911b3de31ac4880dbec4b7",
-  "pull": null,
-  "step": null,
-  "step_since": null,
-  "started": null,
+  "state": "updating",
+  "commit": "b7c6706effde5b49da1939c7a4b7967095a902a8",
+  "pull": {
+   "number": 369,
+   "title": "nas-backup: let the NAS have a read-only storage key of its own",
+   "cards": [
+    "repository"
+   ]
+  },
+  "step": "converge",
+  "step_since": "2027-01-02T11:09:54Z",
+  "started": "2027-01-02T11:08:46Z",
   "queued": [],
   "stuck": null,
   "action": null,
@@ -37,8 +43,8 @@
     "quay.io/jetstack/cert-manager-webhook:v1.22.0"
    ],
    "operation": {
-    "phase": "Succeeded",
-    "finished": "2027-01-02T09:28:21Z",
+    "phase": "Running",
+    "finished": null,
     "message": null
    },
    "wave": -10
@@ -56,8 +62,8 @@
     "ghcr.io/cloudnative-pg/cloudnative-pg:1.31.0"
    ],
    "operation": {
-    "phase": "Succeeded",
-    "finished": "2027-01-02T09:27:49Z",
+    "phase": "Running",
+    "finished": null,
     "message": null
    },
    "wave": -10
@@ -94,8 +100,8 @@
     "docker.io/hetzner/cert-manager-webhook-hetzner:v0.10.0"
    ],
    "operation": {
-    "phase": "Succeeded",
-    "finished": "2027-01-02T09:27:48Z",
+    "phase": "Running",
+    "finished": null,
     "message": null
    },
    "wave": -9
@@ -108,13 +114,13 @@
    "source": "base",
    "chart": null,
    "version": null,
-   "revision": "657c81320c2afea8f9911b3de31ac4880dbec4b7",
+   "revision": "b7c6706effde5b49da1939c7a4b7967095a902a8",
    "images": [
     "ghcr.io/cloudnative-pg/plugin-barman-cloud:v0.14.0"
    ],
    "operation": {
-    "phase": "Succeeded",
-    "finished": "2027-01-02T09:27:48Z",
+    "phase": "Running",
+    "finished": null,
     "message": null
    },
    "wave": -9
@@ -132,8 +138,8 @@
     "dxflrs/garage:v2.6.0"
    ],
    "operation": {
-    "phase": "Succeeded",
-    "finished": "2027-01-02T09:27:51Z",
+    "phase": "Running",
+    "finished": null,
     "message": null
    },
    "wave": -5
@@ -165,13 +171,13 @@
    "source": "base",
    "chart": null,
    "version": null,
-   "revision": "657c81320c2afea8f9911b3de31ac4880dbec4b7",
+   "revision": "b7c6706effde5b49da1939c7a4b7967095a902a8",
    "images": [
     "rclone/rclone:1.76@sha256:62dae32d3bf7a5d665b6bdb184ae8a154f94a4ef3481de0172d9f25768166134"
    ],
    "operation": {
     "phase": "Succeeded",
-    "finished": "2027-01-02T09:27:41Z",
+    "finished": "2027-01-02T11:09:53Z",
     "message": null
    },
    "wave": 0
@@ -189,8 +195,8 @@
     "ghcr.io/gethomepage/homepage:v2.11.1@sha256:65d652fe02e7372763dbb75cd0d2f537cdbf9c0e9faf2803b27111f0212f4b76"
    ],
    "operation": {
-    "phase": "Succeeded",
-    "finished": "2027-01-02T09:27:48Z",
+    "phase": "Running",
+    "finished": null,
     "message": null
    },
    "wave": 0
@@ -208,8 +214,8 @@
     "ghcr.io/euro-office/documentserver:v9.3.4-hotfix.1@sha256:889e681923d2dcc8bdfb92fe128d10e185fcff880d302b6a0c0c7bf339499290"
    ],
    "operation": {
-    "phase": "Succeeded",
-    "finished": "2027-01-02T09:28:17Z",
+    "phase": "Running",
+    "finished": null,
     "message": null
    },
    "wave": 0
@@ -291,7 +297,7 @@
    "source": "base",
    "chart": null,
    "version": null,
-   "revision": "657c81320c2afea8f9911b3de31ac4880dbec4b7",
+   "revision": "b7c6706effde5b49da1939c7a4b7967095a902a8",
    "images": [
     "docker.io/grafana/alloy:v1.23.0@sha256:b209f37fad4426ba7ce4bc9911a5b4db3d369502543558845c7d3699fd48fb74",
     "docker.io/grafana/loki:3.7.11@sha256:4c86f2ad5003304c8da84d29da2279b04eb999d716f8089c88e4fa4a44b0781e"
@@ -334,7 +340,7 @@
    "images": [],
    "operation": {
     "phase": "Succeeded",
-    "finished": "2027-01-02T09:27:02Z",
+    "finished": "2027-01-02T11:09:19Z",
     "message": null
    },
    "wave": 0
@@ -347,7 +353,7 @@
    "source": "base",
    "chart": null,
    "version": null,
-   "revision": "657c81320c2afea8f9911b3de31ac4880dbec4b7",
+   "revision": "b7c6706effde5b49da1939c7a4b7967095a902a8",
    "images": [
     "docker.io/velero/velero:v1.18.2",
     "velero/velero-plugin-for-aws:v1.15.0@sha256:cb8fdbefc54e2d99b124f6611bc8cad31a1e546689dfb2a32c9307339c492750"
@@ -372,8 +378,8 @@
     "ghcr.io/bulwarkmail/webmail:1.26.4@sha256:10d73a087b6bb1843372854cc3906f77c7b167d31dbba9bdb0dd8f0c27b1f632"
    ],
    "operation": {
-    "phase": "Succeeded",
-    "finished": "2027-01-02T09:28:50Z",
+    "phase": "Running",
+    "finished": null,
     "message": null
    },
    "wave": 1
@@ -386,13 +392,13 @@
    "source": "base",
    "chart": null,
    "version": null,
-   "revision": "657c81320c2afea8f9911b3de31ac4880dbec4b7",
+   "revision": "b7c6706effde5b49da1939c7a4b7967095a902a8",
    "images": [
     "python:3.15-slim@sha256:0f67aa500f18586fe4e9bb124c4431661e28e5254fddab76027fc8b8fc751b8a"
    ],
    "operation": {
-    "phase": "Succeeded",
-    "finished": "2027-01-02T09:27:53Z",
+    "phase": "Running",
+    "finished": null,
     "message": null
    },
    "wave": 1
@@ -411,7 +417,7 @@
    ],
    "operation": {
     "phase": "Succeeded",
-    "finished": "2027-01-02T09:27:44Z",
+    "finished": "2027-01-02T11:09:56Z",
     "message": null
    },
    "wave": 1
@@ -434,8 +440,8 @@
     "rclone/rclone:1.76@sha256:62dae32d3bf7a5d665b6bdb184ae8a154f94a4ef3481de0172d9f25768166134"
    ],
    "operation": {
-    "phase": "Succeeded",
-    "finished": "2027-01-02T10:10:20Z",
+    "phase": "Running",
+    "finished": null,
     "message": null
    },
    "wave": 1
@@ -602,6 +608,32 @@
   }
  ],
  "commits": [
+  {
+   "commit": "b7c6706effde5b49da1939c7a4b7967095a902a8",
+   "title": "nas-backup: let the NAS have a read-only storage key of its own",
+   "author": "stephan271",
+   "date": "2027-01-02T11:07:58Z",
+   "pull": 369,
+   "cards": [
+    "repository"
+   ],
+   "verdict": {
+    "state": "pending",
+    "description": "Ring 0 is syncing and verifying this commit",
+    "date": "2027-01-02T11:08:46Z"
+   }
+  },
+  {
+   "commit": "df60117324d1e202550a61bb33e420a8cc3ff466",
+   "title": "nas-backup: let the NAS have a read-only storage key of its own",
+   "author": "stephan271",
+   "date": "2027-01-02T11:02:03Z",
+   "pull": null,
+   "cards": [
+    "repository"
+   ],
+   "verdict": null
+  },
   {
    "commit": "657c81320c2afea8f9911b3de31ac4880dbec4b7",
    "title": "mail-provisioner: label its password Secret so that CNPG sees it",
@@ -940,55 +972,7 @@
     "description": "Ring 0: backup 1 databases, converged, load settled after 2 min, smoke 17 hosts, e2e 56 passed, 9 skipped; data 4/4 apps intact, storage: G\u2026",
     "date": "2026-12-29T22:59:04Z"
    }
-  },
-  {
-   "commit": "658d698575be96a94b15dc82624a8f637f1674d8",
-   "title": "Update Docker image python to 0f67aa5 (#350)",
-   "author": "renovate[bot]",
-   "date": "2026-12-29T22:16:35Z",
-   "pull": 350,
-   "cards": [
-    "canary-follower",
-    "immich",
-    "join",
-    "operator-board",
-    "pod-gateway"
-   ],
-   "verdict": {
-    "state": "success",
-    "description": "Ring 0: backup 1 databases, converged, load settled after 2 min, smoke 17 hosts, e2e 56 passed, 9 skipped; data 4/4 apps intact, storage: G\u2026",
-    "date": "2026-12-29T22:33:50Z"
-   }
-  },
-  {
-   "commit": "199fdf7b3b6857e905715acb0f36d2b861115ef2",
-   "title": "Seven YouTube Shorts, a new voice for all videos, and a friendlier status notice",
-   "author": "stephan271",
-   "date": "2026-12-29T15:41:45Z",
-   "pull": 349,
-   "cards": [
-    "repository"
-   ],
-   "verdict": {
-    "state": "success",
-    "description": "Ring 0: converged, load settled after 2 min, smoke 17 hosts, e2e 56 passed, 9 skipped; data 4/4 apps intact, storage: Garage v2.6.0, rclone\u2026",
-    "date": "2026-12-29T16:01:19Z"
-   }
   }
  ],
- "pulls": [
-  {
-   "number": 369,
-   "title": "nas-backup: let the NAS have a read-only storage key of its own",
-   "author": "stephan271",
-   "created": "2027-01-02T11:02:07Z",
-   "draft": false,
-   "queued": false,
-   "rejected": false,
-   "labels": [],
-   "cards": [
-    "repository"
-   ]
-  }
- ]
+ "pulls": []
 }
