@@ -1,13 +1,13 @@
 {
  "schema": 1,
- "updated": "2027-01-02T15:22:53Z",
+ "updated": "2027-01-02T15:27:06Z",
  "repository": "smallworlds-project/smallworlds",
  "branch": "main",
  "head": {
   "commit": "d776aa503d2fe6116b34237533add9c96387d6c6",
-  "state": null,
-  "description": null,
-  "date": null
+  "state": "pending",
+  "description": "Ring 0 is syncing and verifying this commit",
+  "date": "2027-01-02T15:26:13Z"
  },
  "now": {
   "state": "updating",
@@ -19,9 +19,9 @@
     "kube-prometheus-stack"
    ]
   },
-  "step": "waiting",
-  "step_since": null,
-  "started": null,
+  "step": "sync",
+  "step_since": "2027-01-02T15:26:14Z",
+  "started": "2027-01-02T15:26:13Z",
   "queued": [],
   "stuck": null,
   "action": "merged #376",
@@ -114,7 +114,7 @@
    "source": "base",
    "chart": null,
    "version": null,
-   "revision": "08fd9694ddf4639b7f57bace6bbf0a48e4b20919",
+   "revision": "d776aa503d2fe6116b34237533add9c96387d6c6",
    "images": [
     "ghcr.io/cloudnative-pg/plugin-barman-cloud:v0.14.0"
    ],
@@ -171,7 +171,7 @@
    "source": "base",
    "chart": null,
    "version": null,
-   "revision": "08fd9694ddf4639b7f57bace6bbf0a48e4b20919",
+   "revision": "d776aa503d2fe6116b34237533add9c96387d6c6",
    "images": [
     "rclone/rclone:1.76@sha256:62dae32d3bf7a5d665b6bdb184ae8a154f94a4ef3481de0172d9f25768166134"
    ],
@@ -267,13 +267,14 @@
    "name": "kube-prometheus-stack",
    "group": "platform",
    "health": "Healthy",
-   "sync": "Synced",
+   "sync": "OutOfSync",
    "source": "chart",
    "chart": "kube-prometheus-stack",
-   "version": "96.13.1",
+   "version": "96.14.0",
    "revision": null,
    "images": [
     "docker.io/grafana/grafana:13.4.1-distroless",
+    "ghcr.io/jkroepke/kube-webhook-certgen:1.11.4",
     "quay.io/kiwigrid/k8s-sidecar:2.20.1",
     "quay.io/prometheus-operator/prometheus-config-reloader:v0.96.0",
     "quay.io/prometheus-operator/prometheus-operator:v0.96.0",
@@ -283,9 +284,9 @@
     "registry.k8s.io/kube-state-metrics/kube-state-metrics:v2.21.0"
    ],
    "operation": {
-    "phase": "Succeeded",
-    "finished": "2027-01-02T13:42:05Z",
-    "message": null
+    "phase": "Running",
+    "finished": null,
+    "message": "waiting for completion of hook batch/Job/kube-prometheus-stack-admission-create"
    },
    "wave": 0
   },
@@ -297,7 +298,7 @@
    "source": "base",
    "chart": null,
    "version": null,
-   "revision": "08fd9694ddf4639b7f57bace6bbf0a48e4b20919",
+   "revision": "d776aa503d2fe6116b34237533add9c96387d6c6",
    "images": [
     "docker.io/grafana/alloy:v1.23.0@sha256:b209f37fad4426ba7ce4bc9911a5b4db3d369502543558845c7d3699fd48fb74",
     "docker.io/grafana/loki:3.7.11@sha256:4c86f2ad5003304c8da84d29da2279b04eb999d716f8089c88e4fa4a44b0781e"
@@ -340,7 +341,7 @@
    "images": [],
    "operation": {
     "phase": "Succeeded",
-    "finished": "2027-01-02T13:38:55Z",
+    "finished": "2027-01-02T15:26:50Z",
     "message": null
    },
    "wave": 0
@@ -392,7 +393,7 @@
    "source": "base",
    "chart": null,
    "version": null,
-   "revision": "08fd9694ddf4639b7f57bace6bbf0a48e4b20919",
+   "revision": "d776aa503d2fe6116b34237533add9c96387d6c6",
    "images": [
     "python:3.15-slim@sha256:0f67aa500f18586fe4e9bb124c4431661e28e5254fddab76027fc8b8fc751b8a"
    ],
@@ -616,7 +617,11 @@
    "cards": [
     "kube-prometheus-stack"
    ],
-   "verdict": null
+   "verdict": {
+    "state": "pending",
+    "description": "Ring 0 is syncing and verifying this commit",
+    "date": "2027-01-02T15:26:13Z"
+   }
   },
   {
    "commit": "08fd9694ddf4639b7f57bace6bbf0a48e4b20919",
