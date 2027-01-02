@@ -116,6 +116,16 @@ jicofo:
 jvb:
   service:
     type: LoadBalancer
+  # The bridge has to tell participants an address they can reach; its own is
+  # a pod address. Two sources, because neither fits every node:
+  # - the node's address (JVB_ADVERTISE_IPS). Public on a rented server, the
+  #   LAN address at home, and there with no lookup at start-up;
+  # - a STUN server, which adds the public address of a node behind a router.
+  # The chart's default STUN server had stopped answering (2027-01-02), which
+  # left the bridge with its pod address only: no picture or sound in group
+  # calls from outside, while every pod was Healthy.
+  useNodeIP: true
+  stunServers: "stun.nextcloud.com:443,stun.cloudflare.com:3478"
   xmpp:
     existingSecretName: jitsi-jvb-auth
   # The chart's probe has no start-up delay, so Kubernetes' defaults give the
