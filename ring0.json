@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2027-01-02T12:58:19Z",
+ "updated": "2027-01-02T13:00:25Z",
  "repository": "smallworlds-project/smallworlds",
  "branch": "main",
  "head": {
@@ -184,7 +184,7 @@
    "source": "overlay",
    "chart": null,
    "version": null,
-   "revision": "38f53eef95651004a5f6567598f211462d81ec16",
+   "revision": "35fec708a6b9207a48af5c5d51c2b3aba0c3f257",
    "images": [
     "ghcr.io/gethomepage/homepage:v2.11.1@sha256:65d652fe02e7372763dbb75cd0d2f537cdbf9c0e9faf2803b27111f0212f4b76"
    ],
@@ -243,7 +243,7 @@
    "source": "overlay",
    "chart": null,
    "version": null,
-   "revision": "38f53eef95651004a5f6567598f211462d81ec16",
+   "revision": "35fec708a6b9207a48af5c5d51c2b3aba0c3f257",
    "images": [
     "ghcr.io/cloudnative-pg/cloudnative-pg:1.31.0",
     "ghcr.io/cloudnative-pg/plugin-barman-cloud-sidecar:v0.14.0",
@@ -367,7 +367,7 @@
    "source": "overlay",
    "chart": null,
    "version": null,
-   "revision": "38f53eef95651004a5f6567598f211462d81ec16",
+   "revision": "35fec708a6b9207a48af5c5d51c2b3aba0c3f257",
    "images": [
     "ghcr.io/bulwarkmail/webmail:1.26.4@sha256:10d73a087b6bb1843372854cc3906f77c7b167d31dbba9bdb0dd8f0c27b1f632"
    ],
@@ -473,7 +473,7 @@
    "source": "overlay",
    "chart": null,
    "version": null,
-   "revision": "38f53eef95651004a5f6567598f211462d81ec16",
+   "revision": "35fec708a6b9207a48af5c5d51c2b3aba0c3f257",
    "images": [
     "ghcr.io/jitsi-contrib/jitsi-oidc-adapter:v20260328@sha256:c4a28b215f5ea4893e308cd3f15b1f1c6954231ab784cac6362f420e6648a745",
     "ghcr.io/jitsi/jicofo:stable-11653",
@@ -582,7 +582,7 @@
    "source": "overlay",
    "chart": null,
    "version": null,
-   "revision": "38f53eef95651004a5f6567598f211462d81ec16",
+   "revision": "35fec708a6b9207a48af5c5d51c2b3aba0c3f257",
    "images": [
     "docker.io/alpine/k8s:1.38.0@sha256:458c9a0c7d1d2b41405b932f03a55d0564b303d29ef65b6e7fbfdd0c989b47a9",
     "ghcr.io/cloudnative-pg/cloudnative-pg:1.31.0",
