@@ -126,6 +126,7 @@ jobs:
           - test-offline-stick.sh
           - test-offline-repository.py
           - test-release-notes.py
+          - test-repository-size.py
           - test-rotate-storage-key.py
           - test-stalwart-dns-push.py
     steps:
