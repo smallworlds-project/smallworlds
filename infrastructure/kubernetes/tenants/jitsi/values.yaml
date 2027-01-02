@@ -33,6 +33,10 @@ web:
     annotations:
       cert-manager.io/cluster-issuer: letsencrypt-prod
       cert-manager.io/private-key-algorithm: ECDSA
+      # Rate limit + baseline security headers (bases/edge-protection). A
+      # meeting's signalling is one WebSocket, so one request however long it
+      # lasts, and its media is UDP that never passes Traefik.
+      traefik.ingress.kubernetes.io/router.middlewares: jitsi-edge-ratelimit@kubernetescrd,jitsi-edge-headers@kubernetescrd
       gethomepage.dev/enabled: "true"
       gethomepage.dev/name: "Meet"
       gethomepage.dev/description: "Jitsi Meet"
@@ -52,6 +56,17 @@ web:
       ports:
         - name: oidc
           containerPort: 9000
+      # The image's own user, `deno`.
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 1993
+        runAsGroup: 1993
+        allowPrivilegeEscalation: false
+        readOnlyRootFilesystem: true
+        capabilities:
+          drop: ["ALL"]
+        seccompProfile:
+          type: RuntimeDefault
       env:
         # NOTE: this adapter image reads JWT_APP_ID / JWT_APP_SECRET / OIDC_ISSUER_URL.
         # Using APP_ID / APP_SECRET / OIDC_ISSUER leaves the image's placeholder

@@ -102,6 +102,22 @@ class GeneratorTest(unittest.TestCase):
             self.assertEqual(path.read_text(), original)
             self.assertNotEqual(once, original)
 
+    def test_an_unusual_endpoint_is_let_through_the_egress_policy(self):
+        def rule(endpoint, app="immich"):
+            block = storage.generate_patches(app, (endpoint, "r1"), BACKUP, PREFIX)
+            found = [p for p in yaml.safe_load("patches:\n" + block)["patches"]
+                     if p["target"].get("name") == "app-egress"]
+            return yaml.safe_load(found[0]["patch"])[0]["value"] if found else None
+        self.assertIsNone(rule("https://s3.example.com"))
+        self.assertIsNone(rule("https://8.8.8.8"))
+        self.assertIsNone(rule("http://192.168.1.5:9000", "forgejo"), "forgejo is not limited")
+        self.assertEqual(rule("http://192.168.1.5:9000", "nextcloud"), {
+            "to": [{"ipBlock": {"cidr": "192.168.1.5/32"}}], "ports": [{"port": 9000, "protocol": "TCP"}]})
+        self.assertEqual(rule("https://192.168.1.5")["ports"][0]["port"], 443)
+        self.assertEqual(rule("https://s3.example.com:9000"), {
+            "to": [{"ipBlock": {"cidr": "0.0.0.0/0", "except": ["10.42.0.0/16", "10.43.0.0/16"]}}],
+            "ports": [{"port": 9000, "protocol": "TCP"}]})
+
     def test_an_app_with_nothing_literal_gets_no_block(self):
         # excalidraw, jitsi and friends hold no S3 coordinates at all.
         self.assertEqual(storage.generate_patches("jitsi", PRIMARY, BACKUP, PREFIX), "")

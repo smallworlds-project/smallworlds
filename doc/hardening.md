@@ -180,10 +180,14 @@ document. **HSTS carries neither `includeSubDomains` nor `preload`**, because
 both commit every present and future subdomain of the operator's zone to HTTPS
 and preload is effectively irreversible.
 
-**Jitsi and pod-gateway are excluded.** Jitsi's signalling is WebSocket and its
-media path is latency-sensitive; pod-gateway serves bulk appends from members'
-home devices, where 100 requests a second could throttle a legitimate sync. Both
-need measuring against real traffic before they get a limiter.
+**Jitsi has a larger burst** (1000). Joining a meeting asks for about 50 files
+within a second, and a household or an office joins at the same moment behind one
+address. The meeting itself is one WebSocket, and its media is UDP that never
+passes Traefik.
+
+**pod-gateway is excluded.** It serves bulk appends from members' home devices,
+where 100 requests a second could throttle a legitimate sync. It needs measuring
+against real traffic before it gets a limiter.
 
 ## 3. Authentication
 
@@ -223,10 +227,46 @@ A few more pods admit only who needs them: the Redis instances, Loki,
 Stalwart's management port, both Headscales, the pod gateway, the Operator
 Board, and Traefik's `operators` port (§1).
 
-Everywhere else the pod network is still flat. A namespace-wide default-deny
-needs per-application egress knowledge that does not exist in this repo yet, and
-a wrong rule there fails in ways that are tedious to diagnose. With a policy per
-pod the blast radius is one service, the symptom is unambiguous, and deleting the policy
+**What member applications may reach (`bases/app-egress`).** Nextcloud, both office
+editors, Immich or Gallery, and Jitsi face the internet and run a lot of
+third-party code. Their pods may connect to:
+
+- cluster DNS, and everything in their own namespace;
+- Traefik's `websecure` and `members` entrypoints, which is where the other
+  applications' public names lead inside the cluster, never `operators`;
+- in-house Garage;
+- public addresses on ports 80, 443, 465, 587 and 993. Jitsi's video bridge also
+  sends UDP to any address outside the cluster.
+
+Everything else is refused: other tenants, Prometheus, Argo CD, the Kubernetes API,
+the node, devices on the same local network, tailnets, and a cloud's metadata
+service. The policy selects the applications alone. Setup jobs and databases need
+the Kubernetes API and stay as they were. `admin-tools/test-app-egress.py` checks
+the selection in the rendered tenants; `bases/app-egress/tests/live.sh` proves the
+rules in a real K3s in Docker.
+
+What an Operator may notice: an external storage in Nextcloud on the home network
+(SMB, SFTP), a mail server on another port, or an S3 provider whose name leads to a
+private address no longer connects. An S3 endpoint given as a private address, or
+with an unusual port, is let through by `generate_storage_patches.py`. For anything
+else, the overlay adds a rule to the tenant's `kustomization.yaml`:
+
+```yaml
+patches:
+  - target:
+      kind: NetworkPolicy
+      name: app-egress
+    patch: |-
+      - op: add
+        path: /spec/egress/-
+        value:
+          to: [{ipBlock: {cidr: 192.168.1.5/32}}]
+          ports: [{port: 445, protocol: TCP}]
+```
+
+Everywhere else the pod network is still flat: what Forgejo, Stalwart, Bulwark,
+Excalidraw, the dashboard, Keycloak and the platform's own pods may open is not
+limited. With a policy per pod the blast radius is one service, the symptom is unambiguous, and deleting the policy
 restores the previous behaviour.
 
 k3s runs its kube-router policy controller — the install line passes only
@@ -286,19 +326,20 @@ and check before trusting it.
 
 ## 6. Not done
 
-- **Rate limits for Jitsi and pod-gateway** (§2).
+- **A rate limit for pod-gateway** (§2).
 - **CrowdSec or equivalent** — behavioural IP banning across all ingresses, which
   is the largest remaining lever against scanners and distributed brute force. It
   is a real new component (agent, local API, Traefik bouncer) with its own
   operational weight and false-positive risk.
 - **Pod security contexts** — `runAsNonRoot`, dropped capabilities,
-  `readOnlyRootFilesystem`. Applying them is per-chart and some applications
-  break. (Trivy-operator used to report these; it was removed on 2026-11-09 —
+  `readOnlyRootFilesystem`. Most pods have them. Missing or partial: Immich,
+  Nextcloud and the office editors, whose images start as root, and Velero.
+  Applying them is per-chart and some applications break. (Trivy-operator used to report these; it was removed on 2026-11-09 —
   `trivy config` against the rendered manifests gives the same list on demand.)
   Where they are applied, check what the image writes as root: Headscale's
   image ships `/var/run` read-only to root (`0555`), so with every capability
   dropped it needs its socket directory `/var/run/headscale` as an `emptyDir`.
-- **Namespace-wide default-deny NetworkPolicies** (§4).
+- **Egress limits for the remaining applications, and a default-deny** (§4).
 - **A TLSOption** pinning minimum version and cipher suites. Traefik's defaults
   are already sane, so this is low value.
 - **Application-level hardening** inside Nextcloud and Immich, each of which has

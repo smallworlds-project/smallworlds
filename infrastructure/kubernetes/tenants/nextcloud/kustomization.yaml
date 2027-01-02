@@ -20,6 +20,7 @@ resources:
   - background-jobs.yaml
   - ../../bases/edge-protection
   - ../../bases/db-network-policy
+  - ../../bases/app-egress
 
 patches:
   - target:
@@ -40,6 +41,35 @@ patches:
                     value: deployment/nextcloud
                   - name: CONTAINER
                     value: nextcloud
+  # The office editors run in this namespace too, from tenants of their own.
+  - target:
+      kind: NetworkPolicy
+      name: app-egress
+    patch: |-
+      - op: replace
+        path: /spec/podSelector/matchExpressions/0/values
+        value: [nextcloud, euro-office, collabora]
+  # Nextcloud never calls the Kubernetes API (background-jobs.yaml does, from a
+  # pod of its own), so a taken-over Nextcloud should not hold a token for it.
+  # It starts as root and drops to www-data, which needs no way back up.
+  - target:
+      kind: Deployment
+      name: nextcloud
+    patch: |-
+      apiVersion: apps/v1
+      kind: Deployment
+      metadata:
+        name: nextcloud
+      spec:
+        template:
+          spec:
+            automountServiceAccountToken: false
+            containers:
+              - name: nextcloud
+                securityContext:
+                  allowPrivilegeEscalation: false
+                  seccompProfile:
+                    type: RuntimeDefault
   - target:
       kind: NetworkPolicy
       name: database-ingress

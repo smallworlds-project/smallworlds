@@ -19,6 +19,21 @@ command:
   - "--spi-events-listener-jboss-logging-error-level=warn"
   - "--features=recovery-codes"
 
+# Keycloak never calls the Kubernetes API: its nodes find each other through DNS.
+serviceAccount:
+  automountServiceAccountToken: false
+
+# Not readOnlyRootFilesystem: at every start Keycloak builds itself anew with the
+# extension in providers/ and writes the result beside it.
+securityContext:
+  runAsUser: 1000
+  runAsNonRoot: true
+  allowPrivilegeEscalation: false
+  capabilities:
+    drop: ["ALL"]
+  seccompProfile:
+    type: RuntimeDefault
+
 extraEnv: |
   - name: KC_HOSTNAME
     value: "https://identity.smallworlds.network"

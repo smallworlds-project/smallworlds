@@ -237,11 +237,13 @@ deleted objects (Nextcloud's files, Gallery's photos). Both read their remotes
 from environment variables only. [Chapter 9](storage-and-backup.md#4-backup-concept--what-exists-today)
 has the schedule of the whole chain.
 
-### `edge-protection` and `db-network-policy`
+### `edge-protection`, `db-network-policy` and `app-egress`
 
 The per-tenant rate limit and security headers, and the NetworkPolicy that
 admits a database's ingress only from its own namespace, `cnpg-system` and
 `monitoring` ([chapter 6](hardening.md), §2 and §4).
+`app-egress` is the other direction, for applications that face the internet: what
+their own pods may connect to. Each tenant patches in the labels it selects.
 
 ### `staging-test/smoke-test-job`
 

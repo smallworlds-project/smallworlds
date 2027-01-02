@@ -115,6 +115,7 @@ in a GitHub Actions workflow and acts on Ring 0 only (ADR 0063, 0064).
 | Tenant directory with pinned images, an Ingress with `cert-manager.io/cluster-issuer: letsencrypt-prod`, `cert-manager.io/private-key-algorithm: ECDSA` and a `tls` block | `tenants/<name>/` |
 | Homepage annotations (`gethomepage.dev/enabled: "true"`, group, icon) for something members open; `"false"` for a backend reached through another application or a client | the Ingress |
 | `edge-protection` middlewares on public routers | `bases/edge-protection` |
+| If it faces the internet: egress limited to what it needs, with its case in `test-app-egress.py` | `bases/app-egress` |
 | OIDC: `bases/keycloak-client-job` with `REDIRECT_URIS`, reading `keycloak-secret` | the tenant's kustomization |
 | Object storage: `bases/garage-init-job` and `setup-rbac` | same |
 | What those jobs may reach outside the tenant: its namespace in the bindings for `setup-oidc-sa` and `setup-storage-sa` | `namespaces.yaml`; `admin-tools/test-setup-rbac.py` names a missing one |
@@ -137,6 +138,7 @@ in a GitHub Actions workflow and acts on Ring 0 only (ADR 0063, 0064).
 | Installer | `test-noninteractive-install.sh`, `test-hetzner-placement.sh`, `test-bootstrap-pins.sh`, `test-local-bootstrap-preflight.sh`, `test-gitops-bootstrap-ordering.sh`, `test-offline-bundle.py`, `test-export-community-data.py`, `test-offline-repository.py`, `test-offline-install.py`, `test-offline-restore.py`, `test-offline-stick.sh` |
 | Setup Wizard | `test-setup-wizard.sh` (the browser half needs `npm ci` in `e2e-tests/`) |
 | Overlay generators | `test-generate-domain-patches.py`, `test-object-storage.py`, `test-member-network-patches.py` |
+| Network limits | `test-app-egress.py`; `bases/app-egress/tests/live.sh` (K3s in Docker) after changing the rules |
 | Platform services | `test-join.sh`, `test-operator-board.sh`, `test-pod-gateway.py`, `tenants/canary-follower/tests/`, `tenants/member-network/tests/` |
 | Updates and releases | `test-update-desk.sh`, `test-bump-version.sh`, `test-bump-overlay-release.sh`, `test-release-notes.py`, `test-renovate-groups.py`, `test-pre-update-backup.sh` |
 | Mail | `test-stalwart-dns-push.py` |
