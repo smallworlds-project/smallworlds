@@ -1,34 +1,31 @@
 {
  "schema": 1,
- "updated": "2027-01-02T03:39:22Z",
+ "updated": "2027-01-02T03:43:28Z",
  "repository": "smallworlds-project/smallworlds",
  "branch": "main",
  "head": {
-  "commit": "6317cca3f0142f9ccdbc91741aa4549518f5e82e",
-  "state": "success",
-  "description": "Ring 0: converged, load settled after 2 min, smoke 17 hosts, e2e 56 passed, 9 skipped; data 4/4 apps intact, storage: Garage v2.6.0, rclone\u2026",
-  "date": "2027-01-01T21:42:33Z"
+  "commit": "1e9c2dd8bc7535f62d253446af2313c7082c0013",
+  "state": null,
+  "description": null,
+  "date": null
  },
  "now": {
   "state": "updating",
-  "commit": "6317cca3f0142f9ccdbc91741aa4549518f5e82e",
-  "pull": null,
-  "step": "merge",
+  "commit": "1e9c2dd8bc7535f62d253446af2313c7082c0013",
+  "pull": {
+   "number": 364,
+   "title": "Update Docker image ghcr.io/gethomepage/homepage to v2.11.1 (#364)",
+   "cards": [
+    "dashboard"
+   ]
+  },
+  "step": "waiting",
   "step_since": null,
   "started": null,
-  "queued": [
-   {
-    "number": 364,
-    "title": "Update Docker image ghcr.io/gethomepage/homepage to v2.11.1",
-    "cards": [
-     "dashboard"
-    ],
-    "since": "2027-01-02T03:37:54Z"
-   }
-  ],
+  "queued": [],
   "stuck": null,
-  "action": "merged #363",
-  "waiting": "no queued update is ready"
+  "action": "merged #364",
+  "waiting": null
  },
  "applications": [
   {
@@ -395,7 +392,7 @@
    "source": "base",
    "chart": null,
    "version": null,
-   "revision": "6317cca3f0142f9ccdbc91741aa4549518f5e82e",
+   "revision": "1e9c2dd8bc7535f62d253446af2313c7082c0013",
    "images": [
     "python:3.15-slim@sha256:0f67aa500f18586fe4e9bb124c4431661e28e5254fddab76027fc8b8fc751b8a"
    ],
@@ -611,6 +608,17 @@
   }
  ],
  "commits": [
+  {
+   "commit": "1e9c2dd8bc7535f62d253446af2313c7082c0013",
+   "title": "Update Docker image ghcr.io/gethomepage/homepage to v2.11.1 (#364)",
+   "author": "renovate[bot]",
+   "date": "2027-01-02T03:41:33Z",
+   "pull": 364,
+   "cards": [
+    "dashboard"
+   ],
+   "verdict": null
+  },
   {
    "commit": "6317cca3f0142f9ccdbc91741aa4549518f5e82e",
    "title": "Update Helm chart kube-prometheus-stack to v96.13.1 (#363)",
@@ -963,38 +971,7 @@
     "description": "Ring 0: converged, load settled after 2 min, smoke 17 hosts, e2e 56 passed, 9 skipped; data 4/4 apps intact, storage: Garage v2.6.0, rclone\u2026",
     "date": "2026-12-24T19:41:03Z"
    }
-  },
-  {
-   "commit": "c1f8c3240b806c8cd6a8df99b5cd4e5820f92fd0",
-   "title": "Update stalwart (#342)",
-   "author": "renovate[bot]",
-   "date": "2026-12-24T15:11:57Z",
-   "pull": 342,
-   "cards": [
-    "stalwart"
-   ],
-   "verdict": {
-    "state": "success",
-    "description": "Ring 0: backup 1 databases, converged, load settled after 2 min, smoke 17 hosts, e2e 56 passed, 9 skipped; data 4/4 apps intact, storage: G\u2026",
-    "date": "2026-12-24T15:32:45Z"
-   }
   }
  ],
- "pulls": [
-  {
-   "number": 364,
-   "title": "Update Docker image ghcr.io/gethomepage/homepage to v2.11.1",
-   "author": "renovate[bot]",
-   "created": "2027-01-02T03:37:54Z",
-   "draft": false,
-   "queued": true,
-   "rejected": false,
-   "labels": [
-    "ring0-queue"
-   ],
-   "cards": [
-    "dashboard"
-   ]
-  }
- ]
+ "pulls": []
 }
