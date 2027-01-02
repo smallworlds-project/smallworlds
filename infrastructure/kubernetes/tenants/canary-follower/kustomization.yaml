@@ -12,6 +12,7 @@ resources:
   - checks-job.yaml
   - storage-checks-job.yaml
   - steward-rbac.yaml
+  - application-policy.yaml
 
 # Source runs straight from a ConfigMap (the stdlib/ConfigMap pattern of join and pod-gateway). Every
 # src/*.py must be listed; tests/test_follower.py checks that.

@@ -42,6 +42,16 @@ class GitHub:
             raw = response.read()
             return json.loads(raw) if raw else None
 
+    def _all(self, path: str, limit: int = 30) -> list[dict]:
+        """Every entry of a list GitHub serves in pages of 100."""
+        found, separator = [], "&" if "?" in path else "?"
+        for page in range(1, limit + 1):
+            entries = self._request("GET", f"{path}{separator}per_page=100&page={page}")
+            found += entries
+            if len(entries) < 100:
+                return found
+        return found
+
     def head_sha(self, branch: str) -> str:
         return self._request("GET", f"/commits/{branch}")["sha"]
 
@@ -121,7 +131,9 @@ class GitHub:
         return self._request("GET", f"/pulls/{number}")
 
     def pull_files(self, number: int) -> list[dict]:
-        return self._request("GET", f"/pulls/{number}/files?per_page=100")
+        """Every file of the PR: the protected paths are looked for in them, so a
+        first page would let file 101 pass unseen. GitHub lists 3000 at most."""
+        return self._all(f"/pulls/{number}/files")
 
     def pulls_of(self, sha: str) -> list[dict]:
         """The pull requests a commit on main came from (a squash merge's PR)."""
@@ -145,7 +157,7 @@ class GitHub:
     def approved_by(self, number: int, login: str, head_sha: str) -> bool:
         """`login`'s newest review on the PR approves its current head."""
         newest = None
-        for review in self._request("GET", f"/pulls/{number}/reviews?per_page=100"):
+        for review in self._all(f"/pulls/{number}/reviews"):
             if review.get("user", {}).get("login") == login and review.get("state") in (
                     "APPROVED", "CHANGES_REQUESTED", "DISMISSED"):
                 newest = review
@@ -160,7 +172,7 @@ class GitHub:
         return answer["sha"]
 
     def label_names(self) -> list[str]:
-        return [l["name"] for l in self._request("GET", "/labels?per_page=100")]
+        return [l["name"] for l in self._all("/labels")]
 
     def add_label(self, number: int, name: str) -> None:
         self._request("POST", f"/issues/{number}/labels", {"labels": [name]})

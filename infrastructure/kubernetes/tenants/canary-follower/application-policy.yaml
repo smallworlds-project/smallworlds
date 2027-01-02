@@ -1,0 +1,88 @@
+# What a patch of an Argo CD Application may contain when it comes from the
+# Steward or the follower: a refresh, or a sync to what git already says.
+#
+# RBAC grants `patch` on Applications or does not; it knows no fields. Without
+# this policy that one verb is cluster-admin, because Argo CD applies whatever an
+# Application names, with its own rights:
+#   - spec.source can point at any repository;
+#   - operation.sync.manifests carries manifests inline, and source(s) and
+#     revision(s) beside it replace what git says for that one sync. Self-heal
+#     does not help: it runs after the sync, and never compares `operation`;
+#   - status.operationState of a running sync is resumed by the controller, so a
+#     written one is a sync too (Application has no status subresource).
+# tests/live-application-policy.sh proves each of these against a real API
+# server.
+#
+# matchConditions comes first, so a fault in a validation can refuse only these
+# two accounts, never Argo CD itself or a person. That is why Fail is safe here.
+apiVersion: admissionregistration.k8s.io/v1
+kind: ValidatingAdmissionPolicy
+metadata:
+  name: ring0-applications-refresh-and-sync-only
+spec:
+  failurePolicy: Fail
+  matchConstraints:
+    resourceRules:
+      - apiGroups: ["argoproj.io"]
+        apiVersions: ["*"]
+        operations: ["CREATE", "UPDATE"]
+        resources: ["applications", "applications/*"]
+  matchConditions:
+    - name: steward-or-follower
+      expression: >-
+        request.userInfo.username in [
+        'system:serviceaccount:canary-follower:ring0-steward',
+        'system:serviceaccount:canary-follower:canary-follower']
+  variables:
+    - name: refresh
+      expression: "'argocd.argoproj.io/refresh'"
+    - name: annotations
+      expression: "object.metadata.?annotations.orValue({})"
+    - name: oldAnnotations
+      expression: "oldObject.metadata.?annotations.orValue({})"
+    - name: sync
+      expression: "object.?operation.?sync.orValue({})"
+    - name: ownOptions
+      expression: "oldObject.spec.?syncPolicy.?syncOptions.orValue([])"
+    # An operation that was there before and is not being changed is not ours to
+    # judge (a refresh while a sync is queued).
+    - name: sameOperation
+      expression: >-
+        object.?operation.orValue({}) == oldObject.?operation.orValue({})
+  validations:
+    - expression: "request.operation == 'UPDATE'"
+      message: "Applications come from git: this account may not create one."
+    - expression: "object.spec == oldObject.spec"
+      message: "The spec of an Application comes from git: change it there."
+    - expression: "object.?status.orValue({}) == oldObject.?status.orValue({})"
+      message: "The status of an Application is Argo CD's."
+    - expression: >-
+        object.metadata.?labels.orValue({}) == oldObject.metadata.?labels.orValue({})
+        && object.metadata.?finalizers.orValue([]) == oldObject.metadata.?finalizers.orValue([])
+        && object.metadata.?ownerReferences.orValue([]) == oldObject.metadata.?ownerReferences.orValue([])
+        && variables.annotations.all(k, k == variables.refresh
+        || (k in variables.oldAnnotations && variables.annotations[k] == variables.oldAnnotations[k]))
+        && variables.oldAnnotations.all(k, k == variables.refresh || k in variables.annotations)
+      message: "Of an Application's metadata only the annotation argocd.argoproj.io/refresh may change."
+    - expression: >-
+        variables.sameOperation
+        || (object.operation.all(k, k in ['sync', 'initiatedBy', 'info', 'retry'])
+        && variables.sync.all(k, k in ['prune', 'dryRun', 'resources', 'syncOptions', 'syncStrategy']))
+      message: >-
+        A sync may set prune, dryRun, resources, syncOptions and syncStrategy only:
+        what is synced, and at which revision, comes from the Application's spec.
+    # Replace and Force delete what they update.
+    - expression: >-
+        variables.sameOperation
+        || (variables.sync.?syncOptions.orValue([]).all(o, o in variables.ownOptions)
+        && !variables.sync.?syncStrategy.?apply.?force.orValue(false)
+        && !variables.sync.?syncStrategy.?hook.?force.orValue(false))
+      message: "A sync may use the Application's own syncOptions only, and never force."
+---
+apiVersion: admissionregistration.k8s.io/v1
+kind: ValidatingAdmissionPolicyBinding
+metadata:
+  name: ring0-applications-refresh-and-sync-only
+spec:
+  policyName: ring0-applications-refresh-and-sync-only
+  validationActions: ["Deny"]

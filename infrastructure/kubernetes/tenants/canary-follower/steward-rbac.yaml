@@ -4,11 +4,16 @@
 # (admin-tools/canary/install-steward-runner.sh writes it).
 #
 # What it may do is what leaves no lasting difference from git: read, delete a
-# pod or a Job (its controller or the follower recreates it), start a Job from a
-# CronJob, take a CNPG Backup, ask Argo CD to refresh or sync. What it must never
-# reach, RBAC enforces whatever the prompt says:
+# pod or a Job (its controller or the follower recreates it), take a CNPG Backup,
+# ask Argo CD to refresh or sync. What it must never reach, RBAC and the
+# admission policy in application-policy.yaml enforce whatever the prompt says:
 #   - no Secrets: Ring 0's S3 key is account-wide and reaches Ring 1's backups;
 #   - no pods/exec or pods/attach, for the same reason (env holds the keys);
+#   - no create on anything that runs a pod, Jobs included: whoever writes a pod
+#     template can mount every Secret of its namespace and run as any of its
+#     ServiceAccounts, without being allowed to read either. Until 2027-01 the
+#     Steward could create Jobs, in this namespace too, where the follower's
+#     GitHub token lies;
 #   - no delete on anything that holds data (PVCs, namespaces, CNPG Clusters,
 #     Backups) and no create/update on workloads or configuration.
 # Kubernetes RBAC cannot say "everything except Secrets", so reading is listed
@@ -55,7 +60,7 @@ rules:
     verbs: ["delete"]
   - apiGroups: ["batch"]
     resources: ["jobs"]
-    verbs: ["create", "delete"]
+    verbs: ["delete"]
   - apiGroups: ["postgresql.cnpg.io"]
     resources: ["backups"]
     verbs: ["create"]
@@ -73,9 +78,9 @@ subjects:
     name: ring0-steward
     namespace: canary-follower
 ---
-# Refresh and sync: a patch of the Application's annotation or operation. The
-# Applications' specs are the root Application's, whose self-heal puts any other
-# change back.
+# Refresh and sync: a patch of the Application's annotation or operation. RBAC
+# cannot limit a patch to some fields, and an Application is the whole cluster:
+# application-policy.yaml refuses every other change.
 apiVersion: rbac.authorization.k8s.io/v1
 kind: Role
 metadata:

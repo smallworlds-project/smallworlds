@@ -74,8 +74,16 @@ EOF
     [[ $can == no ]] || { echo "ring0-steward can read Secrets ($can): stop." >&2; exit 1; }
     can=$("${as_steward[@]}" auth can-i create pods/exec -A 2>/dev/null || true)
     [[ $can == no ]] || { echo "ring0-steward can exec into pods ($can): stop." >&2; exit 1; }
+    can=$("${as_steward[@]}" auth can-i create jobs.batch -A 2>/dev/null || true)
+    [[ $can == no ]] || { echo "ring0-steward can create Jobs, and so mount any Secret ($can): stop." >&2; exit 1; }
     "${as_steward[@]}" get applications -n argocd >/dev/null
-    echo "    reads Applications, cannot read Secrets or exec: as intended"
+    # The admission policy (application-policy.yaml), not RBAC, limits the patch.
+    if "${as_steward[@]}" -n argocd patch application smallworlds-root --dry-run=server --type merge \
+        -p '{"operation":{"sync":{"manifests":["{}"]}}}' >/dev/null 2>&1; then
+        echo "ring0-steward can make Argo CD apply any manifest: is application-policy.yaml deployed? Stop." >&2
+        exit 1
+    fi
+    echo "    reads Applications; no Secrets, exec, Jobs or foreign manifests: as intended"
 }
 
 if [[ ${1:-} == --kubeconfig-only ]]; then
