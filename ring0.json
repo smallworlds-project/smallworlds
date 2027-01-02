@@ -1,13 +1,13 @@
 {
  "schema": 1,
- "updated": "2027-01-02T12:18:18Z",
+ "updated": "2027-01-02T12:20:27Z",
  "repository": "smallworlds-project/smallworlds",
  "branch": "main",
  "head": {
-  "commit": "6eb399539841c09311b987bfee6f9e308694d259",
-  "state": "pending",
-  "description": "Ring 0 is syncing and verifying this commit",
-  "date": "2027-01-02T12:10:35Z"
+  "commit": "2114123ecc7be8f52514c9e922ce0a0fa970d18d",
+  "state": null,
+  "description": null,
+  "date": null
  },
  "now": {
   "state": "updating",
@@ -613,6 +613,47 @@
  ],
  "commits": [
   {
+   "commit": "2114123ecc7be8f52514c9e922ce0a0fa970d18d",
+   "title": "Limit what the internet-facing applications may connect to",
+   "author": "stephan271",
+   "date": "2027-01-02T12:18:54Z",
+   "pull": 372,
+   "cards": [
+    "collabora",
+    "immich",
+    "jitsi",
+    "keycloak",
+    "nextcloud",
+    "repository",
+    "smallworlds-root"
+   ],
+   "verdict": null
+  },
+  {
+   "commit": "1627a0e2fa67b2c59c0d67f62bbec5f8d4f13fd1",
+   "title": "Merge main into feat/app-egress",
+   "author": "stephan271",
+   "date": "2027-01-02T12:15:34Z",
+   "pull": null,
+   "cards": [
+    "canary-follower",
+    "repository",
+    "smallworlds-root"
+   ],
+   "verdict": null
+  },
+  {
+   "commit": "229c5b54014e34d97185d5ad1328f2b757d6e4ed",
+   "title": "test-app-egress: read the namespace from the Application where a chart names none",
+   "author": "stephan271",
+   "date": "2027-01-02T12:08:51Z",
+   "pull": null,
+   "cards": [
+    "repository"
+   ],
+   "verdict": null
+  },
+  {
    "commit": "6eb399539841c09311b987bfee6f9e308694d259",
    "title": "Close the audit's low findings, and load our alerts on every domain",
    "author": "stephan271",
@@ -639,6 +680,23 @@
    "pull": 370,
    "cards": [
     "canary-follower",
+    "repository",
+    "smallworlds-root"
+   ],
+   "verdict": null
+  },
+  {
+   "commit": "dca539d681564212eb1512f1c8a10ff4cb5ef622",
+   "title": "Limit what the internet-facing applications may connect to",
+   "author": "stephan271",
+   "date": "2027-01-02T12:06:17Z",
+   "pull": null,
+   "cards": [
+    "collabora",
+    "immich",
+    "jitsi",
+    "keycloak",
+    "nextcloud",
     "repository",
     "smallworlds-root"
    ],
@@ -916,87 +974,7 @@
     "description": "Ring 0: converged, load settled after 3 min, smoke 17 hosts, e2e 56 passed, 9 skipped; data 4/4 apps intact, storage: Garage v2.6.0, rclone\u2026",
     "date": "2027-01-01T14:11:54Z"
    }
-  },
-  {
-   "commit": "c6bd6e45a6c87554260e91517206a71e1773dee3",
-   "title": "Update Docker image stalwartlabs/stalwart to v1.4.0 (#358)",
-   "author": "renovate[bot]",
-   "date": "2026-12-31T14:08:03Z",
-   "pull": 358,
-   "cards": [
-    "stalwart"
-   ],
-   "verdict": {
-    "state": "success",
-    "description": "Ring 0: backup 1 databases, converged, load settled after 2 min, smoke 17 hosts, e2e 56 passed, 9 skipped; data 4/4 apps intact, storage: G\u2026",
-    "date": "2026-12-31T14:30:05Z"
-   }
-  },
-  {
-   "commit": "64c6343c4734684e38c74713ee4f5a054de1443a",
-   "title": "Update Helm chart kube-prometheus-stack to v96.11.1 (#357)",
-   "author": "renovate[bot]",
-   "date": "2026-12-31T13:41:18Z",
-   "pull": 357,
-   "cards": [
-    "kube-prometheus-stack"
-   ],
-   "verdict": {
-    "state": "success",
-    "description": "Ring 0: converged, load settled after 2 min, smoke 17 hosts, e2e 56 passed, 9 skipped; data 4/4 apps intact, storage: Garage v2.6.0, rclone\u2026",
-    "date": "2026-12-31T14:02:54Z"
-   }
-  },
-  {
-   "commit": "e58dcbd9087e3fe263bcc6891d2fe0ec4f6ad59f",
-   "title": "Update Docker image ghcr.io/bulwarkmail/webmail to v1.26.4 (#356)",
-   "author": "renovate[bot]",
-   "date": "2026-12-31T13:12:26Z",
-   "pull": 356,
-   "cards": [
-    "bulwark"
-   ],
-   "verdict": {
-    "state": "success",
-    "description": "Ring 0: converged, load settled after 3 min, smoke 17 hosts, e2e 56 passed, 9 skipped; data 4/4 apps intact, storage: Garage v2.6.0, rclone\u2026",
-    "date": "2026-12-31T13:36:08Z"
-   }
-  },
-  {
-   "commit": "fabf98c4d467f5cd1d4f440b2dab0b2cb5e16f49",
-   "title": "Update Helm chart traefik to v43.4.0 (#355)",
-   "author": "renovate[bot]",
-   "date": "2026-12-30T00:14:12Z",
-   "pull": 355,
-   "cards": [
-    "traefik"
-   ],
-   "verdict": {
-    "state": "success",
-    "description": "Ring 0: converged, load settled after 2 min, smoke 17 hosts, e2e 56 passed, 9 skipped; data 4/4 apps intact, storage: Garage v2.6.0, rclone\u2026",
-    "date": "2026-12-30T00:33:53Z"
-   }
   }
  ],
- "pulls": [
-  {
-   "number": 372,
-   "title": "Limit what the internet-facing applications may connect to",
-   "author": "stephan271",
-   "created": "2027-01-02T12:06:21Z",
-   "draft": false,
-   "queued": false,
-   "rejected": false,
-   "labels": [],
-   "cards": [
-    "collabora",
-    "immich",
-    "jitsi",
-    "keycloak",
-    "nextcloud",
-    "repository",
-    "smallworlds-root"
-   ]
-  }
- ]
+ "pulls": []
 }
