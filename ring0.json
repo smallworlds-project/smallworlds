@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2027-01-02T08:25:21Z",
+ "updated": "2027-01-02T08:29:28Z",
  "repository": "smallworlds-project/smallworlds",
  "branch": "main",
  "head": {
@@ -20,8 +20,8 @@
     "repository"
    ]
   },
-  "step": "checks",
-  "step_since": "2027-01-02T08:24:20Z",
+  "step": "quiet",
+  "step_since": "2027-01-02T08:28:51Z",
   "started": "2027-01-02T08:16:48Z",
   "queued": [],
   "stuck": null,
@@ -976,5 +976,40 @@
    }
   }
  ],
- "pulls": []
+ "pulls": [
+  {
+   "number": 366,
+   "title": "Split the setup jobs' account and trim the dashboard's rights",
+   "author": "stephan271",
+   "created": "2027-01-02T08:29:09Z",
+   "draft": false,
+   "queued": false,
+   "rejected": false,
+   "labels": [],
+   "cards": [
+    "dashboard",
+    "join",
+    "keycloak",
+    "member-network",
+    "repository",
+    "smallworlds-root",
+    "stalwart"
+   ]
+  },
+  {
+   "number": 367,
+   "title": "mail-provisioner: read Keycloak's users through a role of its own",
+   "author": "stephan271",
+   "created": "2027-01-02T08:29:13Z",
+   "draft": false,
+   "queued": false,
+   "rejected": false,
+   "labels": [],
+   "cards": [
+    "keycloak",
+    "repository",
+    "stalwart"
+   ]
+  }
+ ]
 }
