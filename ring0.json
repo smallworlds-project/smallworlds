@@ -1,29 +1,21 @@
 {
  "schema": 1,
- "updated": "2027-01-02T09:16:49Z",
+ "updated": "2027-01-02T09:23:00Z",
  "repository": "smallworlds-project/smallworlds",
  "branch": "main",
  "head": {
   "commit": "28846bbb3a961c8e097c3bf7654d1374127927d3",
-  "state": "pending",
-  "description": "Ring 0 is syncing and verifying this commit",
-  "date": "2027-01-02T08:49:04Z"
+  "state": "success",
+  "description": "Ring 0: backup 2 databases, converged, load settled after 1 min, smoke 17 hosts, e2e 56 passed, 9 skipped; data 4/4 apps intact, storage: G\u2026",
+  "date": "2027-01-02T09:21:08Z"
  },
  "now": {
-  "state": "updating",
+  "state": "up-to-date",
   "commit": "28846bbb3a961c8e097c3bf7654d1374127927d3",
-  "pull": {
-   "number": 367,
-   "title": "mail-provisioner: read Keycloak's users through a role of its own",
-   "cards": [
-    "keycloak",
-    "repository",
-    "stalwart"
-   ]
-  },
-  "step": "quiet",
-  "step_since": "2027-01-02T09:16:08Z",
-  "started": "2027-01-02T08:49:04Z",
+  "pull": null,
+  "step": null,
+  "step_since": null,
+  "started": null,
   "queued": [],
   "stuck": null,
   "action": null,
@@ -622,9 +614,9 @@
     "stalwart"
    ],
    "verdict": {
-    "state": "pending",
-    "description": "Ring 0 is syncing and verifying this commit",
-    "date": "2027-01-02T08:49:04Z"
+    "state": "success",
+    "description": "Ring 0: backup 2 databases, converged, load settled after 1 min, smoke 17 hosts, e2e 56 passed, 9 skipped; data 4/4 apps intact, storage: G\u2026",
+    "date": "2027-01-02T09:21:08Z"
    }
   },
   {
