@@ -1,13 +1,13 @@
 {
  "schema": 1,
- "updated": "2027-01-02T08:47:55Z",
+ "updated": "2027-01-02T08:50:00Z",
  "repository": "smallworlds-project/smallworlds",
  "branch": "main",
  "head": {
   "commit": "28846bbb3a961c8e097c3bf7654d1374127927d3",
-  "state": null,
-  "description": null,
-  "date": null
+  "state": "pending",
+  "description": "Ring 0 is syncing and verifying this commit",
+  "date": "2027-01-02T08:49:04Z"
  },
  "now": {
   "state": "updating",
@@ -21,9 +21,9 @@
     "stalwart"
    ]
   },
-  "step": "waiting",
-  "step_since": null,
-  "started": null,
+  "step": "sync",
+  "step_since": "2027-01-02T08:49:20Z",
+  "started": "2027-01-02T08:49:04Z",
   "queued": [],
   "stuck": null,
   "action": null,
@@ -116,7 +116,7 @@
    "source": "base",
    "chart": null,
    "version": null,
-   "revision": "f06611c74bf19fe07969919ad7a387ece462909a",
+   "revision": "28846bbb3a961c8e097c3bf7654d1374127927d3",
    "images": [
     "ghcr.io/cloudnative-pg/plugin-barman-cloud:v0.14.0"
    ],
@@ -173,7 +173,7 @@
    "source": "base",
    "chart": null,
    "version": null,
-   "revision": "f06611c74bf19fe07969919ad7a387ece462909a",
+   "revision": "28846bbb3a961c8e097c3bf7654d1374127927d3",
    "images": [
     "rclone/rclone:1.76@sha256:62dae32d3bf7a5d665b6bdb184ae8a154f94a4ef3481de0172d9f25768166134"
    ],
@@ -299,7 +299,7 @@
    "source": "base",
    "chart": null,
    "version": null,
-   "revision": "f06611c74bf19fe07969919ad7a387ece462909a",
+   "revision": "28846bbb3a961c8e097c3bf7654d1374127927d3",
    "images": [
     "docker.io/grafana/alloy:v1.23.0@sha256:b209f37fad4426ba7ce4bc9911a5b4db3d369502543558845c7d3699fd48fb74",
     "docker.io/grafana/loki:3.7.11@sha256:4c86f2ad5003304c8da84d29da2279b04eb999d716f8089c88e4fa4a44b0781e"
@@ -342,7 +342,7 @@
    "images": [],
    "operation": {
     "phase": "Succeeded",
-    "finished": "2027-01-02T08:18:28Z",
+    "finished": "2027-01-02T08:49:54Z",
     "message": null
    },
    "wave": 0
@@ -355,14 +355,14 @@
    "source": "base",
    "chart": null,
    "version": null,
-   "revision": "f06611c74bf19fe07969919ad7a387ece462909a",
+   "revision": "28846bbb3a961c8e097c3bf7654d1374127927d3",
    "images": [
     "docker.io/velero/velero:v1.18.2",
     "velero/velero-plugin-for-aws:v1.15.0@sha256:cb8fdbefc54e2d99b124f6611bc8cad31a1e546689dfb2a32c9307339c492750"
    ],
    "operation": {
     "phase": "Succeeded",
-    "finished": "2027-01-02T08:20:39Z",
+    "finished": "2027-01-02T08:49:54Z",
     "message": null
    },
    "wave": 0
@@ -394,7 +394,7 @@
    "source": "base",
    "chart": null,
    "version": null,
-   "revision": "f06611c74bf19fe07969919ad7a387ece462909a",
+   "revision": "28846bbb3a961c8e097c3bf7654d1374127927d3",
    "images": [
     "python:3.15-slim@sha256:0f67aa500f18586fe4e9bb124c4431661e28e5254fddab76027fc8b8fc751b8a"
    ],
@@ -621,7 +621,11 @@
     "repository",
     "stalwart"
    ],
-   "verdict": null
+   "verdict": {
+    "state": "pending",
+    "description": "Ring 0 is syncing and verifying this commit",
+    "date": "2027-01-02T08:49:04Z"
+   }
   },
   {
    "commit": "cd13d67d1798a2c227b89bbf71d04fb4fcbce2d2",
