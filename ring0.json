@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2027-01-02T12:54:06Z",
+ "updated": "2027-01-02T12:58:19Z",
  "repository": "smallworlds-project/smallworlds",
  "branch": "main",
  "head": {
@@ -203,7 +203,7 @@
    "source": "overlay",
    "chart": null,
    "version": null,
-   "revision": "38f53eef95651004a5f6567598f211462d81ec16",
+   "revision": "35fec708a6b9207a48af5c5d51c2b3aba0c3f257",
    "images": [
     "ghcr.io/euro-office/documentserver:v9.3.4-hotfix.1@sha256:889e681923d2dcc8bdfb92fe128d10e185fcff880d302b6a0c0c7bf339499290"
    ],
@@ -222,7 +222,7 @@
    "source": "overlay",
    "chart": null,
    "version": null,
-   "revision": "38f53eef95651004a5f6567598f211462d81ec16",
+   "revision": "35fec708a6b9207a48af5c5d51c2b3aba0c3f257",
    "images": [
     "docker.io/alpine/k8s:1.38.0@sha256:458c9a0c7d1d2b41405b932f03a55d0564b303d29ef65b6e7fbfdd0c989b47a9",
     "docker.io/headscale/headscale:v0.29.9@sha256:283bc78297214ae91da36c90ac0ee71c81a98afc2d47e0f4bd1eecde049ae1c8",
@@ -311,7 +311,7 @@
    "source": "overlay",
    "chart": null,
    "version": null,
-   "revision": "38f53eef95651004a5f6567598f211462d81ec16",
+   "revision": "35fec708a6b9207a48af5c5d51c2b3aba0c3f257",
    "images": [
     "python:3.15-slim@sha256:0f67aa500f18586fe4e9bb124c4431661e28e5254fddab76027fc8b8fc751b8a"
    ],
@@ -405,7 +405,7 @@
    "source": "overlay",
    "chart": null,
    "version": null,
-   "revision": "38f53eef95651004a5f6567598f211462d81ec16",
+   "revision": "35fec708a6b9207a48af5c5d51c2b3aba0c3f257",
    "images": [
     "excalidraw/excalidraw:latest@sha256:f7ee194addd607bf831d2af0f0a34463dd4225e426cf35199ef0b12a803398e9"
    ],
@@ -424,7 +424,7 @@
    "source": "overlay",
    "chart": null,
    "version": null,
-   "revision": "38f53eef95651004a5f6567598f211462d81ec16",
+   "revision": "35fec708a6b9207a48af5c5d51c2b3aba0c3f257",
    "images": [
     "code.forgejo.org/forgejo/forgejo:15.0.14-rootless",
     "docker.io/redis:8.12-alpine@sha256:7c001f908c1ff6b7cb87fabf75dce17abea4de0f4a4a1e26d94a43a7c2a4ddb2",
@@ -448,7 +448,7 @@
    "source": "overlay",
    "chart": null,
    "version": null,
-   "revision": "38f53eef95651004a5f6567598f211462d81ec16",
+   "revision": "35fec708a6b9207a48af5c5d51c2b3aba0c3f257",
    "images": [
     "docker.io/redis:8.12-alpine@sha256:7c001f908c1ff6b7cb87fabf75dce17abea4de0f4a4a1e26d94a43a7c2a4ddb2",
     "ghcr.io/cloudnative-pg/cloudnative-pg:1.31.0",
@@ -496,7 +496,7 @@
    "source": "overlay",
    "chart": null,
    "version": null,
-   "revision": "38f53eef95651004a5f6567598f211462d81ec16",
+   "revision": "35fec708a6b9207a48af5c5d51c2b3aba0c3f257",
    "images": [
     "python:3.15-slim@sha256:0f67aa500f18586fe4e9bb124c4431661e28e5254fddab76027fc8b8fc751b8a"
    ],
@@ -515,7 +515,7 @@
    "source": "overlay",
    "chart": null,
    "version": null,
-   "revision": "38f53eef95651004a5f6567598f211462d81ec16",
+   "revision": "35fec708a6b9207a48af5c5d51c2b3aba0c3f257",
    "images": [
     "docker.io/alpine/k8s:1.37.3@sha256:13dc944ef9f90986517337e9145e0f25457a825ff2b5c285e06252542326e5aa",
     "docker.io/alpine/k8s:1.38.0@sha256:458c9a0c7d1d2b41405b932f03a55d0564b303d29ef65b6e7fbfdd0c989b47a9",
@@ -537,7 +537,7 @@
    "source": "overlay",
    "chart": null,
    "version": null,
-   "revision": "38f53eef95651004a5f6567598f211462d81ec16",
+   "revision": "35fec708a6b9207a48af5c5d51c2b3aba0c3f257",
    "images": [
     "docker.io/alpine/k8s:1.37.3@sha256:13dc944ef9f90986517337e9145e0f25457a825ff2b5c285e06252542326e5aa",
     "docker.io/alpine/k8s:1.38.0@sha256:458c9a0c7d1d2b41405b932f03a55d0564b303d29ef65b6e7fbfdd0c989b47a9",
@@ -563,7 +563,7 @@
    "source": "overlay",
    "chart": null,
    "version": null,
-   "revision": "38f53eef95651004a5f6567598f211462d81ec16",
+   "revision": "35fec708a6b9207a48af5c5d51c2b3aba0c3f257",
    "images": [
     "python:3.15-slim@sha256:0f67aa500f18586fe4e9bb124c4431661e28e5254fddab76027fc8b8fc751b8a"
    ],
