@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2027-01-02T12:33:04Z",
+ "updated": "2027-01-02T12:35:12Z",
  "repository": "smallworlds-project/smallworlds",
  "branch": "main",
  "head": {
@@ -25,8 +25,8 @@
     "smallworlds-root"
    ]
   },
-  "step": "backup",
-  "step_since": "2027-01-02T12:32:56Z",
+  "step": "converge",
+  "step_since": "2027-01-02T12:34:49Z",
   "started": "2027-01-02T12:32:55Z",
   "queued": [],
   "stuck": null,
@@ -49,8 +49,8 @@
     "quay.io/jetstack/cert-manager-webhook:v1.22.0"
    ],
    "operation": {
-    "phase": "Succeeded",
-    "finished": "2027-01-02T12:12:51Z",
+    "phase": "Running",
+    "finished": null,
     "message": null
    },
    "wave": -10
@@ -69,7 +69,7 @@
    ],
    "operation": {
     "phase": "Succeeded",
-    "finished": "2027-01-02T12:12:21Z",
+    "finished": "2027-01-02T12:35:10Z",
     "message": null
    },
    "wave": -10
@@ -107,7 +107,7 @@
    ],
    "operation": {
     "phase": "Succeeded",
-    "finished": "2027-01-02T12:12:20Z",
+    "finished": "2027-01-02T12:35:00Z",
     "message": null
    },
    "wave": -9
@@ -126,7 +126,7 @@
    ],
    "operation": {
     "phase": "Succeeded",
-    "finished": "2027-01-02T12:12:21Z",
+    "finished": "2027-01-02T12:35:06Z",
     "message": null
    },
    "wave": -9
@@ -144,8 +144,8 @@
     "dxflrs/garage:v2.6.0"
    ],
    "operation": {
-    "phase": "Succeeded",
-    "finished": "2027-01-02T12:12:23Z",
+    "phase": "Running",
+    "finished": null,
     "message": null
    },
    "wave": -5
@@ -163,8 +163,8 @@
     "dxflrs/garage:v2.6.0"
    ],
    "operation": {
-    "phase": "Succeeded",
-    "finished": "2027-01-02T12:12:25Z",
+    "phase": "Running",
+    "finished": null,
     "message": null
    },
    "wave": -5
@@ -183,7 +183,7 @@
    ],
    "operation": {
     "phase": "Succeeded",
-    "finished": "2027-01-02T12:12:14Z",
+    "finished": "2027-01-02T12:34:47Z",
     "message": null
    },
    "wave": 0
@@ -202,7 +202,7 @@
    ],
    "operation": {
     "phase": "Succeeded",
-    "finished": "2027-01-02T12:12:21Z",
+    "finished": "2027-01-02T12:35:03Z",
     "message": null
    },
    "wave": 0
@@ -220,9 +220,9 @@
     "ghcr.io/euro-office/documentserver:v9.3.4-hotfix.1@sha256:889e681923d2dcc8bdfb92fe128d10e185fcff880d302b6a0c0c7bf339499290"
    ],
    "operation": {
-    "phase": "Succeeded",
-    "finished": "2027-01-02T12:12:43Z",
-    "message": null
+    "phase": "Running",
+    "finished": null,
+    "message": "waiting for healthy state of /ServiceAccount/euro-office-secret-init and 2 more resources"
    },
    "wave": 0
   },
@@ -241,8 +241,8 @@
     "docker.io/tailscale/tailscale:v1.106.6@sha256:b6f00ab1c0a8423591e587847c58ac21f64c043fc644a161a7f85791dbd94f45"
    ],
    "operation": {
-    "phase": "Succeeded",
-    "finished": "2027-01-02T12:12:49Z",
+    "phase": "Running",
+    "finished": null,
     "message": null
    },
    "wave": 0
@@ -250,7 +250,7 @@
   {
    "name": "keycloak",
    "group": "platform",
-   "health": "Healthy",
+   "health": "Progressing",
    "sync": "Synced",
    "source": "overlay",
    "chart": null,
@@ -263,8 +263,8 @@
     "quay.io/keycloak/keycloak@sha256:d6fa62cdbf02f731d58ecc23d26dc90d3696a7bd839d6452189ad19b454bb165"
    ],
    "operation": {
-    "phase": "Succeeded",
-    "finished": "2027-01-02T12:15:07Z",
+    "phase": "Running",
+    "finished": null,
     "message": null
    },
    "wave": 0
@@ -337,7 +337,7 @@
   {
    "name": "smallworlds-root",
    "group": "machinery",
-   "health": "Healthy",
+   "health": "Progressing",
    "sync": "Synced",
    "source": "overlay",
    "chart": null,
@@ -346,7 +346,7 @@
    "images": [],
    "operation": {
     "phase": "Succeeded",
-    "finished": "2027-01-02T12:11:32Z",
+    "finished": "2027-01-02T12:34:00Z",
     "message": null
    },
    "wave": 0
@@ -384,9 +384,9 @@
     "ghcr.io/bulwarkmail/webmail:1.26.4@sha256:10d73a087b6bb1843372854cc3906f77c7b167d31dbba9bdb0dd8f0c27b1f632"
    ],
    "operation": {
-    "phase": "Succeeded",
-    "finished": "2027-01-02T12:13:19Z",
-    "message": null
+    "phase": "Running",
+    "finished": null,
+    "message": "waiting for healthy state of /ServiceAccount/setup-oidc-sa and 4 more resources"
    },
    "wave": 1
   },
@@ -403,8 +403,8 @@
     "python:3.15-slim@sha256:0f67aa500f18586fe4e9bb124c4431661e28e5254fddab76027fc8b8fc751b8a"
    ],
    "operation": {
-    "phase": "Succeeded",
-    "finished": "2027-01-02T12:12:27Z",
+    "phase": "Running",
+    "finished": null,
     "message": null
    },
    "wave": 1
@@ -423,7 +423,7 @@
    ],
    "operation": {
     "phase": "Succeeded",
-    "finished": "2027-01-02T12:12:18Z",
+    "finished": "2027-01-02T12:34:54Z",
     "message": null
    },
    "wave": 1
@@ -446,8 +446,8 @@
     "rclone/rclone:1.76@sha256:62dae32d3bf7a5d665b6bdb184ae8a154f94a4ef3481de0172d9f25768166134"
    ],
    "operation": {
-    "phase": "Succeeded",
-    "finished": "2027-01-02T12:14:39Z",
+    "phase": "Running",
+    "finished": null,
     "message": null
    },
    "wave": 1
@@ -471,8 +471,8 @@
     "rclone/rclone:1.76@sha256:62dae32d3bf7a5d665b6bdb184ae8a154f94a4ef3481de0172d9f25768166134"
    ],
    "operation": {
-    "phase": "Succeeded",
-    "finished": "2027-01-02T12:14:41Z",
+    "phase": "Running",
+    "finished": null,
     "message": null
    },
    "wave": 1
@@ -494,8 +494,8 @@
     "ghcr.io/jitsi/web:stable-11653"
    ],
    "operation": {
-    "phase": "Succeeded",
-    "finished": "2027-01-02T12:13:24Z",
+    "phase": "Running",
+    "finished": null,
     "message": null
    },
    "wave": 1
@@ -513,8 +513,8 @@
     "python:3.15-slim@sha256:0f67aa500f18586fe4e9bb124c4431661e28e5254fddab76027fc8b8fc751b8a"
    ],
    "operation": {
-    "phase": "Succeeded",
-    "finished": "2027-01-02T12:14:38Z",
+    "phase": "Running",
+    "finished": null,
     "message": null
    },
    "wave": 1
@@ -544,7 +544,7 @@
   {
    "name": "nextcloud",
    "group": "apps",
-   "health": "Healthy",
+   "health": "Progressing",
    "sync": "Synced",
    "source": "overlay",
    "chart": null,
@@ -562,7 +562,7 @@
    ],
    "operation": {
     "phase": "Succeeded",
-    "finished": "2027-01-02T12:14:55Z",
+    "finished": "2027-01-02T12:34:40Z",
     "message": null
    },
    "wave": 1
