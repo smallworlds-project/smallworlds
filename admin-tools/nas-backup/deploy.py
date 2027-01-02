@@ -18,7 +18,8 @@ HERE = Path(__file__).resolve().parent
 SSH = []
 
 
-def operator_storage(site):
+def operator_storage(site, own_key=False):
+    """(access key, secret, region) for the NAS: the cluster's own, or a key typed in."""
     raw = subprocess.check_output(
         [
             "kubectl",
@@ -39,10 +40,22 @@ def operator_storage(site):
         prefix(dict(bucket_prefix=value("bucketPrefix"))) != prefix(site)
         or value("endpoint").rstrip("/") != site["endpoint"]
         or value("backupEndpoint").rstrip("/") not in ("", site["endpoint"])
-        or value("backupAccessKeyId") not in ("", value("accessKeyId"))
     ):
         raise SystemExit("The cluster's object storage differs from the site settings")
-    values = tuple(value(k) for k in ("accessKeyId", "secretAccessKey", "region"))
+    if own_key:
+        # Typed, not passed as an argument: it is a credential.
+        access = input("The NAS's access key: ").strip()
+        secret = getpass.getpass("The NAS's secret key: ").strip()
+        if not access or access in (value("accessKeyId"), value("backupAccessKeyId")):
+            raise SystemExit("Expected a key of the NAS's own, not one of the cluster's")
+        values = (access, secret, value("region"))
+    elif value("backupAccessKeyId") not in ("", value("accessKeyId")):
+        raise SystemExit(
+            "The cluster uses separate keys for applications and backups, and the NAS\n"
+            "reads both sides. Give it a read-only key of its own: storage --own-key"
+        )
+    else:
+        values = tuple(value(k) for k in ("accessKeyId", "secretAccessKey", "region"))
     if not all(values):
         raise SystemExit("Incomplete source configuration")
     return values
@@ -90,6 +103,11 @@ if __name__ == "__main__":
         nargs="+",
         choices=["site", "code", "timers", "key", "storage", "heartbeat"],
     )
+    parser.add_argument(
+        "--own-key",
+        action="store_true",
+        help="storage: ask for a key of the NAS's own instead of the cluster's",
+    )
     args = parser.parse_args()
     site = load(args.site, deploy=True)
     SSH[:] = [
@@ -136,7 +154,7 @@ if __name__ == "__main__":
                 True,
             )
         elif kind == "storage":
-            access, secret, region = operator_storage(site)
+            access, secret, region = operator_storage(site, args.own_key)
             send(
                 ".config/ring1-backup/source.json",
                 json.dumps(dict(access=access, secret=secret, region=region)).encode(),
