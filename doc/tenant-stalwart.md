@@ -33,7 +33,7 @@ The init Job and the mail provisioner use `stalwart-cli` **v1.0.14** or newer: v
 ### 3. Mail Provisioner (`mail-provisioner-deployment.yaml` & `mail-provisioner-rbac.yaml`)
 Because Keycloak doesn't natively push user creation events to external mail servers in a simple way, a custom sidecar/provisioner deployment is used to synchronize users.
 - **Direct Database Sync**: The Python script inside `mail-provisioner-code` connects *directly* to the Keycloak PostgreSQL database (`keycloak-db-rw.keycloak.svc.cluster.local`). 
-- **Cross-Namespace Secrets**: To authenticate to the Keycloak DB, the script queries the Kubernetes API to read the `keycloak-db-app` secret from the `keycloak` namespace. This is why `mail-provisioner-rbac.yaml` grants cross-namespace secret reading privileges to the `mail-provisioner` ServiceAccount.
+- **Its own database role**: The script logs in as `mail_provisioner`, which can read `username`, `realm_id` and `enabled` of `user_entity` and nothing else. Role, grants and password come from `tenants/keycloak/mail-provisioner-access.yaml`; the password is in the Secret `keycloak-db-mail-provisioner` in the `keycloak` namespace, which the script reads through the Kubernetes API and is the only Secret its ServiceAccount may read.
 - **Stalwart API Integration**: Once it detects a new user in the Keycloak database, it uses the `stalwart-cli` (authenticating via `STALWART_API_KEY`) to provision the mailbox in Stalwart automatically.
 
 ## Environment-scoped mail domains (production vs `.dev`)

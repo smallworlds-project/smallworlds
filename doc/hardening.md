@@ -210,7 +210,9 @@ operator, and `monitoring` (every `cnpg-cluster.yaml` sets
 `enablePodMonitor: true`, so a blanket deny would silently take database metrics
 with it). Keycloak's database additionally accepts the `stalwart` namespace,
 which is the one legitimate cross-namespace database dependency in the cluster —
-`mail-provisioner` reads Keycloak's database directly to discover new users.
+`mail-provisioner` reads Keycloak's database directly to discover new users, as
+a database role that can read three columns of one table: user name, realm, and
+whether the account is enabled.
 
 `join` is the exception that goes further (`tenants/join/join-networkpolicy.yaml`):
 it holds a service account that can create members and mint their links, and

@@ -29,7 +29,7 @@ data:
     KC_DB_HOST = os.environ.get("KC_DB_HOST", "keycloak-db-rw.keycloak.svc.cluster.local")
     KC_DB_PORT = int(os.environ.get("KC_DB_PORT", "5432"))
     KC_DB_NAME = os.environ.get("KC_DB_NAME", "keycloak")
-    KC_DB_USER = os.environ.get("KC_DB_USER", "keycloak")
+    KC_DB_USER = os.environ.get("KC_DB_USER", "mail_provisioner")
 
     STALWART_API_KEY = os.environ.get("STALWART_API_KEY")
     STALWART_API_URL = os.environ.get("STALWART_API_URL", "http://stalwart-mail.stalwart.svc.cluster.local:8080")
@@ -44,7 +44,7 @@ data:
             token = f.read().strip()
             
         ssl_context = ssl.create_default_context(cafile=ca_path)
-        url = "https://kubernetes.default.svc/api/v1/namespaces/keycloak/secrets/keycloak-db-app"
+        url = "https://kubernetes.default.svc/api/v1/namespaces/keycloak/secrets/keycloak-db-mail-provisioner"
         req = urllib.request.Request(url)
         req.add_header("Authorization", f"Bearer {token}")
         
@@ -301,7 +301,7 @@ spec:
             - name: KC_DB_NAME
               value: "keycloak"
             - name: KC_DB_USER
-              value: "keycloak"
+              value: "mail_provisioner"
             - name: DOMAIN
               valueFrom:
                 secretKeyRef:

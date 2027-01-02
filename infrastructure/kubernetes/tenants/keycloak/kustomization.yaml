@@ -11,6 +11,7 @@ resources:
   - realm-config-job.yaml
   - setup-rbac.yaml
   - garage-init-job.yaml
+  - mail-provisioner-access.yaml
   - ../../bases/edge-protection
   - ../../bases/db-network-policy
 
