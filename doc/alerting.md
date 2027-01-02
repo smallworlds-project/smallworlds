@@ -47,8 +47,19 @@ The chart brings the standard Kubernetes and node rules (`KubePodCrashLooping`,
 | `apps/backup-alerts.yaml` | `CNPGWALArchivingFailing`, `CNPGBackupStale`, `VeleroBackupStale` | the backup chain ([chapter 9](storage-and-backup.md), §4). `CNPGBackupStale` reads the Barman Cloud plugin's own timestamp; CNPG's collector metric stays 0 under the plugin |
 | `apps/node-disk-alerts.yaml` | `NodeDiskSpaceEarlyWarning`, `NodeDiskWillFillIn3Days`, `NodeDiskSpaceCritical`, `PersistentVolumeSpaceHigh` | a node disk nothing else limits |
 | `apps/update-alerts.yaml` | `ApplicationNotHealthy` (30 min), `ApplicationNotSynced` (45 min) | after an update, including one the pre-update backup held back |
+| `apps/update-alerts.yaml` | `NodeRestartPending` (3 days) | an installed security update waits for a restart of the node ([chapter 6](hardening.md), §5) |
 | `apps/pod-archive-alerts.yaml` | `PodArchiveDeviceStale`, `PodArchiveDeviceNeverReported`, `PodArchiveOrphanObjects` | members' home devices ([chapter 10](pod-archive.md)) |
 | `tenants/canary-follower/alerting.yaml` | `CanaryCommitFailed`, `Ring0NeedsPerson` | Ring 0 only ([chapter 12](updates-and-releases.md)) |
+
+Prometheus loads these only with the chart values `ruleSelectorNilUsesHelmValues:
+false` and its siblings in `apps/kube-prometheus-stack.yaml`. Overlays for any
+domain but `smallworlds.network` prepared before 2027-01 replace those values by an
+older copy without the switches, and none of the alerts above fires there. Running
+`admin-tools/prepare-community-repo.sh` again removes the copy. To check:
+
+```bash
+kubectl -n monitoring get prometheus -o jsonpath='{.items[0].spec.ruleSelector}'   # must print {}
+```
 
 Rings 1 and 2 are never rolled back automatically; the update alerts tell the
 Operator to look, and their descriptions point at the way back.

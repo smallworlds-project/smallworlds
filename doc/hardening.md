@@ -243,9 +243,11 @@ dashboard, a public page, may list Ingresses and pods and nothing else.
 with `Automatic-Reboot "false"`. This is a single-node cluster: an unattended
 reboot takes every service down without warning.
 
-The consequence is that **kernel and libc updates need a manual reboot**. Nothing
-currently alerts on this — check `/var/run/reboot-required` on the node. Wiring
-that into Alertmanager is listed below.
+The consequence is that **kernel and libc updates need a manual reboot**.
+`NodeRestartPending` (`apps/update-alerts.yaml`) tells the Operator once a restart
+has been due for three days; `/run/reboot-required.pkgs` on the node names the
+packages. It works on every Debian or Ubuntu node, also one this project did not
+set up. A machine that holds its kernel packages reports nothing for them.
 
 The local deployment target does not get this: `bootstrap-local-node.sh` installs
 no packages, and imposing an update policy on a machine the operator already owns
@@ -284,9 +286,6 @@ and check before trusting it.
 
 ## 6. Not done
 
-- **A pending-reboot alert.** Security patches land automatically but the reboot
-  that activates kernel updates is manual and unmonitored. (Alerts themselves now
-  reach the Operator — `doc/alerting.md` — so this is a rule, not a channel.)
 - **Rate limits for Jitsi and pod-gateway** (§2).
 - **CrowdSec or equivalent** — behavioural IP banning across all ingresses, which
   is the largest remaining lever against scanners and distributed brute force. It

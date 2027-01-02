@@ -611,7 +611,7 @@ def generate_patches(app_name, domain, ext):
         """), "  ")
 
     elif app_name == "monitoring":
-        # Modify the values within the kube-prometheus-stack Application manifest for Grafana ingress
+        # Grafana's hostname, on both of its routers.
         patches += textwrap.indent(textwrap.dedent(f"""\
           - target:
               kind: Ingress
@@ -629,77 +629,15 @@ def generate_patches(app_name, domain, ext):
               kind: Application
               name: kube-prometheus-stack
             patch: |-
-              - op: replace
-                path: /spec/source/helm/values
-                value: |
-                  # Tier 0 alert suppression (k3s false positives).
-                  # k3s bundles kube-controller-manager, kube-scheduler and kube-proxy into
-                  # the single server process and does not expose the per-component metrics
-                  # endpoints this chart scrapes. The default ServiceMonitors therefore have
-                  # no endpoints, so up{{job=...}} is entirely absent and the absent()-based
-                  # *Down alerts fire as permanent false-positive criticals. Disable both the
-                  # dead scrape targets (component monitoring) and the corresponding alerting
-                  # rules. (kube-etcd is left enabled — it does not false-fire here.)
-                  kubeControllerManager:
-                    enabled: false
-                  kubeScheduler:
-                    enabled: false
-                  kubeProxy:
-                    enabled: false
-                  defaultRules:
-                    rules:
-                      # Each of these rule groups contains only the matching *Down alert.
-                      kubeControllerManager: false
-                      kubeSchedulerAlerting: false
-                      kubeProxy: false
-                  grafana:
-                    ingress:
-                      enabled: true
-                      ingressClassName: traefik
-                      annotations:
-                        cert-manager.io/cluster-issuer: letsencrypt-prod
-                        cert-manager.io/private-key-algorithm: ECDSA
-                        # Both as in apps/kube-prometheus-stack.yaml: without
-                        # them Grafana's login page is public (Ring 0, 2026-11-17).
-                        traefik.ingress.kubernetes.io/router.middlewares: monitoring-monitoring-private@kubernetescrd
-                        traefik.ingress.kubernetes.io/router.entrypoints: websecure
-                      hosts:
-                        - {subdomains['monitoring']}
-                      tls:
-                        - secretName: grafana-tls
-                          hosts:
-                            - {subdomains['monitoring']}
-                    admin:
-                      existingSecret: "grafana-admin-creds"
-                      userKey: admin-user
-                      passwordKey: admin-password
-                  prometheus:
-                    prometheusSpec:
-                      storageSpec:
-                        volumeClaimTemplate:
-                          spec:
-                            accessModes: ["ReadWriteOnce"]
-                            resources:
-                              requests:
-                                storage: 20Gi
-                  alertmanager:
-                    alertmanagerSpec:
-                      # Load AlertmanagerConfig CRs labelled alertmanagerConfig=smallworlds.
-                      # matcherStrategy None so a single CR in the monitoring namespace routes
-                      # alerts from ALL namespaces (default OnNamespace would scope it to
-                      # monitoring only). Routing/receivers live in apps/alertmanager-config.yaml.
-                      alertmanagerConfigSelector:
-                        matchLabels:
-                          alertmanagerConfig: smallworlds
-                      alertmanagerConfigMatcherStrategy:
-                        type: None
-                      storage:
-                        volumeClaimTemplate:
-                          spec:
-                            accessModes: ["ReadWriteOnce"]
-                            resources:
-                              requests:
-                                storage: 2Gi
+              # Parameters, not a copy of the chart values: a copy hides every
+              # later change to apps/kube-prometheus-stack.yaml from the overlay.
+              - op: add
+                path: /spec/source/helm/parameters
+                value:
+                  - name: grafana.ingress.hosts[0]
+                    value: {subdomains['monitoring']}
+                  - name: grafana.ingress.tls[0].hosts[0]
+                    value: {subdomains['monitoring']}
         """), "  ")
 
     return patches
@@ -723,6 +661,19 @@ def without_present_entries(patches: str, content: str) -> str:
     if current:
         entries.append("".join(current))
     return "".join(entry for entry in entries if entry not in content)
+
+
+def without_copied_monitoring_values(content: str) -> str:
+    """Drop the patch that replaced kube-prometheus-stack's values by a copy.
+
+    Until 2027-01 the generator wrote one. It lacked the `*NilUsesHelmValues`
+    switches, so on every domain but smallworlds.network Prometheus ignored the
+    backup, disk and update alerts. An overlay prepared then still carries it.
+    """
+    return re.sub(
+        r"(?m)^  - target:\n(?:      .*\n)*?      name: kube-prometheus-stack\n"
+        r"    patch: \|-\n      - op: replace\n        path: /spec/source/helm/values\n"
+        r"(?:(?: {8}.*)?\n)*", "", content)
 
 
 def main():
@@ -760,6 +711,15 @@ def main():
         else:
             patches += generate_office_backend_patch(args.office_backend)
     
+    if args.app == "monitoring":
+        with open(args.kustomization_file, "r", newline="\n") as existing:
+            content = existing.read()
+        cleaned = without_copied_monitoring_values(content)
+        if cleaned != content:
+            with open(args.kustomization_file, "w", newline="\n") as target:
+                target.write(cleaned)
+            print(f"Removed the copied monitoring values from {args.kustomization_file}")
+
     if patches:
         with open(args.kustomization_file, "r", newline="\n") as existing:
             patches = without_present_entries(patches, existing.read())

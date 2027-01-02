@@ -58,6 +58,11 @@ case "$args" in
     echo "${@: -1}" >> "$S/patches"; exit 0 ;;
   *"exec deploy/headscale -- headscale users list"*)
     echo '[{"id": 7, "name": "infra"}]'; exit 0 ;;
+  *"exec deploy/headscale -- headscale nodes list -o json"*)
+    jq -n --argjson t "$(cat "$S/tags" 2>/dev/null || echo null)" --argjson ips "$(cat "$S/ips")" \
+      '[{id: 1, ip_addresses: ["100.64.0.1"], tags: null}, {id: 3, ip_addresses: $ips, tags: $t}]'; exit 0 ;;
+  *"exec deploy/headscale -- headscale nodes tag"*)
+    echo "${args#*nodes tag }" >> "$S/tagged"; exit 0 ;;
   *"exec deploy/headscale -- headscale users create"*)
     exit 0 ;;
   *"exec deploy/headscale -- headscale preauthkeys create --user 7"*)
@@ -126,6 +131,18 @@ run_enroll; status=$?
 [ $status -ne 0 ] && [ ! -s "$WORK/state/patches" ] && grep -q "not https://vpn" "$WORK/out" \
   && check "a server URL not on vpn<ext>.<domain> fails, and writes nothing" ok \
   || check "a server URL not on vpn<ext>.<domain> fails, and writes nothing" fail "$(cat "$WORK/out")"
+
+setup https://vpn.example.org '["100.64.0.3"]' '{}'
+run_enroll
+[ "$(cat "$WORK/state/tagged" 2>/dev/null)" = "--identifier 3 --tags tag:cluster" ] \
+  && check "the gateway, and only it, gets tag:cluster" ok \
+  || check "the gateway, and only it, gets tag:cluster" fail "$(cat "$WORK/out" "$WORK/state/tagged")"
+setup https://vpn.example.org '["100.64.0.3"]' '{}'
+echo '["tag:cluster"]' > "$WORK/state/tags"
+run_enroll; status=$?
+[ $status -eq 0 ] && [ ! -e "$WORK/state/tagged" ] \
+  && check "a tagged gateway is left alone" ok \
+  || check "a tagged gateway is left alone" fail "$(cat "$WORK/out")"
 
 echo "the operator interfaces"
 # Every Ingress on the `operators` entrypoint needs its hostname in the Job's

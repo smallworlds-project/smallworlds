@@ -32,6 +32,30 @@ def run(app: str, path: pathlib.Path) -> None:
                    check=True, capture_output=True, text=True)
 
 
+def monitoring_values_survive(tmp: pathlib.Path) -> int:
+    """The overlay sets Grafana's hostname and leaves the chart values alone; the
+    copy of the values that older overlays carry goes away, and nothing else."""
+    path = tmp / "old-overlay.yaml"
+    before = "resources:\n  - ../base\n\npatches:\n  - target:\n      kind: Ingress\n      name: first\n    patch: |-\n      - op: remove\n        path: /a\n"
+    copy = ("  - target:\n      group: argoproj.io\n      kind: Application\n      name: kube-prometheus-stack\n"
+            "    patch: |-\n      - op: replace\n        path: /spec/source/helm/values\n        value: |\n"
+            "          # a comment\n          grafana:\n\n            ingress:\n              enabled: true\n")
+    after = "  - target:\n      kind: Ingress\n      name: last\n    patch: |-\n      - op: remove\n        path: /b\n"
+    path.write_text(before + copy + after)
+    run("monitoring", path)
+    text = path.read_text()
+    problems = []
+    if not text.startswith(before + after):
+        problems.append("the old copy of the chart values is not removed cleanly")
+    if "helm/values" in text:
+        problems.append("the chart values are replaced; later changes in apps/ would not arrive")
+    if "name: grafana.ingress.hosts[0]\n            value: monitoring.canary.example.org" not in text:
+        problems.append("Grafana's hostname is not set")
+    for problem in problems:
+        print(f"FAIL monitoring: {problem}")
+    return len(problems)
+
+
 def main() -> int:
     failures = 0
     with tempfile.TemporaryDirectory() as tmp:
@@ -54,6 +78,7 @@ def main() -> int:
             if app == "operator-board" and "ops.canary.example.org" not in first:
                 print("FAIL operator-board: the host is not ops.<ext>.<domain>")
                 failures += 1
+        failures += monitoring_values_survive(pathlib.Path(tmp))
     if not failures:
         print(f"PASS a second run leaves all {len(APPS)} kustomizations unchanged")
     return 1 if failures else 0

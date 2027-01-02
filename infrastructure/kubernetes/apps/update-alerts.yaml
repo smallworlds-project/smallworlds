@@ -56,3 +56,19 @@ spec:
               pre-update-backup hook holds an update back on purpose:
               infrastructure/kubernetes/bases/pre-update-backup says how to
               proceed.
+
+        # A security update waits for a restart of the node. Three days, so that
+        # the Operator can pick a quiet hour and is not called for an update
+        # that came in tonight. Nothing restarts the node by itself.
+        - alert: NodeRestartPending
+          expr: node_reboot_required == 1
+          for: 3d
+          labels:
+            severity: warning
+          annotations:
+            summary: "The node has been waiting for a restart for three days"
+            description: >-
+              An installed security update, usually a kernel, takes effect only
+              after a restart. /run/reboot-required.pkgs on the node names the
+              packages. Read doc/hardening.md §5 first: a new kernel once
+              stopped every database.
