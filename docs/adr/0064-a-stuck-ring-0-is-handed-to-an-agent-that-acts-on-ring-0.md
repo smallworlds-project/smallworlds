@@ -90,3 +90,6 @@ a project about running your own infrastructure.
   Secrets"; and its `patch` on Applications could make Argo CD apply any
   manifest. An admission policy now limits that patch to refresh and sync, and a
   Steward PR that changes what a workload may do or reach waits for the owner.
+- Ring 0's S3 key no longer reaches Ring 1's backups (2027-01-02): it belongs to
+  a user at the provider whose policy names Ring 0's buckets. The Steward still
+  reads no Secret, because others, such as the GitHub token, reach further.

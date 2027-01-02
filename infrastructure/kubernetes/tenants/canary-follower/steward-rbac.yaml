@@ -7,7 +7,8 @@
 # pod or a Job (its controller or the follower recreates it), take a CNPG Backup,
 # ask Argo CD to refresh or sync. What it must never reach, RBAC and the
 # admission policy in application-policy.yaml enforce whatever the prompt says:
-#   - no Secrets: Ring 0's S3 key is account-wide and reaches Ring 1's backups;
+#   - no Secrets: they hold the GitHub token, the DNS token and the S3 key. The
+#     S3 key opens Ring 0's own buckets only since 2027-01-02, the tokens more;
 #   - no pods/exec or pods/attach, for the same reason (env holds the keys);
 #   - no create on anything that runs a pod, Jobs included: whoever writes a pod
 #     template can mount every Secret of its namespace and run as any of its

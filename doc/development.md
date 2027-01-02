@@ -49,6 +49,9 @@ plans-and-walkthroughs/ designs and walkthroughs
   gets a patch in `generate_storage_patches.py` and a case in
   `test-object-storage.py` ([chapter 4](gitops.md), §5).
 - **Secret values never go into Git** (ADR 0010). The installer plants them.
+- **The password Secret of a CNPG managed role** carries the label
+  `cnpg.io/reload: "true"`. Without it CNPG does not notice a Secret that appears
+  after the cluster was reconciled, and the role is never created.
 - **The base repository's address** is in `admin-tools/lib/base_repo.py`
   (moved to `smallworlds-project` on 2026-12-07, ADR 0070): `SLUG`
   for URLs a tool writes, and `SLUGS` for every address the base has had. A tool
@@ -139,6 +142,7 @@ in a GitHub Actions workflow and acts on Ring 0 only (ADR 0063, 0064).
 | Setup Wizard | `test-setup-wizard.sh` (the browser half needs `npm ci` in `e2e-tests/`) |
 | Overlay generators | `test-generate-domain-patches.py`, `test-object-storage.py`, `test-member-network-patches.py` |
 | Network limits | `test-app-egress.py`; `bases/app-egress/tests/live.sh` (K3s in Docker) after changing the rules |
+| External storage keys | `test-rotate-storage-key.py` |
 | Platform services | `test-join.sh`, `test-operator-board.sh`, `test-pod-gateway.py`, `tenants/canary-follower/tests/`, `tenants/member-network/tests/` |
 | Updates and releases | `test-update-desk.sh`, `test-bump-version.sh`, `test-bump-overlay-release.sh`, `test-release-notes.py`, `test-renovate-groups.py`, `test-pre-update-backup.sh` |
 | Mail | `test-stalwart-dns-push.py` |

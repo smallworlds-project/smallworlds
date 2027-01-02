@@ -151,7 +151,7 @@ Provisions a tenant's object storage and writes three Secrets:
 |---|---|---|
 | `garage-secret` | the tenant's own bucket and key | the application |
 | `garage-secret-backup` | the tenant's bucket on the backup side | `pv-backup-job`, `backup-job` |
-| `garage-secret-cnpg` | the shared `postgres-backups` bucket and a dedicated key | CloudNativePG's barman `ObjectStore` |
+| `garage-secret-cnpg` | the tenant's own `postgres-backups-<tenant>` bucket and a dedicated key | CloudNativePG's barman `ObjectStore` |
 
 Two keys rather than one keep the application away from its database backups.
 Each Secret also carries `endpointURL`, `endpointHost`, `useSSL`, `region` and
@@ -167,7 +167,7 @@ address.**
   member's archive is a Recovery Point.
 - **External provider** (ADR 0053): when `default/smallworlds-object-storage`
   exists, the job never touches Garage. It creates `<prefix>-<tenant>`,
-  `<prefix>-<tenant>-backup` and `<prefix>-postgres-backups` at the provider
+  `<prefix>-<tenant>-backup` and `<prefix>-postgres-backups-<tenant>` at the provider
   (signed with `curl --aws-sigv4`; an existing bucket is accepted), writes the
   same Secrets with the provider's key, and refuses to hand out a credential for
   a bucket it could not reach.
