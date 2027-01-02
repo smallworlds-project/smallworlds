@@ -1,13 +1,13 @@
 {
  "schema": 1,
- "updated": "2027-01-02T17:39:50Z",
+ "updated": "2027-01-02T17:41:58Z",
  "repository": "smallworlds-project/smallworlds",
  "branch": "main",
  "head": {
   "commit": "513e340563f6e482b4889896e96011e59adad61b",
-  "state": null,
-  "description": null,
-  "date": null
+  "state": "pending",
+  "description": "Ring 0 is syncing and verifying this commit",
+  "date": "2027-01-02T17:40:51Z"
  },
  "now": {
   "state": "updating",
@@ -20,9 +20,9 @@
     "repository"
    ]
   },
-  "step": "waiting",
-  "step_since": null,
-  "started": null,
+  "step": "converge",
+  "step_since": "2027-01-02T17:41:55Z",
+  "started": "2027-01-02T17:40:51Z",
   "queued": [],
   "stuck": null,
   "action": null,
@@ -44,8 +44,8 @@
     "quay.io/jetstack/cert-manager-webhook:v1.22.0"
    ],
    "operation": {
-    "phase": "Succeeded",
-    "finished": "2027-01-02T15:49:30Z",
+    "phase": "Running",
+    "finished": null,
     "message": null
    },
    "wave": -10
@@ -63,8 +63,8 @@
     "ghcr.io/cloudnative-pg/cloudnative-pg:1.31.0"
    ],
    "operation": {
-    "phase": "Succeeded",
-    "finished": "2027-01-02T15:48:59Z",
+    "phase": "Running",
+    "finished": null,
     "message": null
    },
    "wave": -10
@@ -101,8 +101,8 @@
     "docker.io/hetzner/cert-manager-webhook-hetzner:v0.10.0"
    ],
    "operation": {
-    "phase": "Succeeded",
-    "finished": "2027-01-02T15:48:59Z",
+    "phase": "Running",
+    "finished": null,
     "message": null
    },
    "wave": -9
@@ -120,8 +120,8 @@
     "ghcr.io/cloudnative-pg/plugin-barman-cloud:v0.14.0"
    ],
    "operation": {
-    "phase": "Succeeded",
-    "finished": "2027-01-02T15:48:59Z",
+    "phase": "Running",
+    "finished": null,
     "message": null
    },
    "wave": -9
@@ -178,7 +178,7 @@
    ],
    "operation": {
     "phase": "Succeeded",
-    "finished": "2027-01-02T15:48:51Z",
+    "finished": "2027-01-02T17:41:55Z",
     "message": null
    },
    "wave": 0
@@ -196,8 +196,8 @@
     "ghcr.io/gethomepage/homepage:v2.11.1@sha256:65d652fe02e7372763dbb75cd0d2f537cdbf9c0e9faf2803b27111f0212f4b76"
    ],
    "operation": {
-    "phase": "Succeeded",
-    "finished": "2027-01-02T15:48:59Z",
+    "phase": "Running",
+    "finished": null,
     "message": null
    },
    "wave": 0
@@ -215,8 +215,8 @@
     "ghcr.io/euro-office/documentserver:v9.3.4-hotfix.1@sha256:889e681923d2dcc8bdfb92fe128d10e185fcff880d302b6a0c0c7bf339499290"
    ],
    "operation": {
-    "phase": "Succeeded",
-    "finished": "2027-01-02T15:49:22Z",
+    "phase": "Running",
+    "finished": null,
     "message": null
    },
    "wave": 0
@@ -341,7 +341,7 @@
    "images": [],
    "operation": {
     "phase": "Succeeded",
-    "finished": "2027-01-02T15:48:29Z",
+    "finished": "2027-01-02T17:41:28Z",
     "message": null
    },
    "wave": 0
@@ -379,8 +379,8 @@
     "ghcr.io/bulwarkmail/webmail:1.26.4@sha256:10d73a087b6bb1843372854cc3906f77c7b167d31dbba9bdb0dd8f0c27b1f632"
    ],
    "operation": {
-    "phase": "Succeeded",
-    "finished": "2027-01-02T15:49:57Z",
+    "phase": "Running",
+    "finished": null,
     "message": null
    },
    "wave": 1
@@ -398,8 +398,8 @@
     "python:3.15-slim@sha256:0f67aa500f18586fe4e9bb124c4431661e28e5254fddab76027fc8b8fc751b8a"
    ],
    "operation": {
-    "phase": "Succeeded",
-    "finished": "2027-01-02T15:49:08Z",
+    "phase": "Running",
+    "finished": null,
     "message": null
    },
    "wave": 1
@@ -417,8 +417,8 @@
     "excalidraw/excalidraw:latest@sha256:f7ee194addd607bf831d2af0f0a34463dd4225e426cf35199ef0b12a803398e9"
    ],
    "operation": {
-    "phase": "Succeeded",
-    "finished": "2027-01-02T15:48:55Z",
+    "phase": "Running",
+    "finished": null,
     "message": null
    },
    "wave": 1
@@ -441,8 +441,8 @@
     "rclone/rclone:1.76@sha256:62dae32d3bf7a5d665b6bdb184ae8a154f94a4ef3481de0172d9f25768166134"
    ],
    "operation": {
-    "phase": "Succeeded",
-    "finished": "2027-01-02T15:51:34Z",
+    "phase": "Running",
+    "finished": null,
     "message": null
    },
    "wave": 1
@@ -490,7 +490,7 @@
    ],
    "operation": {
     "phase": "Succeeded",
-    "finished": "2027-01-02T15:50:11Z",
+    "finished": "2027-01-02T17:41:39Z",
     "message": null
    },
    "wave": 1
@@ -618,7 +618,11 @@
     "jitsi",
     "repository"
    ],
-   "verdict": null
+   "verdict": {
+    "state": "pending",
+    "description": "Ring 0 is syncing and verifying this commit",
+    "date": "2027-01-02T17:40:51Z"
+   }
   },
   {
    "commit": "2c98da186876871cafc5aac22f86cbbe6afee127",
