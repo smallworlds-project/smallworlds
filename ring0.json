@@ -1,31 +1,25 @@
 {
  "schema": 1,
- "updated": "2027-01-02T16:00:57Z",
+ "updated": "2027-01-02T16:05:12Z",
  "repository": "smallworlds-project/smallworlds",
  "branch": "main",
  "head": {
   "commit": "7319f59e66fd6f2a584bafeeef8a3d04fc77105c",
-  "state": "pending",
-  "description": "Ring 0 is syncing and verifying this commit",
-  "date": "2027-01-02T15:47:54Z"
+  "state": "success",
+  "description": "Ring 0: converged, load settled after 2 min, smoke 17 hosts, e2e 56 passed, 9 skipped; data 4/4 apps intact, storage: Garage v2.6.0, rclone\u2026",
+  "date": "2027-01-02T16:04:21Z"
  },
  "now": {
-  "state": "updating",
+  "state": "up-to-date",
   "commit": "7319f59e66fd6f2a584bafeeef8a3d04fc77105c",
-  "pull": {
-   "number": 375,
-   "title": "Move the explainer videos out, and keep the repository small",
-   "cards": [
-    "repository"
-   ]
-  },
-  "step": "quiet",
-  "step_since": "2027-01-02T15:59:20Z",
-  "started": "2027-01-02T15:47:54Z",
+  "pull": null,
+  "step": null,
+  "step_since": null,
+  "started": null,
   "queued": [],
   "stuck": null,
   "action": null,
-  "waiting": null
+  "waiting": "no queued update is ready"
  },
  "applications": [
   {
@@ -617,9 +611,9 @@
     "repository"
    ],
    "verdict": {
-    "state": "pending",
-    "description": "Ring 0 is syncing and verifying this commit",
-    "date": "2027-01-02T15:47:54Z"
+    "state": "success",
+    "description": "Ring 0: converged, load settled after 2 min, smoke 17 hosts, e2e 56 passed, 9 skipped; data 4/4 apps intact, storage: Garage v2.6.0, rclone\u2026",
+    "date": "2027-01-02T16:04:21Z"
    }
   },
   {
