@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2027-01-02T11:26:34Z",
+ "updated": "2027-01-02T11:45:09Z",
  "repository": "smallworlds-project/smallworlds",
  "branch": "main",
  "head": {
@@ -968,5 +968,38 @@
    }
   }
  ],
- "pulls": []
+ "pulls": [
+  {
+   "number": 370,
+   "title": "Storage keys: a tool to change them, and docs for cutting them",
+   "author": "stephan271",
+   "created": "2027-01-02T11:43:39Z",
+   "draft": false,
+   "queued": false,
+   "rejected": false,
+   "labels": [],
+   "cards": [
+    "canary-follower",
+    "repository",
+    "smallworlds-root"
+   ]
+  },
+  {
+   "number": 371,
+   "title": "Close the audit's low findings, and load our alerts on every domain",
+   "author": "stephan271",
+   "created": "2027-01-02T11:43:44Z",
+   "draft": false,
+   "queued": false,
+   "rejected": false,
+   "labels": [],
+   "cards": [
+    "headscale",
+    "keycloak",
+    "kube-prometheus-stack",
+    "repository",
+    "smallworlds-root"
+   ]
+  }
+ ]
 }
