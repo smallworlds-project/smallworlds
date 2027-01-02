@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2027-01-02T08:08:04Z",
+ "updated": "2027-01-02T08:12:10Z",
  "repository": "smallworlds-project/smallworlds",
  "branch": "main",
  "head": {
@@ -971,5 +971,20 @@
    }
   }
  ],
- "pulls": []
+ "pulls": [
+  {
+   "number": 365,
+   "title": "canary-follower: limit the Steward to refresh, sync and reviewed rights",
+   "author": "stephan271",
+   "created": "2027-01-02T08:10:31Z",
+   "draft": false,
+   "queued": false,
+   "rejected": false,
+   "labels": [],
+   "cards": [
+    "canary-follower",
+    "repository"
+   ]
+  }
+ ]
 }
