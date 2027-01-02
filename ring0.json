@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2027-01-02T02:48:29Z",
+ "updated": "2027-01-02T03:39:22Z",
  "repository": "smallworlds-project/smallworlds",
  "branch": "main",
  "head": {
@@ -10,13 +10,22 @@
   "date": "2027-01-01T21:42:33Z"
  },
  "now": {
-  "state": "up-to-date",
+  "state": "updating",
   "commit": "6317cca3f0142f9ccdbc91741aa4549518f5e82e",
   "pull": null,
-  "step": null,
+  "step": "merge",
   "step_since": null,
   "started": null,
-  "queued": [],
+  "queued": [
+   {
+    "number": 364,
+    "title": "Update Docker image ghcr.io/gethomepage/homepage to v2.11.1",
+    "cards": [
+     "dashboard"
+    ],
+    "since": "2027-01-02T03:37:54Z"
+   }
+  ],
   "stuck": null,
   "action": "merged #363",
   "waiting": "no queued update is ready"
@@ -971,5 +980,21 @@
    }
   }
  ],
- "pulls": []
+ "pulls": [
+  {
+   "number": 364,
+   "title": "Update Docker image ghcr.io/gethomepage/homepage to v2.11.1",
+   "author": "renovate[bot]",
+   "created": "2027-01-02T03:37:54Z",
+   "draft": false,
+   "queued": true,
+   "rejected": false,
+   "labels": [
+    "ring0-queue"
+   ],
+   "cards": [
+    "dashboard"
+   ]
+  }
+ ]
 }
