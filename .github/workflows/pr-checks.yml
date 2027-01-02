@@ -139,6 +139,10 @@ jobs:
           # (checked on #95). It once ran `helm version -c`, which Helm 4 refuses.
           version: v4.3.3
       - uses: azure/setup-kubectl@bda439f5f36b99b262ebdcd3613869bddb064c8e # v5
+      - name: PyYAML
+        # Without it test-object-storage.py and test-member-network-patches.py
+        # skip what reads rendered manifests, and still pass.
+        run: python3 -m pip install --disable-pip-version-check PyYAML==6.0.5
       - name: ${{ matrix.test }}
         env:
           GIT_AUTHOR_NAME: ci

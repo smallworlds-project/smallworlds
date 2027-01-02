@@ -15,7 +15,7 @@ import sys
 import tempfile
 from pathlib import Path
 
-try:  # as in test-object-storage.py: CI's Python has no PyYAML
+try:  # as in test-object-storage.py: not every machine has PyYAML
     import yaml
 except ImportError:
     yaml = None
