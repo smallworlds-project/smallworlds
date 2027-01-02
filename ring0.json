@@ -1,19 +1,25 @@
 {
  "schema": 1,
- "updated": "2027-01-02T09:23:00Z",
+ "updated": "2027-01-02T09:25:06Z",
  "repository": "smallworlds-project/smallworlds",
  "branch": "main",
  "head": {
-  "commit": "28846bbb3a961c8e097c3bf7654d1374127927d3",
-  "state": "success",
-  "description": "Ring 0: backup 2 databases, converged, load settled after 1 min, smoke 17 hosts, e2e 56 passed, 9 skipped; data 4/4 apps intact, storage: G\u2026",
-  "date": "2027-01-02T09:21:08Z"
+  "commit": "657c81320c2afea8f9911b3de31ac4880dbec4b7",
+  "state": null,
+  "description": null,
+  "date": null
  },
  "now": {
-  "state": "up-to-date",
-  "commit": "28846bbb3a961c8e097c3bf7654d1374127927d3",
-  "pull": null,
-  "step": null,
+  "state": "updating",
+  "commit": "657c81320c2afea8f9911b3de31ac4880dbec4b7",
+  "pull": {
+   "number": 368,
+   "title": "mail-provisioner: label its password Secret so that CNPG sees it",
+   "cards": [
+    "keycloak"
+   ]
+  },
+  "step": "waiting",
   "step_since": null,
   "started": null,
   "queued": [],
@@ -603,6 +609,28 @@
  ],
  "commits": [
   {
+   "commit": "657c81320c2afea8f9911b3de31ac4880dbec4b7",
+   "title": "mail-provisioner: label its password Secret so that CNPG sees it",
+   "author": "stephan271",
+   "date": "2027-01-02T09:23:26Z",
+   "pull": 368,
+   "cards": [
+    "keycloak"
+   ],
+   "verdict": null
+  },
+  {
+   "commit": "e9e4c29c81dc7967cbc72a657fa81f61fe7370ea",
+   "title": "mail-provisioner: label its password Secret so that CNPG sees it",
+   "author": "stephan271",
+   "date": "2027-01-02T09:11:35Z",
+   "pull": null,
+   "cards": [
+    "keycloak"
+   ],
+   "verdict": null
+  },
+  {
    "commit": "28846bbb3a961c8e097c3bf7654d1374127927d3",
    "title": "mail-provisioner: read Keycloak's users through a role of its own",
    "author": "stephan271",
@@ -948,43 +976,7 @@
     "description": "Ring 0: converged, load settled after 2 min, smoke 17 hosts, e2e 56 passed, 9 skipped; data 4/4 apps intact, storage: Garage v2.6.0, rclone\u2026",
     "date": "2026-12-29T16:01:19Z"
    }
-  },
-  {
-   "commit": "b9a9aa135b6fb4be9edd3f725d72d994636c1475",
-   "title": "explainer-video: link the new uploads",
-   "author": "stephan271",
-   "date": "2026-12-29T15:10:20Z",
-   "pull": null,
-   "cards": [
-    "repository"
-   ],
-   "verdict": null
-  },
-  {
-   "commit": "b66e719178599dfa988b2754a5bae641092fffc8",
-   "title": "explainer-video: the long videos get the Shorts' voice",
-   "author": "stephan271",
-   "date": "2026-12-29T14:07:17Z",
-   "pull": null,
-   "cards": [
-    "repository"
-   ],
-   "verdict": null
   }
  ],
- "pulls": [
-  {
-   "number": 368,
-   "title": "mail-provisioner: label its password Secret so that CNPG sees it",
-   "author": "stephan271",
-   "created": "2027-01-02T09:11:38Z",
-   "draft": false,
-   "queued": false,
-   "rejected": false,
-   "labels": [],
-   "cards": [
-    "keycloak"
-   ]
-  }
- ]
+ "pulls": []
 }
