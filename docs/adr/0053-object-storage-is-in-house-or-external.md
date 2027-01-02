@@ -48,7 +48,7 @@ for that mode, it is satisfied by other means.
   the two scripts must not be able to disagree.
 - **Primary and backup stay separate.** Tenant buckets are
   `<prefix>-<tenant>`; Recovery Points go to `<prefix>-<tenant>-backup`,
-  `<prefix>-postgres-backups`, `<prefix>-postgres-backups-keycloak` and
+  `<prefix>-postgres-backups-<tenant>`, `<prefix>-postgres-backups-keycloak` and
   `<prefix>-velero-backups`. A second endpoint and key for the backup side is
   optional. Without one, backups share the provider with the live data, which
   survives losing the node but not losing the account — the wizard says so.
@@ -60,7 +60,9 @@ for that mode, it is satisfied by other means.
   This is the price of the mode and the reason it is not the default.
 - **Least privilege is weaker.** Garage gave each tenant a key that could reach
   only its own bucket. Externally there is one key for primary data and one for
-  backups, present in every tenant namespace.
+  backups, present in every tenant namespace. Where the provider has users with
+  policies, the two keys can at least be kept out of each other's buckets, and an
+  Operator's NAS gets one that only reads (`doc/storage-and-backup.md` §11).
 - **The provider becomes a runtime dependency.** Its outage makes files
   unavailable while the cluster is otherwise healthy, and a stalled WAL archive
   fills the node's disk exactly as it did with Garage on 2026-08-09; the

@@ -89,12 +89,11 @@ only place where anything happens without a human.
   Ring 1's buckets turns a canary bug into a production incident. If the
   provider cannot scope keys, use a second account.
 
-  **Accepted for now (2026-11-10):** the provider could not scope the key, and
-  Ring 0 runs with an account-wide key. Ring 0 only names its own buckets, so
-  the risk is a bug that addresses another prefix, or a compromise of Ring 0.
-  Until a second account exists, turn on versioning or object lock for Ring 1's
-  buckets where the provider offers it, and never point a Ring 0 restore drill
-  (§9) at Ring 1's prefix.
+  **Done (2027-01-02):** Ring 0's key belongs to an IAM user whose policy names
+  the canary prefix only, and Ring 1's buckets refuse it. Until then, from
+  2026-11-10, Ring 0 ran with an account-wide key. How the keys are cut:
+  `doc/storage-and-backup.md` §11. Never point a Ring 0 restore drill (§9) at
+  Ring 1's prefix all the same.
 
   **Garage stays, unused (2026-11-14).** In-house Garage is the default mode
   (`docs/adr/0053`), so Ring 0 also runs both Garage instances and the offsite

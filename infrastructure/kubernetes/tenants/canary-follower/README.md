@@ -228,8 +228,8 @@ net, not a proof: a script inside a manifest can still do what its pod may.
 The Steward reaches Ring 0 only as the ServiceAccount `ring0-steward`
 (`steward-rbac.yaml`): it reads everything but Secrets, deletes pods and Jobs,
 creates CNPG Backups, and patches Applications to refresh or sync them. No
-`exec`, no Secrets, and no creating Jobs, whose pods could mount any Secret:
-Ring 0's S3 key reaches Ring 1's backups. RBAC cannot limit a patch to some
+`exec`, no Secrets, and no creating Jobs, whose pods could mount any Secret,
+the follower's GitHub token among them. RBAC cannot limit a patch to some
 fields, and a sync can carry its own manifests, so the admission policy
 `application-policy.yaml` refuses everything but a refresh and a sync to what
 git says, for the Steward and for this follower. After changing either file run

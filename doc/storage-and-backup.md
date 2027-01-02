@@ -68,14 +68,16 @@ disk: the bootstrap skips the Garage directories and the two-disk check.
 |---|---|---|
 | Tenant bucket (`nextcloud`, `forgejo`) | `<tenant>` on `garage` | `<prefix>-<tenant>` at the primary endpoint |
 | Tenant backup bucket (pv-backup, bucket copies) | `<tenant>` on `garage-backup` | `<prefix>-<tenant>-backup` at the backup endpoint |
-| Database backups | `postgres-backups`, `postgres-backups-keycloak` on `garage-backup` | `<prefix>-postgres-backups`, `<prefix>-postgres-backups-keycloak` |
+| Database backups | `postgres-backups-<tenant>`, `postgres-backups-keycloak` on `garage-backup` | `<prefix>-postgres-backups-<tenant>`, `<prefix>-postgres-backups-keycloak` (an older installation: one shared `<prefix>-postgres-backups`) |
 | Velero | `velero-backups` on `garage-backup` | `<prefix>-velero-backups` |
 | Pod archive | `pod-gateway` on `garage-backup` | `<prefix>-pod-gateway` at the backup endpoint |
 | Offsite leg | `backup-replicator` (§4 row 5) | not deployed — Recovery Points are off the node but at the same provider; optionally an Operator's NAS pulls a copy (§10) |
 | Immich library | static PV on the data volume | unchanged: still on the node's disk |
 | Photos with Gallery (`docs/adr/0054`) | `immich` bucket on `garage`; copy with versions in `immich` on `garage-backup` | `<prefix>-immich` at the primary endpoint; copy with versions in `<prefix>-immich-backup` |
 
-The backup endpoint is the primary one unless a second was given. Paths below
+The backup endpoint is the primary one unless a second was given. At one
+provider, give the applications and the backups a key each, so that a
+compromised application cannot delete the backups: §11. Paths below
 the bucket are identical in both modes, so the restore procedures in §7 apply
 with the bucket and endpoint substituted; credentials, endpoint, region and
 bucket name are all in the tenant's `garage-secret*` Secrets either way.
@@ -185,8 +187,8 @@ Decisions that govern how the sections below should evolve:
   budgets, not quotas — enforcement, if ever needed, is a filesystem concern (XFS
   project quotas / real CSI), not a reason to merge PVs.
 - **External mode: the second copy is pulled, by the Operator.** In external
-  mode there is no hub to replicate from, and with one provider key the live
-  data and the Recovery Points share an account (§1a). The second copy is the
+  mode there is no hub to replicate from, and the live data and the
+  Recovery Points usually share a provider account, even with a key each (§11). The second copy is the
   NAS pull (§10, `docs/adr/0072`): a machine the Operator owns reads the
   buckets, outbound and with a read credential, and keeps an encrypted,
   versioned copy. It reads Gallery's and Nextcloud's files straight from their
@@ -843,7 +845,8 @@ covers the applications it discovers (Nextcloud, Forgejo, Stalwart) and what
 is deliberately left out. Ring 1 runs it
 since 2026-12-16; no other community does yet.
 
-**What it reads.** Over S3, with a read credential, outbound only:
+**What it reads.** Over S3, outbound only, with a key of its own that can only
+read (§11, `deploy.py storage --own-key`):
 
 | App | Read from |
 |---|---|
@@ -898,3 +901,63 @@ objects into an empty bucket with every key unchanged, then the application in
 isolation with outbound mail and integrations off. The 2026-12-16 Restore
 Drills did this for a Gallery sample (24 albums) and for Nextcloud; what is
 still open is §5 item 6.
+
+## 11. Keys at an external provider
+
+In external mode the cluster holds at most two keys, and every tenant namespace
+carries them (ADR 0053). One account-wide key for everything works, but then
+whoever takes over one application can also delete every backup. Where the
+provider offers users with policies (IAM), cut the keys like this:
+
+| Key | May do | Buckets |
+|---|---|---|
+| Applications | everything | `<prefix>-<app>` of each application that keeps files in S3 |
+| Backups | everything | `<prefix>-<app>-backup`, `<prefix>-postgres-backups*`, `<prefix>-velero-backups`, and for the pod archive `<prefix>-pod-gateway` |
+| The Operator's NAS (§10) | list and read | `<prefix>-*` |
+
+The policy of the applications' user, for a community with Gallery and Nextcloud:
+
+```json
+{
+  "Version": "2012-10-17",
+  "Statement": [{
+    "Effect": "Allow",
+    "Action": "s3:*",
+    "Resource": [
+      "arn:aws:s3:::sw-example-org-immich", "arn:aws:s3:::sw-example-org-immich/*",
+      "arn:aws:s3:::sw-example-org-nextcloud", "arn:aws:s3:::sw-example-org-nextcloud/*"
+    ]
+  }]
+}
+```
+
+The backup user's policy is the same with its own list:
+
+```json
+    "Resource": [
+      "arn:aws:s3:::sw-example-org-immich-backup", "arn:aws:s3:::sw-example-org-immich-backup/*",
+      "arn:aws:s3:::sw-example-org-nextcloud-backup", "arn:aws:s3:::sw-example-org-nextcloud-backup/*",
+      "arn:aws:s3:::sw-example-org-postgres-backups*",
+      "arn:aws:s3:::sw-example-org-velero-backups", "arn:aws:s3:::sw-example-org-velero-backups/*"
+    ]
+```
+
+The NAS user gets `s3:ListBucket`, `s3:GetBucketLocation` and `s3:GetObject` on
+`arn:aws:s3:::sw-example-org-*` and `arn:aws:s3:::sw-example-org-*/*`.
+
+**Pitfalls**
+
+- Name the buckets one by one. `<prefix>-*-backup` looks shorter, but it also
+  matches the buckets of a second cluster whose prefix starts the same way.
+- A new application needs its buckets and both policies extended **before** it is
+  deployed. Its init job otherwise fails with "not usable with the supplied key".
+- A key cut like this may not list the account's buckets, and may not be allowed
+  to create any. Create them by hand first; the init jobs accept existing ones.
+- **The installer asks for a backup key only together with a backup endpoint.**
+  For two keys at one provider, give the same endpoint and region again as the
+  backup's. Left empty, the installer plants no backup key, also on a later run
+  against a cluster that had one: the databases then archive with the
+  applications' key, which the backup buckets refuse, and the WAL that cannot
+  leave fills the node's disk.
+
+To change keys on a running cluster: [chapter 13](operations.md), §8.
