@@ -1,27 +1,21 @@
 {
  "schema": 1,
- "updated": "2027-01-02T11:20:23Z",
+ "updated": "2027-01-02T11:26:34Z",
  "repository": "smallworlds-project/smallworlds",
  "branch": "main",
  "head": {
   "commit": "b7c6706effde5b49da1939c7a4b7967095a902a8",
-  "state": "pending",
-  "description": "Ring 0 is syncing and verifying this commit",
-  "date": "2027-01-02T11:08:46Z"
+  "state": "success",
+  "description": "Ring 0: converged, load settled after 2 min, smoke 17 hosts, e2e 56 passed, 9 skipped; data 4/4 apps intact, storage: Garage v2.6.0, rclone\u2026",
+  "date": "2027-01-02T11:25:00Z"
  },
  "now": {
-  "state": "updating",
+  "state": "up-to-date",
   "commit": "b7c6706effde5b49da1939c7a4b7967095a902a8",
-  "pull": {
-   "number": 369,
-   "title": "nas-backup: let the NAS have a read-only storage key of its own",
-   "cards": [
-    "repository"
-   ]
-  },
-  "step": "quiet",
-  "step_since": "2027-01-02T11:19:59Z",
-  "started": "2027-01-02T11:08:46Z",
+  "pull": null,
+  "step": null,
+  "step_since": null,
+  "started": null,
   "queued": [],
   "stuck": null,
   "action": null,
@@ -618,9 +612,9 @@
     "repository"
    ],
    "verdict": {
-    "state": "pending",
-    "description": "Ring 0 is syncing and verifying this commit",
-    "date": "2027-01-02T11:08:46Z"
+    "state": "success",
+    "description": "Ring 0: converged, load settled after 2 min, smoke 17 hosts, e2e 56 passed, 9 skipped; data 4/4 apps intact, storage: Garage v2.6.0, rclone\u2026",
+    "date": "2027-01-02T11:25:00Z"
    }
   },
   {
