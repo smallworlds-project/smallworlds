@@ -1,33 +1,21 @@
 {
  "schema": 1,
- "updated": "2027-01-02T12:47:48Z",
+ "updated": "2027-01-02T12:54:06Z",
  "repository": "smallworlds-project/smallworlds",
  "branch": "main",
  "head": {
   "commit": "2114123ecc7be8f52514c9e922ce0a0fa970d18d",
-  "state": "pending",
-  "description": "Ring 0 is syncing and verifying this commit",
-  "date": "2027-01-02T12:32:55Z"
+  "state": "success",
+  "description": "Ring 0: backup 3 databases, converged, load settled after 1 min, smoke 17 hosts, e2e 56 passed, 9 skipped; data 4/4 apps intact, storage: G\u2026",
+  "date": "2027-01-02T12:52:38Z"
  },
  "now": {
-  "state": "updating",
+  "state": "up-to-date",
   "commit": "2114123ecc7be8f52514c9e922ce0a0fa970d18d",
-  "pull": {
-   "number": 372,
-   "title": "Limit what the internet-facing applications may connect to",
-   "cards": [
-    "collabora",
-    "immich",
-    "jitsi",
-    "keycloak",
-    "nextcloud",
-    "repository",
-    "smallworlds-root"
-   ]
-  },
-  "step": "quiet",
-  "step_since": "2027-01-02T12:47:38Z",
-  "started": "2027-01-02T12:32:55Z",
+  "pull": null,
+  "step": null,
+  "step_since": null,
+  "started": null,
   "queued": [],
   "stuck": null,
   "action": null,
@@ -630,9 +618,9 @@
     "smallworlds-root"
    ],
    "verdict": {
-    "state": "pending",
-    "description": "Ring 0 is syncing and verifying this commit",
-    "date": "2027-01-02T12:32:55Z"
+    "state": "success",
+    "description": "Ring 0: backup 3 databases, converged, load settled after 1 min, smoke 17 hosts, e2e 56 passed, 9 skipped; data 4/4 apps intact, storage: G\u2026",
+    "date": "2027-01-02T12:52:38Z"
    }
   },
   {
