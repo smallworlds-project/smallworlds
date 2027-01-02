@@ -1,22 +1,24 @@
 {
  "schema": 1,
- "updated": "2027-01-02T12:07:48Z",
+ "updated": "2027-01-02T12:09:55Z",
  "repository": "smallworlds-project/smallworlds",
  "branch": "main",
  "head": {
-  "commit": "ce3911e7f144ac053eaacffca033b395b7d61ae7",
+  "commit": "6eb399539841c09311b987bfee6f9e308694d259",
   "state": null,
   "description": null,
   "date": null
  },
  "now": {
   "state": "updating",
-  "commit": "ce3911e7f144ac053eaacffca033b395b7d61ae7",
+  "commit": "6eb399539841c09311b987bfee6f9e308694d259",
   "pull": {
-   "number": 370,
-   "title": "Storage keys: a tool to change them, and docs for cutting them",
+   "number": 371,
+   "title": "Close the audit's low findings, and load our alerts on every domain",
    "cards": [
-    "canary-follower",
+    "headscale",
+    "keycloak",
+    "kube-prometheus-stack",
     "repository",
     "smallworlds-root"
    ]
@@ -116,7 +118,7 @@
    "source": "base",
    "chart": null,
    "version": null,
-   "revision": "b7c6706effde5b49da1939c7a4b7967095a902a8",
+   "revision": "ce3911e7f144ac053eaacffca033b395b7d61ae7",
    "images": [
     "ghcr.io/cloudnative-pg/plugin-barman-cloud:v0.14.0"
    ],
@@ -299,7 +301,7 @@
    "source": "base",
    "chart": null,
    "version": null,
-   "revision": "b7c6706effde5b49da1939c7a4b7967095a902a8",
+   "revision": "ce3911e7f144ac053eaacffca033b395b7d61ae7",
    "images": [
     "docker.io/grafana/alloy:v1.23.0@sha256:b209f37fad4426ba7ce4bc9911a5b4db3d369502543558845c7d3699fd48fb74",
     "docker.io/grafana/loki:3.7.11@sha256:4c86f2ad5003304c8da84d29da2279b04eb999d716f8089c88e4fa4a44b0781e"
@@ -355,7 +357,7 @@
    "source": "base",
    "chart": null,
    "version": null,
-   "revision": "b7c6706effde5b49da1939c7a4b7967095a902a8",
+   "revision": "ce3911e7f144ac053eaacffca033b395b7d61ae7",
    "images": [
     "docker.io/velero/velero:v1.18.2",
     "velero/velero-plugin-for-aws:v1.15.0@sha256:cb8fdbefc54e2d99b124f6611bc8cad31a1e546689dfb2a32c9307339c492750"
@@ -611,6 +613,21 @@
  ],
  "commits": [
   {
+   "commit": "6eb399539841c09311b987bfee6f9e308694d259",
+   "title": "Close the audit's low findings, and load our alerts on every domain",
+   "author": "stephan271",
+   "date": "2027-01-02T12:07:54Z",
+   "pull": 371,
+   "cards": [
+    "headscale",
+    "keycloak",
+    "kube-prometheus-stack",
+    "repository",
+    "smallworlds-root"
+   ],
+   "verdict": null
+  },
+  {
    "commit": "ce3911e7f144ac053eaacffca033b395b7d61ae7",
    "title": "Storage keys: a tool to change them, and docs for cutting them",
    "author": "stephan271",
@@ -618,6 +635,21 @@
    "pull": 370,
    "cards": [
     "canary-follower",
+    "repository",
+    "smallworlds-root"
+   ],
+   "verdict": null
+  },
+  {
+   "commit": "f2c457254cfa0f1af0fb2d6cac07a38abc5ae653",
+   "title": "Close the audit's low findings, and load our alerts on every domain",
+   "author": "stephan271",
+   "date": "2027-01-02T11:43:40Z",
+   "pull": null,
+   "cards": [
+    "headscale",
+    "keycloak",
+    "kube-prometheus-stack",
     "repository",
     "smallworlds-root"
    ],
@@ -940,56 +972,9 @@
     "description": "Ring 0: converged, load settled after 2 min, smoke 17 hosts, e2e 56 passed, 9 skipped; data 4/4 apps intact, storage: Garage v2.6.0, rclone\u2026",
     "date": "2026-12-30T00:33:53Z"
    }
-  },
-  {
-   "commit": "670871a0809f68a0aba26c70be2829188553d8da",
-   "title": "Update Helm chart kube-prometheus-stack to v96.11.0 (#354)",
-   "author": "renovate[bot]",
-   "date": "2026-12-29T23:48:40Z",
-   "pull": 354,
-   "cards": [
-    "kube-prometheus-stack"
-   ],
-   "verdict": {
-    "state": "success",
-    "description": "Ring 0: converged, load settled after 2 min, smoke 17 hosts, e2e 56 passed, 9 skipped; data 4/4 apps intact, storage: Garage v2.6.0, rclone\u2026",
-    "date": "2026-12-30T00:09:03Z"
-   }
-  },
-  {
-   "commit": "519a604510662ef9d2bbc3b895ae7fea4ea7b9fd",
-   "title": "Update Docker image ghcr.io/bulwarkmail/webmail to v1.26.3 (#353)",
-   "author": "renovate[bot]",
-   "date": "2026-12-29T23:24:25Z",
-   "pull": 353,
-   "cards": [
-    "bulwark"
-   ],
-   "verdict": {
-    "state": "success",
-    "description": "Ring 0: converged, load settled after 1 min, smoke 17 hosts, e2e 56 passed, 9 skipped; data 4/4 apps intact, storage: Garage v2.6.0, rclone\u2026",
-    "date": "2026-12-29T23:43:30Z"
-   }
   }
  ],
  "pulls": [
-  {
-   "number": 371,
-   "title": "Close the audit's low findings, and load our alerts on every domain",
-   "author": "stephan271",
-   "created": "2027-01-02T11:43:44Z",
-   "draft": false,
-   "queued": false,
-   "rejected": false,
-   "labels": [],
-   "cards": [
-    "headscale",
-    "keycloak",
-    "kube-prometheus-stack",
-    "repository",
-    "smallworlds-root"
-   ]
-  },
   {
    "number": 372,
    "title": "Limit what the internet-facing applications may connect to",
