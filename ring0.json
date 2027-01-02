@@ -1,19 +1,27 @@
 {
  "schema": 1,
- "updated": "2027-01-02T11:45:09Z",
+ "updated": "2027-01-02T12:07:48Z",
  "repository": "smallworlds-project/smallworlds",
  "branch": "main",
  "head": {
-  "commit": "b7c6706effde5b49da1939c7a4b7967095a902a8",
-  "state": "success",
-  "description": "Ring 0: converged, load settled after 2 min, smoke 17 hosts, e2e 56 passed, 9 skipped; data 4/4 apps intact, storage: Garage v2.6.0, rclone\u2026",
-  "date": "2027-01-02T11:25:00Z"
+  "commit": "ce3911e7f144ac053eaacffca033b395b7d61ae7",
+  "state": null,
+  "description": null,
+  "date": null
  },
  "now": {
-  "state": "up-to-date",
-  "commit": "b7c6706effde5b49da1939c7a4b7967095a902a8",
-  "pull": null,
-  "step": null,
+  "state": "updating",
+  "commit": "ce3911e7f144ac053eaacffca033b395b7d61ae7",
+  "pull": {
+   "number": 370,
+   "title": "Storage keys: a tool to change them, and docs for cutting them",
+   "cards": [
+    "canary-follower",
+    "repository",
+    "smallworlds-root"
+   ]
+  },
+  "step": "waiting",
   "step_since": null,
   "started": null,
   "queued": [],
@@ -165,7 +173,7 @@
    "source": "base",
    "chart": null,
    "version": null,
-   "revision": "b7c6706effde5b49da1939c7a4b7967095a902a8",
+   "revision": "ce3911e7f144ac053eaacffca033b395b7d61ae7",
    "images": [
     "rclone/rclone:1.76@sha256:62dae32d3bf7a5d665b6bdb184ae8a154f94a4ef3481de0172d9f25768166134"
    ],
@@ -386,7 +394,7 @@
    "source": "base",
    "chart": null,
    "version": null,
-   "revision": "b7c6706effde5b49da1939c7a4b7967095a902a8",
+   "revision": "ce3911e7f144ac053eaacffca033b395b7d61ae7",
    "images": [
     "python:3.15-slim@sha256:0f67aa500f18586fe4e9bb124c4431661e28e5254fddab76027fc8b8fc751b8a"
    ],
@@ -602,6 +610,32 @@
   }
  ],
  "commits": [
+  {
+   "commit": "ce3911e7f144ac053eaacffca033b395b7d61ae7",
+   "title": "Storage keys: a tool to change them, and docs for cutting them",
+   "author": "stephan271",
+   "date": "2027-01-02T12:07:14Z",
+   "pull": 370,
+   "cards": [
+    "canary-follower",
+    "repository",
+    "smallworlds-root"
+   ],
+   "verdict": null
+  },
+  {
+   "commit": "8c29912adb45f4c1ed62860ad4685f25a0cbca4a",
+   "title": "Storage keys: a tool to change them, and docs for cutting them",
+   "author": "stephan271",
+   "date": "2027-01-02T11:43:35Z",
+   "pull": null,
+   "cards": [
+    "canary-follower",
+    "repository",
+    "smallworlds-root"
+   ],
+   "verdict": null
+  },
   {
    "commit": "b7c6706effde5b49da1939c7a4b7967095a902a8",
    "title": "nas-backup: let the NAS have a read-only storage key of its own",
@@ -936,54 +970,9 @@
     "description": "Ring 0: converged, load settled after 1 min, smoke 17 hosts, e2e 56 passed, 9 skipped; data 4/4 apps intact, storage: Garage v2.6.0, rclone\u2026",
     "date": "2026-12-29T23:43:30Z"
    }
-  },
-  {
-   "commit": "f482d16f0afb27f6879b0c16d190c33eeeebbe36",
-   "title": "Update keycloak to v26.8.4 (#352)",
-   "author": "renovate[bot]",
-   "date": "2026-12-29T23:04:15Z",
-   "pull": 352,
-   "cards": [
-    "repository"
-   ],
-   "verdict": {
-    "state": "success",
-    "description": "Ring 0: converged, load settled after 2 min, smoke 17 hosts, e2e 56 passed, 9 skipped; data 4/4 apps intact, storage: Garage v2.6.0, rclone\u2026",
-    "date": "2026-12-29T23:24:21Z"
-   }
-  },
-  {
-   "commit": "a2612dd9b78402439ea210ef280cfd23b65411b0",
-   "title": "Update gallery to v6.0.1 (#351)",
-   "author": "renovate[bot]",
-   "date": "2026-12-29T22:39:03Z",
-   "pull": 351,
-   "cards": [
-    "immich"
-   ],
-   "verdict": {
-    "state": "success",
-    "description": "Ring 0: backup 1 databases, converged, load settled after 2 min, smoke 17 hosts, e2e 56 passed, 9 skipped; data 4/4 apps intact, storage: G\u2026",
-    "date": "2026-12-29T22:59:04Z"
-   }
   }
  ],
  "pulls": [
-  {
-   "number": 370,
-   "title": "Storage keys: a tool to change them, and docs for cutting them",
-   "author": "stephan271",
-   "created": "2027-01-02T11:43:39Z",
-   "draft": false,
-   "queued": false,
-   "rejected": false,
-   "labels": [],
-   "cards": [
-    "canary-follower",
-    "repository",
-    "smallworlds-root"
-   ]
-  },
   {
    "number": 371,
    "title": "Close the audit's low findings, and load our alerts on every domain",
@@ -997,6 +986,27 @@
     "headscale",
     "keycloak",
     "kube-prometheus-stack",
+    "repository",
+    "smallworlds-root"
+   ]
+  },
+  {
+   "number": 372,
+   "title": "Limit what the internet-facing applications may connect to",
+   "author": "stephan271",
+   "created": "2027-01-02T12:06:21Z",
+   "draft": false,
+   "queued": false,
+   "rejected": false,
+   "labels": [],
+   "cards": [
+    "collabora",
+    "headscale",
+    "immich",
+    "jitsi",
+    "keycloak",
+    "kube-prometheus-stack",
+    "nextcloud",
     "repository",
     "smallworlds-root"
    ]
