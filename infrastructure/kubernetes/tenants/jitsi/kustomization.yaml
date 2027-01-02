@@ -15,8 +15,28 @@ bases:
 
 resources:
   - jitsi-secret-init-job.yaml
+  - jvb-media-egress.yaml
+  - ../../bases/edge-protection
+  - ../../bases/app-egress
 
 patches:
+  # One device joining a meeting asks for about 50 files within a second
+  # (measured 2027-01-02). The usual burst of 200 would turn away the fifth
+  # device of a household or an office that joins at the same moment.
+  - target:
+      kind: Middleware
+      name: edge-ratelimit
+    patch: |-
+      - op: replace
+        path: /spec/rateLimit/burst
+        value: 1000
+  - target:
+      kind: NetworkPolicy
+      name: app-egress
+    patch: |-
+      - op: replace
+        path: /spec/podSelector/matchExpressions/0/values
+        value: [jitsi-meet]
   - target:
       kind: Job
       name: keycloak-client-init

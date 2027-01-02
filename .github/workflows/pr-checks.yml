@@ -100,6 +100,7 @@ jobs:
       fail-fast: false
       matrix:
         test:
+          - test-app-egress.py
           - test-bootstrap-pins.sh
           - test-bump-overlay-release.sh
           - test-bump-version.sh

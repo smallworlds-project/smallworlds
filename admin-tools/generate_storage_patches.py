@@ -23,6 +23,7 @@ default storage class instead; the replicator's nightly run is suspended.
 See docs/adr/0053-object-storage-is-in-house-or-external.md.
 """
 import argparse
+import ipaddress
 import re
 import sys
 import textwrap
@@ -36,6 +37,11 @@ END = "  # <<< smallworlds:object-storage"
 # Tenants whose database backs up via bases/garage-init-job into a per-tenant
 # postgres-backups-<tenant> bucket. Keycloak keeps its own init job and bucket.
 SHARED_OBJECTSTORE_APPS = ("nextcloud", "immich", "forgejo", "stalwart")
+
+# Tenants that talk to the primary endpoint from a pod bases/app-egress limits,
+# and the internet ports it lets them use. An endpoint outside that needs a rule.
+LIMITED_EGRESS_APPS = ("nextcloud", "immich")
+OPEN_EGRESS_PORTS = (80, 443)
 
 # Gone when there is no Garage: the two instances, and the replicator whose
 # only job is to carry garage-backup offsite — with an external provider the
@@ -129,6 +135,34 @@ def _objectstore_patch(name, bucket, endpoint_url, region):
     """)
 
 
+def _egress_patch(host, port):
+    """Let the application reach an endpoint bases/app-egress would refuse: one
+    on an unusual port, or at a private address. A name that resolves to a
+    private address cannot be told from here (doc/hardening.md §4)."""
+    try:
+        address = ipaddress.IPv4Address(host)
+    except ValueError:
+        address = None
+    if port in OPEN_EGRESS_PORTS and (address is None or address.is_global):
+        return ""
+    destination = (f"{{cidr: {address}/32}}" if address else
+                   "{cidr: 0.0.0.0/0, except: [10.42.0.0/16, 10.43.0.0/16]}")
+    return textwrap.dedent(f"""\
+      - target:
+          kind: NetworkPolicy
+          name: app-egress
+        patch: |-
+          - op: add
+            path: /spec/egress/-
+            value:
+              to:
+                - ipBlock: {destination}
+              ports:
+                - port: {port}
+                  protocol: TCP
+    """)
+
+
 def _kept_garage_patches():
     """Root patches for --keep-garage, in place of deleting the Applications.
     Same indentation as generate_patches' own blocks, before its final indent."""
@@ -214,6 +248,9 @@ def generate_patches(app, primary, backup, prefix, keep_garage=False):
                           - name: OBJECTSTORE_S3_BUCKET
                             value: "{names['tenant']}"
         """)
+
+    if app in LIMITED_EGRESS_APPS:
+        patches += _egress_patch(p_host, p_port)
 
     if app == "pod-gateway":
         # The pod archive is a Recovery Point, so it sits on the backup side

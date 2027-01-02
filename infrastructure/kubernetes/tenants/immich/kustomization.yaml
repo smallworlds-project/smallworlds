@@ -22,6 +22,7 @@ resources:
   - pod-export-cronjob.yaml
   - ../../bases/edge-protection
   - ../../bases/db-network-policy
+  - ../../bases/app-egress
 
 patches:
   - target:
@@ -42,6 +43,13 @@ patches:
                     value: deployment/immich-server
                   - name: CONTAINER
                     value: main
+  - target:
+      kind: NetworkPolicy
+      name: app-egress
+    patch: |-
+      - op: replace
+        path: /spec/podSelector/matchExpressions/0/values
+        value: [server, machine-learning]
   - target:
       kind: NetworkPolicy
       name: database-ingress

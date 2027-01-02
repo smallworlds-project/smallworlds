@@ -1,0 +1,97 @@
+# What a member application may connect to: the internet, its own namespace, the
+# reverse proxy. Not the rest of the cluster, the Kubernetes API, the node, or
+# the devices on the same network and tailnets.
+#
+# These applications face the internet and run a lot of third-party code. Without
+# this, whoever takes one over can go on to Prometheus, Argo CD, the other
+# tenants or an Operator's laptop from there.
+#
+# Selects the application's own pods only, by the label each tenant patches in.
+# Databases and setup jobs talk to the Kubernetes API and are left out; the
+# databases have bases/db-network-policy.
+#
+# Addresses are judged after the Service has been translated to a pod, so a rule
+# names pods and container ports. For the same reason the Kubernetes API is the
+# node's address here, which on a rented server is a public one: the internet
+# rule keeps it out by its ports, not by its ranges.
+#
+# A tenant that needs more adds a rule in its own kustomization, and so can an
+# overlay (doc/hardening.md §4). tests/live.sh proves the rules in a real K3s.
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: app-egress
+spec:
+  podSelector:
+    matchExpressions:
+      # Set per tenant.
+      - key: app.kubernetes.io/name
+        operator: In
+        values: [PLACEHOLDER]
+  policyTypes:
+    - Egress
+  egress:
+    # 1. Names.
+    - to:
+        - namespaceSelector:
+            matchLabels:
+              kubernetes.io/metadata.name: kube-system
+          podSelector:
+            matchLabels:
+              k8s-app: kube-dns
+      ports:
+        - port: 53
+          protocol: UDP
+        - port: 53
+          protocol: TCP
+    # 2. Its own namespace: database, Redis, the application's other parts.
+    - to:
+        - podSelector: {}
+    # 3. The other applications by their public names, which resolve to Traefik
+    #    inside the cluster: signing in at identity.<domain>, Nextcloud and its
+    #    office editor. Its `websecure` and `members` entrypoints, never
+    #    `operators` (9443).
+    - to:
+        - namespaceSelector:
+            matchLabels:
+              kubernetes.io/metadata.name: traefik-system
+          podSelector:
+            matchLabels:
+              app.kubernetes.io/name: traefik
+      ports:
+        - port: 8443
+          protocol: TCP
+        - port: 9444
+          protocol: TCP
+    # 4. The in-house object storage. Does not exist with an external provider.
+    - to:
+        - namespaceSelector:
+            matchLabels:
+              kubernetes.io/metadata.name: garage-system
+      ports:
+        - port: 3900
+          protocol: TCP
+    # 5. The internet: web (an external S3 provider, app stores, models,
+    #    federation) and sending and reading mail. Private ranges are the
+    #    cluster, the local network, tailnets (100.64/10) and a cloud's metadata
+    #    service (169.254/16).
+    - to:
+        - ipBlock:
+            cidr: 0.0.0.0/0
+            except:
+              - 10.0.0.0/8
+              - 172.16.0.0/12
+              - 192.168.0.0/16
+              - 100.64.0.0/10
+              - 169.254.0.0/16
+      ports:
+        - port: 80
+          protocol: TCP
+        - port: 443
+          protocol: TCP
+        - port: 465
+          protocol: TCP
+        - port: 587
+          protocol: TCP
+        - port: 993
+          protocol: TCP
