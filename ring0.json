@@ -1,19 +1,26 @@
 {
  "schema": 1,
- "updated": "2027-01-02T17:35:36Z",
+ "updated": "2027-01-02T17:37:44Z",
  "repository": "smallworlds-project/smallworlds",
  "branch": "main",
  "head": {
-  "commit": "7319f59e66fd6f2a584bafeeef8a3d04fc77105c",
-  "state": "success",
-  "description": "Ring 0: converged, load settled after 2 min, smoke 17 hosts, e2e 56 passed, 9 skipped; data 4/4 apps intact, storage: Garage v2.6.0, rclone\u2026",
-  "date": "2027-01-02T16:04:21Z"
+  "commit": "513e340563f6e482b4889896e96011e59adad61b",
+  "state": null,
+  "description": null,
+  "date": null
  },
  "now": {
-  "state": "up-to-date",
-  "commit": "7319f59e66fd6f2a584bafeeef8a3d04fc77105c",
-  "pull": null,
-  "step": null,
+  "state": "updating",
+  "commit": "513e340563f6e482b4889896e96011e59adad61b",
+  "pull": {
+   "number": 377,
+   "title": "Jitsi: give the video bridge an address participants can reach",
+   "cards": [
+    "jitsi",
+    "repository"
+   ]
+  },
+  "step": "waiting",
   "step_since": null,
   "started": null,
   "queued": [],
@@ -165,7 +172,7 @@
    "source": "base",
    "chart": null,
    "version": null,
-   "revision": "7319f59e66fd6f2a584bafeeef8a3d04fc77105c",
+   "revision": "513e340563f6e482b4889896e96011e59adad61b",
    "images": [
     "rclone/rclone:1.76@sha256:62dae32d3bf7a5d665b6bdb184ae8a154f94a4ef3481de0172d9f25768166134"
    ],
@@ -291,7 +298,7 @@
    "source": "base",
    "chart": null,
    "version": null,
-   "revision": "7319f59e66fd6f2a584bafeeef8a3d04fc77105c",
+   "revision": "513e340563f6e482b4889896e96011e59adad61b",
    "images": [
     "docker.io/grafana/alloy:v1.23.0@sha256:b209f37fad4426ba7ce4bc9911a5b4db3d369502543558845c7d3699fd48fb74",
     "docker.io/grafana/loki:3.7.11@sha256:4c86f2ad5003304c8da84d29da2279b04eb999d716f8089c88e4fa4a44b0781e"
@@ -386,7 +393,7 @@
    "source": "base",
    "chart": null,
    "version": null,
-   "revision": "7319f59e66fd6f2a584bafeeef8a3d04fc77105c",
+   "revision": "513e340563f6e482b4889896e96011e59adad61b",
    "images": [
     "python:3.15-slim@sha256:0f67aa500f18586fe4e9bb124c4431661e28e5254fddab76027fc8b8fc751b8a"
    ],
@@ -601,6 +608,30 @@
   }
  ],
  "commits": [
+  {
+   "commit": "513e340563f6e482b4889896e96011e59adad61b",
+   "title": "Jitsi: give the video bridge an address participants can reach",
+   "author": "stephan271",
+   "date": "2027-01-02T17:36:21Z",
+   "pull": 377,
+   "cards": [
+    "jitsi",
+    "repository"
+   ],
+   "verdict": null
+  },
+  {
+   "commit": "2c98da186876871cafc5aac22f86cbbe6afee127",
+   "title": "Jitsi: give the video bridge an address participants can reach",
+   "author": "stephan271",
+   "date": "2027-01-02T17:34:22Z",
+   "pull": null,
+   "cards": [
+    "jitsi",
+    "repository"
+   ],
+   "verdict": null
+  },
   {
    "commit": "7319f59e66fd6f2a584bafeeef8a3d04fc77105c",
    "title": "Move the explainer videos out, and keep the repository small",
@@ -921,55 +952,7 @@
     "stalwart"
    ],
    "verdict": null
-  },
-  {
-   "commit": "56a99a154b0a9416e7620de46e2b05df800db3b4",
-   "title": "Split the setup jobs' account and trim the dashboard's rights",
-   "author": "stephan271",
-   "date": "2027-01-02T08:29:04Z",
-   "pull": null,
-   "cards": [
-    "dashboard",
-    "join",
-    "keycloak",
-    "member-network",
-    "repository",
-    "smallworlds-root",
-    "stalwart"
-   ],
-   "verdict": null
-  },
-  {
-   "commit": "f06611c74bf19fe07969919ad7a387ece462909a",
-   "title": "canary-follower: limit the Steward to refresh, sync and reviewed rights",
-   "author": "stephan271",
-   "date": "2027-01-02T08:14:25Z",
-   "pull": 365,
-   "cards": [
-    "canary-follower",
-    "repository"
-   ],
-   "verdict": {
-    "state": "success",
-    "description": "Ring 0: converged, load settled after 2 min, smoke 17 hosts, e2e 56 passed, 9 skipped; data 4/4 apps intact, storage: Garage v2.6.0, rclone\u2026",
-    "date": "2027-01-02T08:33:51Z"
-   }
   }
  ],
- "pulls": [
-  {
-   "number": 377,
-   "title": "Jitsi: give the video bridge an address participants can reach",
-   "author": "stephan271",
-   "created": "2027-01-02T17:34:27Z",
-   "draft": false,
-   "queued": false,
-   "rejected": false,
-   "labels": [],
-   "cards": [
-    "jitsi",
-    "repository"
-   ]
-  }
- ]
+ "pulls": []
 }
