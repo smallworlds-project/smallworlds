@@ -89,7 +89,11 @@ python3 -B admin-tools/nas-backup/deploy.py --site "$SITE" site code timers key 
 ssh "$NAS" systemctl --user daemon-reload
 ```
 
-`storage` reads the provider credential from the cluster's `default/smallworlds-object-storage` and refuses a cluster whose endpoint or bucket prefix differs from the site file. Secrets travel over SSH on stdin, never as arguments. `key`, `storage` and `heartbeat` refuse to replace a different value already on the NAS: check the file there, remove it deliberately if it is wrong, and run the step again. Nothing is enabled yet.
+`storage` reads the provider credential from the cluster's `default/smallworlds-object-storage` and refuses a cluster whose endpoint or bucket prefix differs from the site file. Secrets travel over SSH on stdin, never as arguments.
+
+Better is a key of the NAS's own that can only read, if the provider has users with policies: nothing on the NAS can then change or delete what it backs up. Allow `s3:ListBucket`, `s3:GetBucketLocation` and `s3:GetObject` on `arn:aws:s3:::<bucket_prefix>-*` and `arn:aws:s3:::<bucket_prefix>-*/*`, and add `--own-key` to the `storage` step, which then asks for it. A cluster with separate keys for applications and backups needs this, because the NAS reads both.
+
+`key`, `storage` and `heartbeat` refuse to replace a different value already on the NAS: check the file there, remove it deliberately if it is wrong, and run the step again. Nothing is enabled yet.
 
 ## 5. Alerts
 
