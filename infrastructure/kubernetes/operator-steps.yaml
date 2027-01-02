@@ -179,3 +179,52 @@ steps:
            open https://deploy.<domain>. If it answers 403, the name went to
            the public address: check tailscale status and that the network's
            DNS is accepted (tailscale set --accept-dns=true).
+
+  - commit: 6eb399539841c09311b987bfee6f9e308694d259
+    when: after
+    title: Tag the node so it cannot open connections to your devices
+    detail: |
+      The Private Network now has a policy: a device tagged tag:cluster
+      answers, and opens no connection to an Operator Device. The Private
+      Gateway gets the tag by itself, a node that is already enrolled does
+      not. Until it has it, everything works as before. If you ran
+      admin-tools/setup-vpn.sh, run once this step is Healthy:
+        kubectl -n headscale exec deploy/headscale -- headscale nodes list
+      and with the node's ID from that list (the node, not your laptop or
+      phone, which would lose their access):
+        kubectl -n headscale exec deploy/headscale -- headscale nodes tag --identifier ID --tags tag:cluster
+      Nodes enrolled from now on are tagged by setup-vpn.sh. A LAN-only node
+      without the Private Network has nothing to do.
+
+  - commit: 6eb399539841c09311b987bfee6f9e308694d259
+    when: after
+    applies:
+      domain_not: smallworlds.network
+    title: Re-run prepare-community-repo.sh so the platform's own alerts load
+    detail: |
+      Until this change, the overlay of a community on another domain replaced
+      the monitoring chart's values by an old copy, and Prometheus ignored
+      SmallWorlds' own alert rules. Run admin-tools/prepare-community-repo.sh
+      again for your overlay, from a checkout that contains this step. It
+      replaces the copy by Grafana's hostname alone. Values you added to that
+      copy by hand are lost with it: move them to a patch of your own first.
+      Commit what it writes as its own overlay commit. Alerts that were silent
+      until now may arrive afterwards.
+
+  - commit: 2114123ecc7be8f52514c9e922ce0a0fa970d18d
+    when: info
+    applies:
+      runs: [nextcloud, photos]
+    title: Nextcloud and Photos reach your local network only with a rule
+    detail: |
+      Nextcloud, the office editors, Immich or Gallery, and Jitsi can now
+      connect to the internet only on the web and mail ports (80, 443, 465,
+      587, 993), and no longer to private addresses. Nothing to do unless one
+      of these holds:
+        Nextcloud uses an external storage on your network (SMB, SFTP, NFS).
+        Nextcloud sends mail through a server on another port.
+        Your S3 provider's name leads to a private address, or the endpoint
+        uses another port than 80 or 443.
+      Then add a rule to the tenant's directory in your overlay before this
+      step; doc/hardening.md section 4 has an example to copy. It matches
+      nothing until the step adds the policy, so it is safe to commit first.
