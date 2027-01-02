@@ -331,10 +331,15 @@ STUB = textwrap.dedent('''\
     # kubectl
     if argv[:2] == ["get", "secret"]:
         secret, namespace = argv[2], arg_after("-n")
+        if f"{namespace}/{secret}" in state.get("unreadable", []):
+            sys.stderr.write("Error from server (Forbidden)\\n")
+            sys.exit(1)
         stored = state["secrets"].get(f"{namespace}/{secret}")
         if stored is None:
-            sys.exit(1)
+            sys.exit(0 if "--ignore-not-found" in argv else 1)
         output = arg_after("-o") or ""
+        if output == "json":
+            print(json.dumps({"data": {k: base64.b64encode(v.encode()).decode() for k, v in stored.items()}}))
         if output.startswith("jsonpath={.data."):
             key = output[len("jsonpath={.data."):-1]
             sys.stdout.write(base64.b64encode(stored.get(key, "").encode()).decode())
@@ -396,7 +401,7 @@ SEPARATE_BACKUP = {
 @unittest.skipUnless(yaml is not None and shutil.which("bash"), "needs bash and PyYAML")
 class InitJobTest(unittest.TestCase):
     def run_job(self, manifest, namespace, external=None, env=None, may_create=True, buckets=(),
-                secrets=None):
+                secrets=None, unreadable=()):
         tmp = Path(tempfile.mkdtemp())
         self.addCleanup(shutil.rmtree, tmp, True)
         stub = tmp / "stub.py"
@@ -405,7 +410,7 @@ class InitJobTest(unittest.TestCase):
         for name in ("kubectl", "curl", "cat"):
             (tmp / name).symlink_to(stub)
         state = {"namespace": namespace, "secrets": dict(secrets or {}), "requests": [], "garage": [],
-                 "buckets": list(buckets), "may_create": may_create}
+                 "buckets": list(buckets), "may_create": may_create, "unreadable": list(unreadable)}
         if external is not None:
             state["secrets"]["default/smallworlds-object-storage"] = external
         (tmp / "state.json").write_text(json.dumps(state))
@@ -436,6 +441,19 @@ class InitJobTest(unittest.TestCase):
         self.assertEqual(state["secrets"]["nextcloud/garage-secret-cnpg"]["bucket"], names["postgres"])
         self.assertEqual(state["secrets"]["nextcloud/garage-secret-backup"]["bucket"], names["tenant-backup"])
         self.assertTrue(all(request[4] == "aws:amz:eu-central-1:s3" for request in state["requests"]))
+
+    def test_an_unreadable_storage_secret_never_means_garage(self):
+        # Ring 0 runs Garage beside its provider: falling back there would
+        # replace the backups' credentials while everything looks healthy.
+        for manifest, namespace in (("bases/garage-init-job/garage-init-job.yaml", "nextcloud"),
+                                    ("bases/velero-garage-init-job/velero-garage-init-job.yaml", "velero"),
+                                    ("tenants/keycloak/garage-init-job.yaml", "keycloak")):
+            with self.subTest(manifest=manifest):
+                result, state = self.run_job(manifest, namespace, EXTERNAL,
+                                             unreadable=["default/smallworlds-object-storage"])
+                self.assertNotEqual(result.returncode, 0)
+                self.assertEqual((state["garage"], state["requests"]), ([], []))
+                self.assertEqual(list(state["secrets"]), ["default/smallworlds-object-storage"])
 
     def test_tenant_job_external_separate_backup_account(self):
         result, state = self.run_job("bases/garage-init-job/garage-init-job.yaml", "forgejo",

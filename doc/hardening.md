@@ -130,10 +130,11 @@ Two consequences to keep in mind:
   list now leaves out `10.42.0.0/15`, so all three get `403`; the Private
   Gateway is the one way in from the tailnet. Ring 0 checks both halves on every
   commit (`e2e-tests/tests/11-operator-entrypoint.spec.ts`).
-- **The `operators` entrypoint is open to every pod.** Any pod can reach
-  `traefik-internal:9443` directly, as any pod could reach the operator pages
-  before through a cluster source. Closing that needs a NetworkPolicy on
-  Traefik's pods admitting that port from the gateway alone (§6).
+- **The `operators` entrypoint is closed to other pods.** The NetworkPolicy
+  `traefik-operators-ingress` (`apps/traefik.yaml`) admits port 9443 from the
+  Private Gateway alone, and from the `canary-follower` namespace, whose checks
+  try every entrypoint on Ring 0. `members` (9444) stays open to every pod that
+  calls a member application by hostname.
 
 | | Member Network off | Member Network on |
 |---|---|---|
@@ -216,14 +217,23 @@ it holds a service account that can create members and mint their links, and
 its public half faces the internet, so its pod admits only Traefik and reaches
 only cluster DNS and Keycloak.
 
-Elsewhere this restricts **ingress to database pods only**. A namespace-wide default-deny
+A few more pods admit only who needs them: the Redis instances, Loki,
+Stalwart's management port, both Headscales, the pod gateway, the Operator
+Board, and Traefik's `operators` port (§1).
+
+Everywhere else the pod network is still flat. A namespace-wide default-deny
 needs per-application egress knowledge that does not exist in this repo yet, and
-a wrong rule there fails in ways that are tedious to diagnose. Here the blast
-radius is one database, the symptom is unambiguous, and deleting the policy
+a wrong rule there fails in ways that are tedious to diagnose. With a policy per
+pod the blast radius is one service, the symptom is unambiguous, and deleting the policy
 restores the previous behaviour.
 
 k3s runs its kube-router policy controller — the install line passes only
 `--disable traefik` — so these are enforced, not decorative.
+
+Kubernetes rights are contained the same way. The init jobs of a tenant run as
+three ServiceAccounts, so a job that only generates a password cannot reach the
+Keycloak admin credential or the object storage (`doc/gitops.md` §5), and the
+dashboard, a public page, may list Ingresses and pods and nothing else.
 
 ## 5. Node
 
@@ -288,11 +298,6 @@ and check before trusting it.
   image ships `/var/run` read-only to root (`0555`), so with every capability
   dropped it needs its socket directory `/var/run/headscale` as an `emptyDir`.
 - **Namespace-wide default-deny NetworkPolicies** (§4).
-- **A NetworkPolicy on Traefik admitting the `operators` port (9443) from the
-  Private Gateway only** (§1). `members` (9444) must stay open to the Member
-  Gateway and to every pod that calls a member application by hostname.
-  Until then any pod can reach the operator pages directly, as before the
-  entrypoint split.
 - **A TLSOption** pinning minimum version and cipher suites. Traefik's defaults
   are already sane, so this is low value.
 - **Application-level hardening** inside Nextcloud and Immich, each of which has

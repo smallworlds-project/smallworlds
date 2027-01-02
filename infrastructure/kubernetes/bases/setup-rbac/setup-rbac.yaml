@@ -1,10 +1,30 @@
 # Plain resources, NOT hooks: PreSync hooks are deleted and recreated on
 # every sync attempt (BeforeHookCreation default), which yanks the
 # ServiceAccount away from still-running init jobs of the previous attempt.
+#
+# Three accounts, by what a job reaches outside its own namespace. The bindings
+# for that are in namespaces.yaml; a job takes the least it needs:
+#   setup-sa          nothing (it writes generated Secrets here)
+#   setup-oidc-sa     Keycloak's admin credential and the Keycloak pod
+#   setup-storage-sa  the object-storage Secret and the Garage pods
 apiVersion: v1
 kind: ServiceAccount
 metadata:
   name: setup-sa
+  annotations:
+    argocd.argoproj.io/sync-wave: "-3"
+---
+apiVersion: v1
+kind: ServiceAccount
+metadata:
+  name: setup-oidc-sa
+  annotations:
+    argocd.argoproj.io/sync-wave: "-3"
+---
+apiVersion: v1
+kind: ServiceAccount
+metadata:
+  name: setup-storage-sa
   annotations:
     argocd.argoproj.io/sync-wave: "-3"
 ---
@@ -16,17 +36,8 @@ metadata:
     argocd.argoproj.io/sync-wave: "-3"
 rules:
   - apiGroups: [""]
-    resources: ["secrets", "configmaps"]
-    verbs: ["get", "list", "create", "patch", "update", "delete"]
-  - apiGroups: [""]
-    resources: ["pods"]
-    verbs: ["get", "list"]
-  - apiGroups: [""]
-    resources: ["pods/exec"]
-    verbs: ["create", "get"]
-  - apiGroups: ["networking.k8s.io"]
-    resources: ["ingresses"]
-    verbs: ["get", "list"]
+    resources: ["secrets"]
+    verbs: ["get", "create", "patch", "update", "delete"]
 ---
 apiVersion: rbac.authorization.k8s.io/v1
 kind: RoleBinding
@@ -37,6 +48,10 @@ metadata:
 subjects:
   - kind: ServiceAccount
     name: setup-sa
+  - kind: ServiceAccount
+    name: setup-oidc-sa
+  - kind: ServiceAccount
+    name: setup-storage-sa
 roleRef:
   kind: Role
   name: tenant-local-setup
