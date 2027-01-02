@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2027-01-02T12:24:40Z",
+ "updated": "2027-01-02T12:28:52Z",
  "repository": "smallworlds-project/smallworlds",
  "branch": "main",
  "head": {
@@ -11,21 +11,23 @@
  },
  "now": {
   "state": "updating",
-  "commit": "6eb399539841c09311b987bfee6f9e308694d259",
+  "commit": "2114123ecc7be8f52514c9e922ce0a0fa970d18d",
   "pull": {
-   "number": 371,
-   "title": "Close the audit's low findings, and load our alerts on every domain",
+   "number": 372,
+   "title": "Limit what the internet-facing applications may connect to",
    "cards": [
-    "headscale",
+    "collabora",
+    "immich",
+    "jitsi",
     "keycloak",
-    "kube-prometheus-stack",
+    "nextcloud",
     "repository",
     "smallworlds-root"
    ]
   },
-  "step": "quiet",
-  "step_since": "2027-01-02T12:22:51Z",
-  "started": "2027-01-02T12:10:35Z",
+  "step": "waiting",
+  "step_since": null,
+  "started": null,
   "queued": [],
   "stuck": null,
   "action": null,
@@ -667,9 +669,9 @@
     "smallworlds-root"
    ],
    "verdict": {
-    "state": "pending",
-    "description": "Ring 0 is syncing and verifying this commit",
-    "date": "2027-01-02T12:10:35Z"
+    "state": "success",
+    "description": "Ring 0: backup 1 databases, converged, load settled after 2 min, smoke 17 hosts, e2e 56 passed, 9 skipped; data 4/4 apps intact, storage: G\u2026",
+    "date": "2027-01-02T12:27:51Z"
    }
   },
   {
