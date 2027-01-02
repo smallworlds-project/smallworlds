@@ -32,13 +32,17 @@ spec:
               EXISTING=$(kubectl get secret keycloak-db-mail-provisioner -n keycloak --ignore-not-found -o name)
               if [[ -n "$EXISTING" ]]; then
                 echo "keycloak-db-mail-provisioner already exists, keeping it."
-                exit 0
+              else
+                PASSWORD=$(head -c 24 /dev/urandom | od -An -tx1 | tr -d ' \n')
+                kubectl create secret generic keycloak-db-mail-provisioner -n keycloak \
+                  --type=kubernetes.io/basic-auth \
+                  --from-literal=username=mail_provisioner \
+                  --from-literal=password="$PASSWORD"
               fi
-              PASSWORD=$(head -c 24 /dev/urandom | od -An -tx1 | tr -d ' \n')
-              kubectl create secret generic keycloak-db-mail-provisioner -n keycloak \
-                --type=kubernetes.io/basic-auth \
-                --from-literal=username=mail_provisioner \
-                --from-literal=password="$PASSWORD"
+              # CNPG watches only Secrets with this label. The Cluster is applied
+              # before this job runs; without the label CNPG fails once for want
+              # of the Secret and never looks again (Ring 0, 2027-01-02).
+              kubectl label secret keycloak-db-mail-provisioner -n keycloak cnpg.io/reload=true --overwrite
 ---
 apiVersion: batch/v1
 kind: Job
