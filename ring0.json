@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2027-01-02T08:54:10Z",
+ "updated": "2027-01-02T09:10:36Z",
  "repository": "smallworlds-project/smallworlds",
  "branch": "main",
  "head": {
@@ -21,8 +21,8 @@
     "stalwart"
    ]
   },
-  "step": "converge",
-  "step_since": "2027-01-02T08:50:43Z",
+  "step": "settle",
+  "step_since": "2027-01-02T09:10:35Z",
   "started": "2027-01-02T08:49:04Z",
   "queued": [],
   "stuck": null,
@@ -253,18 +253,15 @@
    "version": null,
    "revision": "38f53eef95651004a5f6567598f211462d81ec16",
    "images": [
-    "docker.io/alpine/k8s:1.38.0@sha256:458c9a0c7d1d2b41405b932f03a55d0564b303d29ef65b6e7fbfdd0c989b47a9",
-    "docker.io/postgres:19-alpine@sha256:6b82e2d3451fb17269ec8993e3aaad8e02f8d729c8c207a0a3cb83a3e938b6b8",
     "ghcr.io/cloudnative-pg/cloudnative-pg:1.31.0",
     "ghcr.io/cloudnative-pg/plugin-barman-cloud-sidecar:v0.14.0",
     "ghcr.io/tensorchord/cloudnative-pgvecto.rs:16.4-v0.3.0",
-    "quay.io/keycloak/keycloak:26.8.4@sha256:d6fa62cdbf02f731d58ecc23d26dc90d3696a7bd839d6452189ad19b454bb165",
     "quay.io/keycloak/keycloak@sha256:d6fa62cdbf02f731d58ecc23d26dc90d3696a7bd839d6452189ad19b454bb165"
    ],
    "operation": {
-    "phase": "Running",
-    "finished": null,
-    "message": "waiting for completion of hook batch/Job/mail-provisioner-db-grants"
+    "phase": "Succeeded",
+    "finished": "2027-01-02T09:10:29Z",
+    "message": null
    },
    "wave": 0
   },
