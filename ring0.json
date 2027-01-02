@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2027-01-02T13:00:25Z",
+ "updated": "2027-01-02T13:33:48Z",
  "repository": "smallworlds-project/smallworlds",
  "branch": "main",
  "head": {
@@ -260,7 +260,7 @@
   {
    "name": "kube-prometheus-stack",
    "group": "platform",
-   "health": "Healthy",
+   "health": "Degraded",
    "sync": "Synced",
    "source": "chart",
    "chart": "kube-prometheus-stack",
@@ -268,17 +268,18 @@
    "revision": null,
    "images": [
     "docker.io/grafana/grafana:13.4.1-distroless",
+    "ghcr.io/jkroepke/kube-webhook-certgen:1.11.4",
     "quay.io/kiwigrid/k8s-sidecar:2.20.1",
     "quay.io/prometheus-operator/prometheus-config-reloader:v0.96.0",
     "quay.io/prometheus-operator/prometheus-operator:v0.96.0",
     "quay.io/prometheus/alertmanager:v0.35.1-distroless",
-    "quay.io/prometheus/node-exporter:v1.13.1-distroless",
+    "quay.io/prometheus/node-exporter:v1.13.1",
     "quay.io/prometheus/prometheus:v3.17.0-distroless",
     "registry.k8s.io/kube-state-metrics/kube-state-metrics:v2.21.0"
    ],
    "operation": {
     "phase": "Succeeded",
-    "finished": "2027-01-02T12:37:11Z",
+    "finished": "2027-01-02T13:33:47Z",
     "message": null
    },
    "wave": 0
@@ -325,16 +326,16 @@
   {
    "name": "smallworlds-root",
    "group": "machinery",
-   "health": "Healthy",
+   "health": "Degraded",
    "sync": "Synced",
    "source": "overlay",
    "chart": null,
    "version": null,
-   "revision": "38f53eef95651004a5f6567598f211462d81ec16",
+   "revision": "35fec708a6b9207a48af5c5d51c2b3aba0c3f257",
    "images": [],
    "operation": {
     "phase": "Succeeded",
-    "finished": "2027-01-02T12:34:00Z",
+    "finished": "2027-01-02T13:32:57Z",
     "message": null
    },
    "wave": 0
