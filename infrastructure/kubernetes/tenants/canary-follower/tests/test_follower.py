@@ -6,7 +6,9 @@ the Argo CD controller), GitHub and the clock. No network.
 import pathlib
 import re
 import sys
+import types
 import unittest
+import urllib.request
 
 TENANT = pathlib.Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(TENANT / "src"))
@@ -15,7 +17,7 @@ import checks  # noqa: E402
 import settings as settings_module  # noqa: E402
 from argocd import REFRESH, ArgoCD  # noqa: E402
 from follower import NOT_YET, Follower, touched_tenants  # noqa: E402
-from main import metrics  # noqa: E402
+from main import metrics, serve  # noqa: E402
 from github import GitHub  # noqa: E402
 
 BASE = "https://github.com/smallworlds-project/smallworlds.git"
@@ -545,6 +547,14 @@ class PackagingTest(unittest.TestCase):
         listed = set(re.findall(r"checks/([\w-]+\.sh)", (TENANT / "kustomization.yaml").read_text()))
         present = {p.name for p in (TENANT / "checks").glob("*.sh")}
         self.assertEqual(present, listed)
+
+    def test_metrics_name_their_format(self):
+        """Prometheus 3 drops a scrape without a Content-Type, and with it both alerts."""
+        server = serve(types.SimpleNamespace(last_outcome=None, incidents=None), 0)
+        self.addCleanup(server.server_close)
+        self.addCleanup(server.shutdown)
+        with urllib.request.urlopen(f"http://127.0.0.1:{server.server_port}/metrics", timeout=5) as answer:
+            self.assertEqual("text/plain; version=0.0.4; charset=utf-8", answer.headers["Content-Type"])
 
     def test_settings_read_integers_from_the_environment(self):
         s = settings_module.from_environment({"QUIET_SECONDS": "60", "BRANCH": "x"})

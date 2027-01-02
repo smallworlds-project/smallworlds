@@ -53,14 +53,18 @@ def metrics(outcome, incidents=None) -> str:
     return "\n".join(lines) + "\n"
 
 
-def serve(follower: Follower, port: int) -> None:
+def serve(follower: Follower, port: int) -> ThreadingHTTPServer:
     class Handler(BaseHTTPRequestHandler):
         def do_GET(self):
+            content_type = "text/plain; charset=utf-8"
             if self.path == "/healthz":
                 body = b"ok\n"
             elif self.path == "/metrics":
+                # Prometheus 3 refuses a scrape that does not name its format.
+                content_type = "text/plain; version=0.0.4; charset=utf-8"
                 body = metrics(follower.last_outcome, follower.incidents).encode()
             elif self.path == "/status":
+                content_type = "application/json"
                 outcome = follower.last_outcome
                 queue = follower.queue
                 body = json.dumps({"last_sha": follower.last_sha,
@@ -76,6 +80,7 @@ def serve(follower: Follower, port: int) -> None:
                 self.send_error(404)
                 return
             self.send_response(200)
+            self.send_header("Content-Type", content_type)
             self.send_header("Content-Length", str(len(body)))
             self.end_headers()
             self.wfile.write(body)
@@ -85,6 +90,7 @@ def serve(follower: Follower, port: int) -> None:
 
     server = ThreadingHTTPServer(("", port), Handler)
     threading.Thread(target=server.serve_forever, daemon=True).start()
+    return server
 
 
 def main() -> None:
