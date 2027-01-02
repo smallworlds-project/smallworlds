@@ -1,21 +1,28 @@
 {
  "schema": 1,
- "updated": "2027-01-02T08:12:10Z",
+ "updated": "2027-01-02T08:16:17Z",
  "repository": "smallworlds-project/smallworlds",
  "branch": "main",
  "head": {
-  "commit": "1e9c2dd8bc7535f62d253446af2313c7082c0013",
-  "state": "success",
-  "description": "Ring 0: converged, load settled after 2 min, smoke 17 hosts, e2e 56 passed, 9 skipped; data 4/4 apps intact, storage: Garage v2.6.0, rclone\u2026",
-  "date": "2027-01-02T04:02:36Z"
+  "commit": "f06611c74bf19fe07969919ad7a387ece462909a",
+  "state": "pending",
+  "description": "Ring 0 is syncing and verifying this commit",
+  "date": "2027-01-02T08:15:20Z"
  },
  "now": {
-  "state": "up-to-date",
-  "commit": "1e9c2dd8bc7535f62d253446af2313c7082c0013",
-  "pull": null,
-  "step": null,
-  "step_since": null,
-  "started": null,
+  "state": "updating",
+  "commit": "f06611c74bf19fe07969919ad7a387ece462909a",
+  "pull": {
+   "number": 365,
+   "title": "canary-follower: limit the Steward to refresh, sync and reviewed rights",
+   "cards": [
+    "canary-follower",
+    "repository"
+   ]
+  },
+  "step": "sync",
+  "step_since": "2027-01-02T08:15:21Z",
+  "started": "2027-01-02T08:15:20Z",
   "queued": [],
   "stuck": null,
   "action": "merged #364",
@@ -108,7 +115,7 @@
    "source": "base",
    "chart": null,
    "version": null,
-   "revision": "1e9c2dd8bc7535f62d253446af2313c7082c0013",
+   "revision": "f06611c74bf19fe07969919ad7a387ece462909a",
    "images": [
     "ghcr.io/cloudnative-pg/plugin-barman-cloud:v0.14.0"
    ],
@@ -165,7 +172,7 @@
    "source": "base",
    "chart": null,
    "version": null,
-   "revision": "1e9c2dd8bc7535f62d253446af2313c7082c0013",
+   "revision": "f06611c74bf19fe07969919ad7a387ece462909a",
    "images": [
     "rclone/rclone:1.76@sha256:62dae32d3bf7a5d665b6bdb184ae8a154f94a4ef3481de0172d9f25768166134"
    ],
@@ -291,7 +298,7 @@
    "source": "base",
    "chart": null,
    "version": null,
-   "revision": "1e9c2dd8bc7535f62d253446af2313c7082c0013",
+   "revision": "f06611c74bf19fe07969919ad7a387ece462909a",
    "images": [
     "docker.io/grafana/alloy:v1.23.0@sha256:b209f37fad4426ba7ce4bc9911a5b4db3d369502543558845c7d3699fd48fb74",
     "docker.io/grafana/loki:3.7.11@sha256:4c86f2ad5003304c8da84d29da2279b04eb999d716f8089c88e4fa4a44b0781e"
@@ -325,7 +332,7 @@
   {
    "name": "smallworlds-root",
    "group": "machinery",
-   "health": "Healthy",
+   "health": "Progressing",
    "sync": "Synced",
    "source": "overlay",
    "chart": null,
@@ -334,7 +341,7 @@
    "images": [],
    "operation": {
     "phase": "Succeeded",
-    "finished": "2027-01-02T03:47:10Z",
+    "finished": "2027-01-02T08:15:56Z",
     "message": null
    },
    "wave": 0
@@ -347,7 +354,7 @@
    "source": "base",
    "chart": null,
    "version": null,
-   "revision": "1e9c2dd8bc7535f62d253446af2313c7082c0013",
+   "revision": "f06611c74bf19fe07969919ad7a387ece462909a",
    "images": [
     "docker.io/velero/velero:v1.18.2",
     "velero/velero-plugin-for-aws:v1.15.0@sha256:cb8fdbefc54e2d99b124f6611bc8cad31a1e546689dfb2a32c9307339c492750"
@@ -381,18 +388,18 @@
   {
    "name": "canary-follower",
    "group": "machinery",
-   "health": "Healthy",
+   "health": "Progressing",
    "sync": "Synced",
    "source": "base",
    "chart": null,
    "version": null,
-   "revision": "1e9c2dd8bc7535f62d253446af2313c7082c0013",
+   "revision": "f06611c74bf19fe07969919ad7a387ece462909a",
    "images": [
     "python:3.15-slim@sha256:0f67aa500f18586fe4e9bb124c4431661e28e5254fddab76027fc8b8fc751b8a"
    ],
    "operation": {
     "phase": "Succeeded",
-    "finished": "2027-01-02T03:47:55Z",
+    "finished": "2027-01-02T08:16:13Z",
     "message": null
    },
    "wave": 1
@@ -602,6 +609,34 @@
   }
  ],
  "commits": [
+  {
+   "commit": "f06611c74bf19fe07969919ad7a387ece462909a",
+   "title": "canary-follower: limit the Steward to refresh, sync and reviewed rights",
+   "author": "stephan271",
+   "date": "2027-01-02T08:14:25Z",
+   "pull": 365,
+   "cards": [
+    "canary-follower",
+    "repository"
+   ],
+   "verdict": {
+    "state": "pending",
+    "description": "Ring 0 is syncing and verifying this commit",
+    "date": "2027-01-02T08:15:20Z"
+   }
+  },
+  {
+   "commit": "267b4a41642a532ef3bc6e86325a18cf3b551046",
+   "title": "canary-follower: limit the Steward to refresh, sync and reviewed rights",
+   "author": "stephan271",
+   "date": "2027-01-02T08:10:27Z",
+   "pull": null,
+   "cards": [
+    "canary-follower",
+    "repository"
+   ],
+   "verdict": null
+  },
   {
    "commit": "1e9c2dd8bc7535f62d253446af2313c7082c0013",
    "title": "Update Docker image ghcr.io/gethomepage/homepage to v2.11.1 (#364)",
@@ -939,52 +974,7 @@
     "description": "Ring 0: converged, load settled after 2 min, smoke 17 hosts, e2e 56 passed, 9 skipped; data 4/4 apps intact, storage: Garage v2.6.0, rclone\u2026",
     "date": "2026-12-25T16:11:18Z"
    }
-  },
-  {
-   "commit": "c7a8635cca4f450e006f47332242fe9c7191c1b0",
-   "title": "Update Helm chart kube-prometheus-stack to v96.9.3 (#344)",
-   "author": "renovate[bot]",
-   "date": "2026-12-25T15:26:10Z",
-   "pull": 344,
-   "cards": [
-    "kube-prometheus-stack"
-   ],
-   "verdict": {
-    "state": "success",
-    "description": "Ring 0: converged, load settled after 2 min, smoke 17 hosts, e2e 56 passed, 9 skipped; data 4/4 apps intact, storage: Garage v2.6.0, rclone\u2026",
-    "date": "2026-12-25T15:46:07Z"
-   }
-  },
-  {
-   "commit": "26db434afbf55f24c93c777e7aab6a6afecd3b4b",
-   "title": "Update Helm chart jitsi-meet to v3.16.0 (#343)",
-   "author": "renovate[bot]",
-   "date": "2026-12-24T19:20:18Z",
-   "pull": 343,
-   "cards": [
-    "jitsi"
-   ],
-   "verdict": {
-    "state": "success",
-    "description": "Ring 0: converged, load settled after 2 min, smoke 17 hosts, e2e 56 passed, 9 skipped; data 4/4 apps intact, storage: Garage v2.6.0, rclone\u2026",
-    "date": "2026-12-24T19:41:03Z"
-   }
   }
  ],
- "pulls": [
-  {
-   "number": 365,
-   "title": "canary-follower: limit the Steward to refresh, sync and reviewed rights",
-   "author": "stephan271",
-   "created": "2027-01-02T08:10:31Z",
-   "draft": false,
-   "queued": false,
-   "rejected": false,
-   "labels": [],
-   "cards": [
-    "canary-follower",
-    "repository"
-   ]
-  }
- ]
+ "pulls": []
 }
