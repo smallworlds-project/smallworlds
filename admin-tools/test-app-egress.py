@@ -19,7 +19,8 @@ try:
 except ImportError:
     sys.exit("PyYAML is needed: pip install PyYAML")
 
-TENANTS = Path(__file__).resolve().parent.parent / "infrastructure" / "kubernetes" / "tenants"
+KUBERNETES = Path(__file__).resolve().parent.parent / "infrastructure" / "kubernetes"
+TENANTS = KUBERNETES / "tenants"
 # tenant -> (tenant whose policy covers it, the workloads that must be limited)
 LIMITED = {
     "nextcloud": ("nextcloud", {"nextcloud"}),
@@ -42,6 +43,13 @@ def render(tenant):
             raise AssertionError(f"{tenant} does not render: {out.stderr[-500:]}")
         _rendered[tenant] = [doc for doc in yaml.safe_load_all(out.stdout) if doc]
     return _rendered[tenant]
+
+
+def destination(tenant):
+    """Where Argo CD puts what names no namespace. Newer kustomize versions leave
+    it out of everything a chart renders. Gallery is Immich's Application."""
+    app = "immich" if tenant == "gallery" else tenant
+    return yaml.safe_load((KUBERNETES / "apps" / f"{app}.yaml").read_text())["spec"]["destination"]["namespace"]
 
 
 def selected(policy, labels):
@@ -76,8 +84,8 @@ class AppEgress(unittest.TestCase):
     def test_same_namespace(self):
         for tenant, (owner, _) in LIMITED.items():
             namespace = self.policy(owner)["metadata"]["namespace"]
-            self.assertEqual({d["metadata"].get("namespace") for d in render(tenant) if d["kind"] == "Deployment"},
-                             {namespace}, tenant)
+            self.assertEqual({d["metadata"].get("namespace") or destination(tenant)
+                              for d in render(tenant) if d["kind"] == "Deployment"}, {namespace}, tenant)
 
     def test_the_video_bridge_alone_gets_more(self):
         media = self.policy("jitsi", "jvb-media-egress")
