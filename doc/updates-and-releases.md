@@ -50,7 +50,7 @@ member data, reverts by itself.
 | **Renovate** | GitHub App (Mend's servers) | one PR per upstream release, at least three days after it was published; labels minor, patch and digest updates of what Ring 0 runs, and the weekly lock file refresh, `ring0-queue`, and majors `ring0-major` (`renovate.json`). It never merges | the App's installation on the base repository |
 | **Canary Follower** | Ring 0, namespace `canary-follower` | reads `main` every 5 minutes; verifies each new commit; posts `ring0/verified`; merges one queued PR per green commit; reverts; opens incidents; publishes `ring0.json` | a fine-grained token on the base repository and on Ring 0's overlay; Ring 0 only |
 | **Checks Jobs** | Ring 0, cut from suspended CronJobs | the e2e suite with full OIDC sign-ins, `seed.py check` (the example members' data read back), storage checks | the Secret `canary-checks` |
-| **Ring 0 Steward** | Ring 0's server, **beside** K3s: a GitHub Actions runner as the Linux user `steward`, running Claude Code | diagnoses an incident, acts on Ring 0, opens fix PRs, prepares majors | ServiceAccount `ring0-steward` (no Secrets, no exec); its own GitHub App; a Claude token in the overlay's secrets |
+| **Ring 0 Steward** | Ring 0's server, **beside** K3s: a GitHub Actions runner as the Linux user `steward`, running Claude Code | diagnoses an incident, acts on Ring 0, opens fix PRs, prepares majors | ServiceAccount `ring0-steward` (no Secrets, no exec, no Jobs; an admission policy limits it to refreshing and syncing Applications); its own GitHub App; a Claude token in the overlay's secrets |
 | **Incidents** | issues in Ring 0's private overlay | the evidence (Ring 0's logs, so never in the public repository) and the incident's state | — |
 | **Ring 0 board** | GitHub Pages, <https://smallworlds-project.github.io/smallworlds/> | draws `ring0.json` from the branch `ring-state`; public, read-only | — |
 | **Alerts** | Ring 0's Alertmanager → ntfy | `CanaryCommitFailed` (warning), `Ring0NeedsPerson` | `monitoring/smallworlds-notify` |
@@ -122,10 +122,14 @@ change workflows.
 
 ### Where a person still decides
 
-- **Protected paths.** A Steward PR touching `e2e-tests/`, `admin-tools/canary/`,
-  `tenants/canary-follower/`, `renovate.json` or `.github/` waits for the owner's
-  approval, armed or not. The follower enforces this itself (`PROTECTED_PATHS`),
-  so the Steward cannot loosen what judges it.
+- **Protected paths.** A Steward PR touching `e2e-tests/`, `admin-tools/`,
+  `tenants/canary-follower/` and its Application, `bases/`, `namespaces.yaml`, the
+  node bootstrap, `renovate.json` or `.github/` waits for the owner's approval,
+  armed or not. The follower enforces this itself (`PROTECTED_PATHS`), so the
+  Steward cannot loosen what judges it.
+- **Rights and reach.** So does a Steward PR whose manifests change RBAC, a
+  ServiceAccount, a Secret, a NetworkPolicy, privileges or host access, or bring
+  another image or source: merging deploys it.
 - **Restores** with data missing, and anything the Steward hands over.
 - **Merging into `main` by hand.** The ruleset "main: admins only" requires admin
   rights; the follower's merges pass it with its token.

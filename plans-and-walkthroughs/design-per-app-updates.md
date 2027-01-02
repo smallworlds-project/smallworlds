@@ -533,10 +533,15 @@ The agent must not be able to make Ring 0 green by weakening what judges it.
   Ring 1 and Ring 2 get no Steward.
 - **The `ring0-steward` ServiceAccount** has one ClusterRole: `get`, `list` and
   `watch` on every resource except `secrets`; `get` on `pods/log`; `delete` on
-  `pods` and `jobs`; `create` on `jobs` and on CNPG `backups`; `patch` on Argo
-  CD `applications` (refresh and sync). No `pods/exec`, no `secrets`, no
-  `delete` on anything that holds data. RBAC enforces this, whatever the
-  prompt says.
+  `pods` and `jobs`; `create` on CNPG `backups`; `patch` on Argo CD
+  `applications`. No `pods/exec`, no `secrets`, no `delete` on anything that
+  holds data. RBAC enforces this, whatever the prompt says.
+- **Two rights were wider than they read (changed 2027-01-02).** `create` on
+  `jobs` let the Steward write a pod that mounts any Secret or runs as any
+  ServiceAccount, so it is gone. `patch` on `applications` was cluster-admin: a
+  sync can carry its own manifests, and Argo CD applies them with its own
+  rights. An admission policy (`application-policy.yaml`) now admits a refresh
+  and a sync to what git says, nothing else.
 - **Why no Secret and no `exec`, even on a cluster without member data.**
   Ring 0's S3 key is account-wide at the shared provider, so it reaches Ring 1's
   backups too. A Secret read or an `exec` into a pod that carries the key would

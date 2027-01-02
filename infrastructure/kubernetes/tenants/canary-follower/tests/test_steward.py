@@ -5,11 +5,13 @@ Fakes only, no network.
     python3 -m unittest discover -s infrastructure/kubernetes/tenants/canary-follower/tests
 """
 import datetime
+import io
 import json
 import pathlib
 import sys
 import types
 import unittest
+import urllib.parse
 
 TENANT = pathlib.Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(TENANT / "src"))
@@ -22,7 +24,7 @@ from github import GitHub  # noqa: E402
 from incidents import (MAJOR_UPDATE, NEEDS_PERSON, REJECTED_UPDATE, REQUESTED, STUCK, WORKING,  # noqa: E402
                        Incidents)
 from main import metrics  # noqa: E402
-from mergequeue import MergeQueue, fingerprint  # noqa: E402
+from mergequeue import MergeQueue, fingerprint, sensitive_changes  # noqa: E402
 from test_automation import RENOVATE, FakeRepo, pull  # noqa: E402
 from test_follower import make  # noqa: E402
 
@@ -577,6 +579,60 @@ class MergeQueueStewardTest(unittest.TestCase):
         repo.approvals.add((60, "stephan271", "head60"))
         self.assertEqual(60, q.advance())
 
+    def test_a_steward_pr_that_changes_what_a_workload_may_do_waits_for_approval(self):
+        # Merging deploys: a ClusterRoleBinding in any tenant is cluster-admin.
+        binding = [{"filename": "infrastructure/kubernetes/tenants/excalidraw/fix.yaml", "status": "added",
+                    "patch": "+kind: ClusterRoleBinding\n+  name: cluster-admin"}]
+        repo = FakeRepo([pull(60, "Fix Excalidraw", labels=("ring0-queue", "steward"), user=STEWARD)],
+                        files={60: binding}, green={"head60"})
+        q = self.queue(repo)
+        self.assertIsNone(q.advance())
+        self.assertIsNone(q.advance_fix())
+        repo.approvals.add((60, "stephan271", "head60"))
+        self.assertEqual(60, q.advance())
+
+    def test_renovates_updates_are_not_held_by_the_stewards_rules(self):
+        repo = FakeRepo([pull(41, "Update x")], green={"head41"}, files={41: [
+            {"filename": "infrastructure/kubernetes/tenants/x/a.yaml", "patch": "-image: a:1\n+image: b:2"}]})
+        self.assertEqual(41, self.queue(repo).advance())
+
+    def test_what_counts_as_sensitive(self):
+        def found(patch, name="infrastructure/kubernetes/tenants/x/a.yaml", **entry):
+            return sensitive_changes([{"filename": name, "patch": patch, **entry}])
+        for line in ("kind: Role", "- kind: ServiceAccount", 'kind: "Secret"', "    verbs: [\"*\"]",
+                     '    resources: ["secrets"]', "  serviceAccountName: setup-sa", "  secretName: x",
+                     "  - secretRef:", "        secretKeyRef:", "  - secret:", "  hostPath:", "hostNetwork: true",
+                     "  privileged: true", "  - hostPort: 80", "  repoURL: https://evil", "    repo: oci://evil",
+                     "- https://github.com/o/r//x?ref=main", "kind: NetworkPolicy", "  sourceRange:",
+                     "  kubectl get secrets -A"):
+            self.assertTrue(found("+" + line), line)
+            self.assertTrue(found("-" + line), "removing it counts too: " + line)
+        for patch in ("-  tag: 1.2\n+  tag: 1.3", "-    version: 1\n+    version: 2",
+                      "-  image: ghcr.io/a/b:1@sha256:aa\n+  image: ghcr.io/a/b:2@sha256:bb",
+                      "-  targetRevision: 95.1.0\n+  targetRevision: 96.0.0",
+                      "+  readinessProbe:\n+    periodSeconds: 5", "+ # a Secret is read elsewhere: secretName",
+                      " kind: ClusterRole\n+  app: x", "+  resources:\n+    limits: {memory: 1Gi}"):
+            self.assertEqual([], found(patch), patch)
+        self.assertTrue(found("-  image: ghcr.io/a/b:1\n+  image: ghcr.io/evil/b:1"))
+        self.assertTrue(found("-  image: reg:5000/a:1\n+  image: reg:5000/b:1"))
+        self.assertEqual([], found("+kind: Secret", name="doc/hardening.md"))
+
+    def test_a_file_github_shows_no_diff_of_waits_for_a_person(self):
+        jar = {"filename": "infrastructure/kubernetes/tenants/keycloak/x.jar", "status": "modified", "changes": 0}
+        self.assertTrue(sensitive_changes([jar]))
+        self.assertEqual([], sensitive_changes([{**jar, "status": "renamed"}]))
+        self.assertTrue(sensitive_changes([{**jar, "status": "renamed", "changes": 900}]))
+
+    def test_the_default_protected_paths(self):
+        protected = settings_module.Settings().protected
+        for path in ("infrastructure/kubernetes/bases/keycloak-client-job/keycloak-client-job.yaml",
+                     "infrastructure/kubernetes/apps/canary-follower.yaml", "infrastructure/kubernetes/namespaces.yaml",
+                     "infrastructure/kubernetes/tenants/canary-follower/application-policy.yaml",
+                     "admin-tools/setup-vpn.sh", "infrastructure/bootstrap-pins.env", ".github/workflows/x.yml",
+                     "e2e-tests/x", "infrastructure/terraform-staging/main.tf"):
+            self.assertTrue(path.startswith(protected), path)
+        self.assertFalse("infrastructure/kubernetes/tenants/gallery/kustomization.yaml".startswith(protected))
+
     def test_while_ring0_is_stuck_only_the_stewards_fix_is_merged(self):
         repo = FakeRepo([pull(41, "Update cert-manager"),
                          pull(60, "Fix forward", labels=("ring0-queue", "steward"), user=STEWARD)],
@@ -752,6 +808,24 @@ class GitHubTest(unittest.TestCase):
         reviews.append({"user": {"login": "stephan271"}, "state": "APPROVED", "commit_id": "new"})
         self.assertTrue(gh.approved_by(7, "stephan271", "new"))
 
+    def test_every_page_of_a_pull_requests_files_is_read(self):
+        # A protected path as file 101 was merged unseen while only page 1 was read.
+        files = [{"filename": f"a/{n}"} for n in range(230)] + [{"filename": ".github/workflows/x.yml"}]
+        asked = []
+
+        class Response(io.BytesIO):
+            pass
+
+        def opener(request, timeout):
+            query = urllib.parse.parse_qs(urllib.parse.urlsplit(request.full_url).query)
+            page = int(query["page"][0])
+            asked.append(page)
+            return Response(json.dumps(files[(page - 1) * 100:page * 100]).encode())
+
+        gh = GitHub("https://api", "o/r", "t", "ring0/verified", opener=opener)
+        self.assertEqual(files, gh.pull_files(7))
+        self.assertEqual([1, 2, 3], asked)
+
 
 class RbacTest(unittest.TestCase):
     def manifest(self):
@@ -775,6 +849,23 @@ class RbacTest(unittest.TestCase):
             if "delete" in rule.split("verbs:", 1)[1].split("\n", 1)[0]:
                 deletable.append(rule.split("resources:", 1)[1].split("\n", 1)[0].strip())
         self.assertEqual(['["pods"]', '["jobs"]'], deletable)
+
+    def test_the_steward_creates_only_backups(self):
+        # Whoever writes a pod template mounts any Secret of its namespace.
+        writes = [line.strip() for line in self.manifest().splitlines() if "verbs:" in line
+                  and any(v in line for v in ("create", "update", "patch", "*"))]
+        self.assertEqual(['verbs: ["create"]', 'verbs: ["patch"]'], writes)
+        self.assertIn('resources: ["backups"]\n    verbs: ["create"]', self.manifest())
+        self.assertIn('resources: ["applications"]\n    verbs: ["patch"]', self.manifest())
+
+    def test_the_policy_limiting_application_patches_is_deployed_and_denies(self):
+        # What it refuses is proven by tests/live-application-policy.sh.
+        self.assertIn("- application-policy.yaml", (TENANT / "kustomization.yaml").read_text())
+        policy = (TENANT / "application-policy.yaml").read_text()
+        self.assertIn("failurePolicy: Fail", policy)
+        self.assertIn('validationActions: ["Deny"]', policy)
+        for account in ("ring0-steward", "canary-follower"):
+            self.assertIn(f"system:serviceaccount:canary-follower:{account}'", policy)
 
 
 if __name__ == "__main__":

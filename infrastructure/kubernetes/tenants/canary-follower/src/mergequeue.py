@@ -27,7 +27,12 @@ carries the queue label and `steward` is merged like an update, and also while
 main is red when it is the fix for a stuck Ring 0 (advance_fix). It never merges
 itself. A Steward PR that touches what judges Ring 0 (PROTECTED) waits for the
 repository owner's approving review of its current head, so the agent cannot
-make Ring 0 green by weakening the checks.
+make Ring 0 green by weakening the checks. So does one that changes what a
+workload may do or reach (SENSITIVE: RBAC, Secrets, ServiceAccounts, host
+access, another image or source), because merging it deploys it: git would
+otherwise give the Steward what its ServiceAccount is refused. This is a net
+for what a fix or an update rarely needs, not a proof: a script inside a
+manifest can still do what its pod may.
 
 Majors (design-per-app-updates.md §5.5) never carry the queue label. Renovate
 labels them `ring0-major`; next_major() offers the oldest to the Steward, which
@@ -39,6 +44,7 @@ offered too.
 """
 import hashlib
 import logging
+import re
 import time
 
 log = logging.getLogger("mergequeue")
@@ -47,6 +53,69 @@ REJECTED = "ring0-rejected-"
 STEWARD = "steward"
 MAJOR = "ring0-major"          # renovate.json: majors of what Ring 0 runs
 PREPARE = "steward-prepare-"   # + fingerprint: a major handed to the Steward (incidents.py, M)
+
+
+# Lines of a manifest, added or removed, that decide what a workload may do or
+# reach. An update (a tag, a digest, a chart version, a value) has none of them.
+SENSITIVE = [
+    ("RBAC or an access rule", re.compile(
+        r"\bkind:\s*[\"']?(?:(?:Cluster)?Role(?:Binding)?|ServiceAccount|NetworkPolicy|AppProject|Middleware"
+        r"|(?:Validating|Mutating)\w+)\b"
+        r"|^\s*(?:-\s+)?[\"']?(?:verbs|apiGroups|resourceNames|nonResourceURLs|subjects|roleRef|podSelector"
+        r"|namespaceSelector|ipBlock|sourceRange)[\"']?\s*:"
+        r"|\bcluster-admin\b|\bpods/(?:exec|attach)\b")),
+    ("a ServiceAccount", re.compile(
+        r"\bserviceAccount(?:Name)?\b|\bautomountServiceAccountToken\b|\bserviceaccounts?/token\b")),
+    ("a Secret", re.compile(
+        r"\bkind:\s*[\"']?Secret\b|\bsecret(?:KeyRef|Ref|Name)\b|^\s*(?:-\s+)?[\"']?secret[\"']?\s*:"
+        r"|\bexistingSecret\w*\b|[\"'\s/]secrets?[\"'\s/]")),
+    ("host access or privileges", re.compile(
+        r"\bhost(?:Path|Network|PID|IPC|Port)\b|\bprivileged\b|\ballowPrivilegeEscalation\b"
+        r"|\bcapabilities\b|\brunAs(?:User|Group|NonRoot)\b")),
+    ("a source", re.compile(r"\brepoURL\b|^\s*(?:-\s+)?[\"']?repo[\"']?\s*:|https?://\S+\?ref=")),
+]
+_MANIFESTS = "infrastructure/"
+_IMAGE = re.compile(r"^\s*(?:-\s+)?[\"']?(?:image|repository|newName)[\"']?\s*:\s*[\"']?([^\s\"'#]+)")
+
+
+def _image_name(line: str) -> str | None:
+    """registry/name of the image a line names, without tag and digest."""
+    found = _IMAGE.match(line)
+    if not found:
+        return None
+    name = found.group(1).split("@", 1)[0]
+    head, slash, last = name.rpartition("/")
+    return head + slash + last.split(":", 1)[0]
+
+
+def sensitive_changes(files: list[dict]) -> list[str]:
+    """What in the PR needs a person's eye, as '<file>: <what>'."""
+    found = set()
+    for entry in files:
+        path = entry.get("filename", "")
+        if not path.startswith(_MANIFESTS):
+            continue
+        patch = entry.get("patch")
+        if patch is None:
+            # GitHub shows no patch of a binary or very large file; only a pure
+            # rename or an empty file has nothing to show.
+            if entry.get("status") != "renamed" or entry.get("changes"):
+                found.add(f"{path}: not readable as a diff")
+            continue
+        added, removed = [], []
+        for line in patch.splitlines():
+            if line[:1] == "+":
+                added.append(line[1:])
+            elif line[:1] == "-":
+                removed.append(line[1:])
+        for line in added + removed:
+            if line.lstrip().startswith("#"):
+                continue
+            found.update(f"{path}: {what}" for what, pattern in SENSITIVE if pattern.search(line))
+        known = {_image_name(line) for line in removed}
+        found.update(f"{path}: another image, {name}" for name in map(_image_name, added)
+                     if name and name not in known)
+    return sorted(found)
 
 
 def fingerprint(files: list[dict]) -> str:
@@ -188,9 +257,9 @@ class MergeQueue:
             if self.refused.get(number) == head:
                 self._fail(number, "refused by GitHub")
                 continue
-            if self._is_steward(pull) and (paths := self._protected_paths(files)) \
+            if self._is_steward(pull) and (why := self._protected_paths(files) + sensitive_changes(files)) \
                     and not self.github.approved_by(number, self.owner, head):
-                log.info("#%s touches %s: waiting for %s's approval", number, ", ".join(paths), self.owner)
+                log.info("#%s touches %s: waiting for %s's approval", number, ", ".join(why), self.owner)
                 continue
             try:
                 merged = self.github.merge(number, head, detail["title"])

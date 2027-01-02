@@ -256,8 +256,11 @@ reverted update), the follower opens an **incident** with evidence in the privat
 repository and asks the **Ring 0 Steward** (`admin-tools/canary/steward/`, ADR 0064): it
 acts on Ring 0 within `steward-rbac.yaml` (no Secrets, no exec) and fixes forward through
 PRs labelled `steward` from its own GitHub App, three attempts before `Ring0NeedsPerson`.
-`admin-tools/canary/` and `tenants/canary-follower/` are protected paths: a Steward PR
-touching them waits for the owner's approval, so it cannot loosen what judges it.
+`admin-tools/`, `bases/` and `tenants/canary-follower/` are among the protected paths: a
+Steward PR touching them, or changing RBAC, Secrets, privileges or an image's source
+(`sensitive_changes()` in `mergequeue.py`), waits for the owner's approval, so it cannot
+loosen what judges it. `application-policy.yaml` limits its patch of Applications to
+refresh and sync; prove a change with `tests/live-application-policy.sh`.
 Majors are the Steward's too: Renovate labels them `ring0-major` (never `ring0-queue`),
 and while Ring 0 is idle the follower hands over the oldest; the Steward's own PR for it
 is what the queue merges, and a person hears of a major only when it fails. A rejected

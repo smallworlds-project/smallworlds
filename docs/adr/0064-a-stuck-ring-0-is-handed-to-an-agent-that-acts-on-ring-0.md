@@ -85,3 +85,8 @@ a project about running your own infrastructure.
   person hears of a major only when it fails three times, needs a restore, or is
   held back. To read those notes the Steward may fetch from a fixed list of
   upstream documentation sites; web search stays off.
+- The Steward no longer starts Jobs (2027-01-02). Whoever may create a Job may
+  mount every Secret of its namespace, so that right undid "cannot read
+  Secrets"; and its `patch` on Applications could make Argo CD apply any
+  manifest. An admission policy now limits that patch to refresh and sync, and a
+  Steward PR that changes what a workload may do or reach waits for the owner.

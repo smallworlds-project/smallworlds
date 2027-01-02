@@ -218,13 +218,23 @@ by labelling the issue `steward-requested`:
 The Steward's PRs join the merge queue like Renovate's when they carry
 `ring0-queue` and come from `STEWARD_LOGIN`. One that touches `PROTECTED_PATHS`
 (the tests, the canary checks, this follower, `renovate.json`, `.github/`) waits
-for `OWNER_LOGIN`'s approving review of its current head.
+for `OWNER_LOGIN`'s approving review of its current head. So do the shared bases,
+`admin-tools/`, the node bootstrap, and any manifest change `sensitive_changes()`
+(`src/mergequeue.py`) finds: RBAC, ServiceAccounts, Secrets, NetworkPolicies,
+privileges, host access, another image or source. Merging deploys, so without
+that rule git would give the Steward what its ServiceAccount is refused. It is a
+net, not a proof: a script inside a manifest can still do what its pod may.
 
 The Steward reaches Ring 0 only as the ServiceAccount `ring0-steward`
 (`steward-rbac.yaml`): it reads everything but Secrets, deletes pods and Jobs,
-creates Jobs and CNPG Backups, and patches Applications to sync them. No
-`exec`, no Secrets: Ring 0's S3 key reaches Ring 1's backups. Setting it up:
-`admin-tools/canary/steward/README.md`.
+creates CNPG Backups, and patches Applications to refresh or sync them. No
+`exec`, no Secrets, and no creating Jobs, whose pods could mount any Secret:
+Ring 0's S3 key reaches Ring 1's backups. RBAC cannot limit a patch to some
+fields, and a sync can carry its own manifests, so the admission policy
+`application-policy.yaml` refuses everything but a refresh and a sync to what
+git says, for the Steward and for this follower. After changing either file run
+`tests/live-application-policy.sh` (K3s in Docker, under a minute). Setting it
+up: `admin-tools/canary/steward/README.md`.
 
 ## Deploying it (Ring 0 only)
 

@@ -82,7 +82,10 @@ class Settings:
     steward_login: str = "smallworlds-steward[bot]"
     owner_login: str = "stephan271"
     protected_paths: str = ("e2e-tests/,admin-tools/canary/,infrastructure/kubernetes/tenants/canary-follower/,"
-                            "renovate.json,.github/")
+                            "renovate.json,.github/,admin-tools/,infrastructure/kubernetes/namespaces.yaml,"
+                            "infrastructure/kubernetes/bases/,infrastructure/kubernetes/apps/canary-follower.yaml,"
+                            "infrastructure/bootstrap-pins.env,infrastructure/local/,infrastructure/cloud-init/,"
+                            "infrastructure/terraform")
     # Majors (design §5.5): offered to the Steward one at a time while Ring 0 is
     # idle. Its PR joins the queue when armed; a person hears of it only when it
     # fails. Needs STEWARD; Renovate labels majors ring0-major.
