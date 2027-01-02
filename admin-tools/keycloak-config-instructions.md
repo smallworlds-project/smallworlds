@@ -37,8 +37,8 @@ The second command checks it against a real Keycloak.
 
 Authorization: the endpoint requires the realm role `admin` or `manage-users` on
 `realm-management`. The `bulk-invite` service-account client created by
-`realm-config-job.yaml` holds `realm-admin`, a composite that includes it, so the
-script's existing credential already works.
+`realm-config-job.yaml` holds `manage-users`, with `view-users`, `query-users` and
+`view-realm`, so the script's existing credential already works.
 
 ## 3. Configure Passkey-Only Login (Passwordless)
 We need to remove passwords from the login flow and strictly require WebAuthn (Passkeys).

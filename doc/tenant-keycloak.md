@@ -44,8 +44,8 @@ A Sync hook (wave 1, after the Keycloak pods) that logs in with `kcadm.sh` as
   supported languages (German and English, default English), the onboarding mode
   (invitation or `self-registration`), brute-force detection in `master` (§6),
   and the client scope `kc-admin-api` for the service accounts (§8);
-- creates the `bulk-invite` service account (`realm-admin`) used by
-  `admin-tools/bulk-invite.py`, and the `operator` person in `master` (§6).
+- creates the `bulk-invite` service account (`manage-users`, `view-users`,
+  `query-users`, `view-realm`) used by `admin-tools/bulk-invite.py`, and the `operator` person in `master` (§6).
 
 join's own, narrower service account (`manage-users`, `view-users`,
 `query-users`) and the Desk's client are created by
@@ -241,3 +241,17 @@ Keycloak upgrade.
 - **Setup jobs are hooks with existence guards.** A plain Job goes `OutOfSync`
   forever once its spec changes; a hook without a guard rotates keys on every
   sync.
+
+## 9. What Keycloak records
+
+Sign-ins, failed sign-ins and every administrative change go to the pod's log, and
+from there to Loki, which keeps them for 30 days ([chapter 11](alerting.md)). Each
+line names the account, the client and the address. In Grafana:
+
+```
+{namespace="keycloak"} |= "org.keycloak.events" |~ "LOGIN_ERROR|operationType"
+```
+
+The realm's `eventsEnabled` and `adminEventsEnabled` are `false` on purpose. They
+do not switch this log off: they only decide whether Keycloak also keeps a copy in
+its own database, where whoever takes over the realm could delete it.

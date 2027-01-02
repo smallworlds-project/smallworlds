@@ -173,6 +173,24 @@ if [ -z "$TAILNET_IP" ]; then
     echo "Error: node joined but did not report a tailnet IPv4 address."
     exit 1
 fi
+
+# With the tag, the network's policy (tenants/headscale/configmap.yaml) lets the
+# node answer but not start a connection to an Operator Device. Not fatal:
+# without it everything works, only unrestricted.
+NODE_ID=$(kubectl -n headscale exec deploy/headscale -- headscale nodes list -o json 2>/dev/null \
+    | python3 -c 'import json, sys
+try:
+    nodes = json.load(sys.stdin)
+except ValueError:
+    nodes = []
+print(next((str(n["id"]) for n in nodes or [] if sys.argv[1] in n.get("ip_addresses", [])), ""))' "$TAILNET_IP" 2>/dev/null || true)
+if [ -n "$NODE_ID" ] && kubectl -n headscale exec deploy/headscale -- \
+        headscale nodes tag --identifier "$NODE_ID" --tags tag:cluster >/dev/null 2>&1; then
+    echo "   Tagged tag:cluster: the node cannot open connections to your devices."
+else
+    echo "   WARNING: could not tag the node tag:cluster; it can still open connections"
+    echo "   to your devices. See doc/networking.md, section 6."
+fi
 echo "   Node's tailnet IP: $TAILNET_IP"
 
 if [ "${LOCAL_DNS:-hetzner}" = "manual" ] && [ -n "$RENTED" ]; then

@@ -168,6 +168,23 @@ the DNS, so it has to go. A new operator interface adds its name to
 `tenants/headscale/tests/test-dns-records.sh` checks the list against the
 Ingresses on the `operators` entrypoint.
 
+**What the network's policy allows** (`policy.hujson` in
+`tenants/headscale/configmap.yaml`). Operator Devices reach everything. The node
+and the Private Gateway carry the tag `tag:cluster`: they answer, and can open no
+connection to an Operator Device or to each other. Without it, a taken-over pod
+could reach an Operator's laptop through the node's tailnet address. The enroll
+Job tags the gateway on every sync and `setup-vpn.sh` tags the node. A device
+without the tag is unrestricted, so a missed tag locks nobody out. By hand:
+
+```bash
+kubectl -n headscale exec deploy/headscale -- headscale nodes list     # the node's ID
+kubectl -n headscale exec deploy/headscale -- headscale nodes tag --identifier ID --tags tag:cluster
+```
+
+`tenants/headscale/tests/live-policy.sh` proves the policy with a real Headscale
+and real Tailscale clients in Docker; run it after changing the policy or for a
+new Headscale version.
+
 **Closing the public admin ports.** After an install, SSH (22) and the
 Kubernetes API (6443) are still open, because nothing else reaches the machine
 yet. Once SSH and `kubectl` work over the tailnet:

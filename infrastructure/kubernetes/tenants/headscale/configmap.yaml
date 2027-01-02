@@ -50,6 +50,10 @@ data:
       # expiry outweighs the security benefit of forcing periodic re-auth.
       expiry: 0
 
+    policy:
+      mode: file
+      path: /etc/headscale/policy.hujson
+
     dns:
       magic_dns: true
       # Must differ from the server_url domain. Enrolled devices reach each
@@ -72,3 +76,27 @@ data:
 
     noise:
       private_key_path: /var/lib/headscale/noise_private.key
+
+  # The cluster's own devices answer, and start nothing: whoever takes over the
+  # node or a pod that reaches its tailnet address gets no way to an Operator's
+  # laptop. Operator Devices reach everything, as they did without a policy.
+  #
+  # Only a tag takes something away. A device without one counts as
+  # `autogroup:member`, so the worst a missed tag does is leave things as they
+  # were, and no Operator can be locked out by it. The tag has no owners: only
+  # Headscale's own command line sets it (private-gateway-enroll-job.yaml for
+  # the gateway, admin-tools/setup-vpn.sh for the node).
+  # tests/live-policy.sh proves it with real devices.
+  policy.hujson: |
+    {
+      "tagOwners": {
+        "tag:cluster": []
+      },
+      "acls": [
+        {
+          "action": "accept",
+          "src": ["autogroup:member"],
+          "dst": ["*:*"]
+        }
+      ]
+    }

@@ -102,9 +102,10 @@ spec:
                   | jq -r '[.[] | select(test("^[0-9.]+$"))][0] // empty' 2>/dev/null || true
               }
 
+              hs() { kubectl -n $NS exec deploy/headscale -- headscale "$@"; }
+
               ip=$(gateway_ip)
               if [[ -z "$ip" ]]; then
-                hs() { kubectl -n $NS exec deploy/headscale -- headscale "$@"; }
                 hs users create infra >/dev/null 2>&1 || true
                 # Current Headscale (0.29) wants the user's numeric id; older
                 # releases the name (same fallback as admin-tools/setup-vpn.sh).
@@ -135,6 +136,16 @@ spec:
                 fi
               fi
               echo "Private Gateway address: $ip"
+
+              # With the tag, the policy (configmap.yaml) lets the gateway answer
+              # but not start a connection to an Operator Device. Every run, so
+              # a gateway enrolled before the policy existed gets it too.
+              untagged=$(hs nodes list -o json | jq -r --arg ip "$ip" \
+                '.[] | select(.ip_addresses | index($ip)) | select((.tags // []) | index("tag:cluster") | not) | .id')
+              if [[ -n "$untagged" ]]; then
+                hs nodes tag --identifier "$untagged" --tags tag:cluster >/dev/null
+                echo "Private Gateway tagged tag:cluster."
+              fi
 
               url=$(kubectl -n $NS get deploy headscale \
                 -o jsonpath='{.spec.template.spec.containers[?(@.name=="headscale")].env[?(@.name=="HEADSCALE_SERVER_URL")].value}')
