@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2027-01-02T09:10:36Z",
+ "updated": "2027-01-02T09:12:41Z",
  "repository": "smallworlds-project/smallworlds",
  "branch": "main",
  "head": {
@@ -21,8 +21,8 @@
     "stalwart"
    ]
   },
-  "step": "settle",
-  "step_since": "2027-01-02T09:10:35Z",
+  "step": "checks",
+  "step_since": "2027-01-02T09:11:07Z",
   "started": "2027-01-02T08:49:04Z",
   "queued": [],
   "stuck": null,
@@ -980,5 +980,19 @@
    "verdict": null
   }
  ],
- "pulls": []
+ "pulls": [
+  {
+   "number": 368,
+   "title": "mail-provisioner: label its password Secret so that CNPG sees it",
+   "author": "stephan271",
+   "created": "2027-01-02T09:11:38Z",
+   "draft": false,
+   "queued": false,
+   "rejected": false,
+   "labels": [],
+   "cards": [
+    "keycloak"
+   ]
+  }
+ ]
 }
