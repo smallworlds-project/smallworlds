@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2027-01-02T15:46:06Z",
+ "updated": "2027-01-02T15:48:12Z",
  "repository": "smallworlds-project/smallworlds",
  "branch": "main",
  "head": {
@@ -19,12 +19,12 @@
     "repository"
    ]
   },
-  "step": "waiting",
-  "step_since": null,
-  "started": null,
+  "step": "sync",
+  "step_since": "2027-01-02T15:47:56Z",
+  "started": "2027-01-02T15:47:54Z",
   "queued": [],
   "stuck": null,
-  "action": "merged #376",
+  "action": null,
   "waiting": null
  },
  "applications": [
@@ -171,7 +171,7 @@
    "source": "base",
    "chart": null,
    "version": null,
-   "revision": "d776aa503d2fe6116b34237533add9c96387d6c6",
+   "revision": "bbac08cd53bf77d362140181cd606d7eb2f70cf9",
    "images": [
     "rclone/rclone:1.76@sha256:62dae32d3bf7a5d665b6bdb184ae8a154f94a4ef3481de0172d9f25768166134"
    ],
@@ -331,7 +331,7 @@
   {
    "name": "smallworlds-root",
    "group": "machinery",
-   "health": "Healthy",
+   "health": "Progressing",
    "sync": "Synced",
    "source": "overlay",
    "chart": null,
@@ -339,8 +339,8 @@
    "revision": "35fec708a6b9207a48af5c5d51c2b3aba0c3f257",
    "images": [],
    "operation": {
-    "phase": "Succeeded",
-    "finished": "2027-01-02T15:26:50Z",
+    "phase": "Running",
+    "finished": null,
     "message": null
    },
    "wave": 0
@@ -387,18 +387,18 @@
   {
    "name": "canary-follower",
    "group": "machinery",
-   "health": "Healthy",
+   "health": "Progressing",
    "sync": "Synced",
    "source": "base",
    "chart": null,
    "version": null,
-   "revision": "d776aa503d2fe6116b34237533add9c96387d6c6",
+   "revision": "bbac08cd53bf77d362140181cd606d7eb2f70cf9",
    "images": [
     "python:3.15-slim@sha256:0f67aa500f18586fe4e9bb124c4431661e28e5254fddab76027fc8b8fc751b8a"
    ],
    "operation": {
     "phase": "Succeeded",
-    "finished": "2027-01-02T15:27:53Z",
+    "finished": "2027-01-02T15:47:18Z",
     "message": null
    },
    "wave": 1
