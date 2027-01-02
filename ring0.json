@@ -1,32 +1,25 @@
 {
  "schema": 1,
- "updated": "2027-01-02T08:29:28Z",
+ "updated": "2027-01-02T08:35:37Z",
  "repository": "smallworlds-project/smallworlds",
  "branch": "main",
  "head": {
   "commit": "f06611c74bf19fe07969919ad7a387ece462909a",
-  "state": "pending",
-  "description": "Ring 0 is syncing and verifying this commit",
-  "date": "2027-01-02T08:16:48Z"
+  "state": "success",
+  "description": "Ring 0: converged, load settled after 2 min, smoke 17 hosts, e2e 56 passed, 9 skipped; data 4/4 apps intact, storage: Garage v2.6.0, rclone\u2026",
+  "date": "2027-01-02T08:33:51Z"
  },
  "now": {
-  "state": "updating",
+  "state": "up-to-date",
   "commit": "f06611c74bf19fe07969919ad7a387ece462909a",
-  "pull": {
-   "number": 365,
-   "title": "canary-follower: limit the Steward to refresh, sync and reviewed rights",
-   "cards": [
-    "canary-follower",
-    "repository"
-   ]
-  },
-  "step": "quiet",
-  "step_since": "2027-01-02T08:28:51Z",
-  "started": "2027-01-02T08:16:48Z",
+  "pull": null,
+  "step": null,
+  "step_since": null,
+  "started": null,
   "queued": [],
   "stuck": null,
   "action": null,
-  "waiting": null
+  "waiting": "no queued update is ready"
  },
  "applications": [
   {
@@ -620,9 +613,9 @@
     "repository"
    ],
    "verdict": {
-    "state": "pending",
-    "description": "Ring 0 is syncing and verifying this commit",
-    "date": "2027-01-02T08:16:48Z"
+    "state": "success",
+    "description": "Ring 0: converged, load settled after 2 min, smoke 17 hosts, e2e 56 passed, 9 skipped; data 4/4 apps intact, storage: Garage v2.6.0, rclone\u2026",
+    "date": "2027-01-02T08:33:51Z"
    }
   },
   {
