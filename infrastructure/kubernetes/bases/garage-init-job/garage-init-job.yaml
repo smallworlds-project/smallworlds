@@ -9,7 +9,7 @@ metadata:
 spec:
   template:
     spec:
-      serviceAccountName: setup-sa
+      serviceAccountName: setup-storage-sa
       containers:
         - name: setup
           image: docker.io/alpine/k8s:1.38.0@sha256:458c9a0c7d1d2b41405b932f03a55d0564b303d29ef65b6e7fbfdd0c989b47a9
@@ -66,10 +66,14 @@ spec:
               # external S3 provider; there is then no Garage to wait for. Its
               # presence is the whole switch, so say which way it went.
               EXTERNAL_SECRET=smallworlds-object-storage
+              # Read once, and only "not found" means Garage: an API error or a
+              # missing permission ends the job (it is retried). Taken for "no
+              # external storage", it would hand the tenant Garage credentials.
+              EXTERNAL=$(kubectl get secret "$EXTERNAL_SECRET" -n default --ignore-not-found -o json)
               ext() {
-                kubectl get secret "$EXTERNAL_SECRET" -n default -o jsonpath="{.data.$1}" 2>/dev/null | base64 -d
+                jq -r --arg key "$1" '.data[$key] // ""' <<<"$EXTERNAL" | base64 -d
               }
-              if kubectl get secret "$EXTERNAL_SECRET" -n default >/dev/null 2>&1; then
+              if [[ -n "$EXTERNAL" ]]; then
                 echo "Object storage: EXTERNAL (default/$EXTERNAL_SECRET is present) — Garage is not used."
                 PREFIX=$(ext bucketPrefix)
                 P_ENDPOINT=$(ext endpoint); P_REGION=$(ext region)

@@ -122,13 +122,26 @@ Tenants consume these instead of copying them. Init Job images are pinned to
 
 ### `setup-rbac` (wave `-3`)
 
-The ServiceAccount `setup-sa` and the bindings the init jobs run as. A plain
-resource ordered by wave alone, **deliberately not a hook**: as a `PreSync` hook
-with the default `BeforeHookCreation` policy, every sync retry deleted the
-ServiceAccount while the previous attempt's jobs were still running
-(`serviceaccount setup-sa not found`). Wave `-3` puts it strictly before the
-wave `-2` jobs. Each tenant renames the cluster-scoped `setup-binding` to
-`setup-binding-<tenant>` so tenants do not collide.
+The ServiceAccounts the init jobs run as, one per thing a job has to reach
+outside its own namespace:
+
+| ServiceAccount | Reaches beyond the tenant's namespace | Used by |
+|---|---|---|
+| `setup-sa` | nothing (in `nextcloud` and `immich` also the ConfigMap `smallworlds-global-config`) | jobs that only write the tenant's own Secrets |
+| `setup-oidc-sa` | the Keycloak admin credential and a shell in the Keycloak pod | `keycloak-client-job` and the other jobs that register clients |
+| `setup-storage-sa` | the external storage credential and a shell in the Garage pods | `garage-init-job`, `velero-garage-init-job` |
+
+All three may read and write Secrets by name in their own namespace, never list
+them. What they reach elsewhere is granted in `namespaces.yaml`, per namespace
+and only where a job needs it, so a new tenant adds its namespace to those
+bindings. Give a new job the weakest account that works;
+`admin-tools/test-setup-rbac.py` checks the split.
+
+They are plain resources ordered by wave alone, **deliberately not hooks**: as a
+`PreSync` hook with the default `BeforeHookCreation` policy, every sync retry
+deleted the ServiceAccount while the previous attempt's jobs were still running
+(`serviceaccount setup-sa not found`). Wave `-3` puts them strictly before the
+wave `-2` jobs.
 
 ### `garage-init-job` (Sync hook, wave `-2`)
 

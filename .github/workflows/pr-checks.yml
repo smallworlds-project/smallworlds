@@ -110,6 +110,7 @@ jobs:
           - test-local-bootstrap-preflight.sh
           - test-noninteractive-install.sh
           - test-operator-board.sh
+          - test-setup-rbac.py
           - test-setup-wizard.sh
           - test-update-desk.sh
           - test-object-storage.py

@@ -117,6 +117,7 @@ in a GitHub Actions workflow and acts on Ring 0 only (ADR 0063, 0064).
 | `edge-protection` middlewares on public routers | `bases/edge-protection` |
 | OIDC: `bases/keycloak-client-job` with `REDIRECT_URIS`, reading `keycloak-secret` | the tenant's kustomization |
 | Object storage: `bases/garage-init-job` and `setup-rbac` | same |
+| What those jobs may reach outside the tenant: its namespace in the bindings for `setup-oidc-sa` and `setup-storage-sa` | `namespaces.yaml`; `admin-tools/test-setup-rbac.py` names a missing one |
 | A CNPG cluster: barman `ObjectStore`, `ScheduledBackup`, `enablePodMonitor`, `bases/db-network-policy`, and `bases/pre-update-backup` with both `replacements` | same; [chapter 9](storage-and-backup.md) |
 | File data not in S3: `bases/pv-backup-job` | same |
 | The Application, with a wave chosen by what it depends on | `apps/<name>.yaml` |

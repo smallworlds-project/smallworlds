@@ -28,7 +28,7 @@ spec:
   backoffLimit: 10
   template:
     spec:
-      serviceAccountName: setup-sa
+      serviceAccountName: setup-oidc-sa
       restartPolicy: OnFailure
       containers:
         - name: setup
