@@ -1,34 +1,31 @@
 {
  "schema": 1,
- "updated": "2027-01-02T15:16:35Z",
+ "updated": "2027-01-02T15:22:53Z",
  "repository": "smallworlds-project/smallworlds",
  "branch": "main",
  "head": {
-  "commit": "08fd9694ddf4639b7f57bace6bbf0a48e4b20919",
-  "state": "success",
-  "description": "Ring 0: converged, load settled after 4 min, smoke 17 hosts, e2e 56 passed, 9 skipped; data 4/4 apps intact, storage: Garage v2.6.0, rclone\u2026",
-  "date": "2027-01-02T13:58:06Z"
+  "commit": "d776aa503d2fe6116b34237533add9c96387d6c6",
+  "state": null,
+  "description": null,
+  "date": null
  },
  "now": {
   "state": "updating",
-  "commit": "08fd9694ddf4639b7f57bace6bbf0a48e4b20919",
-  "pull": null,
-  "step": "merge",
+  "commit": "d776aa503d2fe6116b34237533add9c96387d6c6",
+  "pull": {
+   "number": 376,
+   "title": "Update Helm chart kube-prometheus-stack to v96.14.0 (#376)",
+   "cards": [
+    "kube-prometheus-stack"
+   ]
+  },
+  "step": "waiting",
   "step_since": null,
   "started": null,
-  "queued": [
-   {
-    "number": 376,
-    "title": "Update Helm chart kube-prometheus-stack to v96.14.0",
-    "cards": [
-     "kube-prometheus-stack"
-    ],
-    "since": "2027-01-02T15:16:22Z"
-   }
-  ],
+  "queued": [],
   "stuck": null,
-  "action": null,
-  "waiting": "no queued update is ready"
+  "action": "merged #376",
+  "waiting": null
  },
  "applications": [
   {
@@ -611,6 +608,17 @@
  ],
  "commits": [
   {
+   "commit": "d776aa503d2fe6116b34237533add9c96387d6c6",
+   "title": "Update Helm chart kube-prometheus-stack to v96.14.0 (#376)",
+   "author": "renovate[bot]",
+   "date": "2027-01-02T15:21:09Z",
+   "pull": 376,
+   "cards": [
+    "kube-prometheus-stack"
+   ],
+   "verdict": null
+  },
+  {
    "commit": "08fd9694ddf4639b7f57bace6bbf0a48e4b20919",
    "title": "Operator steps for #371 and #372",
    "author": "stephan271",
@@ -957,21 +965,6 @@
     "description": "Ring 0: converged, load settled after 2 min, smoke 17 hosts, e2e 56 passed, 9 skipped; data 4/4 apps intact, storage: Garage v2.6.0, rclone\u2026",
     "date": "2027-01-01T18:54:21Z"
    }
-  },
-  {
-   "commit": "8ee2a4f5c75ef117de63555e674fa713b4e3f933",
-   "title": "Update dependency tsx to v4.23.18 (#361)",
-   "author": "renovate[bot]",
-   "date": "2027-01-01T18:05:27Z",
-   "pull": 361,
-   "cards": [
-    "canary-follower"
-   ],
-   "verdict": {
-    "state": "success",
-    "description": "Ring 0: converged, load settled after 2 min, smoke 17 hosts, e2e 56 passed, 9 skipped; data 4/4 apps intact, storage: Garage v2.6.0, rclone\u2026",
-    "date": "2027-01-01T18:27:13Z"
-   }
   }
  ],
  "pulls": [
@@ -999,21 +992,6 @@
    "labels": [],
    "cards": [
     "repository"
-   ]
-  },
-  {
-   "number": 376,
-   "title": "Update Helm chart kube-prometheus-stack to v96.14.0",
-   "author": "renovate[bot]",
-   "created": "2027-01-02T15:16:22Z",
-   "draft": false,
-   "queued": true,
-   "rejected": false,
-   "labels": [
-    "ring0-queue"
-   ],
-   "cards": [
-    "kube-prometheus-stack"
    ]
   }
  ]
