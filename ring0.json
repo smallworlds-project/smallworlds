@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2027-01-02T13:59:07Z",
+ "updated": "2027-01-02T14:32:38Z",
  "repository": "smallworlds-project/smallworlds",
  "branch": "main",
  "head": {
@@ -966,5 +966,19 @@
    }
   }
  ],
- "pulls": []
+ "pulls": [
+  {
+   "number": 374,
+   "title": "canary-follower: name the format of /metrics, so its alerts can fire",
+   "author": "stephan271",
+   "created": "2027-01-02T14:32:11Z",
+   "draft": false,
+   "queued": false,
+   "rejected": false,
+   "labels": [],
+   "cards": [
+    "canary-follower"
+   ]
+  }
+ ]
 }
